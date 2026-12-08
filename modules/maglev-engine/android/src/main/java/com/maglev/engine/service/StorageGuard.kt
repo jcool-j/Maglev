@@ -29,6 +29,6 @@ object StorageGuard {
         (free - (reserve(total) - com.maglev.engine.storage.Admission.RESERVE_BYTES).coerceAtLeast(0L)).coerceAtLeast(0L)
 
     /** Notification title and text while storage pauses everything. */
-    const val PAUSED_TITLE = "Paused: phone storage is almost full"
-    const val PAUSED_TEXT = "Free up space"
+    const val PAUSED_TITLE = "מושהה: אחסון הטלפון כמעט מלא"
+    const val PAUSED_TEXT = "פנה מקום"
 }

@@ -54,8 +54,8 @@ object VideoNotices {
         val nm = c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (nm.getNotificationChannel(CH_PROBLEMS) != null) return
         nm.createNotificationChannel(
-            NotificationChannel(CH_PROBLEMS, "Problems", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                description = "A video Maglev couldn't add, and why"
+            NotificationChannel(CH_PROBLEMS, "בעיות", NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = "סרטון ש-Maglev לא הצליח להוסיף, ולמה"
             },
         )
         com.maglev.engine.service.Notifications.ensureChannels(c)
@@ -96,7 +96,7 @@ object VideoNotices {
                 .setSilent(true)
                 .setCategory(NotificationCompat.CATEGORY_PROGRESS)
                 .setContentIntent(open(c, queueRoute(queueId), idFor(queueId)))
-                .addAction(0, "Stop adding", stopQueue(c, queueId))
+                .addAction(0, "הפסק להוסיף", stopQueue(c, queueId))
                 .build(),
         )
     }
@@ -116,7 +116,7 @@ object VideoNotices {
                 .setAutoCancel(true)
                 .setCategory(if (problem) NotificationCompat.CATEGORY_ERROR else NotificationCompat.CATEGORY_STATUS)
                 .setContentIntent(open(c, queueRoute(id), idFor(id)))
-                .addAction(0, "Show details", open(c, queueRoute(id), idFor(id) + 1))
+                .addAction(0, "הצג פרטים", open(c, queueRoute(id), idFor(id) + 1))
                 .build(),
         )
     }
@@ -176,7 +176,7 @@ object VideoNotices {
 object QueueText {
     data class Counts(val total: Int, val added: Int, val notAdded: Int)
 
-    fun progress(at: Int, total: Int) = "Adding $at of $total…"
+    fun progress(at: Int, total: Int) = "מוסיף $at מתוך $total…"
 
     fun counts(q: JSONObject): Counts {
         val arr = q.optJSONArray("entries") ?: return Counts(0, 0, 0)
@@ -190,19 +190,19 @@ object QueueText {
 
     /** "Already in Maglev" counts as added: the video is there. */
     fun result(state: String, n: Counts, batch: Boolean = false): String = when {
-        state == "full" -> "Storage full. Added ${n.added} of ${n.total}."
-        state == "stopped" -> "Stopped. Added ${n.added} of ${n.total}."
+        state == "full" -> "האחסון מלא. נוספו ${n.added} מתוך ${n.total}."
+        state == "stopped" -> "נעצר. נוספו ${n.added} מתוך ${n.total}."
         batch -> if (n.notAdded == 0) {
-            if (n.total == 1) "Added 1 link." else "Added all ${n.total} links."
+            if (n.total == 1) "נוסף קישור אחד." else "נוספו כל ${n.total} הקישורים."
         } else {
-            val couldnt = if (n.notAdded == 1) "1 couldn't be added." else "${n.notAdded} couldn't be added."
-            "Added ${n.added} of ${n.total}. $couldnt"
+            val couldnt = if (n.notAdded == 1) "אחד לא נוסף." else "${n.notAdded} לא נוספו."
+            "נוספו ${n.added} מתוך ${n.total}. $couldnt"
         }
         else -> if (n.notAdded == 0) {
-            if (n.total == 1) "Added 1 video." else "Added all ${n.total} videos."
+            if (n.total == 1) "נוסף סרטון אחד." else "נוספו כל ${n.total} הסרטונים."
         } else {
-            val couldnt = if (n.notAdded == 1) "1 couldn't be downloaded." else "${n.notAdded} couldn't be downloaded."
-            "Added ${n.added} of ${n.total}. $couldnt"
+            val couldnt = if (n.notAdded == 1) "אחד לא ירד." else "${n.notAdded} לא ירדו."
+            "נוספו ${n.added} מתוך ${n.total}. $couldnt"
         }
     }
 }

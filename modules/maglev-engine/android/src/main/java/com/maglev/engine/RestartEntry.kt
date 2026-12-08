@@ -39,9 +39,9 @@ object RestartEntryPolicy {
     }
 
     fun reminderTitle(count: Int): String = when {
-        count == 1 -> "Tap to continue 1 download"
-        count > 1 -> "Tap to continue $count downloads"
-        else -> "Tap to continue your downloads"
+        count == 1 -> "הקש כדי להמשיך הורדה אחת"
+        count > 1 -> "הקש כדי להמשיך $count הורדות"
+        else -> "הקש כדי להמשיך את ההורדות שלך"
     }
 
     /** Heartbeat gap above which Android is assumed to have killed the process. */

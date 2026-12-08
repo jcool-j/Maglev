@@ -81,15 +81,15 @@ object Notifications {
     fun ensureChannels(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val transfers = NotificationChannel(CH_TRANSFERS, "Transfers", NotificationManager.IMPORTANCE_LOW).apply {
-            description = "Ongoing downloads and seeding"
+        val transfers = NotificationChannel(CH_TRANSFERS, "העברות", NotificationManager.IMPORTANCE_LOW).apply {
+            description = "הורדות ושיתוף בתהליך"
             setShowBadge(false)
         }
-        val completed = NotificationChannel(CH_COMPLETED, "Completed", NotificationManager.IMPORTANCE_DEFAULT).apply {
-            description = "Finished downloads and alerts"
+        val completed = NotificationChannel(CH_COMPLETED, "הושלמו", NotificationManager.IMPORTANCE_DEFAULT).apply {
+            description = "הורדות שהסתיימו והתראות"
         }
-        val reminders = NotificationChannel(CH_REMINDERS, "Reminders", NotificationManager.IMPORTANCE_DEFAULT).apply {
-            description = "Scheduled downloads and new feed matches that need a tap to start"
+        val reminders = NotificationChannel(CH_REMINDERS, "תזכורות", NotificationManager.IMPORTANCE_DEFAULT).apply {
+            description = "הורדות מתוזמנות והתאמות חדשות בפידים שצריך להקיש כדי להתחיל"
         }
         nm.createNotificationChannel(transfers)
         nm.createNotificationChannel(completed)
@@ -389,7 +389,7 @@ object Notifications {
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setGroup(GROUP_COMPLETED)
             .setContentIntent(contentIntent(context, id))
-        if (openFile != null) b.addAction(0, "Open", openFile)
+        if (openFile != null) b.addAction(0, "פתח", openFile)
         post(context, nid, b.build())
         postCompletedSummary(context, nid, name)
     }
@@ -427,7 +427,7 @@ object Notifications {
             val count = others.size + 1
             val inbox = NotificationCompat.InboxStyle().setBigContentTitle(CompletionPolicy.summaryTitle(count))
             names.take(5).forEach { inbox.addLine(it) }
-            if (names.size > 5) inbox.setSummaryText("+${names.size - 5} more")
+            if (names.size > 5) inbox.setSummaryText("+${names.size - 5} נוספים")
             post(
                 context, ID_COMPLETED_SUMMARY,
                 NotificationCompat.Builder(context, CH_COMPLETED)
@@ -463,7 +463,7 @@ object Notifications {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             null
         } catch (e: Exception) {
-            e.message ?: "Notification settings are not available"
+            e.message ?: "הגדרות ההתראות אינן זמינות"
         }
     }
 
@@ -472,7 +472,7 @@ object Notifications {
             context, ID_TIMEOUT,
             NotificationCompat.Builder(context, CH_COMPLETED)
                 .setSmallIcon(android.R.drawable.stat_sys_warning)
-                .setContentTitle("Paused after 6 hours in the background. Open Maglev to continue.")
+                .setContentTitle("הושהה אחרי 6 שעות ברקע. פתח את Maglev כדי להמשיך.")
                 .setAutoCancel(true)
                 .setContentIntent(contentIntent(context))
                 .build(),
@@ -485,8 +485,8 @@ object Notifications {
             context, ID_SCHEDULE_READY,
             NotificationCompat.Builder(context, CH_REMINDERS)
                 .setSmallIcon(R.drawable.ic_tile_maglev)
-                .setContentTitle("Scheduled downloads are ready")
-                .setContentText("Tap to start them.")
+                .setContentTitle("הורדות מתוזמנות מוכנות")
+                .setContentText("הקש כדי להתחיל אותן.")
                 .setAutoCancel(true)
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .setContentIntent(serviceStart(context, MaglevTorrentService.ACTION_SCHEDULE_RESUME, 10))
@@ -500,8 +500,8 @@ object Notifications {
             context, 6000 + (ruleId.hashCode() and 0xFFFF),
             NotificationCompat.Builder(context, CH_REMINDERS)
                 .setSmallIcon(R.drawable.ic_tile_maglev)
-                .setContentTitle("$count new from $ruleName")
-                .setContentText("Tap to download.")
+                .setContentTitle("$count חדשים מ-$ruleName")
+                .setContentText("הקש כדי להוריד.")
                 .setAutoCancel(true)
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .setContentIntent(serviceStart(context, MaglevTorrentService.ACTION_DRAIN_FEED_ADDS, 11))
@@ -552,13 +552,13 @@ object Notifications {
      * one). Tapping opens the app on Transfers, where each download offers a new link. Same id, so the count updates in place.
      */
     fun notifyNeedsLink(context: Context, count: Int) {
-        val title = if (count == 1) "1 download needs a new link" else "$count downloads need a new link"
+        val title = if (count == 1) "הורדה אחת צריכה קישור חדש" else "$count הורדות צריכות קישור חדש"
         post(
             context, ID_NEEDS_LINK,
             NotificationCompat.Builder(context, CH_REMINDERS)
                 .setSmallIcon(R.drawable.ic_tile_maglev)
                 .setContentTitle(title)
-                .setContentText("Open Maglev to paste the link again.")
+                .setContentText("פתח את Maglev כדי להדביק את הקישור שוב.")
                 .setAutoCancel(true)
                 .setOnlyAlertOnce(true)
                 .setCategory(NotificationCompat.CATEGORY_STATUS)
@@ -591,7 +591,7 @@ object Notifications {
                 context, ID_ERRORS_SUMMARY,
                 NotificationCompat.Builder(context, CH_COMPLETED)
                     .setSmallIcon(android.R.drawable.stat_sys_warning)
-                    .setContentTitle("$count downloads stopped")
+                    .setContentTitle("$count הורדות נעצרו")
                     .setGroup(GROUP_ERRORS)
                     .setGroupSummary(true)
                     .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)

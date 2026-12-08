@@ -15,9 +15,9 @@ object CompletionPolicy {
 
     /** "Downloaded · 1.4 GB". Without a known size, just "Downloaded". */
     fun body(sizeBytes: Long): String =
-        if (sizeBytes > 0) "Downloaded · ${size(sizeBytes)}" else "Downloaded"
+        if (sizeBytes > 0) "הורדה הושלמה · ${size(sizeBytes)}" else "הורדה הושלמה"
 
-    fun summaryTitle(count: Int): String = if (count == 1) "1 download finished" else "$count downloads finished"
+    fun summaryTitle(count: Int): String = if (count == 1) "הורדה אחת הסתיימה" else "$count הורדות הסתיימו"
 
     /** Binary units, same style as [Notifications.speed]. */
     fun size(bytes: Long): String {
