@@ -53,13 +53,13 @@ export function TorrentMoreSheet({
     <Sheet visible={visible} onClose={onClose} title="אפשרויות torrent">
       <IconActionRow
         actions={[
-          { key: 'folder', icon: 'folder', label: 'Folder', onPress: onOpenFolder },
-          { key: 'share', icon: 'share', label: 'Share', onPress: onShareMagnet },
-          { key: 'copy', icon: 'magnet', label: 'Copy link', onPress: onCopyMagnet },
-          { key: 'delete', icon: 'trash', label: 'Delete', destructive: true, onPress: onDelete },
+          { key: 'folder', icon: 'folder', label: "תיקייה", onPress: onOpenFolder },
+          { key: 'share', icon: 'share', label: "שתף", onPress: onShareMagnet },
+          { key: 'copy', icon: 'magnet', label: "העתק קישור", onPress: onCopyMagnet },
+          { key: 'delete', icon: 'trash', label: "מחק", destructive: true, onPress: onDelete },
         ]}
       />
-      <ListRow title="מגבלת מהירות" value={limitSummary ?? 'No limit'} icon="speed-limit" onPress={onSpeedLimit} />
+      <ListRow title="מגבלת מהירות" value={limitSummary ?? "ללא הגבלה"} icon="speed-limit" onPress={onSpeedLimit} />
       {follow ? (
         <ListRow
           title={notificationsCopy.followTitle}
@@ -70,7 +70,7 @@ export function TorrentMoreSheet({
       ) : null}
       <ListRow
         title="העבר ל…"
-        subtitle={state === 'MOVING' ? 'Moving now' : busy ? 'Wait for the current step to finish' : undefined}
+        subtitle={state === 'MOVING' ? "מועבר עכשיו" : busy ? "המתן לסיום השלב הנוכחי" : undefined}
         icon="move"
         disabled={busy}
         onPress={onMove}
@@ -86,7 +86,7 @@ export function TorrentMoreSheet({
       ) : null}
       <ListRow
         title="שמור קובץ torrent"
-        subtitle={state === 'INITIALIZING' ? 'Available once the torrent details load' : undefined}
+        subtitle={state === 'INITIALIZING' ? "זמין אחרי שפרטי ה-torrent נטענים" : undefined}
         icon="file"
         disabled={state === 'INITIALIZING' || state === 'MOVING'}
         onPress={onSaveTorrent}
@@ -114,15 +114,15 @@ export function FixProblemsSheet({ visible, onClose, state, retryInSecs, onReche
   const canReannounce = state === 'DOWNLOADING' || state === 'SEEDING';
   const waiting = canReannounce && retryInSecs > 0;
   const peersSubtitle = waiting
-    ? `Try again in ${retryInSecs} s`
+    ? `נסה שוב בעוד ${retryInSecs} שנ׳`
     : canReannounce
-      ? 'Asks trackers again now'
-      : 'Available while downloading or seeding';
+      ? "שואל את ה-trackers שוב עכשיו"
+      : "זמין בזמן הורדה או שיתוף";
   return (
     <Sheet visible={visible} onClose={onClose} title="תקן בעיות" subtitle="השתמש בהן כשהורדה תקועה או שקובץ נראה לא תקין.">
       <ListRow
         title="בדוק קבצים מחדש"
-        subtitle={storageGone ? "The SD card isn't there." : 'Checks every piece against the torrent'}
+        subtitle={storageGone ? "כרטיס ה-SD לא נמצא." : "בודק כל חלק מול ה-torrent"}
         icon="recheck"
         disabled={state === 'INITIALIZING' || state === 'CHECKING' || state === 'MOVING' || storageGone}
         onPress={onRecheck}

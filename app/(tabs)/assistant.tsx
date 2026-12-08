@@ -15,28 +15,28 @@ import { assistantPrefs, useAssistantPrefs } from '../../utils/prefs/assistantAp
 const NOTICE: { icon: PixelIconName; title: string; body: string }[] = [
   {
     icon: 'external',
-    title: 'What gets sent',
-    body: 'Your messages, and the torrent names, sizes and search results the Assistant looks at, go to the AI provider you choose. Your files never leave the phone.',
+    title: "מה נשלח",
+    body: "ההודעות שלך, ושמות ה-torrents, הגדלים ותוצאות החיפוש שהעוזר רואה, נשלחים לספק ה-AI שבחרת. הקבצים שלך אף פעם לא עוזבים את הטלפון.",
   },
   {
     icon: 'shield',
-    title: 'Your key stays here',
-    body: "Your API key is kept in this phone's secure storage and only sent to that provider.",
+    title: "המפתח שלך נשאר כאן",
+    body: "מפתח ה-API שלך נשמר באחסון המאובטח של הטלפון הזה ונשלח רק לספק הזה.",
   },
   {
     icon: 'warning',
-    title: 'It can be wrong',
-    body: 'Check the name, size and source on every card before you confirm.',
+    title: "הוא יכול לטעות",
+    body: "בדוק את השם, הגודל והמקור בכל כרטיס לפני שתאשר.",
   },
   {
     icon: 'check',
-    title: 'Nothing happens without your tap',
-    body: 'It only suggests. Adding, removing and changing anything needs you to press Confirm.',
+    title: "שום דבר לא קורה בלי הקשה שלך",
+    body: "הוא רק מציע. הוספה, הסרה ושינוי של כל דבר דורשים שתלחץ \"אשר\".",
   },
   {
     icon: 'bandwidth',
-    title: 'Your provider may charge',
-    body: 'Each message uses tokens on your provider account. Maglev shows the count, not the cost.',
+    title: "ייתכן שהספק שלך יגבה תשלום",
+    body: "כל הודעה משתמשת באסימונים בחשבון הספק שלך. Maglev מציג את הכמות, לא את העלות.",
   },
 ];
 

@@ -146,12 +146,12 @@ export function sameWatch(a: { query: string; category: string }, b: { query: st
 
 export type AddResult = { ok: true; list: Watch[]; watch: Watch } | { ok: false; error: string };
 
-const CAP_MESSAGE = `You can watch up to ${MAX_WATCHES} titles. Delete one first.`;
-const DUPLICATE_MESSAGE = 'You are already watching that.';
+const CAP_MESSAGE = `אפשר לעקוב אחרי עד ${MAX_WATCHES} כותרים. מחק אחד קודם.`;
+const DUPLICATE_MESSAGE = "אתה כבר עוקב אחרי זה.";
 
 export function addWatch(list: readonly Watch[], input: WatchInput, now: number, rand?: () => number): AddResult {
   const w = newWatch(input, now, rand);
-  if (!w.query) return { ok: false, error: 'Type what to watch for.' };
+  if (!w.query) return { ok: false, error: "הקלד מה לעקוב אחריו." };
   if (list.some((x) => sameWatch(x, w))) return { ok: false, error: DUPLICATE_MESSAGE };
   if (list.length >= MAX_WATCHES) return { ok: false, error: CAP_MESSAGE };
   return { ok: true, list: [...list, w], watch: w };
@@ -277,7 +277,7 @@ export function watchNotificationText(w: Watch, r: MergedResult, risk: RiskHandl
   if (r.sizeBytes !== undefined && r.sizeBytes > 0) parts.push(formatBytes(r.sizeBytes));
   if (r.seeders !== undefined && r.seeders >= 0) parts.push(`${r.seeders} sharing`);
   if (risk === 'marked') parts.push('risky source');
-  return { title, text: parts.length > 0 ? parts.join(' · ') : 'New result' };
+  return { title, text: parts.length > 0 ? parts.join(' · ') : "תוצאה חדשה" };
 }
 
 export function openUrl(w: Pick<Watch, 'query' | 'category'>): string {
@@ -343,24 +343,24 @@ export function notificationId(watchId: string): number {
 // ---------------------------------------------------------------- copy for the list
 
 export function lastCheckedText(at: number, now: number): string {
-  if (!at) return 'Not checked yet';
+  if (!at) return "עוד לא נבדק";
   const mins = Math.floor((now - at) / 60000);
-  if (mins < 1) return 'Checked just now';
-  if (mins < 60) return `Checked ${mins} min ago`;
+  if (mins < 1) return "נבדק הרגע";
+  if (mins < 60) return `נבדק לפני ${mins} דק׳`;
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return `Checked ${hours} h ago`;
+  if (hours < 24) return `נבדק לפני ${hours} שע׳`;
   const days = Math.floor(hours / 24);
   return `Checked ${days} ${plural(days, 'day', 'days')} ago`;
 }
 
 export function filtersLine(w: Watch): string {
   const parts: string[] = [];
-  if (w.minResolution !== undefined) parts.push(`${w.minResolution}p or better`);
-  if (w.maxSizeGb !== undefined) parts.push(`up to ${w.maxSizeGb} GB`);
+  if (w.minResolution !== undefined) parts.push(`${w.minResolution}p ומעלה`);
+  if (w.maxSizeGb !== undefined) parts.push(`עד ${w.maxSizeGb} GB`);
   if (w.mustContain.length > 0) parts.push(w.mustContain.join(', '));
-  return parts.length > 0 ? parts.join(' · ') : 'Any quality';
+  return parts.length > 0 ? parts.join(' · ') : "כל איכות";
 }
 
 export function intervalLabel(h: IntervalHours): string {
-  return h === 1 ? 'Every hour' : h === 24 ? 'Every day' : `Every ${h} hours`;
+  return h === 1 ? "כל שעה" : h === 24 ? "כל יום" : `Every ${h} hours`;
 }

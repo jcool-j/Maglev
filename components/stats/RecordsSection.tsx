@@ -19,7 +19,7 @@ import { dayKey, dayNumber } from '../../utils/stats/time';
 import { useMotion } from '../ui/useMotion';
 
 const GB = 1024 ** 3;
-const TITLES: Record<string, string> = { gb100: '100 GB', dl1000: '1,000', first4k: '4K', firstDebrid: 'Debrid', night50: 'Night train', tb1: '1 TB', dl5000: '5,000' };
+const TITLES: Record<string, string> = { gb100: '100 GB', dl1000: '1,000', first4k: '4K', firstDebrid: 'Debrid', night50: "רכבת לילה", tb1: '1 TB', dl5000: '5,000' };
 const ORDER = ['gb100', 'dl1000', 'first4k', 'streak', 'firstDebrid', 'night50', 'tb1', 'dl5000'] as const;
 
 export function RecordsSection({ slice, cards, today, kind, off, now, onTicket }: SectionProps & { off: boolean; now: number; onTicket: () => void }) {

@@ -70,7 +70,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
     r2 = C.off.body;
   } else if (cards.empty) {
     r1 = kind === 'all' ? empty.statsAll.title : `Nothing downloaded in ${title}`;
-    r2 = kind === 'all' ? empty.statsAll.body : 'When a download finishes, its building goes up';
+    r2 = kind === 'all' ? empty.statsAll.body : "כשהורדה מסתיימת, הבניין שלה עולה";
   } else if (b) {
     r1 = `${b.label}${b.current ? ' · so far' : ''}${sel === busiest ? ` · busiest ${b.noun}` : ''}`;
     r2 = bucketReadout(b);

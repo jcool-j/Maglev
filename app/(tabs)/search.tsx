@@ -336,7 +336,7 @@ export default function SearchScreen() {
   previewRef.current = preview;
   const getShareLink = useCallback(async (signal: AbortSignal): Promise<string> => {
     const r = previewRef.current;
-    if (!r) throw new Error('No result');
+    if (!r) throw new Error("אין תוצאה");
     if (r.magnet) return r.magnet;
     if (r.directUrl) return r.directUrl;
     const hit = resolvedMagnets.current.get(r.infoHash);
@@ -359,7 +359,7 @@ export default function SearchScreen() {
       }
       if (r.directUrl && !r.magnet) {
         // A plain file over http (a mirror override): the link flow only takes https, and it is not a torrent.
-        show({ tone: 'danger', title: "This link isn't secure, so Maglev won't download it" });
+        show({ tone: 'danger', title: "הקישור הזה לא מאובטח, ולכן Maglev לא יוריד אותו" });
         return;
       }
       const busyKey = r.infoHash;
@@ -482,8 +482,8 @@ export default function SearchScreen() {
       setFollowing(null);
       show({
         tone: 'success',
-        title: status === 'already' ? `Already following ${target.title}` : `Following ${target.title}`,
-        actionLabel: 'Open Feeds',
+        title: status === 'already' ? `כבר עוקב אחרי ${target.title}` : `Following ${target.title}`,
+        actionLabel: "פתח פידים",
         onAction: () => router.push('/feeds' as never),
       });
     },
@@ -595,7 +595,7 @@ export default function SearchScreen() {
   const fixTitleText = challenged.length === 1 ? '1 source needs a quick check' : `${challenged.length} sources need a quick check`;
   const dismissFix = useCallback(() => {
     updatePrefs({ fixHintDismissedAt: Date.now() });
-    announce('Hidden for a day');
+    announce("מוסתר ליום");
     focusView(inputRef.current);
   }, [updatePrefs]);
   // Said once per search, the first time the line shows.
@@ -671,7 +671,7 @@ export default function SearchScreen() {
     if (searching || trimmed.length < MIN_QUERY || failed || (!update && !stopped)) return;
     if (spoken.current.end === reqId.current) return;
     spoken.current.end = reqId.current;
-    announce(shown.length === 0 ? 'No results' : plural(shown.length, 'result', 'results'));
+    announce(shown.length === 0 ? "אין תוצאות" : plural(shown.length, 'result', 'results'));
   }, [searching, trimmed, failed, update, stopped, shown.length]);
   const showRecents = focused && idle && recents.length > 0;
   useEffect(() => {
@@ -692,7 +692,7 @@ export default function SearchScreen() {
   );
   const clearRecents = useCallback(() => {
     setRecents(clearRecentSearches());
-    announce('Recent searches cleared');
+    announce("החיפושים האחרונים נוקו");
     focusView(inputRef.current);
   }, []);
   const hasResults = (update?.results.length ?? 0) > 0;
@@ -707,7 +707,7 @@ export default function SearchScreen() {
           icon="search"
           title={(enabledCount === 0 ? empty.search.noneOn : empty.search.noSource).title}
           body={(enabledCount === 0 ? empty.search.noneOn : empty.search.noSource).body}
-          primary={{ label: 'Change sources', onPress: openProviders }}
+          primary={{ label: "שנה מקורות", onPress: openProviders }}
         />
       ) : (
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.idle}>
@@ -729,7 +729,7 @@ export default function SearchScreen() {
         error
         title={empty.search.unavailable.title}
         body={empty.search.unavailable.body}
-        primary={{ label: 'Retry', icon: 'retry', onPress: () => setRetryTick((n) => n + 1) }}
+        primary={{ label: "נסה שוב", icon: 'retry', onPress: () => setRetryTick((n) => n + 1) }}
       />
     );
   } else if (eligible.length === 0) {
@@ -738,7 +738,7 @@ export default function SearchScreen() {
         icon="search"
         title={(enabledCount === 0 ? empty.search.noneOn : empty.search.noSource).title}
         body={(enabledCount === 0 ? empty.search.noneOn : empty.search.noSource).body}
-        primary={{ label: 'Change sources', onPress: openProviders }}
+        primary={{ label: "שנה מקורות", onPress: openProviders }}
       />
     );
   } else {
@@ -749,7 +749,7 @@ export default function SearchScreen() {
           error
           title={empty.search.noAnswer.title}
           body={empty.search.noAnswer.body}
-          primary={{ label: 'Retry', icon: 'retry', onPress: () => setRetryTick((n) => n + 1) }}
+          primary={{ label: "נסה שוב", icon: 'retry', onPress: () => setRetryTick((n) => n + 1) }}
         />
       ) : (
         // Sources that are off could have answered. Changing them restarts the search through `searchKey`.
@@ -795,7 +795,7 @@ export default function SearchScreen() {
           {searching ? (
             <>
               <View style={styles.summaryRow}>
-                <Text style={styles.summary}>{`Searching… ${answered} of ${total || eligible.length} sources`}</Text>
+                <Text style={styles.summary}>{`מחפש… ${answered} מתוך ${total || eligible.length} מקורות`}</Text>
                 <Button label="עצור" variant="ghost" onPress={stop} accessibilityLabel="עצור חיפוש" />
               </View>
               <View style={styles.track} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -814,7 +814,7 @@ export default function SearchScreen() {
                       style={styles.noteBtn}
                       hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
                       accessibilityRole="button"
-                      accessibilityLabel={`${resultsSummary(shown.length, tally, stopped)}. Show which sources did not respond`}
+                      accessibilityLabel={`${resultsSummary(shown.length, tally, stopped)}. הצג אילו מקורות לא ענו`}
                     >
                       <Text style={[styles.note, srcLine.bad && styles.noteBad]} numberOfLines={1}>
                         {srcLine.text}
@@ -877,7 +877,7 @@ export default function SearchScreen() {
             icon="filter"
             dot={needsCheckOn}
             onPress={openProviders}
-            accessibilityLabel={`Sources, ${prefs.enabled.length} on${needsCheckOn ? ', some need a quick check' : ''}`}
+            accessibilityLabel={`מקורות, ${prefs.enabled.length} פועלים${needsCheckOn ? ', חלקם דורשים בדיקה מהירה' : ''}`}
           />
         </>
       }
@@ -886,7 +886,7 @@ export default function SearchScreen() {
         <TextField
           leadingIcon="search"
           clearable
-          clearLabel="Clear search"
+          clearLabel="נקה חיפוש"
           size="lg"
           value={query}
           onChangeText={setQuery}
@@ -935,7 +935,7 @@ export default function SearchScreen() {
                       {r}
                     </Text>
                   </PressableScale>
-                  <IconButton icon="close" size={16} onPress={() => removeRecent(r)} accessibilityLabel={`Remove ${r} from recent searches`} />
+                  <IconButton icon="close" size={16} onPress={() => removeRecent(r)} accessibilityLabel={`הסר את ${r} מהחיפושים האחרונים`} />
                 </View>
               ))}
             </View>

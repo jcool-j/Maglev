@@ -9,14 +9,14 @@ import { SIZE_STOPS, hasSizeFilter, sizeLabel, stopLabel, stopsFor, toFilter, ty
 
 export type SortKey = 'best' | 'seeders' | 'newest' | 'size' | 'name';
 
-export const SORT_LABEL: Record<SortKey, string> = { best: 'Best match', seeders: 'Most shared', newest: 'Newest', size: 'Largest', name: 'Name' };
+export const SORT_LABEL: Record<SortKey, string> = { best: "ההתאמה הטובה ביותר", seeders: "הכי משותף", newest: "החדש ביותר", size: "הגדול ביותר", name: "שם" };
 export const SORT_ORDER: SortKey[] = ['best', 'seeders', 'newest', 'size', 'name'];
 const SORT_CAPTION: Record<SortKey, string> = {
-  best: 'Names with all your words first, then the most shared.',
-  seeders: 'Most people sharing first. Usually the fastest.',
-  newest: 'Most recently added first.',
-  size: 'Biggest files first.',
-  name: 'A to Z.',
+  best: "קודם שמות עם כל המילים שלך, ואז הכי משותפים.",
+  seeders: "קודם מי שיש לו הכי הרבה משתפים. בדרך כלל המהיר ביותר.",
+  newest: "קודם מה שנוסף לאחרונה.",
+  size: "קודם הקבצים הגדולים ביותר.",
+  name: "א' עד ת'.",
 };
 
 export interface SortFilterSheetProps {
@@ -106,8 +106,8 @@ export function SortFilterSheet({
                 low={thumbs.low}
                 high={thumbs.high}
                 onChange={(low, high) => onSizeFilterChange(toFilter(low, high))}
-                labelLow="Smallest size"
-                labelHigh="Largest size"
+                labelLow="הגודל הקטן ביותר"
+                labelHigh="הגודל הגדול ביותר"
                 valueText={stopLabel}
               />
             </View>
@@ -127,7 +127,7 @@ export function SortFilterSheet({
         </ScrollView>
 
         <View style={styles.footer}>
-          <Text style={styles.count} accessibilityLiveRegion="polite">{`Showing ${shownCount} of ${totalCount} results`}</Text>
+          <Text style={styles.count} accessibilityLiveRegion="polite">{`מוצגות ${shownCount} מתוך ${totalCount} תוצאות`}</Text>
           <View style={styles.actions}>
             {dirty ? <Button label="אפס" variant="ghost" onPress={onReset} /> : null}
             <Button label="סיום" variant="primary" onPress={onClose} />

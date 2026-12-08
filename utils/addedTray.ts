@@ -215,7 +215,7 @@ export const askedAsks = (s: TrayState): SubtitleAsk[] => s.items.filter((x) => 
 /** "{A}", "{A}, {B}", "{A}, {B} and {k} more". */
 function nameList(names: readonly string[]): string {
   if (names.length <= 2) return names.join(', ');
-  return `${names[0]}, ${names[1]} and ${names.length - 2} more`;
+  return `${names[0]}, ${names[1]} ועוד ${names.length - 2}`;
 }
 
 /**
@@ -238,17 +238,17 @@ function autoTitle(s: TrayState, c: TrayCounts): boolean {
 
 export function trayTitle(s: TrayState): string {
   const c = trayCounts(s);
-  if (isAlreadyOnly(s)) return 'Already in Transfers';
-  if (autoTitle(s, c)) return c.n === 1 ? 'Added · Getting subtitles' : `Added ${c.n} · Getting subtitles for ${c.asked}`;
-  return c.n === 1 ? 'Added to Transfers' : `Added ${c.n} to Transfers`;
+  if (isAlreadyOnly(s)) return "כבר בהעברות";
+  if (autoTitle(s, c)) return c.n === 1 ? "נוסף · משיג כתוביות" : `נוספו ${c.n} · משיג כתוביות עבור ${c.asked}`;
+  return c.n === 1 ? "נוסף להעברות" : `נוספו ${c.n} להעברות`;
 }
 
 export function trayLine(s: TrayState): string {
   if (isAlreadyOnly(s)) return nameList(s.already.map((x) => x.display));
   let line = nameList(itemNames(s.items));
   if (s.items.length === 1 && s.items[0].note) line = `${line} · ${s.items[0].note}`;
-  if (s.already.length === 1) line = `${line} · ${s.already[0].short} was already there`;
-  else if (s.already.length > 1) line = `${line} · ${s.already.length} were already there`;
+  if (s.already.length === 1) line = `${line} · ${s.already[0].short} כבר היה שם`;
+  else if (s.already.length > 1) line = `${line} · ${s.already.length} כבר היו שם`;
   return line;
 }
 
@@ -270,7 +270,7 @@ export interface TrayAction {
   skip: boolean;
 }
 
-const gettingLabel = (asked: number) => (asked === 1 ? 'Getting subtitles' : `Getting subtitles for ${asked}`);
+const gettingLabel = (asked: number) => (asked === 1 ? "משיג כתוביות" : `משיג כתוביות עבור ${asked}`);
 
 /** The action row's words for the videos asked for, from their live phases. */
 export function liveLabel(askedKeys: readonly string[], phases: Record<string, RequestPhase | undefined>): string {
@@ -282,13 +282,13 @@ export function liveLabel(askedKeys: readonly string[], phases: Record<string, R
   const needYou = count((p) => p === 'needs-pick');
   if (needYou > 0) return `${needYou} ${needYou === 1 ? 'needs' : 'need'} you`;
   const saved = count((p) => p === 'saved');
-  if (saved === n) return 'Subtitles saved';
+  if (saved === n) return "הכתוביות נשמרו";
   if (saved > 0) return `${saved} saved`;
-  if (count((p) => p === 'failed') > 0) return "Sources didn't answer";
-  if (count((p) => p === 'unavailable') > 0) return "Can't save here";
-  if (count((p) => p === 'has-already') === n) return 'Already has subtitles';
-  if (count((p) => p === 'skipped') === n) return 'Skipped';
-  return 'No subtitles found';
+  if (count((p) => p === 'failed') > 0) return "המקורות לא ענו";
+  if (count((p) => p === 'unavailable') > 0) return "לא ניתן לשמור כאן";
+  if (count((p) => p === 'has-already') === n) return "כבר יש כתוביות";
+  if (count((p) => p === 'skipped') === n) return "דולג";
+  return "לא נמצאו כתוביות";
 }
 
 export function trayAction(s: TrayState, phases?: Record<string, RequestPhase | undefined>): TrayAction {
@@ -297,14 +297,14 @@ export function trayAction(s: TrayState, phases?: Record<string, RequestPhase | 
   if (autoTitle(s, c) && c.v === 0) return { main: null, see: c.asked >= 2, skip: s.items.some((x) => x.sub === 'asked' && x.via === 'auto') };
   if (c.asked === 0) {
     if (c.v === 0) return { main: null, see: false, skip: false };
-    return { main: { kind: 'ask', label: c.v === 1 ? 'Get subtitles' : `Get subtitles for ${c.v}`, count: c.v }, see: false, skip: false };
+    return { main: { kind: 'ask', label: c.v === 1 ? "השג כתוביות" : `השג כתוביות עבור ${c.v}`, count: c.v }, see: false, skip: false };
   }
   const askedKeys = s.items.filter((x) => x.ask && x.sub === 'asked').map((x) => x.ask!.key);
   return {
     main: {
       kind: 'getting',
       label: phases ? liveLabel(askedKeys, phases) : gettingLabel(c.asked),
-      more: c.v > 0 ? { label: `${c.v} more`, a11y: `Get subtitles for ${c.v} more`, count: c.v } : null,
+      more: c.v > 0 ? { label: `${c.v} more`, a11y: `השג כתוביות עבור ${c.v} נוספים`, count: c.v } : null,
       opensStatus: c.asked >= 2,
     },
     see: false,

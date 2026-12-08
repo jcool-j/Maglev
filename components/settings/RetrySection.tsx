@@ -5,18 +5,18 @@ import { ListRow, Toggle } from '../ui';
 import { Caption, Card, ChipGroup } from './SettingsParts';
 
 const retryCopy = {
-  title: 'Retry failed downloads',
-  keepTitle: 'Keep trying',
-  keepSubtitle: 'Off: stop after 3 tries.',
-  caption: 'Only for downloads that failed on a bad connection or a busy server.',
+  title: "נסה שוב הורדות שנכשלו",
+  keepTitle: "המשך לנסות",
+  keepSubtitle: "כבוי: עצור אחרי 3 ניסיונות.",
+  caption: "רק להורדות שנכשלו בגלל חיבור גרוע או שרת עמוס.",
 } as const;
 
 const OPTIONS = [
-  { value: 'off', label: 'Off' },
-  { value: '1', label: 'After 1 min' },
-  { value: '5', label: 'After 5 min' },
-  { value: '15', label: 'After 15 min' },
-  { value: '60', label: 'After 1 hour' },
+  { value: 'off', label: "כבוי" },
+  { value: '1', label: "אחרי דקה" },
+  { value: '5', label: "אחרי 5 דקות" },
+  { value: '15', label: "אחרי 15 דקות" },
+  { value: '60', label: "אחרי שעה" },
 ] as const;
 
 /** Wait before a failed link download tries again by itself. Read in Kotlin (WorkManager). Rendered on Settings > Downloads. */
