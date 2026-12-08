@@ -59,12 +59,12 @@ export function ticketWindow(nowMs: number, tz?: number): TicketWindow {
 }
 
 export const yearRange = (year: number) => rangeOf('year', dayOfDate(year, 5, 1));
-const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MON = ['ינו׳', 'פבר׳', 'מרץ', 'אפר׳', 'מאי', 'יוני', 'יולי', 'אוג׳', 'ספט׳', 'אוק׳', 'נוב׳', 'דצמ׳'];
 
 /** "1 Jan to 5 Dec" in December (today's date) and "1 Jan to 31 Dec" in January. */
 export function admitSpan(win: TicketWindow, nowMs: number, tz?: number): { from: string; to: string } {
   const p = partsOf(dayNumber(dayKey(nowMs, tz)));
-  return { from: '1 Jan', to: p.y === win.year ? `${p.d} ${MON[p.m]}` : '31 Dec' };
+  return { from: '1 בינו׳', to: p.y === win.year ? `${p.d} ${MON[p.m]}` : '31 בדצמ׳' };
 }
 
 /** A public IP address is stored but never printed on the ticket. */
@@ -92,7 +92,7 @@ export function ticketLines(s: Slice, win: TicketWindow, opts: TicketOptions, no
   const saved = savedOf(s);
   const parts = [`${fmtCount(finished)} ${finished === 1 ? 'download' : 'downloads'}`];
   const hours = Math.floor(saved.videoSecs / 3600);
-  if (hours > 0) parts.push(`${fmtCount(hours)} h of video`);
+  if (hours > 0) parts.push(`${fmtCount(hours)} שע׳ של וידאו`);
   if (saved.songs > 0) parts.push(`${fmtCount(saved.songs)} ${saved.songs === 1 ? 'song' : 'songs'}`);
   const rows: TicketLines['rows'] = [];
   const R = C.year.rows;
@@ -111,9 +111,9 @@ export function ticketLines(s: Slice, win: TicketWindow, opts: TicketOptions, no
   }
   if (opts.quality) {
     const q = qualityOf(s);
-    const names: Record<string, string> = { '2160': '4K', '1440': '1440p', '1080': '1080p', '720': '720p', '480': '480p or less' };
+    const names: Record<string, string> = { '2160': '4K', '1440': '1440p', '1080': '1080p', '720': '720p', '480': '480p ומטה' };
     const audio = [...q.audio].sort((a, b) => b.count - a.count)[0];
-    const bits = [q.mostlyVideo ? names[q.mostlyVideo] : null, audio && audio.count > 0 ? (audio.key === 'original' ? 'Original' : audio.key === 'mp3' ? 'MP3' : audio.key === 'opus' ? 'Opus' : 'M4A') : null].filter(Boolean);
+    const bits = [q.mostlyVideo ? names[q.mostlyVideo] : null, audio && audio.count > 0 ? (audio.key === 'original' ? 'מקורי' : audio.key === 'mp3' ? 'MP3' : audio.key === 'opus' ? 'Opus' : 'M4A') : null].filter(Boolean);
     if (bits.length > 0) rows.push({ label: R.quality, value: bits.join(' · ') });
   }
   if (opts.ads) {
