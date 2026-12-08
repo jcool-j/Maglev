@@ -1,4 +1,5 @@
 import React, { memo } from 'react';
+import { I18nManager } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '../context/ThemeContext';
 import { ICON_PATHS, ICON_VIEWBOX } from './icons.generated';
@@ -14,6 +15,9 @@ export interface PixelIconProps {
   color?: string;
   accessibilityLabel?: string;
 }
+
+/** Icons that point in a reading direction. Hebrew fork: mirrored when the layout is right-to-left. */
+const DIRECTIONAL = new Set<string>(['back', 'forward', 'chevron-right', 'undo']);
 
 const crisp = { shapeRendering: 'crispEdges' } as object;
 
@@ -39,6 +43,7 @@ const PixelGlyph = memo(function PixelGlyph({
       height={size}
       viewBox={`0 0 ${ICON_VIEWBOX} ${ICON_VIEWBOX}`}
       {...(accessibilityLabel ? { accessible: true, accessibilityRole: 'image' as const, accessibilityLabel } : null)}
+      style={I18nManager.isRTL && DIRECTIONAL.has(name) ? { transform: [{ scaleX: -1 }] } : undefined}
       {...crisp}
     >
       <Path d={ICON_PATHS[name]} fill={fill} {...crisp} />

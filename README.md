@@ -1,3 +1,7 @@
+> **Hebrew fork / פורק בעברית.** This is a personal fork of [Kaos599/Maglev](https://github.com/Kaos599/Maglev) with Hebrew as the default language and right-to-left layout. Technical terms (HLS, yt-dlp, m3u8, DASH, torrent, magnet and similar) stay in English. The translation is machine-made and has not been reviewed by a native editor. Upstream is untouched. To build an APK, run the **Hebrew APK** workflow from the Actions tab.
+>
+> פורק אישי של Maglev: עברית כשפת ברירת המחדל ופריסה מימין לשמאל. מונחים טכניים נשארים באנגלית.
+
 <div align="center">
 
 <img src="assets/brand/readme-header.svg" alt="Maglev, an open-source Android app that downloads videos, files and torrents" width="100%">
