@@ -20,7 +20,7 @@ export default function BrowserAdSites() {
       <HostList
         hosts={prefs.allowAdsHosts}
         empty={{ icon: 'shield', title: empty.browser.noAllowedSites.title, body: empty.browser.noAllowedSites.body }}
-        removeLabel={(h) => `Turn blocking back on for ${h}`}
+        removeLabel={(h) => `הפעל שוב חסימה עבור ${h}`}
         onRemove={(h) => setPrefs({ allowAdsHosts: prefs.allowAdsHosts.filter((x) => x !== h) })}
       />
     </SettingsPage>

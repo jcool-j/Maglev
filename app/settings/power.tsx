@@ -6,7 +6,7 @@ import { ListRow, Toggle } from '../../components/ui';
 import { Card, ChipGroup, SettingsPage } from '../../components/settings/SettingsParts';
 
 const CUTOFFS: { value: BatteryCutoffThreshold; label: string }[] = [
-  { value: 0, label: 'Off' },
+  { value: 0, label: "כבוי" },
   { value: 15, label: '15%' },
   { value: 20, label: '20%' },
   { value: 30, label: '30%' },

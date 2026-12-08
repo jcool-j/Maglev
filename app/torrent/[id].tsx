@@ -110,10 +110,10 @@ function useMachine<S, E, F>(
 const RESUME_INVITES_CHOICE_MS = 5000;
 
 const TABS = [
-  { value: 'files', label: 'Files' },
-  { value: 'peers', label: 'Peers' },
-  { value: 'trackers', label: 'Trackers' },
-  { value: 'pieces', label: 'Pieces' },
+  { value: 'files', label: "קבצים" },
+  { value: 'peers', label: "peers" },
+  { value: 'trackers', label: "trackers" },
+  { value: 'pieces', label: "חלקים" },
 ] as const;
 
 interface Notice {
@@ -225,7 +225,7 @@ export default function TorrentDetailScreen() {
           break;
         case 'call':
           if (!id) {
-            send({ type: 'ERR', message: 'Torrent not found.' });
+            send({ type: 'ERR', message: "ה-torrent לא נמצא." });
             break;
           }
           if (e.fn === 'addTrackers') {
@@ -233,9 +233,9 @@ export default function TorrentDetailScreen() {
               .addTrackers(id, e.urls)
               .then((res) => {
                 if (res.ok) send({ type: 'OK', addedCount: res.added });
-                else send({ type: 'ERR', message: res.debugMessage || "Couldn't add the trackers." });
+                else send({ type: 'ERR', message: res.debugMessage || "לא ניתן היה להוסיף את ה-trackers." });
               })
-              .catch(() => send({ type: 'ERR', message: "Couldn't add the trackers. Try again." }));
+              .catch(() => send({ type: 'ERR', message: "לא ניתן היה להוסיף את ה-trackers. נסה שוב." }));
           } else {
             const url = e.url;
             maglevEngine
@@ -245,10 +245,10 @@ export default function TorrentDetailScreen() {
                   setHiddenTrackers((h) => [...h, url]);
                   send({ type: 'OK' });
                 } else {
-                  send({ type: 'ERR', message: res.debugMessage || "Couldn't remove the tracker." });
+                  send({ type: 'ERR', message: res.debugMessage || "לא ניתן היה להסיר את ה-tracker." });
                 }
               })
-              .catch(() => send({ type: 'ERR', message: "Couldn't remove the tracker." }));
+              .catch(() => send({ type: 'ERR', message: "לא ניתן היה להסיר את ה-tracker." }));
           }
           break;
         default:
@@ -839,7 +839,7 @@ export default function TorrentDetailScreen() {
       {snap.state === 'CHECKING' || snap.state === 'INITIALIZING' || snap.state === 'MOVING' || heldByFiles || snap.allSkipped ? null : (
         <IconButton
           icon={btnRunning ? 'pause' : btn?.state === 'ERROR' ? 'retry' : 'play'}
-          accessibilityLabel={btnRunning ? 'Pause' : btn?.state === 'ERROR' ? 'Retry' : 'Resume'}
+          accessibilityLabel={btnRunning ? "השהה" : btn?.state === 'ERROR' ? "נסה שוב" : "המשך"}
           onPress={ruleResume ? handleResumeAnyway : handlePlayPause}
         />
       )}
@@ -855,7 +855,7 @@ export default function TorrentDetailScreen() {
           error
           title={empty.detail.notFound.title}
           body={empty.detail.notFound.body}
-          primary={{ label: 'Back to transfers', onPress: goBack }}
+          primary={{ label: "חזרה להעברות", onPress: goBack }}
         />
       </Screen>
     );
@@ -882,8 +882,8 @@ export default function TorrentDetailScreen() {
           error
           title={empty.detail.loadFailed.title}
           body={error ?? undefined}
-          primary={{ label: 'Retry', onPress: retry }}
-          secondary={{ label: 'Back', onPress: goBack }}
+          primary={{ label: "נסה שוב", onPress: retry }}
+          secondary={{ label: "חזרה", onPress: goBack }}
         />
       </Screen>
     );
@@ -908,12 +908,12 @@ export default function TorrentDetailScreen() {
   const errorButtons: { action: ErrorAction; label: string; variant: 'primary' | 'secondary' }[] = [];
   if (errorMap) {
     const labels: Record<ErrorAction, string> = {
-      freeSpace: 'Free up space',
-      move: 'Move',
-      pickFolder: 'Pick folder again',
-      filesMissing: 'Recheck',
-      retry: 'Retry',
-      recheck: 'Recheck',
+      freeSpace: "פנה מקום",
+      move: "העבר",
+      pickFolder: "בחר תיקייה שוב",
+      filesMissing: "בדוק שוב",
+      retry: "נסה שוב",
+      recheck: "בדוק שוב",
       none: '',
     };
     if (errorMap.primary !== 'none') errorButtons.push({ action: errorMap.primary, label: labels[errorMap.primary], variant: 'primary' });
@@ -1040,7 +1040,7 @@ export default function TorrentDetailScreen() {
       ) : null}
       {error ? (
         <View style={styles.block}>
-          <Banner tone="warning" title={banners.detail.updatesPaused.title} body={error} actionLabel="Retry" onAction={retry} />
+          <Banner tone="warning" title={banners.detail.updatesPaused.title} body={error} actionLabel="נסה שוב" onAction={retry} />
         </View>
       ) : null}
       {healthBanner ? (
@@ -1081,7 +1081,7 @@ export default function TorrentDetailScreen() {
         progress={frac}
         tone={tone}
         flow={boosting ? 'boost' : null}
-        barLabel={moving ? 'Move progress' : 'Download progress'}
+        barLabel={moving ? "התקדמות ההעברה" : "התקדמות ההורדה"}
       >
         {compact && snap.state === 'DOWNLOADING' ? <CompactLine down={snap.downBps} up={snap.upBps} etaSecs={snap.etaSecs > 0 ? snap.etaSecs : undefined} bolt={boosting} /> : null}
         {compact && snap.state === 'SEEDING' ? <CompactLine up={snap.upBps} /> : null}
@@ -1173,7 +1173,7 @@ export default function TorrentDetailScreen() {
 
       {snap.oldFolder ? (
         <View style={[styles.block, { gap: spacing.sm }]}>
-          <Text style={styles.muted}>{`The old files are still in ${friendlyPath(snap.oldFolder)}.`}</Text>
+          <Text style={styles.muted}>{`הקבצים הישנים עדיין ב-${friendlyPath(snap.oldFolder)}.`}</Text>
           <Button label="פתח תיקייה" icon="folder" variant="secondary" onPress={() => void openOldFolder()} />
         </View>
       ) : null}
@@ -1185,7 +1185,7 @@ export default function TorrentDetailScreen() {
             value={friendlyPath(snap.outputFolder)}
             icon="folder"
             onPress={() => void openSavedFolder()}
-            accessibilityLabel={`Saved to ${friendlyPath(snap.outputFolder)}. Opens the folder.`}
+            accessibilityLabel={`נשמר ב-${friendlyPath(snap.outputFolder)}. פותח את התיקייה.`}
           />
         </View>
       ) : null}
@@ -1202,8 +1202,8 @@ export default function TorrentDetailScreen() {
           style={styles.speedRow}
           accessibilityRole="button"
           accessibilityState={{ expanded: speedOpen }}
-          accessibilityLabel={`Speed: down ${formatSpeed(snap.downBps)}, up ${formatSpeed(snap.upBps)}`}
-          accessibilityHint={speedOpen ? 'Hides the chart' : 'Shows the chart'}
+          accessibilityLabel={`מהירות: הורדה ${formatSpeed(snap.downBps)}, העלאה ${formatSpeed(snap.upBps)}`}
+          accessibilityHint={speedOpen ? "מסתיר את הגרף" : "מציג את הגרף"}
         >
           <Text style={styles.speedTitle}>מהירות</Text>
           <Text style={styles.speedValue} numberOfLines={1}>
@@ -1366,7 +1366,7 @@ export default function TorrentDetailScreen() {
               const allShown = visibleSelectionFlags(selection, visibleFiles).allVisibleSelected;
               return (
                 <Button
-                  label={allShown ? 'Select none' : 'Select all'}
+                  label={allShown ? "בטל בחירה" : "בחר הכול"}
                   variant="ghost"
                   accessibilityLabel={
                     hasFileQuery
@@ -1436,7 +1436,7 @@ export default function TorrentDetailScreen() {
           setPrioTarget(null);
           setPrioError(null);
         }}
-        title={prioTarget && prioTarget.length > 1 ? `${prioTarget.length} files` : 'File priority'}
+        title={prioTarget && prioTarget.length > 1 ? `${prioTarget.length} files` : "עדיפות קובץ"}
         subtitle={
           prioTarget && prioTarget.length === 1
             ? files.find((f) => f.index === prioTarget[0])?.path.split('/').pop()

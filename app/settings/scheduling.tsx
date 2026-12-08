@@ -23,14 +23,14 @@ import {
 const STATUS_REFRESH_MS = 30_000;
 
 function statusLine(status: ScheduleStatus | null, rules: ScheduleRule[], enabled: boolean): string {
-  if (!enabled) return 'Schedule is off';
-  if (!status) return 'Checking the schedule';
+  if (!enabled) return "לוח הזמנים כבוי";
+  if (!status) return "בודק את לוח הזמנים";
   const until = status.nextBoundary ? formatClock(status.nextBoundary) : null;
-  if (status.paused) return until ? `Paused now · resumes ${until}` : 'Paused now';
+  if (status.paused) return until ? `מושהה עכשיו · ממשיך ${until}` : "מושהה עכשיו";
   const active = rules.filter((r) => status.activeRuleIds.includes(r.id));
   const limit = active.find((r) => r.action === 'limit');
-  if (limit) return `Active rule: ${actionLabel(limit)}${until ? ` until ${until}` : ''}`;
-  return 'No rule active';
+  if (limit) return `כלל פעיל: ${actionLabel(limit)}${until ? ` עד ${until}` : ''}`;
+  return "אין כלל פעיל";
 }
 
 export default function SchedulingSettings() {
@@ -99,7 +99,7 @@ export default function SchedulingSettings() {
 
       {hasNightRule ? null : (
         <Button
-          label={`Only download at night (${NIGHT_PRESET.start}–${NIGHT_PRESET.end})`}
+          label={`הורד רק בלילה (${NIGHT_PRESET.start}–${NIGHT_PRESET.end})`}
           variant="secondary"
           icon="moon"
           onPress={() => {

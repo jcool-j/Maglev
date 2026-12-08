@@ -337,7 +337,7 @@ export default function DownloadScreen() {
           error
           title={empty.detail.downloadNotFound.title}
           body={empty.detail.downloadNotFound.body}
-          primary={{ label: 'Back to transfers', onPress: goBack }}
+          primary={{ label: "חזרה להעברות", onPress: goBack }}
         />
       </Screen>
     );
@@ -370,7 +370,7 @@ export default function DownloadScreen() {
   const percent = unknownSize ? '—' : `${d.state === 'finished' ? rounded : Math.min(99, rounded)}%`;
   const tint = toneColor(status.tone, colors);
   const limit = d.downLimitBps;
-  const limitText = limit > 0 ? formatLimit(limit) : 'No limit';
+  const limitText = limit > 0 ? formatLimit(limit) : "ללא הגבלה";
   const subtitles = downloadEntryMode(d, subtitleAvail);
   const subtitleRow = downloadRowFacts(d, subtitleAvail);
   const copy = removeCopy(d);
@@ -430,7 +430,7 @@ export default function DownloadScreen() {
         indeterminate={isIndeterminate(d)}
         tone={barTone(d)}
         flow={barFlow}
-        barLabel="Download progress"
+        barLabel="התקדמות ההורדה"
         accessibilityLabel={`${status.lead}, ${unknownSize ? downloadProgressLabel(d) : percent}`}
       >
         {/* Compact, downloading: "↓ speed · time left" under the bar; no line in any other state. */}
@@ -562,10 +562,10 @@ export default function DownloadScreen() {
             onPress={canChange ? () => void startChangeLink() : () => void copyLink()}
             accessibilityLabel={
               canChange
-                ? `Link, ${host}. Change the link.`
+                ? `קישור, ${host}. שנה את הקישור.`
                 : privateLink
-                  ? `Link, ${host}. The link is private.`
-                  : `Link, ${host}. Copies the link.`
+                  ? `קישור, ${host}. הקישור פרטי.`
+                  : `קישור, ${host}. מעתיק את הקישור.`
             }
             testID="download-link"
           />
@@ -577,7 +577,7 @@ export default function DownloadScreen() {
             value={friendlyPath(d.folder)}
             icon="folder"
             onPress={() => actions.openFolder(d.id)}
-            accessibilityLabel={`Saved to ${friendlyPath(d.folder)}. Opens the folder.`}
+            accessibilityLabel={`נשמר ב-${friendlyPath(d.folder)}. פותח את התיקייה.`}
           />
         ) : null}
         <TimeRows addedAt={d.addedAt} finishedAt={d.finishedAt} />
@@ -588,7 +588,7 @@ export default function DownloadScreen() {
             icon="speed-limit"
             value={limitText}
             onPress={() => setLimitOpen(true)}
-            accessibilityLabel={`Speed limit, ${limitText}. Opens the speed limit options.`}
+            accessibilityLabel={`מגבלת מהירות, ${limitText}. פותח את אפשרויות מגבלת המהירות.`}
           />
         ) : null}
         {subtitles !== 'hidden' ? (
@@ -688,8 +688,8 @@ export default function DownloadScreen() {
       <Sheet
         visible={removeStep === 'confirmDelete'}
         onClose={() => setRemoveStep('closed')}
-        title={finished ? 'Delete the file?' : 'Delete the partial file?'}
-        subtitle={d.downloaded > 0 ? `This permanently deletes ${formatBytes(d.downloaded)} from your device.` : 'This removes the download.'}
+        title={finished ? "למחוק את הקובץ?" : "למחוק את הקובץ החלקי?"}
+        subtitle={d.downloaded > 0 ? `זה מוחק לצמיתות ${formatBytes(d.downloaded)} מהמכשיר שלך.` : "זה מסיר את ההורדה."}
       >
         <View style={styles.stack}>
           <Button label="מחק" variant="danger" icon="trash" fullWidth onPress={() => removeNow(true)} />

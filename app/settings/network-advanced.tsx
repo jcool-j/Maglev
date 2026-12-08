@@ -63,7 +63,7 @@ export default function NetworkAdvancedSettings() {
         <ListRow title="פורט נכנס" value={String(n.listeningPort)} onPress={() => setField('port')} />
         <ListRow title="UPnP" subtitle="פתח את הפורט בראוטר שלך." accessory={sw('UPnP', n.upnpEnabled, (v) => set({ upnpEnabled: v }))} />
         <ListRow title="DHT" subtitle="מצא peers בלי tracker." accessory={sw('DHT', n.dhtEnabled, (v) => set({ dhtEnabled: v }))} />
-        <ListRow title="גילוי peers מקומי" subtitle="מצא peers ב-Wi-Fi שלך." accessory={sw('Local peer discovery', n.lsdEnabled, (v) => set({ lsdEnabled: v }))} />
+        <ListRow title="גילוי peers מקומי" subtitle="מצא peers ב-Wi-Fi שלך." accessory={sw("גילוי peers מקומי", n.lsdEnabled, (v) => set({ lsdEnabled: v }))} />
       </Card>
 
       <SectionHeader title="פרוקסי" />
@@ -73,8 +73,8 @@ export default function NetworkAdvancedSettings() {
           <>
             <ListRow title="מארח" value={proxyHostValue} onPress={() => setField('proxyHost')} />
             <ListRow title="פורט" value={String(n.proxy.port)} onPress={() => setField('proxyPort')} />
-            <ListRow title="שם משתמש" value={n.proxy.username || 'None'} onPress={() => setField('proxyUser')} />
-            <ListRow title="סיסמה" value={n.proxy.password ? '••••••' : 'None'} onPress={() => setField('proxyPass')} />
+            <ListRow title="שם משתמש" value={n.proxy.username || "ללא"} onPress={() => setField('proxyUser')} />
+            <ListRow title="סיסמה" value={n.proxy.password ? '••••••' : "ללא"} onPress={() => setField('proxyPass')} />
           </>
         ) : null}
       </Card>
@@ -92,11 +92,11 @@ export default function NetworkAdvancedSettings() {
           title="חסום כתובות רעות"
           subtitle={blocklistLine.text}
           subtitleTone={blocklistLine.danger ? 'danger' : undefined}
-          accessory={sw('Block bad addresses', n.ipFilterEnabled && !!n.ipFilterPath, (v) => set({ ipFilterEnabled: v && !!n.ipFilterPath }))}
+          accessory={sw("חסום כתובות רעות", n.ipFilterEnabled && !!n.ipFilterPath, (v) => set({ ipFilterEnabled: v && !!n.ipFilterPath }))}
         />
       </Card>
-      {fileError ? <Banner tone="danger" title={fileError} actionLabel="Retry" onAction={pickBlocklist} /> : null}
-      <Button label={n.ipFilterPath ? 'Choose another file' : 'Choose blocklist file'} variant="secondary" onPress={pickBlocklist} />
+      {fileError ? <Banner tone="danger" title={fileError} actionLabel="נסה שוב" onAction={pickBlocklist} /> : null}
+      <Button label={n.ipFilterPath ? "בחר קובץ אחר" : "בחר קובץ רשימת חסימה"} variant="secondary" onPress={pickBlocklist} />
 
       <Sheet visible={encryptionOpen} onClose={() => setEncryptionOpen(false)} title={copy.encryptionTitle} returnFocusRef={encryptionRowRef} testID="encryption-sheet">
         {ENCRYPTION_CHOICES.map((o) => (
@@ -122,7 +122,7 @@ export default function NetworkAdvancedSettings() {
         subtitle="הזן פורט מ-1024 עד 65535."
         initial={String(n.listeningPort)}
         numeric
-        validate={(r) => (parseIntIn(r, 1024, 65535) === null ? 'Enter a whole number from 1024 to 65535.' : null)}
+        validate={(r) => (parseIntIn(r, 1024, 65535) === null ? "הזן מספר שלם מ-1024 עד 65535." : null)}
         onClose={() => setField(null)}
         onSubmit={(r) => {
           const v = parseIntIn(r, 1024, 65535);
@@ -135,7 +135,7 @@ export default function NetworkAdvancedSettings() {
         title="מארח הפרוקסי"
         initial={n.proxy.host}
         placeholder="127.0.0.1"
-        validate={(r) => (/^[A-Za-z0-9.\-]+$/.test(r) ? null : 'Enter a host name or IP address.')}
+        validate={(r) => (/^[A-Za-z0-9.\-]+$/.test(r) ? null : "הזן שם מארח או כתובת IP.")}
         onClose={() => setField(null)}
         onSubmit={(r) => {
           setProxy({ host: r });
@@ -148,7 +148,7 @@ export default function NetworkAdvancedSettings() {
         subtitle="הזן פורט מ-1 עד 65535."
         initial={String(n.proxy.port)}
         numeric
-        validate={(r) => (parseIntIn(r, 1, 65535) === null ? 'Enter a whole number from 1 to 65535.' : null)}
+        validate={(r) => (parseIntIn(r, 1, 65535) === null ? "הזן מספר שלם מ-1 עד 65535." : null)}
         onClose={() => setField(null)}
         onSubmit={(r) => {
           const v = parseIntIn(r, 1, 65535);

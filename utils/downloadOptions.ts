@@ -123,7 +123,7 @@ export function youllGet(p: {
     parts.push('M4A audio');
     if (p.soundQuality) parts.push(`${p.soundQuality === 'small' ? 'Small' : 'Normal'} quality`);
   } else {
-    parts.push(p.picked.height ? `${p.picked.height}p${p.picked.hdr ? ' HDR' : ''} video` : 'Video');
+    parts.push(p.picked.height ? `${p.picked.height}p${p.picked.hdr ? ' HDR' : ''} video` : "וידאו");
     if (p.soundLanguage) parts.push(`${p.soundLanguage} sound`);
     if (p.subtitleCount > 0) parts.push(`${p.subtitleCount} ${p.subtitleCount === 1 ? 'subtitle' : 'subtitles'}`);
   }
@@ -135,7 +135,7 @@ export function youllGet(p: {
   return `${parts.join(', ')} · ${size}`;
 }
 
-const AUDIO_FORMAT_NAME: Record<AudioFormatPref, string> = { best: 'Best', original: 'Original', opus: 'Opus', m4a: 'M4A', mp3: 'MP3' };
+const AUDIO_FORMAT_NAME: Record<AudioFormatPref, string> = { best: "הטוב ביותר", original: "מקורי", opus: 'Opus', m4a: 'M4A', mp3: 'MP3' };
 
 const CONTAINER_NAME: Record<string, string> = { webm: 'WebM', m4a: 'M4A', mp4: 'M4A', mp3: 'MP3', opus: 'Opus', ogg: 'Ogg', flac: 'FLAC', wav: 'WAV' };
 
@@ -146,12 +146,12 @@ export function containerName(ext: string): string {
 
 /** The Audio card's title when the sound is saved as MP3: the MP3's estimate with "~", or "—" when the length is unknown. */
 export function mp3RowLabel(estBytes: number | null): string {
-  return estBytes ? `Audio only · ${sizeLabel(estBytes, false)}` : 'Audio only · —';
+  return estBytes ? `שמע בלבד · ${sizeLabel(estBytes, false)}` : "שמע בלבד · —";
 }
 
 /** The Languages row's value: the picked names, or "None". */
 export function subtitleSummary(picked: readonly string[]): string {
-  if (picked.length === 0) return 'None';
+  if (picked.length === 0) return "ללא";
   return picked.map((l) => languageName(l) || l).join(', ');
 }
 
@@ -162,34 +162,34 @@ export function splitSubtitles(all: readonly VideoSiteSubtitle[]): { own: VideoS
 
 /** `maglev://download-options?url=&holder=&since=` as the router path. The holder is the read the Quick card handed over, `since` when it began (epoch ms). */
 export const OPTIONS_COPY = {
-  title: 'Download options',
-  reading: 'Reading the video…',
-  readAgain: 'Checking the video again…',
-  readThis: 'Read this video',
-  readThisBody: 'Maglev reads the page to find the sizes you can pick.',
+  title: "אפשרויות הורדה",
+  reading: "קורא את הסרטון…",
+  readAgain: "בודק שוב את הסרטון…",
+  readThis: "קרא את הסרטון הזה",
+  readThisBody: "Maglev קורא את הדף כדי למצוא את הגדלים שאפשר לבחור.",
   /** The site's address is on the card, so the one tap reads a link you have seen. */
-  readThisFrom: (host: string) => `Read this video from ${host}`,
-  pickLanguage: 'Pick a subtitle language, or turn Save subtitles off.',
-  updated: 'Updated. Tap Download again.',
-  video: 'Video',
-  audio: 'Audio',
+  readThisFrom: (host: string) => `קרא את הסרטון הזה מ-${host}`,
+  pickLanguage: "בחר שפת כתוביות, או כבה את \"שמור כתוביות\".",
+  updated: "עודכן. הקש \"הורד\" שוב.",
+  video: "וידאו",
+  audio: "שמע",
   youllGet: "You'll get",
-  saves: 'Save as',
-  sound: 'Sound',
-  soundLanguage: 'Sound language',
-  soundQuality: 'Sound quality',
-  audioFormat: 'Format',
-  subtitles: 'Subtitles',
-  saveSubtitles: 'Save subtitles',
-  saveSubtitlesBody: 'Saved as a separate file next to the video.',
-  languages: 'Languages',
-  subtitleLanguages: 'Subtitle languages',
-  subtitleLanguagesBody: 'Each one is saved as its own file.',
-  madeAutomatically: 'Made automatically',
-  madeAutomaticallyBody: 'Made by the site, may have mistakes',
-  done: 'Done',
-  saveTo: 'Save to',
-  download: 'Download',
-  tryAgain: 'Try again',
-  close: 'Close',
+  saves: "שמור בתור",
+  sound: "צליל",
+  soundLanguage: "שפת צליל",
+  soundQuality: "איכות צליל",
+  audioFormat: "פורמט",
+  subtitles: "כתוביות",
+  saveSubtitles: "שמור כתוביות",
+  saveSubtitlesBody: "נשמר כקובץ נפרד לצד הסרטון.",
+  languages: "שפות",
+  subtitleLanguages: "שפות כתוביות",
+  subtitleLanguagesBody: "כל אחת נשמרת כקובץ משלה.",
+  madeAutomatically: "נוצר אוטומטית",
+  madeAutomaticallyBody: "נוצר על ידי האתר, ייתכנו טעויות",
+  done: "סיום",
+  saveTo: "שמור ב",
+  download: "הורד",
+  tryAgain: "נסה שוב",
+  close: "סגור",
 } as const;

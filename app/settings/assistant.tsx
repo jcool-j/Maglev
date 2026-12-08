@@ -33,7 +33,7 @@ export default function AssistantSettings() {
           <ListRow
             title="טוקנים שנוצלו"
             value={fmt(used)}
-            subtitle={`${fmt(p.tokensUsed.input)} sent · ${fmt(p.tokensUsed.output)} received`}
+            subtitle={`${fmt(p.tokensUsed.input)} נשלחו · ${fmt(p.tokensUsed.output)} התקבלו`}
           />
         ) : null}
         {p.warningAcceptedAt ? (

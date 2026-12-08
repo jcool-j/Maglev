@@ -59,7 +59,7 @@ export default function NotificationSettings() {
           <ListRow
             title="התקדמות חיה בשורת המצב"
             subtitle="מציג את התקדמות ההורדה בראש המסך."
-            value={liveUpdatesOn ? 'On' : 'Off'}
+            value={liveUpdatesOn ? "פועל" : "כבוי"}
             onPress={() => void openLiveUpdateSettings()}
             accessibilityHint="פותח את הגדרות Android"
           />

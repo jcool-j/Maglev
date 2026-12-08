@@ -52,11 +52,11 @@ export function fmtTook(secs: number): string {
   if (s < 3600) {
     const m = Math.floor(s / 60);
     const r = s % 60;
-    return r ? `${m} min ${r} s` : `${m} min`;
+    return r ? `${m} דק׳ ${r} שנ׳` : `${m} min`;
   }
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
-  return m ? `${h} h ${m} min` : `${h} h`;
+  return m ? `${h} שע׳ ${m} דק׳` : `${h} h`;
 }
 
 /** "13.9 MB/s"; under 1 MB/s, "412 KB/s". */
@@ -95,12 +95,12 @@ export function gaugeMax(mbps: number): number {
   return [5, 10, 20, 40, 60, 100, 200].find((n) => mbps <= n) ?? 400;
 }
 
-const MONTH_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTH_FULL = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
 
 const weekName = (r: StatsRange, today: number): string => {
   const mon = mondayOf(today);
-  if (r.start === mon) return 'This week';
-  if (r.start === mon - 7) return 'Last week';
+  if (r.start === mon) return "השבוע";
+  if (r.start === mon - 7) return "שבוע שעבר";
   return spanLabelOf(r.start, r.end);
 };
 
@@ -125,19 +125,19 @@ export function periodPhrase(r: StatsRange, today: number): string {
 /** The line under the big total. */
 export function rangeCaption(r: StatsRange, today: number): string {
   const p = periodPhrase(r, today);
-  return r.kind === 'week' && p === 'this week' ? 'downloaded this week so far' : `downloaded ${p}`;
+  return r.kind === 'week' && p === 'this week' ? "הורדו עד כה השבוע" : `downloaded ${p}`;
 }
 
-export const categoryLabel = (key: string): string => CATEGORY_LABELS[key] ?? (key === 'other' ? 'Other' : 'Unsorted');
+export const categoryLabel = (key: string): string => CATEGORY_LABELS[key] ?? (key === 'other' ? "אחר" : "לא ממוין");
 
-const SOURCE_WORDS: Record<string, string> = { link: 'links', share: 'shared to Maglev', torrent: 'torrents', video: 'video sites', browser: 'browser', debrid: 'debrid', feed: 'feeds', watch: 'watched pages', search: 'search' };
+const SOURCE_WORDS: Record<string, string> = { link: 'links', share: "שותפו אל Maglev", torrent: 'torrents', video: 'video sites', browser: 'browser', debrid: 'debrid', feed: 'feeds', watch: 'watched pages', search: 'search' };
 /** Where an item came from, in plain words. Every search provider reads "search". */
 export const sourceLabel = (s: string): string => SOURCE_WORDS[s] ?? 'search';
 
 /** The second line of the city readout. */
 export function bucketReadout(b: Pick<Bucket, 'downloaded' | 'finished' | 'failed' | 'cancelled' | 'future'>): string {
-  if (b.future) return 'Not here yet';
-  if (!(b.downloaded > 0) && !(b.finished > 0)) return 'Nothing downloaded';
+  if (b.future) return "עוד לא כאן";
+  if (!(b.downloaded > 0) && !(b.finished > 0)) return "לא הורדת כלום";
   const parts = [fmtSize(b.downloaded), `${b.finished} finished`];
   if (b.failed) parts.push(`${b.failed} failed`);
   if (b.cancelled) parts.push(`${b.cancelled} cancelled`);
@@ -146,7 +146,7 @@ export function bucketReadout(b: Pick<Bucket, 'downloaded' | 'finished' | 'faile
 
 /** A finished row's status lead: "Done in 2 min 41 s" (or "Done in under 1 s") when the engine timed it, else "Done". */
 export const doneLead = (activeSecs?: number, finishedAt?: number): string =>
-  (finishedAt ?? 0) > 0 ? `Done in ${(activeSecs ?? 0) > 0 ? fmtTook(activeSecs!) : 'under 1 s'}` : 'Done';
+  (finishedAt ?? 0) > 0 ? `הושלם תוך ${(activeSecs ?? 0) > 0 ? fmtTook(activeSecs!) : 'פחות משנייה'}` : "הושלם";
 
 /** "Today 14:05", "Yesterday 22:03", "Nov 14 22:03". `tz` minutes east of UTC; omitted means the phone's zone. */
 export function whenLabel(unixSecs: number, nowMs: number, tz?: number): string {
@@ -190,7 +190,7 @@ export function timingView(t: TimingInput, nowMs: number, tz?: number) {
   const mobile = t.bytesMobile ?? 0;
   return {
     known,
-    tookLabel: done ? 'Took' : 'Downloading for',
+    tookLabel: done ? "לקח" : "מוריד כבר",
     took,
     avg: avg != null ? fmtSpeed(avg) : null,
     added: (t.addedAt ?? 0) > 0 ? whenLabel(t.addedAt!, nowMs, tz) : null,

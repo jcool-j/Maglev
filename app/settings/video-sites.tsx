@@ -20,8 +20,8 @@ const SHARE_ACTIONS: readonly { value: ShareAction; label: string }[] = [
 
 
 const TYPES: readonly { value: VideoType; label: string }[] = [
-  { value: 'video', label: 'Video' },
-  { value: 'audio', label: 'Audio' },
+  { value: 'video', label: "וידאו" },
+  { value: 'audio', label: "שמע" },
 ];
 
 // The list goes up to 2160p and has no "Best available": 4K only when it is picked here. Default 1080p.
@@ -32,11 +32,11 @@ const QUALITIES: readonly { value: StreamQuality; label: string }[] = [
   { value: '720', label: '720p' },
   { value: '480', label: '480p' },
   { value: '360', label: '360p' },
-  { value: 'ask', label: 'Ask each time' },
+  { value: 'ask', label: "שאל בכל פעם" },
 ];
 
 const LANGUAGES: readonly { value: SoundLanguage; label: string }[] = [
-  { value: 'original', label: 'Original' },
+  { value: 'original', label: "מקורי" },
   { value: 'phone', label: "Phone's language" },
 ];
 

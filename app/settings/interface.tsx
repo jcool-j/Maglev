@@ -20,24 +20,24 @@ import type { PixelIconName } from '../../components/PixelIcon';
 
 const MODES = [
   { value: 'oled', label: 'OLED' },
-  { value: 'dim', label: 'Dim' },
-  { value: 'light', label: 'Light' },
-  { value: 'system', label: 'System' },
+  { value: 'dim', label: "מעומעם" },
+  { value: 'light', label: "בהיר" },
+  { value: 'system', label: "מערכת" },
 ] as const;
 // The row's second line and its spoken label, one pair per layout.
 const DENSITY_ROW: Record<TelemetryDensity, { line: string; spoken: string }> = {
-  COMPACT: { line: 'Compact: speed and time left', spoken: 'Download page, Compact, speed and time left' },
-  VERBOSE: { line: 'Detailed: adds amounts, connections and timing', spoken: 'Download page, Detailed, adds amounts, connections and timing' },
+  COMPACT: { line: "קומפקטי: מהירות וזמן שנותר", spoken: "דף ההורדה, קומפקטי, מהירות וזמן שנותר" },
+  VERBOSE: { line: "מפורט: מוסיף כמויות, חיבורים ותזמון", spoken: "דף ההורדה, מפורט, מוסיף כמויות, חיבורים ותזמון" },
 };
 const ACCENTS: { name: AccentName; label: string }[] = [
-  { name: 'lime', label: 'Lime' },
-  { name: 'cyan', label: 'Cyan' },
-  { name: 'pink', label: 'Pink' },
-  { name: 'orange', label: 'Orange' },
-  { name: 'violet', label: 'Violet' },
-  { name: 'blue', label: 'Blue' },
-  { name: 'amber', label: 'Amber' },
-  { name: 'mint', label: 'Mint' },
+  { name: 'lime', label: "ליים" },
+  { name: 'cyan', label: "ציאן" },
+  { name: 'pink', label: "ורוד" },
+  { name: 'orange', label: "כתום" },
+  { name: 'violet', label: "סגול" },
+  { name: 'blue', label: "כחול" },
+  { name: 'amber', label: "ענבר" },
+  { name: 'mint', label: "מנטה" },
 ];
 
 // UI only: the cards read it directly and it never reaches the engine.
@@ -45,7 +45,7 @@ const TRANSFER_LINE_CHOICES: readonly { value: NameLines; label: string }[] = [
   { value: 1, label: '1' },
   { value: 2, label: '2' },
   { value: 3, label: '3' },
-  { value: 0, label: 'Full name' },
+  { value: 0, label: "שם מלא" },
 ];
 
 const FONT_ICONS: Record<FontStyle, PixelIconName> = { clean: 'interface', retro: 'grid', mono: 'file' };

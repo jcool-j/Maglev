@@ -16,7 +16,7 @@ const STATUS_REFRESH_MS = 20_000;
 const SETTLE_MS = 250;
 
 function ruleSubtitle(r: FeedRule, feeds: Feed[]): string {
-  const where = r.feedIds.length === 0 ? 'All feeds' : feeds.filter((f) => r.feedIds.includes(f.id)).map((f) => f.name).join(', ') || 'Feed removed';
+  const where = r.feedIds.length === 0 ? "כל הפידים" : feeds.filter((f) => r.feedIds.includes(f.id)).map((f) => f.name).join(', ') || "הפיד הוסר";
   return `${r.include.trim() || 'Anything'} · ${where}`;
 }
 
@@ -134,9 +134,9 @@ export default function AutoDownloadSettings() {
             {auto.rules.map((r) => (
               <ListRow
                 key={r.id}
-                title={r.name || 'Untitled rule'}
+                title={r.name || "כלל ללא שם"}
                 subtitle={ruleSubtitle(r, feeds)}
-                value={r.enabled ? undefined : 'Off'}
+                value={r.enabled ? undefined : "כבוי"}
                 onPress={() => setEditing({ rule: r, isNew: false })}
               />
             ))}
@@ -152,7 +152,7 @@ export default function AutoDownloadSettings() {
       <View style={styles.section}>
         <SectionHeader title="מצב" />
         <Card>
-          <ListRow title="נבדק לאחרונה" value={status?.lastRunAt ? relativeTime(status.lastRunAt) : 'Not yet'} />
+          <ListRow title="נבדק לאחרונה" value={status?.lastRunAt ? relativeTime(status.lastRunAt) : "עדיין לא"} />
           <ListRow title="נוספו עד כה" value={String(status?.addedTotal ?? 0)} />
           <ListRow title="ממתינים להוספה" value={String(status?.pending ?? 0)} />
         </Card>

@@ -39,17 +39,17 @@ export default function AboutSettings() {
       .version()
       .then((v) => {
         if (!alive) return;
-        setEngine(v.engine === 'unavailable' || !v.version ? 'Unavailable' : `${v.engine} ${v.version}`);
+        setEngine(v.engine === 'unavailable' || !v.version ? "לא זמין" : `${v.engine} ${v.version}`);
       })
-      .catch(() => alive && setEngine('Unavailable'));
+      .catch(() => alive && setEngine("לא זמין"));
     return () => {
       alive = false;
     };
   }, []);
 
   const links = [
-    extra.homepage && { title: 'Website', url: extra.homepage, icon: 'network' },
-    extra.privacyUrl && { title: 'Privacy policy', url: extra.privacyUrl, icon: 'shield' },
+    extra.homepage && { title: "אתר", url: extra.homepage, icon: 'network' },
+    extra.privacyUrl && { title: "מדיניות פרטיות", url: extra.privacyUrl, icon: 'shield' },
   ].filter(Boolean) as { title: string; url: string; icon: 'network' | 'shield' }[];
 
   const openUpdates = () => router.push('/settings/updates');

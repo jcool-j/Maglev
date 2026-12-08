@@ -33,7 +33,7 @@ const RESULT_NAME_LINES = [
   { value: 1, label: '1' },
   { value: 2, label: '2' },
   { value: 3, label: '3' },
-  { value: 0, label: 'Full name' },
+  { value: 0, label: "שם מלא" },
 ] as const;
 
 /** Torznab entries default to every category except adult; the user narrows it per source. */
@@ -174,7 +174,7 @@ export default function SearchProvidersSettings() {
   const note = (p: ProviderInfo): { text: string; tone: 'normal' | 'warning' | 'danger' } => {
     if (p.turnedOff) return { text: p.turnedOff.note ? listsCopy.providers.turnedOffWithNote(p.turnedOff.note) : listsCopy.providers.turnedOff, tone: 'warning' };
     const t = tests[p.id];
-    if (t && !t.ok) return { text: `${coverage(p)} · not responding`, tone: 'danger' };
+    if (t && !t.ok) return { text: `${coverage(p)} · לא עונה`, tone: 'danger' };
     if (p.unsafeReason) return { text: p.unsafeReason, tone: 'warning' };
     return { text: t?.ok ? `${coverage(p)} · ${formatSeconds(t.ms)}` : coverage(p), tone: 'normal' };
   };
@@ -197,7 +197,7 @@ export default function SearchProvidersSettings() {
                 key={p.id}
                 provider={p}
                 enabled
-                note="Tap ? to open the site once"
+                note="הקש ? כדי לפתוח את האתר פעם אחת"
                 noteTone="accent"
                 first={i === 0}
                 onOpen={() => setOpenId(p.id)}
@@ -214,7 +214,7 @@ export default function SearchProvidersSettings() {
         <Card>
           <ListRow
             title="הצג מקורות למבוגרים"
-            subtitle={prefs.adult ? 'Adult sources are listed under Off' : 'Hidden until you turn this on'}
+            subtitle={prefs.adult ? "מקורות למבוגרים מופיעים תחת \"כבוי\"" : "מוסתר עד שתפעיל את זה"}
             accessory={<Toggle value={prefs.adult} onValueChange={(adult) => update({ adult })} accessibilityLabel="הצג מקורות למבוגרים" />}
           />
           {prefs.adult ? (
@@ -233,7 +233,7 @@ export default function SearchProvidersSettings() {
             <ListRow
               icon="trash"
               title="נקה אישורי בדיקת רובוט"
-              subtitle={`Forget the checks you passed on ${prefs.clearances.length} ${prefs.clearances.length === 1 ? 'site' : 'sites'}. You'll be asked again.`}
+              subtitle={`שכח את הבדיקות שעברת ב-${prefs.clearances.length} ${prefs.clearances.length === 1 ? 'אתר' : 'אתרים'}. ישאלו אותך שוב.`}
               onPress={() => {
                 const hosts = clearSiteChecks();
                 void clearCookies(hosts.map((h) => `https://${h.host}/`));

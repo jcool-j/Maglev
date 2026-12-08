@@ -34,17 +34,17 @@ export default function NetworkSettings() {
         <ListRow
           title="שתף בנתונים סלולריים"
           subtitle="כבוי: torrents שהסתיימו מפסיקים להעלות עד שתהיה ב-Wi-Fi."
-          accessory={sw('Share on mobile data', n.seedOnMobileData, (v) => set({ seedOnMobileData: v }))}
+          accessory={sw("שיתוף בנתונים סלולריים", n.seedOnMobileData, (v) => set({ seedOnMobileData: v }))}
         />
         <ListRow
           title="הורד רק דרך VPN"
           subtitle="משהה כשלא מחובר VPN."
-          accessory={sw('Only download over a VPN', n.vpnOnly, (v) => set({ vpnOnly: v }))}
+          accessory={sw("הורד רק דרך VPN", n.vpnOnly, (v) => set({ vpnOnly: v }))}
         />
         <ListRow
           title="רק ברשתות האלה"
           subtitle="הגבל הורדות לשמות Wi-Fi שתרשום."
-          accessory={sw('Only on these networks', n.ssidWhitelistEnabled, (v) => set({ ssidWhitelistEnabled: v }))}
+          accessory={sw("רק ברשתות האלה", n.ssidWhitelistEnabled, (v) => set({ ssidWhitelistEnabled: v }))}
         />
         {n.ssidWhitelistEnabled ? (
           <>
@@ -81,9 +81,9 @@ export default function NetworkSettings() {
         subtitle="הקלד את שם ה-Wi-Fi בדיוק כפי שהוא מופיע."
         initial=""
         validate={(r) =>
-          !r ? 'Enter a network name.' : n.allowedSsids.includes(r) ? 'That network is already in the list.' : null
+          !r ? "הזן שם רשת." : n.allowedSsids.includes(r) ? "הרשת הזו כבר ברשימה." : null
         }
-        submitLabel="Add"
+        submitLabel="הוסף"
         onClose={() => setField(null)}
         onSubmit={(r) => {
           set({ allowedSsids: [...n.allowedSsids, r] });

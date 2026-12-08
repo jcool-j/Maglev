@@ -106,7 +106,7 @@ export default function SubtitlesSettings() {
       <Caption>{SAF_UNAVAILABLE}.</Caption>
 
       {/* The privacy line is searchable as "Subtitle privacy". */}
-      <FocusAnchor anchorKey={rowKey('Subtitle privacy')}>
+      <FocusAnchor anchorKey={rowKey("פרטיות כתוביות")}>
         <Caption>{PRIVACY_LINE}</Caption>
       </FocusAnchor>
     </SettingsPage>

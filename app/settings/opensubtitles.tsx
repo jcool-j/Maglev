@@ -253,7 +253,7 @@ export default function OpenSubtitlesSettings() {
               onSurface
               mono
               clearable
-              clearLabel="Clear API key"
+              clearLabel="נקה מפתח API"
               secureTextEntry
               editable={!checking}
               placeholder="הדבק את המפתח שלך"
@@ -306,8 +306,8 @@ export default function OpenSubtitlesSettings() {
               <Caption>{copy.anonNote}</Caption>
             ) : tokenStatus === 'valid' && osPrefs.username ? (
               <View style={s.signedBox}>
-                <Text style={s.mono}>{`Signed in as ${osPrefs.username}${osPrefs.userLevel ? ` · ${osPrefs.userLevel}` : ''}`}</Text>
-                <Text style={s.meta}>{`Token renews at ${formatResetClock(osPrefs.tokenExpiresAt)}`}</Text>
+                <Text style={s.mono}>{`מחובר בתור ${osPrefs.username}${osPrefs.userLevel ? ` · ${osPrefs.userLevel}` : ''}`}</Text>
+                <Text style={s.meta}>{`האסימון מתחדש ב-${formatResetClock(osPrefs.tokenExpiresAt)}`}</Text>
                 <View style={s.actionsRight}>
                   <Button label={copy.signOut} variant="secondary" onPress={() => void handleSignOut()} testID="opensubtitles-sign-out" />
                 </View>
@@ -361,8 +361,8 @@ export default function OpenSubtitlesSettings() {
               <View style={s.quotaHeader}>
                 <Text style={s.quotaCount}>
                   {allowance.remaining !== null || allowance.state === 'exhausted'
-                    ? `${quotaLeft} of ${quotaLimit} downloads left`
-                    : `${quotaLimit} downloads a day`}
+                    ? `נותרו ${quotaLeft} מתוך ${quotaLimit} הורדות`
+                    : `${quotaLimit} הורדות ביום`}
                 </Text>
                 {allowance.resetAt ? <Text style={s.meta}>{`Resets ${formatResetClock(allowance.resetAt)}`}</Text> : null}
               </View>

@@ -134,7 +134,7 @@ export default function VideoSitesSignIn() {
               <PixelIcon name="chevron-down" size={16} color={colors.textFaint} />
             </View>
           }
-          accessibilityHint={expanded ? 'Collapse' : 'Expand'}
+          accessibilityHint={expanded ? "כווץ" : "הרחב"}
         />
         {expanded ? (
           <View style={s.other}>

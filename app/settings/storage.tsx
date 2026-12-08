@@ -16,9 +16,9 @@ import { RenameTypeFolderSheet } from '../../components/settings/RenameTypeFolde
 import { banners, notices, sortByTypeCopy } from '../../constants/copy';
 
 const hideCopy = {
-  title: 'Hide from gallery',
-  subtitle: "Photos and video apps won't list Maglev's downloads. Your files stay in the folder.",
-  caption: 'Turning this off shows only new files. Files already hidden show up the next time they are scanned.',
+  title: "הסתר מהגלריה",
+  subtitle: "אפליקציות תמונות וסרטונים לא יציגו את ההורדות של Maglev. הקבצים שלך נשארים בתיקייה.",
+  caption: "כיבוי זה מציג רק קבצים חדשים. קבצים שכבר הוסתרו יופיעו בסריקה הבאה.",
 } as const;
 
 export default function StorageSettings() {
@@ -92,18 +92,18 @@ export default function StorageSettings() {
       : null;
 
   const caption = !folder
-    ? 'Files are saved to the default folder.'
+    ? "הקבצים נשמרים בתיקיית ברירת המחדל."
     : folder.mode === 'staging'
-      ? 'Files are copied there when they finish.'
-      : 'Files are saved straight to this folder.';
+      ? "הקבצים מועתקים לשם כשהם מסתיימים."
+      : "הקבצים נשמרים ישירות בתיקייה הזו.";
 
   return (
     <SettingsPage title="אחסון">
       <Stack.Screen options={{ headerShown: false }} />
       {storageStatus?.safLost ? (
-        <Banner tone="danger" title={banners.storage.folderAccessLost.title} body={banners.storage.folderAccessLost.body} actionLabel="Pick again" onAction={change} />
+        <Banner tone="danger" title={banners.storage.folderAccessLost.title} body={banners.storage.folderAccessLost.body} actionLabel="בחר שוב" onAction={change} />
       ) : storageStatus?.fallback ? (
-        <Banner tone="warning" title={banners.storage.appStorageFallback.title} body={banners.storage.appStorageFallback.body} actionLabel="Choose folder" onAction={change} />
+        <Banner tone="warning" title={banners.storage.appStorageFallback.title} body={banners.storage.appStorageFallback.body} actionLabel="בחר תיקייה" onAction={change} />
       ) : unwritableFolder ? (
         <Banner
           tone="warning"
@@ -113,7 +113,7 @@ export default function StorageSettings() {
           onAction={() => setEditingCategory(unwritableFolder.id)}
         />
       ) : null}
-      {error ? <Banner tone="danger" title={error} actionLabel="Retry" onAction={change} /> : null}
+      {error ? <Banner tone="danger" title={error} actionLabel="נסה שוב" onAction={change} /> : null}
       <Card>
         <ListRow
           icon="folder"
@@ -147,7 +147,7 @@ export default function StorageSettings() {
         />
       </Card>
       {/* Always shown, greyed out while Sort by type is off, so a search for these rows still has somewhere to land. */}
-      <FocusAnchor anchorKey={rowKey('Type folders')}>
+      <FocusAnchor anchorKey={rowKey("סוגי תיקיות")}>
         <Section title="תיקיות לפי סוג" caption={sortByType.enabled ? sortByTypeCopy.section.caption : sortByTypeCopy.section.captionOff}>
           {/* Literal title keeps settings search section matching aligned with the rendered heading. */}
           <Card>
