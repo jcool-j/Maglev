@@ -93,13 +93,13 @@ export const notices = {
     resumeFailed: (label: string | number) => `לא ניתן היה להמשיך את ${toName(label)}. נסה שוב.`,
     pauseAllFailed: "לא ניתן היה להשהות הכול. נסה שוב.",
     resumeAllFailed: "לא ניתן היה להמשיך הכול. נסה שוב.",
-    downloadActionFailed: (verb: string | number) => `הפעולה "${toName(verb)}" נכשלה. נסה שוב.`,
+    downloadActionFailed: (verb: string | number) => `הפעולה "${({ pause: 'השהיה', resume: 'חידוש', delete: 'מחיקה' } as Record<string, string>)[String(verb)] ?? toName(verb)}" נכשלה. נסה שוב.`,
   },
   /** Multi-select actions on Transfers. */
   bulk: {
     someFailed: (done: string | number, failed: string | number, verb: string | number) =>
-      `${toName(verb)}: ${toName(done)}. ${toName(failed)} נכשלו.`,
-    allFailed: (failed: string | number, verb: string | number) => `הפעולה "${toName(verb)}" נכשלה עבור ${toName(failed)}.`,
+      `${({ Paused: 'הושהו', Resumed: 'חודשו', Deleted: 'נמחקו' } as Record<string, string>)[String(verb)] ?? toName(verb)}: ${toName(done)}. ${toName(failed)} נכשלו.`,
+    allFailed: (failed: string | number, verb: string | number) => `הפעולה "${({ pause: 'השהיה', resume: 'חידוש', delete: 'מחיקה' } as Record<string, string>)[String(verb)] ?? toName(verb)}" נכשלה עבור ${toName(failed)}.`,
   },
   browser: {
     popup: "חלון קופץ נחסם.",
@@ -713,7 +713,7 @@ export const fontStyleCopy = {
   sampleName: 'Big Buck Bunny 1080p',
   sampleSize: '691 MB',
   options: [
-    { value: "כרטיס", title: "נקי", description: "קל לקריאה. Inter לכותרות, שמות ומספרים." },
+    { value: 'clean', title: "נקי", description: "קל לקריאה. Inter לכותרות, שמות ומספרים." },
     { value: 'retro', title: "רטרו", description: "כותרות פיקסלים ומספרים ברוחב קבוע, כמו טרמינל ישן." },
     { value: 'mono', title: "מונו", description: "כותרות, שמות ומספרים ברוחב קבוע. התוויות והטקסט נשארים קלים לקריאה." },
   ],
@@ -1670,7 +1670,7 @@ export const pageMenuCopy = {
   /** The note at the bottom of an exempt page. */
   visitOff: "החסימה כבויה לביקור הזה",
   visitOn: "הפעל אותה שוב",
-  popupsSummary: (mode: 'Ask' | 'Allow' | 'Block') => `חלונות קופצים: ${mode}`,
+  popupsSummary: (mode: 'Ask' | 'Allow' | 'Block') => `חלונות קופצים: ${({ Ask: 'שאל', Allow: 'אפשר', Block: 'חסום' })[mode]}`,
   blockedHere: (n: number | string) => `${n} נחסמו כאן`,
 } as const;
 

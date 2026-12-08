@@ -276,7 +276,7 @@ export function DebridAccountSheet({
                   <Button label={copy.openButton(name)} icon="external" onPress={openService} />
                   <Button label={copy.copyButton(word)} icon={codeCopied ? 'check' : 'copy'} variant="secondary" onPress={() => void copyCode()} />
                   <Text style={s.muted}>
-                    {word === 'PIN' ? copy.footerPin : copy.footer(Math.max(1, Math.round((session.expiresInSec || 600) / 60)))}
+                    {service === 'alldebrid' ? copy.footerPin : copy.footer(Math.max(1, Math.round((session.expiresInSec || 600) / 60)))}
                   </Text>
                 </>
               )}

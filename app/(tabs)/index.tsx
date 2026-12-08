@@ -463,7 +463,7 @@ export default function TransfersScreen() {
     (deleteFiles: boolean) => {
       setDeleteOpen(false);
       if (deleteFiles) {
-        void bulk("נמחק", (id) => deleteTorrent(id, true), (id) => removeDownload(id, true), undefined, (r) => debrid.remove(r, true));
+        void bulk('Deleted', (id) => deleteTorrent(id, true), (id) => removeDownload(id, true), undefined, (r) => debrid.remove(r, true));
       } else {
         // Keep files: rows leave now and the notice offers Undo for 5 seconds, torrents and links alike.
         // A debrid job can't be brought back (its copy comes off the service), so it goes at once with no Undo.
@@ -737,10 +737,10 @@ export default function TransfersScreen() {
           disabled={false}
           name={selectedName}
           onHeight={setBulkBarHeight}
-          onPause={() => void bulk("מושהה", pauseTorrent, pauseDownload, undefined, (r) => debrid.setPaused(r, true))}
+          onPause={() => void bulk('Paused', pauseTorrent, pauseDownload, undefined, (r) => debrid.setPaused(r, true))}
           onResume={() =>
             // A torrent held by a file health tag needs Recheck, so Resume skips it.
-            void bulk("חודש", resumeTorrent, resumeDownload, (id) => {
+            void bulk('Resumed', resumeTorrent, resumeDownload, (id) => {
               const t = all.find((x) => x.id === id);
               return !!t && isHeldByFiles(t);
             }, (r) => debrid.setPaused(r, false))

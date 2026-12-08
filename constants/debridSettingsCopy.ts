@@ -62,7 +62,7 @@ export const debridSheetCopy = {
   codeWord: { torbox: "קוד", alldebrid: "קוד PIN", realdebrid: "קוד", offcloud: "קוד" },
   openButton: (service: string) => `פתח את ${service}`,
   copyButton: (word: string) => `העתק ${word}`,
-  copied: (word: string) => (word === 'PIN' ? "קוד PIN הועתק." : "הקוד הועתק."),
+  copied: (word: string) => (word.includes('PIN') ? "קוד PIN הועתק." : "הקוד הועתק."),
   copyFailed: "לא ניתן היה להעתיק. בחר את הטקסט והעתק אותו.",
   openFailed: (service: string) => `לא ניתן היה לפתוח את ${service}. העתק את הקוד ופתח אותו בעצמך.`,
   footer: (minutes: number) => `הקוד תקף ל-${minutes} דקות.`,
