@@ -245,42 +245,42 @@ export interface VideoSiteErrorDetails {
  * and `videoSiteErrorMessage` puts the site in.
  */
 export const VIDEO_SITE_MESSAGES: Record<VideoSiteErrorCode, string> = {
-  SITE_NOT_SUPPORTED: "No video Maglev can read here. Open it in Maglev's browser to find the video.",
-  SITE_NEEDS_LOGIN: 'This site only shows this video to people who are signed in.',
-  SITE_FAILED: "Couldn't read this video. Try again.",
+  SITE_NOT_SUPPORTED: "אין כאן סרטון ש-Maglev יכול לקרוא. פתח אותו בדפדפן של Maglev כדי למצוא את הסרטון.",
+  SITE_NEEDS_LOGIN: "האתר הזה מציג את הסרטון הזה רק למי שמחובר.",
+  SITE_FAILED: "לא ניתן היה לקרוא את הסרטון הזה. נסה שוב.",
   /** The page has no video (a picture or text post). Nothing to retry; Maglev's browser can still show the post. */
-  SITE_NO_VIDEO: "There's no video in this post. Open it in Maglev's browser to see it.",
+  SITE_NO_VIDEO: "אין סרטון בפוסט הזה. פתח אותו בדפדפן של Maglev כדי לראות אותו.",
   /** The page lists video, but none of it is a file Maglev can save. The browser may still find one. */
-  SITE_NO_FORMAT: "The site offers it in a way Maglev can't save yet. Open it in Maglev's browser to look for another copy.",
-  VIDEO_SITES_UNAVAILABLE: "Video sites aren't available in this build.",
+  SITE_NO_FORMAT: "האתר מציע אותו בצורה ש-Maglev עדיין לא יכול לשמור. פתח אותו בדפדפן של Maglev כדי לחפש עותק אחר.",
+  VIDEO_SITES_UNAVAILABLE: "אתרי וידאו אינם זמינים בגרסה הזו.",
   /**
    * The read failed while the copy that came with the app still runs (a fresh install that hasn't reached Wi-Fi yet).
    * The screen offers Update now, which may use mobile data because the person asked for it.
    */
   VIDEO_SITES_OUTDATED:
-    'Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now.',
+    "תמיכת הווידאו עדיין רצה על הגרסה שהגיעה עם האפליקציה, ואתרים דוחים אותה. Maglev מקבל את החדשה בעצמו ב-Wi-Fi, או שאפשר להקיש \"עדכן עכשיו\".",
   /** Only HLS or DASH pieces: the browser's Find videos can save the stream. */
-  SITE_STREAM_ONLY: "This site sends the video in small pieces. Open it in Maglev's browser, play it, then tap the video in Find videos.",
-  SITE_PROTECTED: "The site locks this video, so Maglev can't save it.",
-  SITE_UNAVAILABLE: 'It may be private, removed or blocked where you are.',
-  SITE_UPCOMING: "Try again once it's out.",
-  STREAM_LIVE: 'Maglev can save it once the stream has ended.',
-  PLAYLIST_EMPTY: "It's empty, or every video in it is private or removed.",
-  READ_TIMEOUT: "The site didn't answer in time. Try again.",
-  LAN_ADDRESS: "Maglev doesn't read video from addresses on your own network.",
+  SITE_STREAM_ONLY: "האתר הזה שולח את הסרטון בחתיכות קטנות. פתח אותו בדפדפן של Maglev, נגן אותו, ואז הקש על הסרטון ב\"מצא סרטונים\".",
+  SITE_PROTECTED: "האתר נועל את הסרטון הזה, ולכן Maglev לא יכול לשמור אותו.",
+  SITE_UNAVAILABLE: "ייתכן שהוא פרטי, הוסר או חסום במקום שבו אתה נמצא.",
+  SITE_UPCOMING: "נסה שוב כשהוא יצא.",
+  STREAM_LIVE: "Maglev יכול לשמור אותו אחרי שהשידור יסתיים.",
+  PLAYLIST_EMPTY: "הוא ריק, או שכל הסרטונים בו פרטיים או הוסרו.",
+  READ_TIMEOUT: "האתר לא ענה בזמן. נסה שוב.",
+  LAN_ADDRESS: "Maglev לא קורא וידאו מכתובות ברשת שלך.",
   /** Snapchat's reader is broken until it updates itself: nothing to retry now, and the browser can't save it either. */
   SITE_SNAPCHAT_DOWN: snapchatCopy.down,
   /** A Snapchat story or profile: no reader saves these. */
   SITE_SNAPCHAT_STORY: snapchatCopy.story,
-  SITE_SIGN_IN_REFUSED: "Your account can't watch this video. It may be for members only or private.",
-  SITE_BLOCKED_WITH_SIGN_IN: "YouTube blocked this video even with your account. Signing in again won't help. Try again later.",
-  SITE_RATE_LIMITED: 'YouTube is limiting your account or connection for up to an hour. Try again later.',
+  SITE_SIGN_IN_REFUSED: "החשבון שלך לא יכול לצפות בסרטון הזה. ייתכן שהוא לחברים בלבד או פרטי.",
+  SITE_BLOCKED_WITH_SIGN_IN: "YouTube חסם את הסרטון הזה גם עם החשבון שלך. התחברות מחדש לא תעזור. נסה שוב מאוחר יותר.",
+  SITE_RATE_LIMITED: "YouTube מגביל את החשבון או את החיבור שלך לעד שעה. נסה שוב מאוחר יותר.",
   SIGN_IN_PRIVATE:
-    "Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser.",
-  SIGN_IN_BROWSER_UNSUPPORTED: "Maglev's browser can't share its sign-in on this phone.",
-  SIGN_IN_MISSING: 'This site only shows this video to people who are signed in.',
-  SIGN_IN_FILE_UNREADABLE: "Maglev can't open the cookies file you imported any more.",
-  SIGN_IN_UNAVAILABLE: "Maglev couldn't use your account just now. Try again.",
+    "כבה גלישה פרטית כדי להשתמש בחשבון שלך. בטלפון הזה, כיבוי שלה גם מנתק אותך מכל אתר בדפדפן של Maglev.",
+  SIGN_IN_BROWSER_UNSUPPORTED: "הדפדפן של Maglev לא יכול לשתף את ההתחברות שלו בטלפון הזה.",
+  SIGN_IN_MISSING: "האתר הזה מציג את הסרטון הזה רק למי שמחובר.",
+  SIGN_IN_FILE_UNREADABLE: "Maglev כבר לא יכול לפתוח את קובץ ה-cookies שייבאת.",
+  SIGN_IN_UNAVAILABLE: "Maglev לא הצליח להשתמש בחשבון שלך כרגע. נסה שוב.",
 };
 
 /** The read failed because video support still runs the copy that came with the app: offer Update now. */
@@ -394,15 +394,15 @@ export function videoSiteErrorMessage(code: string | undefined, details?: VideoS
   const site = details?.site?.trim() || null;
   switch (known) {
     case 'SITE_NEEDS_LOGIN':
-      return `${site ?? 'This site'} only shows this ${post ? 'post' : 'video'} to people who are signed in.`;
+      return `${site ?? 'האתר הזה'} מציג את ${post ? 'הפוסט' : 'הסרטון'} הזה רק למי שמחובר.`;
     case 'SITE_SIGN_IN_REFUSED':
       return post
-        ? `Your ${site ? `${site} ` : ''}account can't see this post. It may be for members only or private.`
-        : `Your ${site ? `${site} ` : ''}account can't watch this video. It may be for members only or private.`;
+        ? `החשבון שלך${site ? ` ב-${site}` : ''} לא יכול לראות את הפוסט הזה. ייתכן שהוא לחברים בלבד או פרטי.`
+        : `החשבון שלך${site ? ` ב-${site}` : ''} לא יכול לצפות בסרטון הזה. ייתכן שהוא לחברים בלבד או פרטי.`;
     case 'SIGN_IN_MISSING':
       return details?.source === 'file'
-        ? `The cookies file you imported has nothing for ${site ?? 'this site'}.`
-        : `${site ?? 'This site'} only shows this ${post ? 'post' : 'video'} to people who are signed in.`;
+        ? `בקובץ ה-cookies שייבאת אין כלום עבור ${site ?? 'האתר הזה'}.`
+        : `${site ?? 'האתר הזה'} מציג את ${post ? 'הפוסט' : 'הסרטון'} הזה רק למי שמחובר.`;
     default: {
       const text = VIDEO_SITE_MESSAGES[known] ?? VIDEO_SITE_MESSAGES.SITE_FAILED;
       // Only the general failure names the kind of page; every other message already says what is wrong.
@@ -420,7 +420,7 @@ export function isPostLink(url: string): boolean {
   return name !== null && POST_SITE_NAMES.has(name);
 }
 
-const POST_FAILED_MESSAGE = "Couldn't read this post. Try again.";
+const POST_FAILED_MESSAGE = "לא ניתן היה לקרוא את הפוסט הזה. נסה שוב.";
 
 interface RawFormat {
   format_id?: string;
@@ -1364,7 +1364,7 @@ function regionalName(code: string): string | null {
 
 /** A track's name for the list: its language, or "Track 3" when it has none. */
 export function soundLanguageName(t: VideoSiteAudioTrack): string {
-  return languageName(t.language) || `Track ${t.position + 1}`;
+  return languageName(t.language) || `רצועה ${t.position + 1}`;
 }
 
 /** The Sound language row's value: "English (original)", "English · Audio description". */
