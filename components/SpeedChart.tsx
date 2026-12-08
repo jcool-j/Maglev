@@ -44,12 +44,12 @@ function SpeedChartBase({ downBps, upBps, sampleId }: SpeedChartProps) {
       accessibilityLabel={`Speed. Download ${formatSpeed(downBps)}, upload ${formatSpeed(upBps)}`}
     >
       <View style={styles.header}>
-        <Text style={styles.title}>Speed</Text>
-        <Text style={styles.peak}>Peak {formatSpeed(peak === 1 ? 0 : peak)}</Text>
+        <Text style={styles.title}>מהירות</Text>
+        <Text style={styles.peak}>שיא {formatSpeed(peak === 1 ? 0 : peak)}</Text>
       </View>
       <View style={styles.plot}>
         {history.length === 0 ? (
-          <Text style={styles.empty}>Collecting…</Text>
+          <Text style={styles.empty}>אוסף…</Text>
         ) : (
           history.map((s, i) => (
             <View key={i} style={styles.col}>
@@ -62,11 +62,11 @@ function SpeedChartBase({ downBps, upBps, sampleId }: SpeedChartProps) {
       <View style={styles.legend}>
         <View style={styles.legendItem}>
           <View style={[styles.swatch, { backgroundColor: colors.download }]} />
-          <Text style={[styles.legendText, { color: colors.download }]}>Down {formatSpeed(downBps)}</Text>
+          <Text style={[styles.legendText, { color: colors.download }]}>הורדה {formatSpeed(downBps)}</Text>
         </View>
         <View style={styles.legendItem}>
           <View style={[styles.swatch, { backgroundColor: colors.upload }]} />
-          <Text style={[styles.legendText, { color: colors.upload }]}>Up {formatSpeed(upBps)}</Text>
+          <Text style={[styles.legendText, { color: colors.upload }]}>העלאה {formatSpeed(upBps)}</Text>
         </View>
       </View>
     </View>

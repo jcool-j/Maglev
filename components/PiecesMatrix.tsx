@@ -33,7 +33,7 @@ function PiecesMatrixBase({ cells, totalPieces }: PiecesMatrixProps) {
   return (
     <View style={styles.card}>
       <View style={styles.headerRow}>
-        <Text style={styles.title}>Pieces</Text>
+        <Text style={styles.title}>חלקים</Text>
         <Text style={styles.meta}>{cells === null ? 'Loading…' : totalPieces > 0 ? `${totalPieces} total` : '—'}</Text>
       </View>
 

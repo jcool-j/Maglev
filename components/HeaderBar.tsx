@@ -71,7 +71,7 @@ export function HeaderBar({ actions, selection, cruising = false }: HeaderBarPro
   if (selection) {
     return (
       <View style={styles.bar}>
-        <IconButton icon="close" accessibilityLabel="Exit selection" onPress={selection.onClose} />
+        <IconButton icon="close" accessibilityLabel="צא מהבחירה" onPress={selection.onClose} />
         <Text style={styles.selectedText} accessibilityLiveRegion="polite">
           {`${selection.count} selected`}
         </Text>

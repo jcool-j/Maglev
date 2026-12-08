@@ -1042,11 +1042,11 @@ export default function AddTorrentScreen() {
       <View style={styles.footer}>
         <View style={styles.destRow}>
           <View style={styles.destText}>
-            <Text style={styles.meta}>Save to</Text>
+            <Text style={styles.meta}>שמור ב</Text>
             <Text style={styles.dest} numberOfLines={1} ellipsizeMode="middle" accessibilityLabel={`Save to ${savePreview.destination}`}>{savePreview.destination}</Text>
             {savePreview.note ? <Text style={styles.meta}>{savePreview.note}</Text> : null}
           </View>
-          <Button label="Change" variant="secondary" disabled={adding} onPress={handleChangeFolder} />
+          <Button label="שנה" variant="secondary" disabled={adding} onPress={handleChangeFolder} />
         </View>
         {canSaveRaw ? <Button label={torrentLinkCopy.saveFile} icon="download" variant="secondary" fullWidth loading={savingRaw} disabled={adding} onPress={() => void saveRawTorrent()} /> : null}
         {subs.show && !debridOn ? <SubtitlesAutoRow on={subs.on} onChange={subs.setOn} disabled={adding} /> : null}
@@ -1064,7 +1064,7 @@ export default function AddTorrentScreen() {
     );
 
     return (
-      <Screen title="Add torrent" onBack={close}>
+      <Screen title="הוסף torrent" onBack={close}>
         <View ref={kbRef} style={{ flex: 1, paddingBottom: kbInset }}>
         <FlatList
           data={visibleFiles}
@@ -1125,7 +1125,7 @@ export default function AddTorrentScreen() {
         <PrioritySheet
           visible={!!prioFile}
           onClose={() => setPrioIndex(null)}
-          title="File priority"
+          title="עדיפות קבצים"
           subtitle={prioFile?.path.split('/').pop()}
           current={prioFile ? (!selected.has(prioFile.index) ? 'skip' : firsts.has(prioFile.index) ? 'first' : 'normal') : null}
           skipBytes={prioFile?.length}
@@ -1143,7 +1143,7 @@ export default function AddTorrentScreen() {
     const waitingAccount = accounts.find((a) => a.service === view.service);
     const freePlan = view.state === 'blocked' && waitingAccount && isFreeTorBox(waitingAccount) ? debridErrorCopy('DEBRID_PLAN_NO_APPS', view.service) : null;
     return (
-      <Screen title="Add torrent" onBack={close} scroll contentStyle={styles.inputContent}>
+      <Screen title="הוסף torrent" onBack={close} scroll contentStyle={styles.inputContent}>
         {riskyBanner}
         <Text style={styles.name} numberOfLines={3}>
           {view.state === 'fileOnly' ? text || 'Torrent file' : magnetName(sourceRef.current)}
@@ -1203,7 +1203,7 @@ export default function AddTorrentScreen() {
   // ---------- Resolving ----------
   if (phase === 'resolving' || phase === 'validating') {
     return (
-      <Screen title="Add torrent" onBack={close}>
+      <Screen title="הוסף torrent" onBack={close}>
         {riskyBanner ? <View style={styles.riskTop}>{riskyBanner}</View> : null}
         <ResolveProgress
           infoHash={isMagnetSource ? parseSource(sourceRef.current)?.infoHash ?? null : null}
@@ -1222,7 +1222,7 @@ export default function AddTorrentScreen() {
   // ---------- Terminal states with their own block ----------
   if (phase === 'duplicate') {
     return (
-      <Screen title="Add torrent" onBack={close}>
+      <Screen title="הוסף torrent" onBack={close}>
         <EmptyBlock
           icon="check"
           title={empty.addTorrent.duplicate.title}
@@ -1243,7 +1243,7 @@ export default function AddTorrentScreen() {
 
   if (phase === 'timeout') {
     return (
-      <Screen title="Add torrent" onBack={close}>
+      <Screen title="הוסף torrent" onBack={close}>
         {riskyBanner ? <View style={styles.riskTop}>{riskyBanner}</View> : null}
         <EmptyBlock
           icon="clock"
@@ -1267,7 +1267,7 @@ export default function AddTorrentScreen() {
 
   if (phase === 'error') {
     return (
-      <Screen title="Add torrent" onBack={close}>
+      <Screen title="הוסף torrent" onBack={close}>
         <EmptyBlock
           icon="warning"
           error
@@ -1291,10 +1291,10 @@ export default function AddTorrentScreen() {
     <Screen title={params.multiple ? addMenu.multipleTitle : 'Add a link'} onBack={close} scroll contentStyle={styles.inputContent}>
       <TextField
         ref={linkRef}
-        label="Link"
+        label="קישור"
         value={text}
         onChangeText={onChangeText}
-        placeholder="Paste a link"
+        placeholder="הדבק קישור"
         mono
         multiline
         minLines={3}
@@ -1302,12 +1302,12 @@ export default function AddTorrentScreen() {
         onSubmitEditing={() => canSubmit && !manyLinks && submit(text)}
         help={params.multiple ? 'One link on each line, or a block of text with links in it' : recognised ? recognisedCopy.line(recognised) : 'A video, web page, file, magnet or .torrent link'}
         error={phase === 'invalid' && message ? message : undefined}
-        accessibilityLabel="Link"
+        accessibilityLabel="קישור"
       />
 
       <View style={styles.actions}>
-        <Button label="Paste" icon="clipboard" variant="secondary" onPress={handlePaste} />
-        <Button label="Open .torrent file" icon="file" variant="secondary" onPress={handlePickFile} />
+        <Button label="הדבק" icon="clipboard" variant="secondary" onPress={handlePaste} />
+        <Button label="פתח קובץ torrent" icon="file" variant="secondary" onPress={handlePickFile} />
         <Button label={linkBatchCopy.importTxt} icon="file" variant="secondary" onPress={() => void handleImportTxt()} />
       </View>
       {manyLinks || fileNote ? (
@@ -1322,7 +1322,7 @@ export default function AddTorrentScreen() {
         {manyLinks ? (
           <Button label={linkBatchCopy.review(found.length)} size="lg" fullWidth onPress={() => review()} />
         ) : (
-          <Button label="Get info" size="lg" fullWidth disabled={!canSubmit} onPress={() => submit(text)} />
+          <Button label="קבל מידע" size="lg" fullWidth disabled={!canSubmit} onPress={() => submit(text)} />
         )}
       </View>
     </Screen>

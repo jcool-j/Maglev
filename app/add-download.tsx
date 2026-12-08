@@ -641,13 +641,13 @@ export default function AddDownloadScreen() {
   // ---------- Reading a video page ----------
   if (phase === 'reading') {
     return (
-      <Screen title="Add a link" onBack={close}>
+      <Screen title="הוסף קישור" onBack={close}>
         <View style={styles.centered}>
           <Text style={styles.heading} accessibilityLiveRegion="polite">{pageRead ? 'Looking for a video on this page…' : 'Reading the video…'}</Text>
           <View style={styles.loadingBar}>
             <ProgressBar indeterminate decorative />
           </View>
-          <Button label="Cancel" variant="ghost" onPress={() => { token.current++; cancelRead(); setPhase('input'); }} />
+          <Button label="ביטול" variant="ghost" onPress={() => { token.current++; cancelRead(); setPhase('input'); }} />
         </View>
       </Screen>
     );
@@ -656,13 +656,13 @@ export default function AddDownloadScreen() {
   // ---------- Probing ----------
   if (phase === 'probing') {
     return (
-      <Screen title="Add a link" onBack={close}>
+      <Screen title="הוסף קישור" onBack={close}>
         <View style={styles.centered}>
-          <Text style={styles.heading} accessibilityLiveRegion="polite">Checking the link…</Text>
+          <Text style={styles.heading} accessibilityLiveRegion="polite">בודק את הקישור…</Text>
           <View style={styles.loadingBar}>
             <ProgressBar indeterminate decorative />
           </View>
-          <Button label="Cancel" variant="ghost" onPress={() => { token.current++; setPhase('input'); }} />
+          <Button label="ביטול" variant="ghost" onPress={() => { token.current++; setPhase('input'); }} />
         </View>
       </Screen>
     );
@@ -671,7 +671,7 @@ export default function AddDownloadScreen() {
   // ---------- Error ----------
   if (phase === 'error' && errorView?.primary === 'blocked') {
     return (
-      <Screen title="Add a link" onBack={close}>
+      <Screen title="הוסף קישור" onBack={close}>
         <EmptyBlock
           icon="warning"
           error
@@ -686,7 +686,7 @@ export default function AddDownloadScreen() {
   }
   if (phase === 'error' && errorView?.primary === 'allowDevice') {
     return (
-      <Screen title="Add a link" onBack={close}>
+      <Screen title="הוסף קישור" onBack={close}>
         <EmptyBlock
           icon="warning"
           error
@@ -700,7 +700,7 @@ export default function AddDownloadScreen() {
   }
   if (phase === 'error' && siteCode && isSignInCode(siteCode)) {
     return (
-      <Screen title="Add a link" onBack={close} scroll>
+      <Screen title="הוסף קישור" onBack={close} scroll>
         <SignInErrorBlock
           code={siteCode}
           details={siteDetails}
@@ -708,14 +708,14 @@ export default function AddDownloadScreen() {
           onTryWithAccount={() => void submit(urlRef.current, false, true, 'on')}
           onRetry={() => void submit(urlRef.current, false, true, 'auto')}
           onClose={() => setPhase('input')}
-          below={<Button label="Paste another link" variant="ghost" fullWidth onPress={() => { setText(''); void handlePaste(); }} />}
+          below={<Button label="הדבק קישור אחר" variant="ghost" fullWidth onPress={() => { setText(''); void handlePaste(); }} />}
         />
       </Screen>
     );
   }
   if (phase === 'error' && readerOld) {
     return (
-      <Screen title="Add a link" onBack={close}>
+      <Screen title="הוסף קישור" onBack={close}>
         <EmptyBlock
           icon="warning"
           error
@@ -729,7 +729,7 @@ export default function AddDownloadScreen() {
   }
   if (phase === 'error' && noVideo) {
     return (
-      <Screen title="Add a link" onBack={close}>
+      <Screen title="הוסף קישור" onBack={close}>
         <EmptyBlock
           icon="warning"
           error
@@ -747,7 +747,7 @@ export default function AddDownloadScreen() {
   }
   if (phase === 'error') {
     return (
-      <Screen title="Add a link" onBack={close}>
+      <Screen title="הוסף קישור" onBack={close}>
         <EmptyBlock
           icon="warning"
           error
@@ -779,7 +779,7 @@ export default function AddDownloadScreen() {
     const fullPlaylistUrl = extractYouTubePlaylistUrl(urlRef.current);
     const mobileNote = mobileDataLine(onMeteredNetwork, settings.network.wifiOnly, picked.estBytes, picked.sizeExact);
     return (
-      <Screen title="Add a link" onBack={close} scroll contentStyle={styles.content}>
+      <Screen title="הוסף קישור" onBack={close} scroll contentStyle={styles.content}>
         {alreadyNote}
         <TextField
           value={baseName}
@@ -791,12 +791,12 @@ export default function AddDownloadScreen() {
           size="lg"
           trailing={<Text style={styles.ext}>{`.${picked.ext}`}</Text>}
           error={nameError ?? undefined}
-          accessibilityLabel="File name"
+          accessibilityLabel="שם הקובץ"
         />
         {fullPlaylistUrl ? (
           <View style={styles.actions}>
             <Button
-              label="Open full playlist"
+              label="פתח את רשימת ההשמעה המלאה"
               variant="secondary"
               disabled={adding}
               onPress={() => router.replace({ pathname: '/choose-videos', params: { url: fullPlaylistUrl } })}
@@ -805,7 +805,7 @@ export default function AddDownloadScreen() {
         ) : null}
         {nextTime.site ? <NextTimeQuestion site={nextTime.site} onAnswer={nextTime.answer} /> : null}
         <View style={styles.labelRow}>
-          <Text style={styles.meta}>Quality</Text>
+          <Text style={styles.meta}>איכות</Text>
           <ExperimentalTag />
         </View>
         <View style={styles.cards} accessibilityRole="radiogroup">
@@ -826,7 +826,7 @@ export default function AddDownloadScreen() {
         </View>
         {site.audioOptions.length > 1 && !!picked && (picked.audio !== null || picked.audioOnly) ? (
           <ChipGroup
-            label="Sound"
+            label="צליל"
             options={site.audioOptions.map((a) => ({ value: a.tier, label: a.label }))}
             value={activeSoundTier}
             onChange={(tier) => {
@@ -836,26 +836,26 @@ export default function AddDownloadScreen() {
           />
         ) : null}
         <View style={styles.captionRow}>
-          <Text style={styles.caption}>Video links are experimental. If this one fails,</Text>
+          <Text style={styles.caption}>קישורי וידאו הם ניסיוניים. אם זה נכשל,</Text>
           <Pressable
             onPress={openBugReport}
             hitSlop={{ top: 14, bottom: 14, left: 8, right: 8 }}
             accessibilityRole="link"
-            accessibilityLabel="Report a bug"
+            accessibilityLabel="דווח על באג"
           >
-            <Text style={styles.captionLink}>report it</Text>
+            <Text style={styles.captionLink}>דווח על כך</Text>
           </Pressable>
           <Text style={styles.caption}>.</Text>
         </View>
         <View style={styles.destRow}>
           <View style={styles.destText}>
-            <Text style={styles.meta}>Save to</Text>
+            <Text style={styles.meta}>שמור ב</Text>
             <Text style={styles.dest} numberOfLines={1} ellipsizeMode="middle" accessibilityLabel={`Save to ${savePreview.destination}`}>
               {savePreview.destination}
             </Text>
             {savePreview.note ? <Text style={styles.meta}>{savePreview.note}</Text> : null}
           </View>
-          <Button label="Change" variant="secondary" disabled={adding} onPress={() => void handleChangeFolder()} />
+          <Button label="שנה" variant="secondary" disabled={adding} onPress={() => void handleChangeFolder()} />
         </View>
         {mobileNote ? <Banner tone="info" title={mobileNote} /> : null}
         {doesntFit ? <Banner tone="danger" title={banners.addDownload.notEnoughSpace.title} body={noSpace} /> : null}
@@ -873,8 +873,8 @@ export default function AddDownloadScreen() {
           )
         ) : null}
         <View style={styles.gap}>
-          <MorphButton label="Start" morphed={adding} disabled={doesntFit || nameInvalid} onPress={() => void startSite()} />
-          <Button label="Cancel" variant="ghost" size="lg" fullWidth disabled={adding} onPress={close} />
+          <MorphButton label="התחל" morphed={adding} disabled={doesntFit || nameInvalid} onPress={() => void startSite()} />
+          <Button label="ביטול" variant="ghost" size="lg" fullWidth disabled={adding} onPress={close} />
         </View>
       </Screen>
     );
@@ -886,7 +886,7 @@ export default function AddDownloadScreen() {
     const size = probe.size;
     const mobileNote = mobileDataLine(onMeteredNetwork, settings.network.wifiOnly, size);
     return (
-      <Screen title="Add a link" onBack={close} scroll contentStyle={styles.content}>
+      <Screen title="הוסף קישור" onBack={close} scroll contentStyle={styles.content}>
         {alreadyNote}
         <TextField
           value={baseName}
@@ -898,7 +898,7 @@ export default function AddDownloadScreen() {
           size="lg"
           trailing={splitName(probe.name).ext ? <Text style={styles.ext}>{splitName(probe.name).ext}</Text> : null}
           error={nameError ?? undefined}
-          accessibilityLabel="File name"
+          accessibilityLabel="שם הקובץ"
         />
         <Text style={styles.meta}>{size != null ? formatBytes(size) : 'Size unknown'}</Text>
         <Text style={styles.meta} numberOfLines={2}>{probe.urlDisplay}</Text>
@@ -907,17 +907,17 @@ export default function AddDownloadScreen() {
         </Text>
         <View style={styles.destRow}>
           <View style={styles.destText}>
-            <Text style={styles.meta}>Save to</Text>
+            <Text style={styles.meta}>שמור ב</Text>
             <Text style={styles.dest} numberOfLines={1} ellipsizeMode="middle" accessibilityLabel={`Save to ${savePreview.destination}`}>
               {savePreview.destination}
             </Text>
             {savePreview.note ? <Text style={styles.meta}>{savePreview.note}</Text> : null}
           </View>
-          <Button label="Change" variant="secondary" disabled={adding} onPress={() => void handleChangeFolder()} />
+          <Button label="שנה" variant="secondary" disabled={adding} onPress={() => void handleChangeFolder()} />
         </View>
         {subs.show ? <SubtitlesAutoRow on={subs.on} onChange={subs.setOn} disabled={adding} /> : null}
         {subs.node}
-        <ChipGroup label="Parts" options={PART_OPTIONS} value={parts} onChange={(v) => setPartsOverride(v)} />
+        <ChipGroup label="חלקים" options={PART_OPTIONS} value={parts} onChange={(v) => setPartsOverride(v)} />
         {mobileNote ?<Banner tone="info" title={mobileNote} /> : null}
         {doesntFit ? <Banner tone="danger" title={banners.addDownload.notEnoughSpace.title} body={noSpace} /> : null}
         {addError ? (
@@ -934,8 +934,8 @@ export default function AddDownloadScreen() {
           )
         ) : null}
         <View style={styles.gap}>
-          <MorphButton label="Start" morphed={adding} disabled={doesntFit || nameInvalid} onPress={() => void start()} />
-          <Button label="Cancel" variant="ghost" size="lg" fullWidth disabled={adding} onPress={close} />
+          <MorphButton label="התחל" morphed={adding} disabled={doesntFit || nameInvalid} onPress={() => void start()} />
+          <Button label="ביטול" variant="ghost" size="lg" fullWidth disabled={adding} onPress={close} />
         </View>
       </Screen>
     );
@@ -945,12 +945,12 @@ export default function AddDownloadScreen() {
   const canSubmit = text.trim().length > 0;
   const recognised = recognisedLink(text);
   return (
-    <Screen title="Add a link" onBack={close} scroll contentStyle={styles.content}>
+    <Screen title="הוסף קישור" onBack={close} scroll contentStyle={styles.content}>
       <TextField
-        label="Link to a file"
+        label="קישור לקובץ"
         value={text}
         onChangeText={onChangeText}
-        placeholder="Paste a link"
+        placeholder="הדבק קישור"
         mono
         multiline
         minLines={3}
@@ -958,13 +958,13 @@ export default function AddDownloadScreen() {
         onSubmitEditing={() => canSubmit && void submit(text)}
         error={message ?? undefined}
         help={recognised ? recognisedCopy.line(recognised) : undefined}
-        accessibilityLabel="Link to a file"
+        accessibilityLabel="קישור לקובץ"
       />
       <View style={styles.actions}>
-        <Button label="Paste" icon="clipboard" variant="secondary" onPress={() => void handlePaste()} />
+        <Button label="הדבק" icon="clipboard" variant="secondary" onPress={() => void handlePaste()} />
       </View>
       <View style={styles.gap}>
-        <Button label="Get info" size="lg" fullWidth disabled={!canSubmit} onPress={() => void submit(text)} />
+        <Button label="קבל מידע" size="lg" fullWidth disabled={!canSubmit} onPress={() => void submit(text)} />
       </View>
       <StreamSheet item={streamItem} onClose={() => setStreamItem(null)} onStarted={() => { setStreamItem(null); close(); }} onCopyLink={(u) => Clipboard.setStringAsync(u).then(() => true, () => false)} />
     </Screen>

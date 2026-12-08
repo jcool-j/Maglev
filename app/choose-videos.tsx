@@ -299,7 +299,7 @@ function PickerView({ url, onClose }: { url: string; onClose: () => void }) {
           <View style={styles.loadingBar}>
             <ProgressBar indeterminate decorative />
           </View>
-          <Button label="Cancel" variant="ghost" onPress={onClose} />
+          <Button label="ביטול" variant="ghost" onPress={onClose} />
         </View>
       </Screen>
     );

@@ -157,8 +157,8 @@ export default function OnboardingScreen() {
         detail={copy.welcome.detail}
         actions={
           <>
-            <Button label="Get started" size="lg" fullWidth onPress={next} />
-            <Button label="Skip setup" variant="ghost" fullWidth onPress={finish} />
+            <Button label="בוא נתחיל" size="lg" fullWidth onPress={next} />
+            <Button label="דלג על ההגדרה" variant="ghost" fullWidth onPress={finish} />
           </>
         }
       />
@@ -171,8 +171,8 @@ export default function OnboardingScreen() {
         body={copy.notifications.body}
         actions={
           <>
-            <Button label="Allow" size="lg" fullWidth loading={busy} onPress={allowNotifications} />
-            <Button label="Not now" variant="ghost" fullWidth disabled={busy} onPress={next} />
+            <Button label="אפשר" size="lg" fullWidth loading={busy} onPress={allowNotifications} />
+            <Button label="לא עכשיו" variant="ghost" fullWidth disabled={busy} onPress={next} />
           </>
         }
       />
@@ -192,16 +192,16 @@ export default function OnboardingScreen() {
               </Text>
             </View>
             {folder?.mode === 'staging' ? (
-              <Text style={styles.caption}>Files are copied there when they finish.</Text>
+              <Text style={styles.caption}>הקבצים מועתקים לשם כשהם מסתיימים.</Text>
             ) : null}
             {folderNote ? <Banner tone="warning" title={folderNote} /> : null}
           </View>
         }
         actions={
           <>
-            <Button label="Use this folder" size="lg" fullWidth loading={busy} onPress={useFolder} />
-            <Button label="Choose another…" variant="secondary" fullWidth disabled={busy} onPress={chooseFolder} />
-            <Button label="Skip" variant="ghost" fullWidth disabled={busy} onPress={next} />
+            <Button label="השתמש בתיקייה הזו" size="lg" fullWidth loading={busy} onPress={useFolder} />
+            <Button label="בחר אחרת…" variant="secondary" fullWidth disabled={busy} onPress={chooseFolder} />
+            <Button label="דלג" variant="ghost" fullWidth disabled={busy} onPress={next} />
           </>
         }
       />
@@ -214,8 +214,8 @@ export default function OnboardingScreen() {
         body={copy.background.body}
         actions={
           <>
-            <Button label="Allow" size="lg" fullWidth loading={busy} onPress={allowBackground} />
-            <Button label="Skip" variant="ghost" fullWidth disabled={busy} onPress={next} />
+            <Button label="אפשר" size="lg" fullWidth loading={busy} onPress={allowBackground} />
+            <Button label="דלג" variant="ghost" fullWidth disabled={busy} onPress={next} />
           </>
         }
       />
@@ -229,8 +229,8 @@ export default function OnboardingScreen() {
         extra={
           <View style={styles.optionWrap}>
             <ListRow
-              title="Wi-Fi only (recommended)"
-              subtitle="Downloads wait until you are on Wi-Fi"
+              title="Wi-Fi בלבד (מומלץ)"
+              subtitle="הורדות ממתינות עד שתהיה ב-Wi-Fi"
               selected={wifiOnly}
               onPress={() => {
                 if (!wifiOnly) haptic('select');
@@ -238,8 +238,8 @@ export default function OnboardingScreen() {
               }}
             />
             <ListRow
-              title="Wi-Fi and mobile data"
-              subtitle="Downloads also run on mobile data"
+              title="Wi-Fi ונתונים סלולריים"
+              subtitle="הורדות פועלות גם בנתונים סלולריים"
               selected={!wifiOnly}
               onPress={() => {
                 if (wifiOnly) haptic('select');
@@ -248,7 +248,7 @@ export default function OnboardingScreen() {
             />
           </View>
         }
-        actions={<Button label="Continue" size="lg" fullWidth onPress={saveNetwork} />}
+        actions={<Button label="המשך" size="lg" fullWidth onPress={saveNetwork} />}
       />
     );
   }

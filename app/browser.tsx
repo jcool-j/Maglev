@@ -1352,10 +1352,10 @@ export default function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               autoCapitalize="none"
               autoCorrect={false}
               spellCheck={false}
-              placeholder="Search or type an address"
+              placeholder="חפש או הקלד כתובת"
               style={styles.input}
               numberOfLines={1}
-              accessibilityLabel="Address"
+              accessibilityLabel="כתובת"
             />
           </View>
           {draft !== '' ? (
@@ -1407,7 +1407,7 @@ export default function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
             <Pressable
               onPress={() => setMenuOpen(true)}
               accessibilityRole="button"
-              accessibilityLabel="More"
+              accessibilityLabel="עוד"
               disabled={!ready}
               style={styles.tabButton}
             >
@@ -1463,8 +1463,8 @@ export default function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               style={[styles.idleLabel, !idleText && styles.idlePlaceholder]}
               numberOfLines={1}
               accessibilityRole="button"
-              accessibilityLabel="Address"
-              accessibilityHint="Double tap to type an address"
+              accessibilityLabel="כתובת"
+              accessibilityHint="הקש פעמיים כדי להקליד כתובת"
             >
               {idleText || 'Search or type an address'}
             </Text>
@@ -1842,7 +1842,7 @@ export default function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
         actions={
           <>
             <Button label={browserTabs.thisPage.clearSiteAction} variant="danger" fullWidth onPress={() => void clearSiteData()} />
-            <Button label="Cancel" variant="secondary" fullWidth onPress={() => setClearSiteOpen(false)} />
+            <Button label="ביטול" variant="secondary" fullWidth onPress={() => setClearSiteOpen(false)} />
           </>
         }
       >
