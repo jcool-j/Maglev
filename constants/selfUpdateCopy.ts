@@ -4,24 +4,24 @@
 export const videoSitesCopy = {
   /** "yt-dlp 2026.11.23 · checked 2 h ago". */
   readerLine: (version: string | null, checked: string | null) =>
-    `yt-dlp ${version ?? 'built in'} · ${checked ? `checked ${checked}` : 'not checked yet'}`,
+    `yt-dlp ${version ?? 'מובנה'} · ${checked ? `נבדק ${checked}` : 'עדיין לא נבדק'}`,
   /** Under the reader line while the copy that came with the app still runs. */
-  builtIn: 'Still the version that came with the app, which sites refuse. It updates on Wi-Fi, or tap Check now.',
+  builtIn: "עדיין הגרסה שהגיעה עם האפליקציה, שאתרים דוחים. היא מתעדכנת ב-Wi-Fi, או שאפשר להקיש \"בדוק עכשיו\".",
   results: {
-    blocked: 'Your network settings block this download right now.',
-    rolledBack: "The newest version didn't run on this phone, so Maglev kept the one that works. It tries again when a newer one is out.",
-    failed: (why: string | null) => (why ? `The last check didn't finish: ${why}` : "The last check didn't finish. Maglev tries again later."),
+    blocked: "הגדרות הרשת שלך חוסמות את ההורדה הזו כרגע.",
+    rolledBack: "הגרסה החדשה ביותר לא רצה בטלפון הזה, ולכן Maglev השאיר את זו שעובדת. הוא ינסה שוב כשתצא חדשה יותר.",
+    failed: (why: string | null) => (why ? `הבדיקה האחרונה לא הסתיימה: ${why}` : "הבדיקה האחרונה לא הסתיימה. Maglev ינסה שוב מאוחר יותר."),
   },
   notices: {
-    updated: (version: string | null) => `Updated yt-dlp to ${version ?? 'the newest version'}`,
-    current: (version: string | null) => `yt-dlp is up to date${version ? ` (${version})` : ''}`,
-    rolledBack: "The newest yt-dlp didn't run on this phone, so Maglev kept the one that works.",
-    blocked: 'Your network settings block this download right now.',
-    failed: "Couldn't update yt-dlp. Check your connection.",
+    updated: (version: string | null) => `yt-dlp עודכן ל-${version ?? 'הגרסה החדשה ביותר'}`,
+    current: (version: string | null) => `yt-dlp מעודכן${version ? ` (${version})` : ''}`,
+    rolledBack: "yt-dlp החדש ביותר לא רץ בטלפון הזה, ולכן Maglev השאיר את זה שעובד.",
+    blocked: "הגדרות הרשת שלך חוסמות את ההורדה הזו כרגע.",
+    failed: "לא ניתן היה לעדכן את yt-dlp. בדוק את החיבור.",
   },
   /** The add screen, after a read failed on the copy that came with the app. */
   add: {
-    updateNow: 'Update now',
-    updateFailed: "Couldn't update video support. Check your connection and try again.",
+    updateNow: "עדכן עכשיו",
+    updateFailed: "לא ניתן היה לעדכן את תמיכת הווידאו. בדוק את החיבור ונסה שוב.",
   },
 } as const;

@@ -1,11 +1,11 @@
 /** Copy and pure helpers for the "Download the copied link?" prompt on Transfers. */
 export const clipboardCopy = {
-  title: 'Download the copied link?',
-  download: 'Download',
-  notNow: 'Not now',
-  torrentFallback: 'Torrent from your clipboard',
-  settingTitle: 'Offer to download copied links',
-  settingSubtitle: 'Asks when you open Maglev with a link copied. Android shows a notice when it reads it.',
+  title: "להוריד את הקישור שהועתק?",
+  download: "הורד",
+  notNow: "לא עכשיו",
+  torrentFallback: "Torrent מהלוח שלך",
+  settingTitle: "הצע להוריד קישורים שהועתקו",
+  settingSubtitle: "שואל כשאתה פותח את Maglev כשקישור הועתק. Android מציג הודעה כשהוא קורא אותו.",
 } as const;
 
 const MAGNET = /^magnet:/i;

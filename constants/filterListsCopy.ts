@@ -4,83 +4,83 @@
  */
 /** Settings › Browser › Blocking › Filter lists. One plain line per list; the names are the lists' own. */
 export const filterListsCopy = {
-  sections: { ads: 'Ads', privacy: 'Privacy', security: 'Security', fixes: 'Fixes', hosts: 'Hosts' },
+  sections: { ads: "פרסומות", privacy: "פרטיות", security: "אבטחה", fixes: "תיקונים", hosts: "Hosts" },
   lists: {
-    easylist: { name: 'EasyList', line: 'Ads on most websites.' },
-    'ubo-filters': { name: 'uBlock Origin filters', line: 'More ads and pop-ups that EasyList misses.' },
-    easyprivacy: { name: 'EasyPrivacy', line: 'Trackers that follow you from site to site.' },
-    'ubo-privacy': { name: 'uBlock Origin privacy', line: 'More trackers, and tracking added to links.' },
-    'ubo-badware': { name: 'uBlock Origin badware', line: 'Sites known for scams and malware.' },
-    'ubo-unbreak': { name: 'uBlock Origin unbreak', line: 'Lets through what sites need to work.' },
-    'ubo-quick-fixes': { name: 'uBlock Origin quick fixes', line: 'Fixes for sites the other lists break, often the same day.' },
-    'maglev-fixes': { name: 'Maglev fixes', line: 'Sign-in pop-ups and "open in app" banners other lists miss.' },
-    'hagezi-pro': { name: 'HaGeZi Pro: trackers and telemetry', line: 'Tracking, telemetry and ad servers that DNS blockers catch.' },
-    stevenblack: { name: 'StevenBlack hosts', line: 'A large list of ad and malware addresses.' },
+    easylist: { name: 'EasyList', line: "פרסומות ברוב האתרים." },
+    'ubo-filters': { name: 'uBlock Origin filters', line: "עוד פרסומות וחלונות קופצים ש-EasyList מפספס." },
+    easyprivacy: { name: 'EasyPrivacy', line: "מעקבים שעוקבים אחריך מאתר לאתר." },
+    'ubo-privacy': { name: 'uBlock Origin privacy', line: "עוד מעקבים, ומעקב שמתווסף לקישורים." },
+    'ubo-badware': { name: 'uBlock Origin badware', line: "אתרים הידועים בהונאות ובנוזקות." },
+    'ubo-unbreak': { name: 'uBlock Origin unbreak', line: "מאפשר את מה שאתרים צריכים כדי לעבוד." },
+    'ubo-quick-fixes': { name: 'uBlock Origin quick fixes', line: "תיקונים לאתרים שהרשימות האחרות שוברות, לרוב באותו יום." },
+    'maglev-fixes': { name: "תיקוני Maglev", line: "חלונות התחברות קופצים ובאנרים של \"פתח באפליקציה\" שרשימות אחרות מפספסות." },
+    'hagezi-pro': { name: "HaGeZi Pro: מעקבים וטלמטריה", line: "שרתי מעקב, טלמטריה ופרסומות שחוסמי DNS תופסים." },
+    stevenblack: { name: 'StevenBlack hosts', line: "רשימה גדולה של כתובות פרסומות ונוזקות." },
   } as Record<string, { name: string; line: string }>,
   /** The groups of uBlock Origin's catalog, in its order after Maglev's own lists. */
   groups: {
-    builtIn: 'Built in',
-    ads: 'Ads',
-    privacy: 'Privacy',
-    malware: 'Malware',
-    annoyances: 'Annoyances',
-    multipurpose: 'Multipurpose',
-    regions: 'Regions',
+    builtIn: "מובנה",
+    ads: "פרסומות",
+    privacy: "פרטיות",
+    malware: "נוזקות",
+    annoyances: "הפרעות",
+    multipurpose: "רב-תכליתי",
+    regions: "אזורים",
   },
   /** Regions: a closed row with the count; the codes under a list are its countries. */
   regions: {
-    count: (n: number) => `${n} ${n === 1 ? 'list' : 'lists'}`,
-    on: (n: number) => `${n} on`,
-    show: 'Show',
-    hide: 'Hide',
+    count: (n: number) => `${n} ${n === 1 ? 'רשימה' : 'רשימות'}`,
+    on: (n: number) => `${n} פועלות`,
+    show: "הצג",
+    hide: "הסתר",
     codes: (codes: string[]) => codes.join(' · '),
   },
   /** An address added before 1.4, shown under Hosts by its host name. */
-  customLine: 'A list address you added.',
-  notOnPhone: 'Not on your phone until you turn it on.',
+  customLine: "כתובת רשימה שהוספת.",
+  notOnPhone: "לא בטלפון שלך עד שתפעיל אותה.",
   /** The line under the title. */
   status: {
     ready: (n: number, auto: boolean) =>
-      `${n} ${n === 1 ? 'list' : 'lists'} on.${auto ? " Maglev checks for new versions once a day on Wi-Fi, even when it's closed." : ''}`,
-    applying: 'Applying changes',
-    applyingBody: "A page you open now waits until it's done.",
-    updating: (n: number) => `Checking ${n} ${n === 1 ? 'list' : 'lists'} for new versions`,
-    updatingBody: 'Blocking keeps working meanwhile.',
-    starting: 'Getting the lists ready.',
+      `${n} ${n === 1 ? 'רשימה פועלת' : 'רשימות פועלות'}.${auto ? ' Maglev בודק גרסאות חדשות פעם ביום ב-Wi-Fi, גם כשהוא סגור.' : ''}`,
+    applying: "מחיל שינויים",
+    applyingBody: "דף שתפתח עכשיו ימתין עד שזה יסתיים.",
+    updating: (n: number) => `בודק ${n} ${n === 1 ? 'רשימה' : 'רשימות'} לגרסאות חדשות`,
+    updatingBody: "החסימה ממשיכה לעבוד בינתיים.",
+    starting: "מכין את הרשימות.",
   },
   /** A row's last line. */
   row: {
-    updated: (when: string) => `Updated ${when}`,
-    downloading: 'Downloading…',
-    rules: (n: number) => `${String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} ${Math.round(n) === 1 ? 'rule' : 'rules'}`,
-    couldntUpdate: "Couldn't update",
-    waiting: 'Not on your phone yet. Maglev downloads it with the next update, or when you tap Update now.',
+    updated: (when: string) => `עודכן ${when}`,
+    downloading: "מוריד…",
+    rules: (n: number) => `${String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} ${Math.round(n) === 1 ? 'כלל' : 'כללים'}`,
+    couldntUpdate: "לא ניתן היה לעדכן",
+    waiting: "עדיין לא בטלפון שלך. Maglev מוריד אותה עם העדכון הבא, או כשתקיש \"עדכן עכשיו\".",
     /** A first download that didn't work: the switch went back off (you tapped it) or stays on and tries again. */
-    couldntDownload: "Couldn't download this list. Check your connection and try again.",
-    couldntDownloadRetry: "Couldn't download this list yet. Maglev tries again with the next update.",
-    unusable: "Couldn't use the file it sent. Turn it on to try again.",
-    unusableRetry: "Couldn't use the file it sent. Maglev tries again with the next update.",
+    couldntDownload: "לא ניתן היה להוריד את הרשימה הזו. בדוק את החיבור ונסה שוב.",
+    couldntDownloadRetry: "לא ניתן היה להוריד את הרשימה הזו עדיין. Maglev ינסה שוב עם העדכון הבא.",
+    unusable: "לא ניתן היה להשתמש בקובץ שנשלח. הפעל אותה כדי לנסות שוב.",
+    unusableRetry: "לא ניתן היה להשתמש בקובץ שנשלח. Maglev ינסה שוב עם העדכון הבא.",
   },
-  updateNow: 'Update now',
+  updateNow: "עדכן עכשיו",
   /** Under the button while a list that is on is waiting for its first download. */
-  updateNowHint: 'Lists that are waiting are downloaded too.',
-  updating: 'Updating',
+  updateNowHint: "רשימות שממתינות מורדות גם.",
+  updating: "מעדכן",
   /** Update now's result line. Not stored; the "Updated" times are the answer when a list went live. */
-  upToDate: 'Up to date',
-  refused: (names: string) => `Didn't use the new version of ${names}. Blocking still uses the copy on your phone.`,
-  failedTitle: (n: number) => `Couldn't update ${n} ${n === 1 ? 'list' : 'lists'}`,
-  failedBody: (hosts: string) => `${hosts} didn't answer. Blocking still uses the copies on your phone.`,
-  failedBodyNoHost: 'A list host didn\'t answer. Blocking still uses the copies on your phone.',
-  tryAgain: 'Try again',
+  upToDate: "מעודכן",
+  refused: (names: string) => `לא נעשה שימוש בגרסה החדשה של ${names}. החסימה עדיין משתמשת בעותק שבטלפון שלך.`,
+  failedTitle: (n: number) => `לא ניתן היה לעדכן ${n} ${n === 1 ? 'רשימה' : 'רשימות'}`,
+  failedBody: (hosts: string) => `${hosts} לא ענה. החסימה עדיין משתמשת בעותקים שבטלפון שלך.`,
+  failedBodyNoHost: "מארח רשימה לא ענה. החסימה עדיין משתמשת בעותקים שבטלפון שלך.",
+  tryAgain: "נסה שוב",
   /** A rebuild after a switch failed or ran out of time: the switch went back. */
-  couldntApply: (names: string) => `Couldn't apply that change to ${names}.`,
-  addList: 'Add list address',
-  addListSubtitle: 'A link to a hosts file.',
-  addListInvalid: 'Use an address that starts with https.',
-  remove: (name: string) => `Remove ${name}`,
-  credit: 'Lists come from the projects that make them: easylist.to, uBlock Origin and StevenBlack on GitHub.',
+  couldntApply: (names: string) => `לא ניתן היה להחיל את השינוי הזה על ${names}.`,
+  addList: "הוסף כתובת רשימה",
+  addListSubtitle: "קישור לקובץ hosts.",
+  addListInvalid: "השתמש בכתובת שמתחילה ב-https.",
+  remove: (name: string) => `הסר את ${name}`,
+  credit: "הרשימות מגיעות מהפרויקטים שיוצרים אותן: easylist.to, uBlock Origin ו-StevenBlack ב-GitHub.",
   /** Lists from uBlock Origin's catalog are not part of Maglev. */
-  downloadedNote: 'A list you turn on is downloaded to your phone from its authors. The list of lists comes from uBlock Origin, at a version a day old or more.',
+  downloadedNote: "רשימה שאתה מפעיל מורדת לטלפון שלך מהכותבים שלה. רשימת הרשימות מגיעה מ-uBlock Origin, בגרסה בת יום או יותר.",
 } as const;
 
 /** The names of uBlock Origin's catalog lists (`ubo:<id>`), filled by utils/filters/catalogStore.ts. */
@@ -96,5 +96,5 @@ export function filterListName(id: string, url?: string | null): string {
     const m = /^https:\/\/([^/?#]+)/i.exec(url);
     if (m) return m[1];
   }
-  return 'a list you added';
+  return "רשימה שהוספת";
 }
