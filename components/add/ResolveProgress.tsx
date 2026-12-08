@@ -65,7 +65,7 @@ export function ResolveProgress({ infoHash, starting, onStartNow, onCancel, sort
 
   return (
     <View style={styles.centered} accessibilityLiveRegion="polite">
-      <Text style={styles.heading}>Getting torrent info…</Text>
+      <Text style={styles.heading}>מקבל מידע על torrent…</Text>
       <View style={styles.loadingBar}>
         <ProgressBar indeterminate decorative />
       </View>
@@ -79,12 +79,12 @@ export function ResolveProgress({ infoHash, starting, onStartNow, onCancel, sort
         <PixelIcon name="clock" size={16} color={colors.textMuted} />
         <Text style={styles.timer} accessibilityLabel={`${Math.floor(elapsed / 1000)} seconds`}>{clock(elapsed)}</Text>
       </View>
-      <Text style={styles.body}>This can take up to a minute for magnet links.</Text>
+      <Text style={styles.body}>זה יכול לקחת עד דקה עבור קישורי magnet.</Text>
       {sortNote ? <Text style={styles.body}>{sortNote}</Text> : null}
       {showStartNow ? (
-        <Button label="Start now, choose files later" variant="secondary" loading={starting} onPress={onStartNow} />
+        <Button label="התחל עכשיו, בחר קבצים אחר כך" variant="secondary" loading={starting} onPress={onStartNow} />
       ) : null}
-      <Button label="Cancel" variant="ghost" disabled={starting} onPress={onCancel} />
+      <Button label="ביטול" variant="ghost" disabled={starting} onPress={onCancel} />
     </View>
   );
 }

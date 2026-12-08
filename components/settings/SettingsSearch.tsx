@@ -17,11 +17,11 @@ export function SettingsSearchField({ query, onChangeQuery }: { query: string; o
       size="lg"
       value={query}
       onChangeText={onChangeQuery}
-      placeholder="Search settings"
+      placeholder="חפש בהגדרות"
       autoCapitalize="none"
       autoCorrect={false}
       returnKeyType="search"
-      accessibilityLabel="Search settings"
+      accessibilityLabel="חפש בהגדרות"
     />
   );
 }

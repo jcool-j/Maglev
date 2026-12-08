@@ -23,7 +23,7 @@ export default function NotificationSettings() {
   const mode = (downloads: DownloadNoticeMode) => () => setNotices({ downloads });
 
   return (
-    <SettingsPage title="Notifications">
+    <SettingsPage title="התראות">
       <Stack.Screen options={{ headerShown: false }} />
       {Platform.OS === 'android' ? (
         <Section title={copy.downloadsTitle}>
@@ -47,21 +47,21 @@ export default function NotificationSettings() {
       {Platform.OS === 'android' ? (
         <Card>
           <ListRow
-            title="Finished-download alerts"
-            subtitle="Choose sound and banners in Android settings."
+            title="התראות על הורדות שהסתיימו"
+            subtitle="בחר צליל ובאנרים בהגדרות של Android."
             onPress={() => void maglevEngine.openNotificationSettings('completed')}
-            accessibilityHint="Opens Android settings"
+            accessibilityHint="פותח את הגדרות Android"
           />
         </Card>
       ) : null}
       {showLiveUpdates ? (
         <Card>
           <ListRow
-            title="Live progress in status bar"
-            subtitle="Shows download progress at the top of your screen."
+            title="התקדמות חיה בשורת המצב"
+            subtitle="מציג את התקדמות ההורדה בראש המסך."
             value={liveUpdatesOn ? 'On' : 'Off'}
             onPress={() => void openLiveUpdateSettings()}
-            accessibilityHint="Opens Android settings"
+            accessibilityHint="פותח את הגדרות Android"
           />
         </Card>
       ) : null}

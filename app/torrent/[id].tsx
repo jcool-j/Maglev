@@ -843,7 +843,7 @@ export default function TorrentDetailScreen() {
           onPress={ruleResume ? handleResumeAnyway : handlePlayPause}
         />
       )}
-      <IconButton icon="more" accessibilityLabel="More options" onPress={() => setMoreOpen(true)} />
+      <IconButton icon="more" accessibilityLabel="עוד אפשרויות" onPress={() => setMoreOpen(true)} />
     </>
   ) : null;
 
@@ -866,9 +866,9 @@ export default function TorrentDetailScreen() {
       <Screen title="Torrent" onBack={goBack}>
         <View style={styles.centered} accessibilityLiveRegion="polite">
           <View style={styles.loadingBar}>
-            <ProgressBar indeterminate accessibilityLabel="Loading torrent" />
+            <ProgressBar indeterminate accessibilityLabel="טוען torrent" />
           </View>
-          <Text style={styles.muted}>Loading…</Text>
+          <Text style={styles.muted}>טוען…</Text>
         </View>
       </Screen>
     );
@@ -1174,14 +1174,14 @@ export default function TorrentDetailScreen() {
       {snap.oldFolder ? (
         <View style={[styles.block, { gap: spacing.sm }]}>
           <Text style={styles.muted}>{`The old files are still in ${friendlyPath(snap.oldFolder)}.`}</Text>
-          <Button label="Open folder" icon="folder" variant="secondary" onPress={() => void openOldFolder()} />
+          <Button label="פתח תיקייה" icon="folder" variant="secondary" onPress={() => void openOldFolder()} />
         </View>
       ) : null}
 
       {snap.outputFolder ? (
         <View style={styles.block}>
           <ListRow
-            title="Saved to"
+            title="נשמר ב"
             value={friendlyPath(snap.outputFolder)}
             icon="folder"
             onPress={() => void openSavedFolder()}
@@ -1205,7 +1205,7 @@ export default function TorrentDetailScreen() {
           accessibilityLabel={`Speed: down ${formatSpeed(snap.downBps)}, up ${formatSpeed(snap.upBps)}`}
           accessibilityHint={speedOpen ? 'Hides the chart' : 'Shows the chart'}
         >
-          <Text style={styles.speedTitle}>Speed</Text>
+          <Text style={styles.speedTitle}>מהירות</Text>
           <Text style={styles.speedValue} numberOfLines={1}>
             <Text style={{ color: colors.download }}>{`↓ ${formatSpeed(snap.downBps)}`}</Text>
             {' · '}
@@ -1222,7 +1222,7 @@ export default function TorrentDetailScreen() {
       </View>
 
       <View style={styles.tabs}>
-        <SegmentedControl options={TABS} value={tab} onChange={setTab} accessibilityLabel="Detail section" />
+        <SegmentedControl options={TABS} value={tab} onChange={setTab} accessibilityLabel="אזור פרטים" />
       </View>
       {tab === 'files' && files.length > 1 ? (
         <View style={styles.filterBlock}>
@@ -1261,7 +1261,7 @@ export default function TorrentDetailScreen() {
       {tab === 'trackers' ? (
         <View style={styles.block}>
           <Button
-            label="Add tracker"
+            label="הוסף tracker"
             icon="plus"
             variant="secondary"
             fullWidth
@@ -1359,8 +1359,8 @@ export default function TorrentDetailScreen() {
       {selection ? (
         <View style={[styles.selectBar, { paddingBottom: Math.max(insets.bottom, spacing.md) }]}>
           <View style={styles.selectHead}>
-            <IconButton icon="close" accessibilityLabel="Stop selecting" onPress={() => setSelection(null)} />
-            <Text style={styles.selectCount}>{selection.size} selected</Text>
+            <IconButton icon="close" accessibilityLabel="הפסק בחירה" onPress={() => setSelection(null)} />
+            <Text style={styles.selectCount}>{selection.size} נבחרו</Text>
             {(() => {
               // With a filter, Select all and Select none act on the files that match, like on Add torrent.
               const allShown = visibleSelectionFlags(selection, visibleFiles).allVisibleSelected;
@@ -1384,20 +1384,20 @@ export default function TorrentDetailScreen() {
           {/* The choices sit in the bar itself: no "Set priority" step and no sheet. Remove asks first. */}
           <View style={styles.selectActions} accessibilityRole="toolbar">
             <View style={styles.selectAction}>
-              <Button label="First" icon="priority-first" variant="secondary" fullWidth
-                accessibilityLabel="Download these first" onPress={() => void applyPriority([...selection], 'first')} />
+              <Button label="ראשון" icon="priority-first" variant="secondary" fullWidth
+                accessibilityLabel="הורד אותם קודם" onPress={() => void applyPriority([...selection], 'first')} />
             </View>
             <View style={styles.selectAction}>
-              <Button label="Normal" icon="download" variant="secondary" fullWidth
-                accessibilityLabel="Download these normally" onPress={() => void applyPriority([...selection], 'normal')} />
+              <Button label="רגיל" icon="download" variant="secondary" fullWidth
+                accessibilityLabel="הורד אותם כרגיל" onPress={() => void applyPriority([...selection], 'normal')} />
             </View>
             <View style={styles.selectAction}>
-              <Button label="Skip" icon="checkbox-empty" variant="secondary" fullWidth
-                accessibilityLabel="Don't download these" onPress={() => void applyPriority([...selection], 'skip')} />
+              <Button label="דלג" icon="checkbox-empty" variant="secondary" fullWidth
+                accessibilityLabel="אל תוריד אותם" onPress={() => void applyPriority([...selection], 'skip')} />
             </View>
             <View style={styles.selectAction}>
-              <Button label="Remove" icon="trash" variant="danger" fullWidth
-                accessibilityLabel="Delete these files from your phone" onPress={() => askRemove([...selection])} />
+              <Button label="הסר" icon="trash" variant="danger" fullWidth
+                accessibilityLabel="מחק את הקבצים האלה מהטלפון שלך" onPress={() => askRemove([...selection])} />
             </View>
           </View>
         </View>
@@ -1421,7 +1421,7 @@ export default function TorrentDetailScreen() {
             {(choice?.buttons ?? []).map((b) => (
               <Button key={b.id} label={b.label} variant={b.variant} fullWidth onPress={() => handleBannerButton(b.id)} />
             ))}
-            <Button label="Cancel" variant="ghost" fullWidth onPress={() => setChoiceOpen(false)} />
+            <Button label="ביטול" variant="ghost" fullWidth onPress={() => setChoiceOpen(false)} />
           </>
         }
       >

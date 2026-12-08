@@ -99,7 +99,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
           </Text>
           <View style={h.lblRow}>
             <Text style={h.lbl}>{caption}</Text>
-            <IconButton icon="about" size={16} color={colors.textMuted} accessibilityLabel="What is this?" onPress={() => setInfo((v) => !v)} />
+            <IconButton icon="about" size={16} color={colors.textMuted} accessibilityLabel="מה זה?" onPress={() => setInfo((v) => !v)} />
           </View>
           {vs ? <Text style={h.vs}>{vs}</Text> : null}
           {kind === 'all' && slice.firstDay != null ? <Text style={h.vs}>{C.hero.since(shortDate(slice.firstDay))}</Text> : null}
@@ -148,7 +148,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
           />
           <StatCard
             title={C.tiles.time}
-            value={cards.activeSecs > 0 ? <BigValue parts={durationParts(cards.activeSecs)} /> : <BigValue text="0 min" tone="dim" />}
+            value={cards.activeSecs > 0 ? <BigValue parts={durationParts(cards.activeSecs)} /> : <BigValue text="0 דק׳" tone="dim" />}
             sub={C.tiles.timeSub}
             picture={<Hourglass fraction={mostSecs > 0 ? Math.min(1, cards.activeSecs / mostSecs) : 0} ink={ink} />}
             onPress={() => onGo('speed')}

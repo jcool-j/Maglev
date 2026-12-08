@@ -27,7 +27,7 @@ export function WhyHeld({ item, blocks, queueLimit, onNavigate }: WhyHeldProps) 
   return (
     <View style={styles.wrap} testID="why-held">
       <Text style={styles.heading} accessibilityRole="header">
-        Why it's paused
+        למה זה מושהה
       </Text>
       {reasons.map((r) => (
         <View key={r.key} style={styles.item}>

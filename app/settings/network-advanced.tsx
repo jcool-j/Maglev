@@ -58,38 +58,38 @@ export default function NetworkAdvancedSettings() {
       <Stack.Screen options={{ headerShown: false }} />
       <NetworkRestartBanner restartPending={restartPending} busy={busy} onRestart={() => void restart()} />
 
-      <SectionHeader title="Connection" />
+      <SectionHeader title="חיבור" />
       <Card>
-        <ListRow title="Incoming port" value={String(n.listeningPort)} onPress={() => setField('port')} />
-        <ListRow title="UPnP" subtitle="Open the port on your router." accessory={sw('UPnP', n.upnpEnabled, (v) => set({ upnpEnabled: v }))} />
-        <ListRow title="DHT" subtitle="Find peers without a tracker." accessory={sw('DHT', n.dhtEnabled, (v) => set({ dhtEnabled: v }))} />
-        <ListRow title="Local peer discovery" subtitle="Find peers on your Wi-Fi." accessory={sw('Local peer discovery', n.lsdEnabled, (v) => set({ lsdEnabled: v }))} />
+        <ListRow title="פורט נכנס" value={String(n.listeningPort)} onPress={() => setField('port')} />
+        <ListRow title="UPnP" subtitle="פתח את הפורט בראוטר שלך." accessory={sw('UPnP', n.upnpEnabled, (v) => set({ upnpEnabled: v }))} />
+        <ListRow title="DHT" subtitle="מצא peers בלי tracker." accessory={sw('DHT', n.dhtEnabled, (v) => set({ dhtEnabled: v }))} />
+        <ListRow title="גילוי peers מקומי" subtitle="מצא peers ב-Wi-Fi שלך." accessory={sw('Local peer discovery', n.lsdEnabled, (v) => set({ lsdEnabled: v }))} />
       </Card>
 
-      <SectionHeader title="Proxy" />
+      <SectionHeader title="פרוקסי" />
       <Card>
-        <ListRow title="SOCKS5 proxy" accessory={sw('SOCKS5 proxy', n.proxy.enabled, (v) => setProxy({ enabled: v, type: 'SOCKS5' }))} />
+        <ListRow title="פרוקסי SOCKS5" accessory={sw('SOCKS5 proxy', n.proxy.enabled, (v) => setProxy({ enabled: v, type: 'SOCKS5' }))} />
         {n.proxy.enabled ? (
           <>
-            <ListRow title="Host" value={proxyHostValue} onPress={() => setField('proxyHost')} />
-            <ListRow title="Port" value={String(n.proxy.port)} onPress={() => setField('proxyPort')} />
-            <ListRow title="Username" value={n.proxy.username || 'None'} onPress={() => setField('proxyUser')} />
-            <ListRow title="Password" value={n.proxy.password ? '••••••' : 'None'} onPress={() => setField('proxyPass')} />
+            <ListRow title="מארח" value={proxyHostValue} onPress={() => setField('proxyHost')} />
+            <ListRow title="פורט" value={String(n.proxy.port)} onPress={() => setField('proxyPort')} />
+            <ListRow title="שם משתמש" value={n.proxy.username || 'None'} onPress={() => setField('proxyUser')} />
+            <ListRow title="סיסמה" value={n.proxy.password ? '••••••' : 'None'} onPress={() => setField('proxyPass')} />
           </>
         ) : null}
       </Card>
-      <Caption>Peer and web traffic only</Caption>
+      <Caption>תעבורת peers ואינטרנט בלבד</Caption>
 
-      <SectionHeader title="Encryption" />
+      <SectionHeader title="הצפנה" />
       <Card>
         <ListRow title={copy.encryptionTitle} subtitle={encryption.title} pressableRef={encryptionRowRef} onPress={() => setEncryptionOpen(true)} />
       </Card>
       <Caption>{copy.encryptionCaption}</Caption>
 
-      <SectionHeader title="IP blocklist" />
+      <SectionHeader title="רשימת חסימת IP" />
       <Card>
         <ListRow
-          title="Block bad addresses"
+          title="חסום כתובות רעות"
           subtitle={blocklistLine.text}
           subtitleTone={blocklistLine.danger ? 'danger' : undefined}
           accessory={sw('Block bad addresses', n.ipFilterEnabled && !!n.ipFilterPath, (v) => set({ ipFilterEnabled: v && !!n.ipFilterPath }))}
@@ -118,8 +118,8 @@ export default function NetworkAdvancedSettings() {
       </Sheet>
       <InputSheet
         visible={field === 'port'}
-        title="Incoming port"
-        subtitle="Enter a port from 1024 to 65535."
+        title="פורט נכנס"
+        subtitle="הזן פורט מ-1024 עד 65535."
         initial={String(n.listeningPort)}
         numeric
         validate={(r) => (parseIntIn(r, 1024, 65535) === null ? 'Enter a whole number from 1024 to 65535.' : null)}
@@ -132,7 +132,7 @@ export default function NetworkAdvancedSettings() {
       />
       <InputSheet
         visible={field === 'proxyHost'}
-        title="Proxy host"
+        title="מארח הפרוקסי"
         initial={n.proxy.host}
         placeholder="127.0.0.1"
         validate={(r) => (/^[A-Za-z0-9.\-]+$/.test(r) ? null : 'Enter a host name or IP address.')}
@@ -144,8 +144,8 @@ export default function NetworkAdvancedSettings() {
       />
       <InputSheet
         visible={field === 'proxyPort'}
-        title="Proxy port"
-        subtitle="Enter a port from 1 to 65535."
+        title="פורט הפרוקסי"
+        subtitle="הזן פורט מ-1 עד 65535."
         initial={String(n.proxy.port)}
         numeric
         validate={(r) => (parseIntIn(r, 1, 65535) === null ? 'Enter a whole number from 1 to 65535.' : null)}
@@ -158,8 +158,8 @@ export default function NetworkAdvancedSettings() {
       />
       <InputSheet
         visible={field === 'proxyUser'}
-        title="Proxy username"
-        subtitle="Leave empty for none."
+        title="שם משתמש בפרוקסי"
+        subtitle="השאר ריק אם אין."
         initial={n.proxy.username ?? ''}
         validate={() => null}
         onClose={() => setField(null)}
@@ -170,8 +170,8 @@ export default function NetworkAdvancedSettings() {
       />
       <InputSheet
         visible={field === 'proxyPass'}
-        title="Proxy password"
-        subtitle="Leave empty for none."
+        title="סיסמת הפרוקסי"
+        subtitle="השאר ריק אם אין."
         initial={n.proxy.password ?? ''}
         secure
         validate={() => null}

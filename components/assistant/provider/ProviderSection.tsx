@@ -58,8 +58,8 @@ export function ProviderSection({ onExpireCards }: { onExpireCards?: () => void 
           <Caption>{sentLine(p.saved.preset)}</Caption>
           {p.error ? <Text style={s.error}>{p.error}</Text> : null}
           <View style={s.actions}>
-            <Button label="Remove key" variant="danger" onPress={p.removeKey} testID="assistant-remove-key" />
-            <Button label="Change" variant="secondary" onPress={p.startEdit} testID="assistant-change" />
+            <Button label="הסר מפתח" variant="danger" onPress={p.removeKey} testID="assistant-remove-key" />
+            <Button label="שנה" variant="secondary" onPress={p.startEdit} testID="assistant-change" />
           </View>
         </View>
       </Card>
@@ -70,9 +70,9 @@ export function ProviderSection({ onExpireCards }: { onExpireCards?: () => void 
     return (
       <Card>
         <View style={s.body}>
-          <Text style={s.title}>Add a key to use the Assistant</Text>
+          <Text style={s.title}>הוסף מפתח כדי להשתמש בעוזר</Text>
           <OpenRouterSignInButton onPress={p.signIn} />
-          <Button label="Use another provider or paste a key" variant="ghost" onPress={p.startEdit} fullWidth testID="assistant-paste-key" />
+          <Button label="השתמש בספק אחר או הדבק מפתח" variant="ghost" onPress={p.startEdit} fullWidth testID="assistant-paste-key" />
         </View>
       </Card>
     );
@@ -86,19 +86,19 @@ export function ProviderSection({ onExpireCards }: { onExpireCards?: () => void 
         {state.kind === 'invalid' ? <Banner tone="danger" title={state.reason} /> : null}
         <OpenRouterSignInButton onPress={p.signIn} primary={state.kind === 'invalid' || form.preset === 'openrouter'} />
         {state.kind === 'invalid' && state.key === undefined ? (
-          <Button label="Fix settings" variant="ghost" onPress={p.startEdit} fullWidth testID="assistant-fix" />
+          <Button label="תקן הגדרות" variant="ghost" onPress={p.startEdit} fullWidth testID="assistant-fix" />
         ) : (
           <>
             <ProviderPicker presets={p.presets} value={form.preset} onChange={testing ? () => {} : p.pickPreset} />
             {custom ? (
               <Field
-                label="Address"
+                label="כתובת"
                 value={form.baseUrl}
                 onChangeText={(t) => p.setForm({ baseUrl: t })}
                 editable={!testing}
                 keyboardType="url"
                 placeholder="http://192.168.1.20:11434/v1"
-                caption="The address of the computer running the server. http works on your home network."
+                caption="הכתובת של המחשב שמריץ את השרת. http עובד ברשת הביתית שלך."
                 testID="assistant-address"
               />
             ) : null}

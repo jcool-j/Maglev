@@ -267,7 +267,7 @@ export function FoundDownloadSheet({
           ) : (
             <>
               <Button label={RELINK.useForThis} icon="link" fullWidth loading={relinking} onPress={() => void applyFoundLink(false)} />
-              <Button label="Cancel" variant="ghost" fullWidth disabled={relinking} onPress={dismiss} />
+              <Button label="ביטול" variant="ghost" fullWidth disabled={relinking} onPress={dismiss} />
             </>
           )}
         </View>
@@ -276,11 +276,11 @@ export function FoundDownloadSheet({
   }
 
   return (
-    <FloatingSheet visible={target != null} onClose={dismiss} title="Download" subtitle={hostOf(t.fromPage ? t.pageUrl || t.url : t.url)}>
+    <FloatingSheet visible={target != null} onClose={dismiss} title="הורדה" subtitle={hostOf(t.fromPage ? t.pageUrl || t.url : t.url)}>
       <View style={styles.body}>
         <TextField
           onSurface
-          label="Name"
+          label="שם"
           value={name}
           onChangeText={(text) => {
             editedRef.current = true;
@@ -291,7 +291,7 @@ export function FoundDownloadSheet({
           minLines={1}
           size="lg"
           editable={phase === 'ready'}
-          accessibilityLabel="File name"
+          accessibilityLabel="שם הקובץ"
         />
         <Text style={styles.meta}>{phase === 'probing' ? 'Checking the file' : size != null ? formatBytes(size) : 'Size unknown'}</Text>
         <SaveToChoice value={sub} onChange={setSub} root={root} previewFolder={previewFolder} disabled={adding} />
@@ -300,12 +300,12 @@ export function FoundDownloadSheet({
         {doesntFit ? <Banner tone="danger" title={banners.addDownload.notEnoughSpace.title} body={noSpace} /> : null}
         {message ? <Banner tone="danger" title={message} /> : null}
         <View style={styles.actions}>
-          <Button label="Cancel" variant="ghost" onPress={dismiss} disabled={adding || relinking} />
+          <Button label="ביטול" variant="ghost" onPress={dismiss} disabled={adding || relinking} />
           {phase === 'error' ? (
-            <Button label="Try again" onPress={() => setTries((n) => n + 1)} />
+            <Button label="נסה שוב" onPress={() => setTries((n) => n + 1)} />
           ) : (
             <Button
-              label="Start"
+              label="התחל"
               loading={adding}
               disabled={phase !== 'ready' || doesntFit || folderMissing || relinking}
               onPress={() => void start()}

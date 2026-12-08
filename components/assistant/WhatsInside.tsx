@@ -20,7 +20,7 @@ export const WhatsInside = memo(function WhatsInside({ details }: { details: Res
       accessibilityLabel={`What's inside. ${summary}`}
       header={
         <>
-          <Text style={styles.title}>What's inside</Text>
+          <Text style={styles.title}>מה בפנים</Text>
           <Text style={styles.summary}>{summary}</Text>
         </>
       }

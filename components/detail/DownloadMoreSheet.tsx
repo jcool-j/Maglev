@@ -37,8 +37,8 @@ export function DownloadMoreSheet({ visible, onClose, title, onOpenFolder, onSha
   return (
     <Sheet visible={visible} onClose={onClose} title={title}>
       <IconActionRow actions={actions} />
-      {onChangeLink ? <ListRow title="Change link…" icon="link" onPress={onChangeLink} /> : null}
-      <ListRow title="Speed limit" value={limitText} icon="speed-limit" onPress={onSpeedLimit} accessibilityLabel={`Speed limit, ${limitText}. Opens the speed limit options.`} />
+      {onChangeLink ? <ListRow title="שנה קישור…" icon="link" onPress={onChangeLink} /> : null}
+      <ListRow title="מגבלת מהירות" value={limitText} icon="speed-limit" onPress={onSpeedLimit} accessibilityLabel={`Speed limit, ${limitText}. Opens the speed limit options.`} />
       {follow ? (
         <ListRow
           title={notificationsCopy.followTitle}

@@ -106,7 +106,7 @@ export default function BrowserPrivacySettings() {
           />
           <ListRow
             icon="trash"
-            title="Clear browsing data"
+            title="נקה נתוני גלישה"
             destructive
             onPress={() => {
               haptic('warn');

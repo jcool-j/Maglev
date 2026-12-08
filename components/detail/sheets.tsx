@@ -26,13 +26,13 @@ export function DeleteSheet({ visible, name, busy, error, onClose, onRemove, onD
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
-    <Sheet visible={visible} onClose={onClose} title="Delete torrent?" subtitle={name}>
+    <Sheet visible={visible} onClose={onClose} title="למחוק את ה-torrent?" subtitle={name}>
       {error ? <Banner tone="danger" title={banners.detail.deleteFailed.title} body={error} /> : null}
       <View style={styles.stack}>
-        <Button label="Remove from list" variant="secondary" fullWidth loading={busy} onPress={onRemove} />
-        <Button label="Delete with files" variant="danger" fullWidth disabled={busy || storageGone} onPress={onDeleteFiles} />
-        {storageGone ? <Text style={styles.hint}>The SD card isn't there.</Text> : null}
-        <Button label="Cancel" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
+        <Button label="הסר מהרשימה" variant="secondary" fullWidth loading={busy} onPress={onRemove} />
+        <Button label="מחק עם הקבצים" variant="danger" fullWidth disabled={busy || storageGone} onPress={onDeleteFiles} />
+        {storageGone ? <Text style={styles.hint}>כרטיס ה-SD לא נמצא.</Text> : null}
+        <Button label="ביטול" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
       </View>
     </Sheet>
   );
@@ -61,8 +61,8 @@ export function RemoveFilesSheet({ visible, count, bytes, busy, error, onClose, 
         {`Deletes ${formatBytes(bytes)} from your phone and stops downloading ${count === 1 ? 'it' : 'them'}. Other files keep going.`}
       </Text>
       <View style={styles.stack}>
-        <Button label="Remove" icon="trash" variant="danger" fullWidth loading={busy} onPress={onConfirm} />
-        <Button label="Cancel" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
+        <Button label="הסר" icon="trash" variant="danger" fullWidth loading={busy} onPress={onConfirm} />
+        <Button label="ביטול" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
       </View>
     </Sheet>
   );
@@ -96,12 +96,12 @@ export function SavedTorrentSheet({ saved, onClose }: SavedTorrentSheetProps) {
   };
 
   return (
-    <Sheet visible={!!saved} onClose={onClose} title="Saved" subtitle={saved ? `${saved.folder}/${saved.name}` : undefined}>
+    <Sheet visible={!!saved} onClose={onClose} title="נשמר" subtitle={saved ? `${saved.folder}/${saved.name}` : undefined}>
       {error ? <Banner tone="danger" title={banners.detail.shareFailed.title} body={error} /> : null}
-      <Text style={styles.hint}>The file keeps this torrent's current trackers.</Text>
+      <Text style={styles.hint}>הקובץ שומר את ה-trackers הנוכחיים של ה-torrent הזה.</Text>
       <View style={styles.stack}>
-        <Button label="Share" icon="share" variant="secondary" fullWidth onPress={share} />
-        <Button label="Done" variant="ghost" fullWidth onPress={onClose} />
+        <Button label="שתף" icon="share" variant="secondary" fullWidth onPress={share} />
+        <Button label="סיום" variant="ghost" fullWidth onPress={onClose} />
       </View>
     </Sheet>
   );
@@ -194,12 +194,12 @@ export function FileActionsSheet({ id, file, torrentState, pausedBy, onResume, o
       {error ? <Banner tone="danger" title={banners.detail.actionFailed.title} body={error} /> : null}
       {file && done ? (
         <>
-          <ListRow title="Open" icon="file" onPress={() => run(maglevEngine.openFile(id, file.index), 'No app can open this file.')} />
-          <ListRow title="Share" icon="share" onPress={() => run(maglevEngine.shareFile(id, file.index), 'Sharing failed.')} />
+          <ListRow title="פתח" icon="file" onPress={() => run(maglevEngine.openFile(id, file.index), 'No app can open this file.')} />
+          <ListRow title="שתף" icon="share" onPress={() => run(maglevEngine.shareFile(id, file.index), 'Sharing failed.')} />
         </>
       ) : null}
       {file && streamable ? (
-        <ListRow title="Stream" subtitle={streamSubtitle} icon="stream" disabled={skipped || moving || busy} onPress={stream} />
+        <ListRow title="הזרם" subtitle={streamSubtitle} icon="stream" disabled={skipped || moving || busy} onPress={stream} />
       ) : null}
       {file && subtitles !== 'hidden' ? (
         <ListRow
@@ -210,8 +210,8 @@ export function FileActionsSheet({ id, file, torrentState, pausedBy, onResume, o
           onPress={() => onFindSubtitles?.(file)}
         />
       ) : null}
-      {file && missing ? <Text style={styles.hint}>This file was deleted outside Maglev. The banner on this page has what to do.</Text> : null}
-      {file && !missing && !done && !streamable ? <Text style={styles.hint}>Available once the file finishes downloading.</Text> : null}
+      {file && missing ? <Text style={styles.hint}>הקובץ הזה נמחק מחוץ ל-Maglev. הבאנר בדף הזה מסביר מה לעשות.</Text> : null}
+      {file && !missing && !done && !streamable ? <Text style={styles.hint}>זמין אחרי שהקובץ מסיים לרדת.</Text> : null}
     </Sheet>
   );
 }

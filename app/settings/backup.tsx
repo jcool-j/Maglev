@@ -191,7 +191,7 @@ export default function BackupSettings() {
             disabled={step.parts.length === 0 && !step.stats}
             onPress={() => onRestore(step)}
           />
-          <Button label="Cancel" variant="ghost" onPress={() => setStep({ kind: 'idle' })} />
+          <Button label="ביטול" variant="ghost" onPress={() => setStep({ kind: 'idle' })} />
         </>
       ) : null}
 

@@ -9,13 +9,13 @@ import { networkCopy } from '../../constants/copy';
 
 export default function SpeedSettings() {
   return (
-    <SettingsPage title="Speed and sharing">
+    <SettingsPage title="מהירות ושיתוף">
       <Stack.Screen options={{ headerShown: false }} />
-      <SectionHeader title="Speed" />
+      <SectionHeader title="מהירות" />
       <SpeedSection />
       <SectionHeader title={networkCopy.boost.header} />
       <BoostCard />
-      <SectionHeader title="Queue" />
+      <SectionHeader title="תור" />
       <QueueSection />
     </SettingsPage>
   );

@@ -71,9 +71,9 @@ export function SpeedLimitSheet({ visible, onClose, limits, onChange, mode = 'bo
 
   return (
     <>
-      <Sheet visible={visible && custom === null} onClose={onClose} title="Speed limit" subtitle={mode === 'download' ? 'Only for this download' : 'Only for this torrent'}>
+      <Sheet visible={visible && custom === null} onClose={onClose} title="מגבלת מהירות" subtitle={mode === 'download' ? 'Only for this download' : 'Only for this torrent'}>
         <ChipGroup
-          label="Download"
+          label="הורדה"
           caption={caption('down')}
           options={PRESETS}
           value={groupValue(limits.downBps, customPicked.down)}
@@ -81,7 +81,7 @@ export function SpeedLimitSheet({ visible, onClose, limits, onChange, mode = 'bo
         />
         {mode !== 'download' ? (
         <ChipGroup
-          label="Upload"
+          label="העלאה"
           caption={caption('up')}
           options={PRESETS}
           value={groupValue(limits.upBps, customPicked.up)}
@@ -89,13 +89,13 @@ export function SpeedLimitSheet({ visible, onClose, limits, onChange, mode = 'bo
         />
         ) : null}
         {(mode === 'download' ? globalDown > 0 : globalDown > 0 || globalUp > 0) ? (
-          <Caption>The overall limit in Settings still applies. The lower of the two wins.</Caption>
+          <Caption>המגבלה הכללית בהגדרות עדיין חלה. הנמוכה מבין השתיים גוברת.</Caption>
         ) : null}
       </Sheet>
       <InputSheet
         visible={visible && custom !== null}
         title={custom === 'up' ? 'Custom upload limit' : 'Custom download limit'}
-        subtitle="Enter a speed from 0.1 to 1000 MB/s."
+        subtitle="הזן מהירות מ-0.1 עד 1000 MB/s."
         initial={custom && bps(custom) > 0 ? String(Math.round((bps(custom) / BYTES_PER_MB) * 10) / 10) : ''}
         unit="MB/s"
         numeric

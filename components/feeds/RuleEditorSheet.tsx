@@ -56,18 +56,18 @@ export function RuleEditorSheet({ visible, rule, isNew, feeds, itemsByFeed, onCl
         <View style={styles.field}>
           <TextField
             onSurface
-            label="Name"
+            label="שם"
             value={draft.name}
             onChangeText={(name) => set({ name })}
-            placeholder="For example, My show in 1080p"
+            placeholder="לדוגמה, הסדרה שלי ב-1080p"
             size="lg"
-            accessibilityLabel="Rule name"
+            accessibilityLabel="שם הכלל"
           />
         </View>
 
-        <Text style={styles.label}>Feeds to watch</Text>
+        <Text style={styles.label}>פידים למעקב</Text>
         <View style={styles.wrap}>
-          <Chip label="All feeds" selected={allFeeds} onPress={() => set({ feedIds: [] })} />
+          <Chip label="כל הפידים" selected={allFeeds} onPress={() => set({ feedIds: [] })} />
           {feeds.map((f) => (
             <Chip key={f.id} label={f.name} selected={draft.feedIds.includes(f.id)} onPress={() => toggleFeed(f.id)} />
           ))}
@@ -76,22 +76,22 @@ export function RuleEditorSheet({ visible, rule, isNew, feeds, itemsByFeed, onCl
         <View style={styles.field}>
           <TextField
             onSurface
-            label="Title must include"
+            label="הכותרת חייבת לכלול"
             value={draft.include}
             onChangeText={(include) => set({ include })}
-            placeholder="show name 1080p"
+            placeholder="שם הסדרה 1080p"
             mono
             size="lg"
             help="Every word must appear. Advanced: use /pattern/ for a pattern."
             error={badInclude ? 'That pattern is not valid, so it matches nothing.' : noInclude && draft.include !== '' ? 'Enter at least one word.' : undefined}
-            accessibilityLabel="Words the title must include"
+            accessibilityLabel="מילים שהכותרת חייבת לכלול"
           />
         </View>
 
         <View style={styles.field}>
           <TextField
             onSurface
-            label="Skip titles with"
+            label="דלג על כותרות עם"
             value={draft.exclude}
             onChangeText={(exclude) => set({ exclude })}
             placeholder="cam hdts"
@@ -99,42 +99,42 @@ export function RuleEditorSheet({ visible, rule, isNew, feeds, itemsByFeed, onCl
             size="lg"
             help="Any one word is enough to skip."
             error={badExclude ? 'That pattern is not valid, so it skips nothing.' : undefined}
-            accessibilityLabel="Words that skip a title"
+            accessibilityLabel="מילים שגורמות לדלג על כותרת"
           />
         </View>
 
         <View style={styles.toggles}>
           <ListRow
-            title="Skip episodes I already have"
-            subtitle="Get each episode once, even when other qualities appear."
+            title="דלג על פרקים שכבר יש לי"
+            subtitle="קבל כל פרק פעם אחת, גם כשמופיעות איכויות אחרות."
             accessory={
               <Toggle
                 value={draft.episodes === 'new_only'}
                 onValueChange={(on) => set({ episodes: on ? 'new_only' : 'all' })}
-                accessibilityLabel="Skip episodes I already have"
+                accessibilityLabel="דלג על פרקים שכבר יש לי"
               />
             }
           />
           <ListRow
-            title="Start paused"
-            subtitle="Added torrents wait until you resume them."
-            accessory={<Toggle value={draft.startPaused} onValueChange={(startPaused) => set({ startPaused })} accessibilityLabel="Start paused" />}
+            title="התחל במצב מושהה"
+            subtitle="torrents שנוספו ממתינים עד שתמשיך אותם."
+            accessory={<Toggle value={draft.startPaused} onValueChange={(startPaused) => set({ startPaused })} accessibilityLabel="התחל במצב מושהה" />}
           />
           <ListRow
-            title="Rule is on"
-            accessory={<Toggle value={draft.enabled} onValueChange={(enabled) => set({ enabled })} accessibilityLabel="Rule is on" />}
+            title="הכלל פועל"
+            accessory={<Toggle value={draft.enabled} onValueChange={(enabled) => set({ enabled })} accessibilityLabel="הכלל פועל" />}
           />
         </View>
 
-        <Text style={styles.label}>Preview</Text>
+        <Text style={styles.label}>תצוגה מקדימה</Text>
         {watched.length === 0 ? (
-          <Text style={styles.hint}>Add a feed in the Feeds tab to see what this rule would catch.</Text>
+          <Text style={styles.hint}>הוסף פיד בלשונית הפידים כדי לראות מה הכלל הזה יתפוס.</Text>
         ) : !loaded ? (
-          <Text style={styles.hint}>Loading feeds</Text>
+          <Text style={styles.hint}>טוען פידים</Text>
         ) : noInclude ? (
-          <Text style={styles.hint}>Add at least one word to see matches.</Text>
+          <Text style={styles.hint}>הוסף לפחות מילה אחת כדי לראות התאמות.</Text>
         ) : matches.length === 0 ? (
-          <Text style={styles.hint}>Nothing in your feeds right now matches.</Text>
+          <Text style={styles.hint}>כרגע שום דבר בפידים שלך לא תואם.</Text>
         ) : (
           <View style={styles.preview} accessibilityLiveRegion="polite">
             <Text style={styles.previewCount}>{`${matches.length} ${matches.length === 1 ? 'item matches' : 'items match'} right now`}</Text>
@@ -146,14 +146,14 @@ export function RuleEditorSheet({ visible, rule, isNew, feeds, itemsByFeed, onCl
             {matches.length > PREVIEW_MAX ? <Text style={styles.hint}>{`and ${matches.length - PREVIEW_MAX} more`}</Text> : null}
           </View>
         )}
-        <Text style={styles.hint}>New items are added when feeds are checked. Items already in the feed now are not downloaded.</Text>
+        <Text style={styles.hint}>פריטים חדשים מתווספים כשהפידים נבדקים. פריטים שכבר בפיד עכשיו לא יורדים.</Text>
 
         <View style={styles.actions}>
-          {onDelete && !isNew ? <Button label="Delete" variant="danger" onPress={onDelete} /> : null}
+          {onDelete && !isNew ? <Button label="מחק" variant="danger" onPress={onDelete} /> : null}
           <View style={styles.spacer} />
-          <Button label="Cancel" variant="ghost" onPress={onClose} />
+          <Button label="ביטול" variant="ghost" onPress={onClose} />
           <Button
-            label="Save"
+            label="שמור"
             disabled={!canSave}
             onPress={() => onSave({ ...draft, name: draft.name.trim() || draft.include.trim().slice(0, 40) })}
           />

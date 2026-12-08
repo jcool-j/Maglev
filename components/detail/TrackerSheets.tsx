@@ -28,8 +28,8 @@ export function AddTrackerSheet({ visible, onClose, busy, text, onTextChange, er
     <Sheet
       visible={visible}
       onClose={() => !busy && onClose()}
-      title="Add tracker"
-      subtitle="One address per line. Use http://, https:// or udp://."
+      title="הוסף tracker"
+      subtitle="כתובת אחת בכל שורה. השתמש ב-http://, https:// או udp://."
     >
       <TextField
         onSurface
@@ -44,10 +44,10 @@ export function AddTrackerSheet({ visible, onClose, busy, text, onTextChange, er
         editable={!busy}
         placeholder={'udp://tracker.example.org:1337/announce\nhttps://tracker.example.org/announce'}
         error={error ?? undefined}
-        accessibilityLabel="Tracker addresses, one per line"
+        accessibilityLabel="כתובות tracker, אחת בכל שורה"
       />
       <View style={s.actions}>
-        <Button label="Cancel" variant="ghost" disabled={busy} onPress={onClose} />
+        <Button label="ביטול" variant="ghost" disabled={busy} onPress={onClose} />
         <Button label={count > 1 ? `Add ${count}` : 'Add'} loading={busy} disabled={busy} onPress={onSubmit} />
       </View>
     </Sheet>
@@ -69,7 +69,7 @@ export function RemoveTrackerSheet({ url, last, busy, onClose, onRemove }: Remov
   const { colors } = useTheme();
   const s = useMemo(() => makeStyles(colors), [colors]);
   return (
-    <Sheet visible={url !== null} onClose={() => !busy && onClose()} title="Remove this tracker?">
+    <Sheet visible={url !== null} onClose={() => !busy && onClose()} title="להסיר את ה-tracker הזה?">
       <Text style={s.body}>{url ?? ''}</Text>
       <Text style={s.body}>
         {last
@@ -77,8 +77,8 @@ export function RemoveTrackerSheet({ url, last, busy, onClose, onRemove }: Remov
           : 'Maglev stops asking this tracker for peers. The other trackers keep working.'}
       </Text>
       <View style={s.stack}>
-        <Button label="Remove" variant="danger" fullWidth loading={busy} onPress={onRemove} />
-        <Button label="Cancel" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
+        <Button label="הסר" variant="danger" fullWidth loading={busy} onPress={onRemove} />
+        <Button label="ביטול" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
       </View>
     </Sheet>
   );

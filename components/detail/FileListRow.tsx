@@ -70,13 +70,13 @@ function FileListRowBase({ file, selecting, selected, hasActions, paused = false
               `Missing · ${size}`
             ) : done ? (
               <>
-                <Text style={styles.metaDone}>Done</Text>
+                <Text style={styles.metaDone}>הושלם</Text>
                 {` · ${size}`}
               </>
             ) : paused ? (
               <>
                 {`${pct}% · `}
-                <Text style={styles.metaPaused}>Paused</Text>
+                <Text style={styles.metaPaused}>מושהה</Text>
                 {` · ${size}`}
               </>
             ) : (
@@ -87,7 +87,7 @@ function FileListRowBase({ file, selecting, selected, hasActions, paused = false
         {file.priority === 'first' ? (
           <View style={styles.chipFirst}>
             <PixelIcon name="priority-first" size={16} color={colors.firstFg} />
-            <Text style={styles.chipFirstText}>First</Text>
+            <Text style={styles.chipFirstText}>ראשון</Text>
           </View>
         ) : null}
         {hasActions && !selecting && !skipped ? (

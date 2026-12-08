@@ -36,7 +36,7 @@ export function DeleteSheet({ visible, count, bytes, onClose, onConfirm, note = 
       >
         <View style={styles.stack}>
           <Button label={size ? `Delete ${size}` : 'Delete files'} variant="danger" icon="trash" fullWidth onPress={() => onConfirm(true)} />
-          <Button label="Cancel" variant="ghost" fullWidth onPress={onClose} />
+          <Button label="ביטול" variant="ghost" fullWidth onPress={onClose} />
         </View>
       </Sheet>
     );
@@ -45,9 +45,9 @@ export function DeleteSheet({ visible, count, bytes, onClose, onConfirm, note = 
   return (
     <Sheet visible={visible} onClose={onClose} title={`Remove ${noun}?`} subtitle={note ? `Downloaded files can stay on your device or be deleted too. ${note}` : 'Downloaded files can stay on your device or be deleted too.'}>
       <View style={styles.stack}>
-        <Button label="Remove (keep files)" variant="secondary" fullWidth onPress={() => onConfirm(false)} />
-        <Button label="Remove and delete files" variant="danger" icon="trash" fullWidth onPress={() => setConfirming(true)} />
-        <Button label="Cancel" variant="ghost" fullWidth onPress={onClose} />
+        <Button label="הסר (שמור קבצים)" variant="secondary" fullWidth onPress={() => onConfirm(false)} />
+        <Button label="הסר ומחק קבצים" variant="danger" icon="trash" fullWidth onPress={() => setConfirming(true)} />
+        <Button label="ביטול" variant="ghost" fullWidth onPress={onClose} />
       </View>
     </Sheet>
   );

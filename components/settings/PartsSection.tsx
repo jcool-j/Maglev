@@ -17,16 +17,16 @@ export function PartsSection() {
   return (
     <Card>
       <ChipGroup
-        label="Parts per download"
-        caption="More parts can be faster. Some servers refuse many at once, and Maglev then uses one."
+        label="חלקים להורדה"
+        caption="יותר חלקים יכולים להיות מהירים יותר. חלק מהשרתים מסרבים להרבה בבת אחת, ואז Maglev משתמש באחד."
         options={OPTIONS}
         value={prefs.downloadParts}
         onChange={(v) => update({ downloadParts: v })}
         minChipWidth={44}
       />
       <ChipGroup
-        label="Video stream chunks at once"
-        caption="More can be faster on a fast connection. It also uses more memory."
+        label="חלקי סטרים של וידאו בבת אחת"
+        caption="יותר יכול להיות מהיר יותר בחיבור מהיר. זה גם משתמש ביותר זיכרון."
         options={CHUNK_OPTIONS}
         value={prefs.streamChunks}
         onChange={(v) => update({ streamChunks: v })}

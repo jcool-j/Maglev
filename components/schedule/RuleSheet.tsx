@@ -65,23 +65,23 @@ export function RuleSheet({ visible, rule, isNew, onClose, onSave, onDelete }: R
   return (
     <Sheet visible={visible} onClose={onClose} title={isNew ? 'New rule' : 'Edit rule'} scroll={false}>
       <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <Text style={styles.label}>Days</Text>
+        <Text style={styles.label}>ימים</Text>
         <View style={styles.wrap}>
           {DAY_LABELS.map((label, d) => (
             <Chip key={label} label={label} selected={draft.days.includes(d)} onPress={() => toggleDay(d)} />
           ))}
         </View>
 
-        <Text style={styles.label}>Time</Text>
+        <Text style={styles.label}>שעה</Text>
         <View style={styles.timeRow}>
-          <TimeButton label="From" value={draft.start} onPress={() => setPicking('start')} />
-          <TimeButton label="Until" value={draft.end} onPress={() => setPicking('end')} />
+          <TimeButton label="מ" value={draft.start} onPress={() => setPicking('start')} />
+          <TimeButton label="עד" value={draft.end} onPress={() => setPicking('end')} />
         </View>
         {note ? <Text style={styles.note}>{note}</Text> : null}
 
-        <Text style={styles.label}>What happens</Text>
+        <Text style={styles.label}>מה קורה</Text>
         <SegmentedControl
-          accessibilityLabel="Rule action"
+          accessibilityLabel="פעולת הכלל"
           options={[
             { value: 'pause', label: 'Pause' },
             { value: 'limit', label: 'Limit speed' },
@@ -92,28 +92,28 @@ export function RuleSheet({ visible, rule, isNew, onClose, onSave, onDelete }: R
 
         {draft.action === 'limit' ? (
           <>
-            <Text style={styles.label}>Download limit</Text>
+            <Text style={styles.label}>מגבלת הורדה</Text>
             <View style={styles.wrap}>
               {LIMIT_PRESETS.map((p) => (
                 <Chip key={p.bps} label={p.label} selected={(draft.downBps ?? 0) === p.bps} onPress={() => setDraft((r) => ({ ...r, downBps: p.bps }))} />
               ))}
             </View>
-            <Text style={styles.label}>Upload limit</Text>
+            <Text style={styles.label}>מגבלת העלאה</Text>
             <View style={styles.wrap}>
               {LIMIT_PRESETS.map((p) => (
                 <Chip key={p.bps} label={p.label} selected={(draft.upBps ?? 0) === p.bps} onPress={() => setDraft((r) => ({ ...r, upBps: p.bps }))} />
               ))}
             </View>
-            {noLimit ? <Text style={styles.error}>Pick a download or upload limit.</Text> : null}
+            {noLimit ? <Text style={styles.error}>בחר מגבלת הורדה או העלאה.</Text> : null}
           </>
         ) : null}
-        {noDays ? <Text style={styles.error}>Pick at least one day.</Text> : null}
+        {noDays ? <Text style={styles.error}>בחר לפחות יום אחד.</Text> : null}
 
         <View style={styles.actions}>
-          {onDelete && !isNew ? <Button label="Delete" variant="danger" onPress={onDelete} /> : null}
+          {onDelete && !isNew ? <Button label="מחק" variant="danger" onPress={onDelete} /> : null}
           <View style={styles.spacer} />
-          <Button label="Cancel" variant="ghost" onPress={onClose} />
-          <Button label="Save" onPress={() => onSave(draft)} disabled={noDays || noLimit} />
+          <Button label="ביטול" variant="ghost" onPress={onClose} />
+          <Button label="שמור" onPress={() => onSave(draft)} disabled={noDays || noLimit} />
         </View>
       </ScrollView>
       <TimePickerSheet

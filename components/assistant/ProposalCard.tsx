@@ -35,7 +35,7 @@ export const ProposalCard = memo(function ProposalCard({ view, state, onConfirm,
     case 'dismissed':
       return (
         <View style={styles.note}>
-          <Text style={styles.noteText}>Dismissed.</Text>
+          <Text style={styles.noteText}>נדחה.</Text>
         </View>
       );
     case 'expired':
@@ -62,7 +62,7 @@ export const ProposalCard = memo(function ProposalCard({ view, state, onConfirm,
     <View style={[styles.card, view.danger && styles.cardDanger]}>
       <View style={styles.head}>
         <PixelIcon name={view.danger ? 'warning' : 'shield'} size={16} color={view.danger ? colors.danger : colors.accentText} />
-        <Text style={[styles.ask, view.danger && { color: colors.danger }]}>Needs your OK</Text>
+        <Text style={[styles.ask, view.danger && { color: colors.danger }]}>דרוש אישור שלך</Text>
       </View>
       <Text style={styles.title} accessibilityRole="header">
         {view.title}
@@ -70,7 +70,7 @@ export const ProposalCard = memo(function ProposalCard({ view, state, onConfirm,
 
       {view.sourceName ? (
         <View style={styles.sourceName}>
-          <Text style={styles.sourceLabel}>Name from the source</Text>
+          <Text style={styles.sourceLabel}>שם מהמקור</Text>
           <Text style={styles.fact}>{view.sourceName}</Text>
         </View>
       ) : null}
@@ -102,12 +102,12 @@ export const ProposalCard = memo(function ProposalCard({ view, state, onConfirm,
 
       {view.reason ? (
         <View style={styles.says}>
-          <Text style={styles.saysLabel}>Assistant says</Text>
+          <Text style={styles.saysLabel}>העוזר אומר</Text>
           <Text style={styles.saysText}>{view.reason}</Text>
         </View>
       ) : null}
 
-      <Text style={styles.footer}>Sizes and space are checked by Maglev. The name comes from the source.</Text>
+      <Text style={styles.footer}>גדלים ומקום נבדקים על ידי Maglev. השם מגיע מהמקור.</Text>
 
       {problem ? (
         <View style={styles.problem} accessibilityRole="alert">
@@ -127,17 +127,17 @@ export const ProposalCard = memo(function ProposalCard({ view, state, onConfirm,
       </View>
 
       {/* Same copy as the risky-source confirmation in the Search tab. */}
-      <Sheet visible={riskyOpen} onClose={() => setRiskyOpen(false)} title="Add from a risky source?">
+      <Sheet visible={riskyOpen} onClose={() => setRiskyOpen(false)} title="להוסיף ממקור מסוכן?">
         <View style={styles.sheetActions}>
           <Button
-            label="Add anyway"
+            label="הוסף בכל זאת"
             fullWidth
             onPress={() => {
               setRiskyOpen(false);
               onConfirm();
             }}
           />
-          <Button label="Cancel" variant="secondary" fullWidth onPress={() => setRiskyOpen(false)} />
+          <Button label="ביטול" variant="secondary" fullWidth onPress={() => setRiskyOpen(false)} />
         </View>
       </Sheet>
     </View>

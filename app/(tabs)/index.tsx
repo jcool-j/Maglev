@@ -612,7 +612,7 @@ export default function TransfersScreen() {
         }
         actions={
           <>
-            <IconButton icon="sort" accessibilityLabel="Sort transfers" onPress={() => setSortOpen(true)} />
+            <IconButton icon="sort" accessibilityLabel="מיין העברות" onPress={() => setSortOpen(true)} />
             <IconButton
               icon="search"
               accessibilityLabel={searchOpen ? 'Close filter' : 'Filter transfers by name'}
@@ -620,7 +620,7 @@ export default function TransfersScreen() {
               color={searchOpen ? colors.accentText : undefined}
               onPress={toggleSearch}
             />
-            <IconButton icon="more" accessibilityLabel="More options" pressableRef={moreRef} onPress={() => setMoreOpen(true)} />
+            <IconButton icon="more" accessibilityLabel="עוד אפשרויות" pressableRef={moreRef} onPress={() => setMoreOpen(true)} />
           </>
         }
       />
@@ -633,12 +633,12 @@ export default function TransfersScreen() {
             clearLabel="Clear filter text"
             size="lg"
             mono
-            placeholder="Filter by name"
+            placeholder="סנן לפי שם"
             value={query}
             onChangeText={setQuery}
             autoFocus
             returnKeyType="search"
-            accessibilityLabel="Filter transfers by name"
+            accessibilityLabel="סנן העברות לפי שם"
           />
         </View>
       ) : null}
@@ -686,7 +686,7 @@ export default function TransfersScreen() {
           <FilterPills value={filter} counts={counts} onChange={setFilter} />
           {filter === 'done' && finishedCount > 0 && !selectionMode ? (
             <View style={styles.clearRow}>
-              <Button label="Clear finished" icon="trash" variant="secondary" fullWidth onPress={() => setClearOpen(true)} />
+              <Button label="נקה שהסתיימו" icon="trash" variant="secondary" fullWidth onPress={() => setClearOpen(true)} />
             </View>
           ) : null}
           {visible.length === 0 && shownDownloads.length === 0 && shownDebrid.length === 0 ? (
@@ -776,7 +776,7 @@ export default function TransfersScreen() {
           void debrid.clearFinished(debridRows.filter((r) => finished.debrid.includes(r.job.id)));
         }}
       />
-      <Sheet visible={moreOpen} onClose={() => setMoreOpen(false)} title="More" returnFocusRef={moreRef}>
+      <Sheet visible={moreOpen} onClose={() => setMoreOpen(false)} title="עוד" returnFocusRef={moreRef}>
         <StopMaglevRow
           onPress={() => {
             setMoreOpen(false);

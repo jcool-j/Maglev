@@ -89,17 +89,17 @@ export function ModelPicker({
   return (
     <View style={s.wrap}>
       <ListRow
-        title="Model"
+        title="מודל"
         value={displayName}
         onPress={() => setOpen(true)}
         disabled={!editable}
         accessibilityLabel={`Model, ${displayName}`}
-        accessibilityHint="Opens the list of models"
+        accessibilityHint="פותח את רשימת המודלים"
         testID="assistant-model-picker"
       />
-      <Sheet visible={open} onClose={() => setOpen(false)} title="Choose a model" subtitle="Free models may be slower and have daily limits." scroll={false}>
+      <Sheet visible={open} onClose={() => setOpen(false)} title="בחר מודל" subtitle="מודלים חינמיים עשויים להיות איטיים ובעלי מגבלות יומיות." scroll={false}>
         <View style={s.sheetBody}>
-          <Field label="Search" value={query} onChangeText={setQuery} placeholder="Name or provider/name" testID="assistant-model-search" />
+          <Field label="חיפוש" value={query} onChangeText={setQuery} placeholder="שם או ספק/שם" testID="assistant-model-search" />
           <SegmentedControl
             options={[
               { value: 'free', label: 'Free' },
@@ -107,7 +107,7 @@ export function ModelPicker({
             ]}
             value={tab}
             onChange={setTab}
-            accessibilityLabel="Free or paid models"
+            accessibilityLabel="מודלים חינמיים או בתשלום"
             testID="assistant-model-tabs"
           />
           <FlatList

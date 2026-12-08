@@ -54,7 +54,7 @@ export function ProviderRow({ provider, enabled, position, note, noteTone = 'nor
         style={styles.mainInner}
         accessibilityRole="button"
         accessibilityLabel={`${provider.name}${unsafe ? ', unsafe' : ''}${position !== undefined ? `, priority ${position}` : ''}, ${note}`}
-        accessibilityHint="Opens details"
+        accessibilityHint="פותח פרטים"
       >
         <Monogram abbr={provider.abbr} dashed={!enabled} tint={enabled} />
         <View style={styles.texts}>
@@ -64,7 +64,7 @@ export function ProviderRow({ provider, enabled, position, note, noteTone = 'nor
             </Text>
             {unsafe ? (
               <View style={styles.badge}>
-                <Text style={styles.badgeText}>Unsafe</Text>
+                <Text style={styles.badgeText}>לא בטוח</Text>
               </View>
             ) : null}
           </View>

@@ -127,21 +127,21 @@ export function ResultPreviewSheet({ result, onClose, onAdd, onOpenInBrowser, li
             {linkKind ? (
               <>
                 <View style={styles.cell}>
-                  <Button label="Share" icon="share" variant="secondary" fullWidth stacked loading={busy === 'share' && slow} disabled={!!busy && busy !== 'share'} accessibilityLabel={`Share ${noun}`} onPress={() => void run('share')} />
+                  <Button label="שתף" icon="share" variant="secondary" fullWidth stacked loading={busy === 'share' && slow} disabled={!!busy && busy !== 'share'} accessibilityLabel={`Share ${noun}`} onPress={() => void run('share')} />
                 </View>
                 <View style={styles.cell}>
-                  <Button label="Copy" icon={copiedNow ? 'check' : 'copy'} variant="secondary" fullWidth stacked loading={busy === 'copy' && slow} disabled={!!busy && busy !== 'copy'} accessibilityLabel={`Copy ${noun}`} onPress={() => void run('copy')} />
+                  <Button label="העתק" icon={copiedNow ? 'check' : 'copy'} variant="secondary" fullWidth stacked loading={busy === 'copy' && slow} disabled={!!busy && busy !== 'copy'} accessibilityLabel={`Copy ${noun}`} onPress={() => void run('copy')} />
                 </View>
               </>
             ) : null}
             {result?.detailUrl ? (
               <View style={styles.cell}>
-                <Button label="Open page" icon="network" variant="secondary" fullWidth stacked accessibilityLabel="Open source page in browser" onPress={onOpenInBrowser} />
+                <Button label="פתח דף" icon="network" variant="secondary" fullWidth stacked accessibilityLabel="פתח את דף המקור בדפדפן" onPress={onOpenInBrowser} />
               </View>
             ) : null}
           </View>
         ) : null}
-        {busy && slow ? <Text style={styles.note}>Getting the {noun}…</Text> : failed ? <Text style={styles.fail}>Couldn't get the {noun}. Try again.</Text> : null}
+        {busy && slow ? <Text style={styles.note}>מקבל את ה {noun}…</Text> : failed ? <Text style={styles.fail}>לא ניתן היה לקבל את ה {noun}. נסה שוב.</Text> : null}
       </View>
     </Sheet>
   );

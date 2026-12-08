@@ -55,9 +55,9 @@ export default function AssistantTab() {
 
   if (!prefs.warningAcceptedAt) {
     return (
-      <Screen title="ASSISTANT">
+      <Screen title="עוזר">
         <ScrollView contentContainerStyle={styles.notice}>
-          <Text style={styles.lead}>Before you start</Text>
+          <Text style={styles.lead}>לפני שמתחילים</Text>
           {NOTICE.map((n) => (
             <View key={n.title} style={styles.point}>
               <PixelIcon name={n.icon} size={20} color={colors.accentText} />
@@ -67,10 +67,10 @@ export default function AssistantTab() {
               </View>
             </View>
           ))}
-          <Text style={styles.legal}>Only download what you have the right to.</Text>
+          <Text style={styles.legal}>הורד רק מה שיש לך זכות להוריד.</Text>
           <View style={styles.actions}>
-            <Button label="I understand" fullWidth onPress={() => assistantPrefs.update({ warningAcceptedAt: Date.now() })} />
-            <Button label="Not now" variant="ghost" fullWidth onPress={() => router.navigate('/')} />
+            <Button label="אני מבין" fullWidth onPress={() => assistantPrefs.update({ warningAcceptedAt: Date.now() })} />
+            <Button label="לא עכשיו" variant="ghost" fullWidth onPress={() => router.navigate('/')} />
           </View>
         </ScrollView>
       </Screen>

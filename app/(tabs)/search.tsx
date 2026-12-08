@@ -618,10 +618,10 @@ export default function SearchScreen() {
           </View>
           <View style={styles.fixText} accessible accessibilityLabel={fixLine}>
             <Text style={styles.fixTitle}>{fixTitleText}</Text>
-            <Text style={styles.fixBody}>They'll add more results.</Text>
+            <Text style={styles.fixBody}>הם יוסיפו עוד תוצאות.</Text>
           </View>
-          <Button label="Fix" variant="ghost" buttonRef={fixBtnRef} onPress={startFix} accessibilityLabel="Fix sources that need a quick check" />
-          <IconButton icon="close" size={16} onPress={dismissFix} accessibilityLabel="Dismiss" />
+          <Button label="תקן" variant="ghost" buttonRef={fixBtnRef} onPress={startFix} accessibilityLabel="תקן מקורות שצריכים בדיקה מהירה" />
+          <IconButton icon="close" size={16} onPress={dismissFix} accessibilityLabel="סגור" />
         </View>
       </Reveal>
     ),
@@ -718,7 +718,7 @@ export default function SearchScreen() {
           />
           <View style={styles.disclaimerRow}>
             <PixelIcon name="shield" size={16} color={colors.textMuted} />
-            <Text style={styles.disclaimer}>Maglev doesn't host or index anything. You're responsible for what you download.</Text>
+            <Text style={styles.disclaimer}>Maglev לא מארח ולא מאנדקס שום דבר. אתה אחראי על מה שאתה מוריד.</Text>
           </View>
         </ScrollView>
       );
@@ -796,7 +796,7 @@ export default function SearchScreen() {
             <>
               <View style={styles.summaryRow}>
                 <Text style={styles.summary}>{`Searching… ${answered} of ${total || eligible.length} sources`}</Text>
-                <Button label="Stop" variant="ghost" onPress={stop} accessibilityLabel="Stop searching" />
+                <Button label="עצור" variant="ghost" onPress={stop} accessibilityLabel="עצור חיפוש" />
               </View>
               <View style={styles.track} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                 <View style={[styles.trackFill, { width: `${Math.min(100, Math.round((answered / Math.max(1, total || eligible.length)) * 100))}%` }]} />
@@ -858,7 +858,7 @@ export default function SearchScreen() {
 
   return (
     <Screen
-      title="Search"
+      title="חיפוש"
       actions={
         <>
           {/* Labelled, not icon-only: people could not tell the globe opened the browser. Hidden when the Browser tab is on. */}
@@ -867,10 +867,10 @@ export default function SearchScreen() {
               onPress={() => openBrowser(router)}
               style={styles.browserBtn}
               accessibilityRole="button"
-              accessibilityLabel="Open the browser"
+              accessibilityLabel="פתח את הדפדפן"
             >
               <PixelIcon name="network" size={16} color={colors.text} />
-              <Text style={styles.browserText}>Browser</Text>
+              <Text style={styles.browserText}>דפדפן</Text>
             </PressableScale>
           ) : null}
           <IconButton
@@ -894,11 +894,11 @@ export default function SearchScreen() {
             remember(query);
             setRetryTick((n) => n + 1);
           }}
-          placeholder="Name, show, file…"
+          placeholder="שם, סדרה, קובץ…"
           autoCapitalize="none"
           autoCorrect={false}
           returnKeyType="search"
-          accessibilityLabel="Search torrents"
+          accessibilityLabel="חפש torrents"
           ref={inputRef}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
@@ -906,12 +906,12 @@ export default function SearchScreen() {
         <Reveal visible={showRecents}>
           {/* A scroll view with handled taps: a tap on a row registers before the field loses focus. */}
           <ScrollView keyboardShouldPersistTaps="handled" scrollEnabled={false} style={styles.recentsWrap}>
-            <View style={styles.recentsCard} accessibilityLabel="Recent searches">
+            <View style={styles.recentsCard} accessibilityLabel="חיפושים אחרונים">
               <View style={styles.recentsHead}>
                 <Text style={styles.sectionLabel} accessibilityRole="header">
-                  Recent
+                  אחרונים
                 </Text>
-                <Button label="Clear" variant="ghost" onPress={clearRecents} accessibilityLabel="Clear recent searches" />
+                <Button label="נקה" variant="ghost" onPress={clearRecents} accessibilityLabel="נקה חיפושים אחרונים" />
               </View>
               {recents.map((r) => (
                 <View key={r} style={styles.recentRow}>
@@ -942,7 +942,7 @@ export default function SearchScreen() {
           </ScrollView>
         </Reveal>
       </View>
-      <View accessibilityRole="radiogroup" accessibilityLabel="Category">
+      <View accessibilityRole="radiogroup" accessibilityLabel="קטגוריה">
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.catScroll} contentContainerStyle={styles.chips}>
         {categories.map((c) => (
           <Chip key={c} role="radio" label={CATEGORY_LABEL[c]} selected={c === category} onPress={() => updatePrefs({ lastCategory: c })} />
@@ -1033,10 +1033,10 @@ export default function SearchScreen() {
         }}
       />
       {tray.node}
-      <Sheet visible={!!confirm} onClose={() => setConfirm(null)} title="Add from a risky source?" subtitle={confirm?.reason}>
+      <Sheet visible={!!confirm} onClose={() => setConfirm(null)} title="להוסיף ממקור מסוכן?" subtitle={confirm?.reason}>
         <View style={styles.confirmActions}>
           <Button
-            label="Add anyway"
+            label="הוסף בכל זאת"
             fullWidth
             onPress={() => {
               const r = confirm?.result;
@@ -1044,7 +1044,7 @@ export default function SearchScreen() {
               if (r) void handleAdd(r);
             }}
           />
-          <Button label="Cancel" variant="secondary" fullWidth onPress={() => setConfirm(null)} />
+          <Button label="ביטול" variant="secondary" fullWidth onPress={() => setConfirm(null)} />
         </View>
       </Sheet>
     </Screen>

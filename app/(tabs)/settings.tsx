@@ -82,7 +82,7 @@ function StorageRow() {
   const { settings } = useSettings();
   const { storageStatus, defaultStoragePath } = useEngine();
   const folder = settings.downloadFolder?.displayName ?? friendlyPath(storageStatus?.path || defaultStoragePath);
-  return <SettingsRow icon="folder" title="Storage" value={folder} route="storage" />;
+  return <SettingsRow icon="folder" title="אחסון" value={folder} route="storage" />;
 }
 
 /** Warning banners. Reads engine state itself, so engine ticks re-render only this block. */
@@ -158,7 +158,7 @@ function NeedsAttention() {
   if (attention.length === 0) return null;
   return (
     <View style={styles.section}>
-      <SectionHeader title="Needs attention" />
+      <SectionHeader title="דורש תשומת לב" />
       {attention}
     </View>
   );
@@ -297,7 +297,7 @@ export default function SettingsIndex() {
   }, [dismissHint]);
 
   return (
-    <Screen title="SETTINGS" contentStyle={styles.body}>
+    <Screen title="הגדרות" contentStyle={styles.body}>
       <ScrollView
         ref={scrollRef}
         style={styles.body}
@@ -322,7 +322,7 @@ export default function SettingsIndex() {
           <>
             <NeedsAttention />
             <View style={styles.section}>
-              <SectionHeader title="App" />
+              <SectionHeader title="אפליקציה" />
               <Card>
                 {appRows.map((r) => (
                   <SettingsRow key={r.route} {...r} />
@@ -332,7 +332,7 @@ export default function SettingsIndex() {
               </Card>
             </View>
             <View style={styles.section}>
-              <SectionHeader title="General" />
+              <SectionHeader title="כללי" />
               <Card>
                 {generalRows.map((r) => (
                   <SettingsRow key={r.route} {...r} />
@@ -340,7 +340,7 @@ export default function SettingsIndex() {
               </Card>
             </View>
             <View style={styles.section}>
-              <SectionHeader title="Finding things" />
+              <SectionHeader title="איך למצוא דברים" />
               <Card>
                 {findRows.map((r) => (
                   <SettingsRow key={r.route} {...r} />
@@ -348,7 +348,7 @@ export default function SettingsIndex() {
               </Card>
             </View>
             <View style={styles.section}>
-              <SectionHeader title="Transfers" />
+              <SectionHeader title="העברות" />
               <Card>
                 <SettingsRow {...downloadsRow} />
                 <SettingsRow {...videoSitesRow} />
@@ -360,7 +360,7 @@ export default function SettingsIndex() {
               </Card>
             </View>
             <View style={styles.section}>
-              <SectionHeader title="Network and power" />
+              <SectionHeader title="רשת וחשמל" />
               <Card>
                 {networkRows.map((r) => (
                   <SettingsRow key={r.route} {...r} />

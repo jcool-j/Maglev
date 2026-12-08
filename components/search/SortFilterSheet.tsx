@@ -69,10 +69,10 @@ export function SortFilterSheet({
 
   return (
     <>
-      <Sheet visible={visible} onClose={onClose} title="Sort and filter" returnFocusRef={returnFocusRef} scroll={false}>
+      <Sheet visible={visible} onClose={onClose} title="מיון וסינון" returnFocusRef={returnFocusRef} scroll={false}>
         <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-          <SectionHeader title="Sort by" />
-          <View accessibilityRole="radiogroup" accessibilityLabel="Sort by">
+          <SectionHeader title="מיין לפי" />
+          <View accessibilityRole="radiogroup" accessibilityLabel="מיין לפי">
             {SORT_ORDER.map((s) => (
               <ListRow
                 key={s}
@@ -86,10 +86,10 @@ export function SortFilterSheet({
 
           {sources.length > 1 ? (
             <View style={styles.section}>
-              <SectionHeader title="Source" />
-              <Text style={styles.caption}>Show results from one source.</Text>
-              <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="Source">
-                <Chip role="radio" label="All" selected={sourceFilter === null} onPress={() => onSourceChange(null)} />
+              <SectionHeader title="מקור" />
+              <Text style={styles.caption}>הצג תוצאות ממקור אחד.</Text>
+              <View style={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="מקור">
+                <Chip role="radio" label="הכול" selected={sourceFilter === null} onPress={() => onSourceChange(null)} />
                 {sources.map((s) => (
                   <Chip key={s.id} role="radio" label={s.name} count={s.count} selected={sourceFilter === s.id} onPress={() => onSourceChange(s.id)} />
                 ))}
@@ -98,7 +98,7 @@ export function SortFilterSheet({
           ) : null}
 
           <View style={styles.section}>
-            <SectionHeader title="Size" />
+            <SectionHeader title="גודל" />
             <Text style={styles.readout} accessibilityLiveRegion="polite">{sizeLabel(sizeFilter)}</Text>
             <View style={styles.slider}>
               <RangeSlider
@@ -114,14 +114,14 @@ export function SortFilterSheet({
             <View style={styles.customRow}>
               <Button label={customSizeCopy.button} variant="ghost" buttonRef={customBtnRef} onPress={() => setCustomOpen(true)} />
             </View>
-            <Text style={styles.caption}>Files of unknown size always show.</Text>
+            <Text style={styles.caption}>קבצים בגודל לא ידוע תמיד מוצגים.</Text>
           </View>
 
           <View style={styles.section}>
             <ListRow
-              title="Hide torrents no one is sharing"
-              subtitle="They rarely finish."
-              accessory={<Toggle value={hideNoShare} onValueChange={onHideNoShareChange} accessibilityLabel="Hide torrents no one is sharing" />}
+              title="הסתר torrents שאף אחד לא משתף"
+              subtitle="הם כמעט אף פעם לא מסתיימים."
+              accessory={<Toggle value={hideNoShare} onValueChange={onHideNoShareChange} accessibilityLabel="הסתר torrents שאף אחד לא משתף" />}
             />
           </View>
         </ScrollView>
@@ -129,8 +129,8 @@ export function SortFilterSheet({
         <View style={styles.footer}>
           <Text style={styles.count} accessibilityLiveRegion="polite">{`Showing ${shownCount} of ${totalCount} results`}</Text>
           <View style={styles.actions}>
-            {dirty ? <Button label="Reset" variant="ghost" onPress={onReset} /> : null}
-            <Button label="Done" variant="primary" onPress={onClose} />
+            {dirty ? <Button label="אפס" variant="ghost" onPress={onReset} /> : null}
+            <Button label="סיום" variant="primary" onPress={onClose} />
           </View>
         </View>
       </Sheet>

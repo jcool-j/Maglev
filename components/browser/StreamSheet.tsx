@@ -260,7 +260,7 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', onC
               minLines={1}
               size="lg"
               editable={!adding}
-              accessibilityLabel="File name"
+              accessibilityLabel="שם הקובץ"
             />
             <SaveToChoice value={sub} onChange={setSub} root={root} previewFolder={previewFolder} disabled={adding} />
           </>
@@ -272,7 +272,7 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', onC
 
         <View style={styles.actions}>
           <Button
-            label="Copy link"
+            label="העתק קישור"
             icon={copiedNow ? 'check' : 'copy'}
             variant="ghost"
             onPress={() => {
@@ -281,10 +281,10 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', onC
             disabled={adding}
           />
           {phase === 'error' ? (
-            canRetry ? <Button label="Try again" onPress={() => setTries((n) => n + 1)} /> : <Button label="Close" onPress={onClose} />
+            canRetry ? <Button label="נסה שוב" onPress={() => setTries((n) => n + 1)} /> : <Button label="סגור" onPress={onClose} />
           ) : (
             <View style={styles.startCell}>
-              <MorphButton label="Start" morphed={adding} disabled={phase !== 'ready' || !variant || doesntFit || folderMissing} onPress={() => void start()} />
+              <MorphButton label="התחל" morphed={adding} disabled={phase !== 'ready' || !variant || doesntFit || folderMissing} onPress={() => void start()} />
             </View>
           )}
         </View>

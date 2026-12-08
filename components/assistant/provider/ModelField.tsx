@@ -47,12 +47,12 @@ export function ModelField({
   if (preset.models.length === 0) {
     return (
       <Field
-        label="Model"
+        label="מודל"
         value={value}
         onChangeText={onChange}
         editable={editable}
         placeholder="llama3.1"
-        caption="The model name from your server, like llama3.1"
+        caption="שם המודל מהשרת שלך, כמו llama3.1"
         testID="assistant-model"
       />
     );
@@ -60,8 +60,8 @@ export function ModelField({
 
   return (
     <View style={s.wrap}>
-      <Text style={s.label}>Model</Text>
-      <View style={s.chips} accessibilityRole="radiogroup" accessibilityLabel="Model">
+      <Text style={s.label}>מודל</Text>
+      <View style={s.chips} accessibilityRole="radiogroup" accessibilityLabel="מודל">
         {preset.models.map((m) => (
           <Chip
             key={m.id}
@@ -75,12 +75,12 @@ export function ModelField({
             testID={`assistant-model-${m.id}`}
           />
         ))}
-        <Chip label="Other…" selected={other} disabled={!editable} onPress={() => setOtherOpen(true)} testID="assistant-model-other" />
+        <Chip label="אחר…" selected={other} disabled={!editable} onPress={() => setOtherOpen(true)} testID="assistant-model-other" />
       </View>
       {other ? (
-        <Field label="Model name" value={value} onChangeText={onChange} editable={editable} placeholder="Model name" testID="assistant-model" />
+        <Field label="שם המודל" value={value} onChangeText={onChange} editable={editable} placeholder="שם המודל" testID="assistant-model" />
       ) : null}
-      <Text style={s.caption}>Not sure? Pick the first one.</Text>
+      <Text style={s.caption}>לא בטוח? בחר את הראשון.</Text>
     </View>
   );
 }

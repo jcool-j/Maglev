@@ -105,7 +105,7 @@ function ResultRowImpl({ name, category, sizeBytes, seeders, leechers, age, via,
             <View style={styles.risk} accessible accessibilityLabel={`Risky source: ${risky.join(', ')}`}>
               <PixelIcon name="warning" size={16} color={colors.warning} />
               <Text style={styles.riskText} numberOfLines={1}>
-                Risky source: {risky.join(', ')}
+                מקור מסוכן: {risky.join(', ')}
               </Text>
             </View>
           ) : null}

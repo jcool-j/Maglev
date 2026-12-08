@@ -122,13 +122,13 @@ export function ProviderSheet({
                   : test.message || "Didn't answer"
                 : 'Not checked yet'}
           </Text>
-          <Button label="Test now" variant="secondary" onPress={onTest} loading={testing} />
+          <Button label="בדוק עכשיו" variant="secondary" onPress={onTest} loading={testing} />
         </View>
 
         <View style={styles.group}>
           <TextField
             onSurface
-            label="Address"
+            label="כתובת"
             value={address}
             onChangeText={setAddress}
             onBlur={commitAddress}
@@ -137,16 +137,16 @@ export function ProviderSheet({
             accessibilityLabel={`${provider.name} address`}
           />
           <View style={styles.hintRow}>
-            <Text style={styles.hint}>Use a mirror if this address is blocked on your network.</Text>
+            <Text style={styles.hint}>השתמש במראה (mirror) אם הכתובת הזו חסומה ברשת שלך.</Text>
             {modified ? (
-              <Button label="Reset" variant="ghost" onPress={() => onAddress('')} accessibilityLabel="Reset address to default" />
+              <Button label="אפס" variant="ghost" onPress={() => onAddress('')} accessibilityLabel="אפס את הכתובת לברירת המחדל" />
             ) : null}
           </View>
         </View>
 
         {cats.length > 1 ? (
           <View style={styles.group}>
-            <Text style={styles.label}>Use for</Text>
+            <Text style={styles.label}>משמש עבור</Text>
             <View style={styles.wrap}>
               {cats.map((c) => (
                 <Chip key={c} label={CATEGORY_LABEL[c]} selected={chosen.includes(c)} onPress={() => toggleCat(c)} />
@@ -157,19 +157,19 @@ export function ProviderSheet({
 
         {enabled && position >= 0 ? (
           <View style={styles.group}>
-            <Text style={styles.label}>Priority</Text>
+            <Text style={styles.label}>עדיפות</Text>
             <Text style={styles.hint}>
-              Number {position + 1} of {onCount}. When two sources return the same torrent, the higher one wins.
+              מספר {position + 1} מתוך {onCount}. כששני מקורות מחזירים את אותו torrent, הגבוה גובר.
             </Text>
             <View style={styles.wrap}>
-              <Button label="Move up" variant="secondary" onPress={() => onMove(-1)} disabled={position === 0} />
-              <Button label="Move down" variant="secondary" onPress={() => onMove(1)} disabled={position === onCount - 1} />
+              <Button label="הזז למעלה" variant="secondary" onPress={() => onMove(-1)} disabled={position === 0} />
+              <Button label="הזז למטה" variant="secondary" onPress={() => onMove(1)} disabled={position === onCount - 1} />
             </View>
           </View>
         ) : null}
 
-        {onRemove ? <Button label="Remove indexer" variant="danger" onPress={onRemove} /> : null}
-        <Button label="Done" onPress={done} fullWidth />
+        {onRemove ? <Button label="הסר אינדקסר" variant="danger" onPress={onRemove} /> : null}
+        <Button label="סיום" onPress={done} fullWidth />
       </ScrollView>
     </Sheet>
   );

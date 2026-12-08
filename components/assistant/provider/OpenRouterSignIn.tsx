@@ -16,8 +16,8 @@ export function OpenRouterSignInButton({ onPress, primary = true }: { onPress: (
   const s = useMemo(() => makeStyles(colors), [colors]);
   return (
     <View style={s.wrap}>
-      <Button label="Sign in with OpenRouter" onPress={onPress} variant={primary ? 'primary' : 'secondary'} fullWidth testID="assistant-sign-in" />
-      <Text style={s.caption}>One key for many models. You sign in on openrouter.ai, then paste the code it shows you.</Text>
+      <Button label="היכנס עם OpenRouter" onPress={onPress} variant={primary ? 'primary' : 'secondary'} fullWidth testID="assistant-sign-in" />
+      <Text style={s.caption}>מפתח אחד להרבה מודלים. אתה נכנס ב-openrouter.ai, ואז מדביק את הקוד שהוא מציג.</Text>
       <Text style={s.caption}>{TERMINAL_NOTE}</Text>
     </View>
   );
@@ -70,12 +70,12 @@ export function OpenRouterCodeEntry({
     <View style={s.wrap}>
       <Text style={s.title}>{exchanging ? 'Getting your key' : 'Finish on OpenRouter'}</Text>
       {exchanging ? (
-        <Text style={s.caption}>Hang on a moment.</Text>
+        <Text style={s.caption}>רגע אחד.</Text>
       ) : (
         <>
-          <Text style={s.caption}>Sign in and tap Allow. OpenRouter shows a code. Copy it, come back, and tap Paste code. The code works for 10 minutes.</Text>
+          <Text style={s.caption}>היכנס והקש "אפשר". OpenRouter מציג קוד. העתק אותו, חזור והקש "הדבק קוד". הקוד תקף ל-10 דקות.</Text>
           <Text style={s.caption}>{TERMINAL_NOTE}</Text>
-          <Field label="Code from OpenRouter" value={code} onChangeText={setCode} placeholder="Paste the code" onSubmitEditing={() => onSubmit(code)} testID="assistant-code" />
+          <Field label="קוד מ-OpenRouter" value={code} onChangeText={setCode} placeholder="הדבק את הקוד" onSubmitEditing={() => onSubmit(code)} testID="assistant-code" />
           {error ? (
             <Text style={s.error} accessibilityLiveRegion="polite">
               {error}
@@ -84,9 +84,9 @@ export function OpenRouterCodeEntry({
         </>
       )}
       <View style={s.actions}>
-        {exchanging ? null : <Button label="Paste code" variant="secondary" onPress={paste} testID="assistant-code-paste" />}
-        {exchanging ? null : <Button label="Continue" onPress={() => onSubmit(code)} disabled={!code.trim()} testID="assistant-code-continue" />}
-        <Button label="Cancel" variant="ghost" onPress={onCancel} testID="assistant-sign-in-cancel" />
+        {exchanging ? null : <Button label="הדבק קוד" variant="secondary" onPress={paste} testID="assistant-code-paste" />}
+        {exchanging ? null : <Button label="המשך" onPress={() => onSubmit(code)} disabled={!code.trim()} testID="assistant-code-continue" />}
+        <Button label="ביטול" variant="ghost" onPress={onCancel} testID="assistant-sign-in-cancel" />
       </View>
     </View>
   );

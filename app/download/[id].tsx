@@ -331,7 +331,7 @@ export default function DownloadScreen() {
   if (!id || !d) {
     // The missing state: never a blank page or a crash.
     return (
-      <Screen title="Download" onBack={goBack}>
+      <Screen title="הורדה" onBack={goBack}>
         <EmptyBlock
           icon="warning"
           error
@@ -405,7 +405,7 @@ export default function DownloadScreen() {
           testID="download-header-action"
         />
       ) : null}
-      <IconButton icon="more" accessibilityLabel="More options" onPress={() => setMoreOpen(true)} testID="download-more" />
+      <IconButton icon="more" accessibilityLabel="עוד אפשרויות" onPress={() => setMoreOpen(true)} testID="download-more" />
     </>
   );
 
@@ -488,7 +488,7 @@ export default function DownloadScreen() {
         <View style={styles.block}>
           <View style={styles.why} testID="why-stopped">
             <Text style={styles.whyHeading} accessibilityRole="header">
-              Why it stopped
+              למה זה נעצר
             </Text>
             <View style={styles.whyItem}>
               <Text style={styles.whyTitle}>{problem.title}</Text>
@@ -526,14 +526,14 @@ export default function DownloadScreen() {
         {fileThere ? (
           <View style={styles.row}>
             <View style={styles.half}>
-              <Button label="Share" icon="share" variant="secondary" fullWidth onPress={() => actions.share(d.id)} />
+              <Button label="שתף" icon="share" variant="secondary" fullWidth onPress={() => actions.share(d.id)} />
             </View>
             <View style={styles.half}>
-              <Button label="Open folder" icon="folder" variant="secondary" fullWidth onPress={() => actions.openFolder(d.id)} />
+              <Button label="פתח תיקייה" icon="folder" variant="secondary" fullWidth onPress={() => actions.openFolder(d.id)} />
             </View>
           </View>
         ) : (
-          <Button label="Open folder" icon="folder" variant="secondary" fullWidth onPress={() => actions.openFolder(d.id)} />
+          <Button label="פתח תיקייה" icon="folder" variant="secondary" fullWidth onPress={() => actions.openFolder(d.id)} />
         )}
       </View>
 
@@ -573,7 +573,7 @@ export default function DownloadScreen() {
         {canChange && heldReason ? <Text style={styles.heldReason}>{heldReason}</Text> : null}
         {d.folder ? (
           <ListRow
-            title="Saved to"
+            title="נשמר ב"
             value={friendlyPath(d.folder)}
             icon="folder"
             onPress={() => actions.openFolder(d.id)}
@@ -584,7 +584,7 @@ export default function DownloadScreen() {
         {/* In Compact the Speed limit row moves into the ⋮ menu. Detailed keeps the row. */}
         {!compact ? (
           <ListRow
-            title="Speed limit"
+            title="מגבלת מהירות"
             icon="speed-limit"
             value={limitText}
             onPress={() => setLimitOpen(true)}
@@ -666,7 +666,7 @@ export default function DownloadScreen() {
         }}
       />
       {/* The sheet's copy and two-step confirm, unchanged. */}
-      <Sheet visible={removeStep === 'choose'} onClose={() => setRemoveStep('closed')} title="Remove download">
+      <Sheet visible={removeStep === 'choose'} onClose={() => setRemoveStep('closed')} title="הסר הורדה">
         <View style={styles.stack}>
           <Text style={styles.hint}>{copy.subtitle}</Text>
           <Button label={copy.keepLabel} variant="secondary" fullWidth onPress={() => removeNow(false)} />
@@ -682,7 +682,7 @@ export default function DownloadScreen() {
               }}
             />
           ) : null}
-          <Button label="Cancel" variant="ghost" fullWidth onPress={() => setRemoveStep('closed')} />
+          <Button label="ביטול" variant="ghost" fullWidth onPress={() => setRemoveStep('closed')} />
         </View>
       </Sheet>
       <Sheet
@@ -692,8 +692,8 @@ export default function DownloadScreen() {
         subtitle={d.downloaded > 0 ? `This permanently deletes ${formatBytes(d.downloaded)} from your device.` : 'This removes the download.'}
       >
         <View style={styles.stack}>
-          <Button label="Delete" variant="danger" icon="trash" fullWidth onPress={() => removeNow(true)} />
-          <Button label="Cancel" variant="ghost" fullWidth onPress={() => setRemoveStep('closed')} />
+          <Button label="מחק" variant="danger" icon="trash" fullWidth onPress={() => removeNow(true)} />
+          <Button label="ביטול" variant="ghost" fullWidth onPress={() => setRemoveStep('closed')} />
         </View>
       </Sheet>
       <SpeedLimitSheet visible={limitOpen} mode="download" onClose={() => setLimitOpen(false)} limits={{ downBps: limit, upBps: 0 }} onChange={(l) => actions.setLimit(d.id, l.downBps)} />

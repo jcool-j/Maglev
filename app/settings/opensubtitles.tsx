@@ -256,7 +256,7 @@ export default function OpenSubtitlesSettings() {
               clearLabel="Clear API key"
               secureTextEntry
               editable={!checking}
-              placeholder="Paste your key"
+              placeholder="הדבק את המפתח שלך"
               help={copy.keyHelp}
               testID="opensubtitles-key"
             />
@@ -315,7 +315,7 @@ export default function OpenSubtitlesSettings() {
             ) : (
               <View style={s.formGap}>
                 <TextField
-                  label="Username"
+                  label="שם משתמש"
                   value={usernameDraft}
                   onChangeText={setUsernameDraft}
                   onSurface
@@ -323,18 +323,18 @@ export default function OpenSubtitlesSettings() {
                   autoCapitalize="none"
                   autoCorrect={false}
                   editable={!signingIn}
-                  placeholder="OpenSubtitles username"
+                  placeholder="שם משתמש ב-OpenSubtitles"
                   testID="opensubtitles-username"
                 />
                 <TextField
-                  label="Password"
+                  label="סיסמה"
                   value={passwordDraft}
                   onChangeText={setPasswordDraft}
                   onSurface
                   mono
                   secureTextEntry
                   editable={!signingIn}
-                  placeholder="Used once for a 24 h token"
+                  placeholder="משמשת פעם אחת לטוקן ל-24 שעות"
                   help={copy.passwordNote}
                   testID="opensubtitles-password"
                 />

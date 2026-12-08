@@ -38,19 +38,19 @@ export function DensitySheet({ visible, onClose, value, onChange }: DensitySheet
     <Sheet
       visible={visible}
       onClose={onClose}
-      title="Download page"
-      subtitle="How much you see when you tap a download in Transfers. The buttons and files are the same in both."
+      title="דף ההורדה"
+      subtitle="כמה אתה רואה כשאתה מקיש על הורדה בהעברות. הכפתורים והקבצים זהים בשניהם."
       testID="density-sheet"
       scroll={false}
     >
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.content}>
         <View style={s.previewRow}>
-          <Text style={s.previewLabel}>Preview</Text>
+          <Text style={s.previewLabel}>תצוגה מקדימה</Text>
           <View style={s.kindSwitch}>
-            <SegmentedControl<PreviewKind> options={KINDS} value={kind} onChange={setKind} accessibilityLabel="Preview" />
+            <SegmentedControl<PreviewKind> options={KINDS} value={kind} onChange={setKind} accessibilityLabel="תצוגה מקדימה" />
           </View>
         </View>
-        <View style={s.cards} accessibilityRole="radiogroup" accessibilityLabel="Download page">
+        <View style={s.cards} accessibilityRole="radiogroup" accessibilityLabel="דף ההורדה">
           {OPTIONS.map((o) => {
             const selected = value === o.value;
             return (
@@ -85,7 +85,7 @@ export function DensitySheet({ visible, onClose, value, onChange }: DensitySheet
           accessibilityElementsHidden={kind === 'link'}
           importantForAccessibility={kind === 'link' ? 'no-hide-descendants' : 'auto'}
         >
-          Detailed torrents also show upload and ratio.
+          torrents מפורטים מציגים גם העלאה ויחס.
         </Text>
       </ScrollView>
     </Sheet>

@@ -30,7 +30,7 @@ export function CapabilitiesSheet({ visible, onClose, modelName, providerName }:
   return (
     <Sheet visible={visible} onClose={onClose} title={CAPABILITIES_TITLE} scroll={false}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.body}>
-        <Text style={styles.label}>It can</Text>
+        <Text style={styles.label}>הוא יכול</Text>
         {CAN_DO.map((t) => (
           <View key={t} style={styles.row}>
             <View style={styles.icon}>
@@ -39,7 +39,7 @@ export function CapabilitiesSheet({ visible, onClose, modelName, providerName }:
             <Text style={styles.copy}>{t}</Text>
           </View>
         ))}
-        <Text style={[styles.label, styles.gap]}>It can't</Text>
+        <Text style={[styles.label, styles.gap]}>הוא לא יכול</Text>
         {CANT_DO.map((t) => (
           <View key={t} style={styles.row}>
             <View style={styles.icon}>
@@ -58,7 +58,7 @@ export function CapabilitiesSheet({ visible, onClose, modelName, providerName }:
           open={techOpen}
           onToggle={() => setTechOpen((o) => !o)}
           accessibilityLabel={techOpen ? 'Hide technical details' : 'Show technical details'}
-          header={<Text style={styles.techLabel}>Technical details</Text>}
+          header={<Text style={styles.techLabel}>פרטים טכניים</Text>}
         >
           <View style={styles.tech}>
             {facts.map((f) => (
@@ -70,7 +70,7 @@ export function CapabilitiesSheet({ visible, onClose, modelName, providerName }:
         </Collapsible>
       </ScrollView>
       <View style={styles.footer}>
-        <Button label="Got it" fullWidth onPress={onClose} />
+        <Button label="הבנתי" fullWidth onPress={onClose} />
       </View>
     </Sheet>
   );

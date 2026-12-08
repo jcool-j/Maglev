@@ -40,14 +40,14 @@ export function SpeedSection() {
     <>
       <Card>
         <ChipGroup
-          label="Download limit"
+          label="מגבלת הורדה"
           caption={customLabel(b.downloadPreset, b.downloadLimitBytesPerSec)}
           options={PRESETS}
           value={b.downloadPreset}
           onChange={(p) => pick('download', p)}
         />
         <ChipGroup
-          label="Upload limit"
+          label="מגבלת העלאה"
           caption={customLabel(b.uploadPreset, b.uploadLimitBytesPerSec)}
           options={PRESETS}
           value={b.uploadPreset}
@@ -56,7 +56,7 @@ export function SpeedSection() {
       </Card>
       <Card>
         <ListRow
-          title="Connections per torrent"
+          title="חיבורים לכל torrent"
           value={String(b.maxConnectionsPerTorrent)}
           onPress={() => setSheet('conns')}
         />
@@ -65,7 +65,7 @@ export function SpeedSection() {
       <InputSheet
         visible={sheet === 'download' || sheet === 'upload'}
         title={sheet === 'upload' ? 'Custom upload limit' : 'Custom download limit'}
-        subtitle="Enter a speed from 0.1 to 1000 MB/s."
+        subtitle="הזן מהירות מ-0.1 עד 1000 MB/s."
         initial={String(
           Math.round(((sheet === 'upload' ? b.uploadLimitBytesPerSec : b.downloadLimitBytesPerSec) / BYTES_PER_MB) * 10) / 10 || '',
         )}
@@ -84,8 +84,8 @@ export function SpeedSection() {
       />
       <InputSheet
         visible={sheet === 'conns'}
-        title="Connections per torrent"
-        subtitle="Enter a number from 10 to 500."
+        title="חיבורים לכל torrent"
+        subtitle="הזן מספר מ-10 עד 500."
         initial={String(b.maxConnectionsPerTorrent)}
         numeric
         validate={(raw) => (parseIntIn(raw, 10, 500) === null ? 'Enter a whole number from 10 to 500.' : null)}

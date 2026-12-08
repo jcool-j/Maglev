@@ -17,7 +17,7 @@ export function UnansweredSheet({ sources, onClose, returnFocusRef }: Unanswered
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
-    <Sheet visible={!!sources} onClose={onClose} title="Didn't respond" subtitle="These sources gave no results this time." returnFocusRef={returnFocusRef}>
+    <Sheet visible={!!sources} onClose={onClose} title="לא הגיבו" subtitle="המקורות האלה לא החזירו תוצאות הפעם." returnFocusRef={returnFocusRef}>
       <View style={styles.stack}>
         {(sources ?? []).map((s) => (
           <View key={s.providerId} style={styles.row} accessible accessibilityLabel={`${s.name}: ${s.reason}`}>
@@ -25,7 +25,7 @@ export function UnansweredSheet({ sources, onClose, returnFocusRef }: Unanswered
             <Text style={styles.reason}>{s.reason}</Text>
           </View>
         ))}
-        <Button label="Close" variant="secondary" fullWidth onPress={onClose} />
+        <Button label="סגור" variant="secondary" fullWidth onPress={onClose} />
       </View>
     </Sheet>
   );

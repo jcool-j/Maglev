@@ -17,19 +17,19 @@ export default function PowerSettings() {
   const p = settings.power;
   const set = (patch: Partial<typeof p>) => updateSettings((prev) => ({ power: { ...prev.power, ...patch } }));
   return (
-    <SettingsPage title="Power">
+    <SettingsPage title="חשמל">
       <Stack.Screen options={{ headerShown: false }} />
       <Card>
         <ListRow
-          title="Charging only"
-          subtitle="Download only while plugged in."
-          accessory={<Toggle value={p.downloadOnlyWhileCharging} onValueChange={(v) => set({ downloadOnlyWhileCharging: v })} accessibilityLabel="Charging only" />}
+          title="בטעינה בלבד"
+          subtitle="הורד רק כשהטלפון מחובר לחשמל."
+          accessory={<Toggle value={p.downloadOnlyWhileCharging} onValueChange={(v) => set({ downloadOnlyWhileCharging: v })} accessibilityLabel="בטעינה בלבד" />}
         />
       </Card>
       <Card>
         <ChipGroup
-          label="Pause below"
-          caption="Downloads pause when the battery drops under this level."
+          label="השהה מתחת ל"
+          caption="ההורדות מושהות כשהסוללה יורדת מתחת לרמה הזו."
           options={CUTOFFS}
           value={p.batteryCutoffThreshold}
           onChange={(v) => set({ batteryCutoffThreshold: v })}

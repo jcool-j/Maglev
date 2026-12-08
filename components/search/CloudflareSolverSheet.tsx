@@ -127,7 +127,7 @@ export function CloudflareSolverSheet({
           <Text style={styles.title} accessibilityRole="header">
             {`Check ${providerName}`}
           </Text>
-          <Text style={styles.caption}>Cloudflare is checking that you're a person. If a box appears, tick it.</Text>
+          <Text style={styles.caption}>Cloudflare בודק שאתה אדם. אם מופיעה תיבה, סמן אותה.</Text>
         </View>
         <View style={styles.web}>
           {visible && ready ? (
@@ -148,10 +148,10 @@ export function CloudflareSolverSheet({
           ) : null}
         </View>
         <View style={styles.foot}>
-          {timedOut ? <Text style={styles.error}>Didn't finish. Try again or close.</Text> : null}
+          {timedOut ? <Text style={styles.error}>לא הסתיים. נסה שוב או סגור.</Text> : null}
           <View style={styles.actions}>
-            {timedOut ? <Button label="Try again" variant="secondary" onPress={() => setAttempt((n) => n + 1)} /> : null}
-            <Button label="Close" variant={timedOut ? 'ghost' : 'secondary'} onPress={onClose} />
+            {timedOut ? <Button label="נסה שוב" variant="secondary" onPress={() => setAttempt((n) => n + 1)} /> : null}
+            <Button label="סגור" variant={timedOut ? 'ghost' : 'secondary'} onPress={onClose} />
           </View>
         </View>
       </View>

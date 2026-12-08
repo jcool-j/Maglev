@@ -13,10 +13,10 @@ export interface MobileDataSheetProps {
 /** One quiet question before a one-tap add on mobile data. */
 export function MobileDataSheet({ note, onConfirm, onClose }: MobileDataSheetProps) {
   return (
-    <Sheet visible={!!note} onClose={onClose} title="Add on mobile data?" subtitle={note ? `${note} Add anyway?` : undefined}>
+    <Sheet visible={!!note} onClose={onClose} title="להוסיף בנתונים סלולריים?" subtitle={note ? `${note} Add anyway?` : undefined}>
       <View style={styles.stack}>
-        <Button label="Add anyway" fullWidth onPress={onConfirm} />
-        <Button label="Cancel" variant="secondary" fullWidth onPress={onClose} />
+        <Button label="הוסף בכל זאת" fullWidth onPress={onConfirm} />
+        <Button label="ביטול" variant="secondary" fullWidth onPress={onClose} />
       </View>
     </Sheet>
   );

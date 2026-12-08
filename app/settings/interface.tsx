@@ -61,22 +61,22 @@ export default function InterfaceSettings() {
   const set = (patch: Partial<typeof a>) => updateSettings((prev) => ({ appearance: { ...prev.appearance, ...patch } }));
 
   return (
-    <SettingsPage title="Appearance">
+    <SettingsPage title="מראה">
       <Stack.Screen options={{ headerShown: false }} />
       <Card>
         <View style={s.block}>
-          <Text style={s.label}>Mode</Text>
+          <Text style={s.label}>מצב</Text>
           <SegmentedControl<AppearanceMode>
             options={MODES}
             value={a.mode}
             onChange={(mode) => set({ mode })}
-            accessibilityLabel="Mode"
+            accessibilityLabel="מצב"
           />
-          <Caption>System follows your phone's dark or light setting.</Caption>
+          <Caption>"מערכת" עוקב אחרי הגדרת הכהה או הבהיר של הטלפון שלך.</Caption>
         </View>
         <View style={s.block}>
-          <Text style={s.label}>Accent</Text>
-          <View style={s.swatches} accessibilityRole="radiogroup" accessibilityLabel="Accent">
+          <Text style={s.label}>הדגשה</Text>
+          <View style={s.swatches} accessibilityRole="radiogroup" accessibilityLabel="הדגשה">
             {ACCENTS.map(({ name, label }) => {
               const selected = a.accent === name;
               const fill = dark ? accents[name].bright : accents[name].deep;
@@ -128,10 +128,10 @@ export default function InterfaceSettings() {
         </View>
         {/* The "Transfers" heading, then the Download page row (the old Transfer details control is gone). */}
         <Text style={s.sectionLabel} accessibilityRole="header">
-          Transfers
+          העברות
         </Text>
         <ListRow
-          title="Download page"
+          title="דף ההורדה"
           subtitle={DENSITY_ROW[a.telemetryDensity].line}
           accessory={
             <View style={s.thumbWrap}>
@@ -141,47 +141,47 @@ export default function InterfaceSettings() {
           }
           onPress={() => setDensityOpen(true)}
           accessibilityLabel={DENSITY_ROW[a.telemetryDensity].spoken}
-          accessibilityHint="Opens the choice with previews"
+          accessibilityHint="פותח את הבחירה עם תצוגות מקדימות"
           testID="download-page-row"
         />
         <ChipGroup
-          label="Transfer name lines"
-          caption="How many lines a long name can use on each card in Transfers. Full name shows all of it."
+          label="שורות שם ההעברה"
+          caption={"כמה שורות שם ארוך יכול לתפוס בכל כרטיס בהעברות. \"שם מלא\" מציג את כולו."}
           options={TRANSFER_LINE_CHOICES}
           value={transferNameLines}
           onChange={setTransferNameLines}
           minChipWidth={touch.min}
         />
         <ListRow
-          title="Speed totals"
-          subtitle="Shows total download and upload speed above your transfers, with Pause all."
+          title="סך המהירויות"
+          subtitle={"מציג את סך מהירות ההורדה וההעלאה מעל ההעברות שלך, עם \"השהה הכול\"."}
           accessory={
             <Toggle
               value={a.showSpeedTotals}
               onValueChange={(showSpeedTotals) => set({ showSpeedTotals })}
-              accessibilityLabel="Speed totals"
+              accessibilityLabel="סך המהירויות"
             />
           }
         />
         <ListRow
-          title="Swipe to pause or remove"
-          subtitle="Swipe a download right to pause or resume it, or left to remove it from the list. Files are kept."
+          title="החלק להשהיה או להסרה"
+          subtitle="החלק הורדה ימינה כדי להשהות או לחדש אותה, או שמאלה כדי להסיר אותה מהרשימה. הקבצים נשמרים."
           accessory={
             <Toggle
               value={a.swipeActions}
               onValueChange={(swipeActions) => set({ swipeActions })}
-              accessibilityLabel="Swipe to pause or remove"
+              accessibilityLabel="החלק להשהיה או להסרה"
             />
           }
         />
         <ListRow
-          title="Show file type icons in Transfers"
-          subtitle="Show an icon for the kind of file on each download."
+          title="הצג סמלי סוג קובץ בהעברות"
+          subtitle="הצג סמל לסוג הקובץ בכל הורדה."
           accessory={
             <Toggle
               value={a.showFileIcons}
               onValueChange={(showFileIcons) => set({ showFileIcons })}
-              accessibilityLabel="Show file type icons in Transfers"
+              accessibilityLabel="הצג סמלי סוג קובץ בהעברות"
             />
           }
         />

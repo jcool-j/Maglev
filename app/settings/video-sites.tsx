@@ -92,7 +92,7 @@ export default function VideoSitesSettings() {
   );
 
   return (
-    <SettingsPage title="Video sites">
+    <SettingsPage title="אתרי וידאו">
       <Stack.Screen options={{ headerShown: false }} />
       <Card>
         <ChipGroup
@@ -106,14 +106,14 @@ export default function VideoSitesSettings() {
           <ListRow
             title={videoSitesCopy.shareAction.turnOnNotifications}
             onPress={() => void maglevEngine.openNotificationSettings(permissionGranted ? 'problems' : 'completed')}
-            accessibilityHint="Opens Android settings"
+            accessibilityHint="פותח את הגדרות Android"
           />
         ) : null}
       </Card>
       <Card>
         <ChipGroup
-          label="Save as"
-          caption="Used for video links. Audio uses the audio settings below."
+          label="שמור כ"
+          caption="משמש לקישורי וידאו. שמע משתמש בהגדרות השמע למטה."
           options={TYPES}
           value={prefs.videoType}
           onChange={(videoType) => setPrefs({ videoType })}
@@ -121,8 +121,8 @@ export default function VideoSitesSettings() {
       </Card>
       <Card>
         <ChipGroup
-          label="Video quality"
-          caption="Maglev takes this height, or the closest one below it. HDR versions are their own choices on the download screen and are never picked for you."
+          label="איכות וידאו"
+          caption="Maglev לוקח את הגובה הזה, או הקרוב ביותר מתחתיו. גרסאות HDR הן בחירות נפרדות במסך ההורדה ולעולם לא נבחרות בשבילך."
           options={QUALITIES}
           value={prefs.streamQuality}
           onChange={(streamQuality) => setPrefs({ streamQuality })}
@@ -130,8 +130,8 @@ export default function VideoSitesSettings() {
       </Card>
       <Card>
         <ChipGroup
-          label="Sound language"
-          caption="Used when a video has more than one. If it has none in your language, you get the original."
+          label="שפת הצליל"
+          caption="משמש כשיש לסרטון יותר מאחת. אם אין אף אחת בשפה שלך, תקבל את המקורית."
           options={LANGUAGES}
           value={prefs.soundLanguage}
           onChange={(soundLanguage) => setPrefs({ soundLanguage })}

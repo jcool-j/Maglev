@@ -78,7 +78,7 @@ export default function AboutSettings() {
   const external = <PixelIcon name="external" size={16} color={colors.textFaint} />;
 
   return (
-    <SettingsPage title="About" onScrollBeginDrag={() => releaseCarousel.current?.()}>
+    <SettingsPage title="אודות" onScrollBeginDrag={() => releaseCarousel.current?.()}>
       <Stack.Screen options={{ headerShown: false }} />
       <View style={s.brand}>
         <MaglevMark height={64} cruising tappable />
@@ -106,11 +106,11 @@ export default function AboutSettings() {
           onPress={() => setLogWarning(true)}
         />
         <ListRow
-          title="Built by Kaos"
-          subtitle="Source code on GitHub"
+          title="נבנה על ידי Kaos"
+          subtitle="קוד המקור ב-GitHub"
           icon="code"
           onPress={() => void Linking.openURL(REPO_URL)}
-          accessibilityHint="Opens the Maglev source code on GitHub"
+          accessibilityHint="פותח את קוד המקור של Maglev ב-GitHub"
         />
         <ListRow
           title={aboutExtrasCopy.reddit.title}

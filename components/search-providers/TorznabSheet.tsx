@@ -74,7 +74,7 @@ export function TorznabSheet({
   );
 
   return (
-    <Sheet visible={visible} onClose={onClose} title="Connect an indexer" subtitle="Jackett or Prowlarr, on your network or hosted.">
+    <Sheet visible={visible} onClose={onClose} title="חבר אינדקסר" subtitle="Jackett או Prowlarr, ברשת שלך או באירוח.">
       {field('Name', name, setName, { returnKeyType: 'next' }, 'My Jackett')}
       {field('Address', url, setUrl, { keyboardType: 'url', returnKeyType: 'next', error: url.length > 0 && !validUrl(cleanUrl) ? 'The address must start with http:// or https://' : undefined }, 'http://192.168.1.20:9117/api/v2.0/indexers/all/results/torznab')}
       {field('API key', apiKey, setApiKey, { secureTextEntry: true, returnKeyType: 'done', onSubmitEditing: submit }, 'Paste from your server')}
@@ -84,8 +84,8 @@ export function TorznabSheet({
         </Text>
       ) : null}
       <View style={styles.actions}>
-        <Button label="Cancel" variant="ghost" onPress={onClose} />
-        <Button label="Add" onPress={submit} disabled={!ready} loading={busy} />
+        <Button label="ביטול" variant="ghost" onPress={onClose} />
+        <Button label="הוסף" onPress={submit} disabled={!ready} loading={busy} />
       </View>
     </Sheet>
   );

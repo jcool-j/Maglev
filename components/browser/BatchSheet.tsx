@@ -43,9 +43,9 @@ export function BatchSheet({ items, onClose, onStart }: { items: FoundItem[] | n
         {installers ? <Banner tone="warning" title={banners.browser.installer.title} body={banners.browser.installer.body} /> : null}
         {doesntFit ? <Banner tone="danger" title={banners.addDownload.notEnoughSpace.title} body={noSpace} /> : null}
         <View style={styles.actions}>
-          <Button label="Cancel" variant="ghost" onPress={onClose} />
+          <Button label="ביטול" variant="ghost" onPress={onClose} />
           <Button
-            label="Start"
+            label="התחל"
             disabled={doesntFit || list.length === 0}
             onPress={() => {
               onStart(list);

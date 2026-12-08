@@ -30,7 +30,7 @@ export const Trace = memo(function Trace({ steps }: { steps: ProgressStep[] }) {
         accessibilityLabel={`Steps. ${summary}`}
         header={
           <>
-            <Text style={styles.title}>Steps</Text>
+            <Text style={styles.title}>שלבים</Text>
             {running ? (
               <Shimmer text={summary} style={styles.summary} />
             ) : (

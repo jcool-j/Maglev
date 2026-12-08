@@ -58,13 +58,13 @@ export function Composer({ busy, onSend, onStop, modelText, onOpenModel, context
         <TextField
           value={text}
           onChangeText={setText}
-          placeholder="Ask about a download"
+          placeholder="שאל על הורדה"
           multiline
           minLines={1}
           maxLines={Math.round(5 * Math.max(1, Math.min(fontScale, 2)))}
           size="lg"
           maxLength={4000}
-          accessibilityLabel="Message"
+          accessibilityLabel="הודעה"
         />
       </View>
       {busy ? (
@@ -72,9 +72,9 @@ export function Composer({ busy, onSend, onStop, modelText, onOpenModel, context
           onPress={onStop}
           style={({ pressed }) => [styles.action, pressed && styles.pressed]}
           accessibilityRole="button"
-          accessibilityLabel="Stop"
+          accessibilityLabel="עצור"
         >
-          <Text style={[styles.actionText, { color: colors.danger }]}>Stop</Text>
+          <Text style={[styles.actionText, { color: colors.danger }]}>עצור</Text>
         </Pressable>
       ) : (
         <Pressable
@@ -82,10 +82,10 @@ export function Composer({ busy, onSend, onStop, modelText, onOpenModel, context
           disabled={!canSend}
           style={({ pressed }) => [styles.action, pressed && styles.pressed, !canSend && styles.off]}
           accessibilityRole="button"
-          accessibilityLabel="Send"
+          accessibilityLabel="שלח"
           accessibilityState={{ disabled: !canSend }}
         >
-          <Text style={[styles.actionText, { color: colors.accentText }]}>Send</Text>
+          <Text style={[styles.actionText, { color: colors.accentText }]}>שלח</Text>
         </Pressable>
       )}
     </View>

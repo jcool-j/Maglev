@@ -83,14 +83,14 @@ export function SelectionCard({
         </View>
         <View style={styles.actions}>
           <Button
-            label="All"
+            label="הכול"
             variant="ghost"
             disabled={allDisabled}
             accessibilityLabel={hasFileQuery ? c.selectAllMatching : c.selectAll}
             onPress={onAll}
           />
           <Button
-            label="None"
+            label="כלום"
             variant="ghost"
             disabled={noneDisabled}
             accessibilityLabel={hasFileQuery ? c.deselectAllMatching : c.deselectAll}

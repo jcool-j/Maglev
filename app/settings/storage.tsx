@@ -98,7 +98,7 @@ export default function StorageSettings() {
       : 'Files are saved straight to this folder.';
 
   return (
-    <SettingsPage title="Storage">
+    <SettingsPage title="אחסון">
       <Stack.Screen options={{ headerShown: false }} />
       {storageStatus?.safLost ? (
         <Banner tone="danger" title={banners.storage.folderAccessLost.title} body={banners.storage.folderAccessLost.body} actionLabel="Pick again" onAction={change} />
@@ -117,14 +117,14 @@ export default function StorageSettings() {
       <Card>
         <ListRow
           icon="folder"
-          title="Download folder"
+          title="תיקיית הורדות"
           subtitle={rootDisplay}
         />
       </Card>
       <Caption>{caption}</Caption>
-      <Button label="Change folder" onPress={change} variant="secondary" />
+      <Button label="שנה תיקייה" onPress={change} variant="secondary" />
       {folder ? (
-        <Button label="Use default folder" onPress={useDefault} variant="ghost" />
+        <Button label="השתמש בתיקיית ברירת המחדל" onPress={useDefault} variant="ghost" />
       ) : null}
       <Card>
         <ListRow
@@ -148,7 +148,7 @@ export default function StorageSettings() {
       </Card>
       {/* Always shown, greyed out while Sort by type is off, so a search for these rows still has somewhere to land. */}
       <FocusAnchor anchorKey={rowKey('Type folders')}>
-        <Section title="Type folders" caption={sortByType.enabled ? sortByTypeCopy.section.caption : sortByTypeCopy.section.captionOff}>
+        <Section title="תיקיות לפי סוג" caption={sortByType.enabled ? sortByTypeCopy.section.caption : sortByTypeCopy.section.captionOff}>
           {/* Literal title keeps settings search section matching aligned with the rendered heading. */}
           <Card>
             {SORT_CATEGORY_IDS.map((id) => (

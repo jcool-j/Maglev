@@ -91,7 +91,7 @@ export function BlockBanner({ blocks, hasUnfinished, hasSeedEligible, lowSpace, 
           ) : undefined
         }
       />
-      <Sheet visible={open} onClose={() => setOpen(false)} title="Why transfers are held">
+      <Sheet visible={open} onClose={() => setOpen(false)} title="למה העברות מוחזקות">
         {entries.map((e) => (
           <View key={e.key} style={styles.item}>
             <Text style={styles.itemTitle}>{e.title}</Text>

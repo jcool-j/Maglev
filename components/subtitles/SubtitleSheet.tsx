@@ -474,7 +474,7 @@ export function SubtitleSheet({ target, onClose, initial = 'results' }: Props) {
       return (
         <View style={styles.stack}>
           <Banner tone="danger" title={state.error.message} actionLabel={state.error.action} onAction={() => runAction(state.error!.actionKind)} />
-          <Button label="Close" variant="ghost" fullWidth onPress={close} />
+          <Button label="סגור" variant="ghost" fullWidth onPress={close} />
         </View>
       );
     }
@@ -496,7 +496,7 @@ export function SubtitleSheet({ target, onClose, initial = 'results' }: Props) {
               />
             ))}
           </ScrollView>
-          <Button label="Back" variant="ghost" fullWidth onPress={() => setPicker(false)} />
+          <Button label="חזרה" variant="ghost" fullWidth onPress={() => setPicker(false)} />
         </View>
       );
     }

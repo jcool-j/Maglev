@@ -135,7 +135,7 @@ export function AssistantChatView({ chat, onOpenSettings, onChooseFiles, onOpenT
         onPress={() => setCapsOpen(true)}
         style={styles.iconBtn}
         accessibilityRole="button"
-        accessibilityLabel="What the Assistant can do"
+        accessibilityLabel="מה העוזר יכול לעשות"
       >
         <PixelIcon name="about" size={20} color={colors.textMuted} />
       </Pressable>
@@ -144,9 +144,9 @@ export function AssistantChatView({ chat, onOpenSettings, onChooseFiles, onOpenT
           onPress={() => setConfirmClear(true)}
           style={styles.clear}
           accessibilityRole="button"
-          accessibilityLabel="Clear chat"
+          accessibilityLabel="נקה צ'אט"
         >
-          <Text style={styles.clearText}>Clear</Text>
+          <Text style={styles.clearText}>נקה</Text>
         </Pressable>
       ) : null}
     </View>
@@ -169,10 +169,10 @@ export function AssistantChatView({ chat, onOpenSettings, onChooseFiles, onOpenT
     body = (
       <ScrollView contentContainerStyle={styles.empty} keyboardShouldPersistTaps="handled">
         <Suggestions onPick={send} />
-        <Text style={styles.privacy}>Your messages and the names of your downloads go to {chat.providerName}.</Text>
-        <Text style={styles.privacy}>This chat is saved on your phone until you tap Clear.</Text>
+        <Text style={styles.privacy}>ההודעות שלך ושמות ההורדות שלך נשלחים אל {chat.providerName}.</Text>
+        <Text style={styles.privacy}>הצ'אט הזה נשמר בטלפון שלך עד שתקיש "נקה".</Text>
         <View style={styles.link}>
-          <Button label="What can it do?" variant="ghost" onPress={() => setCapsOpen(true)} />
+          <Button label="מה הוא יכול לעשות?" variant="ghost" onPress={() => setCapsOpen(true)} />
         </View>
       </ScrollView>
     );
@@ -195,7 +195,7 @@ export function AssistantChatView({ chat, onOpenSettings, onChooseFiles, onOpenT
   }
 
   return (
-    <Screen title="ASSISTANT" actions={clearAction}>
+    <Screen title="עוזר" actions={clearAction}>
       <View ref={kb.ref} style={[styles.fill, { paddingBottom: kb.inset }]} collapsable={false}>
         {body}
         {ready ? (
@@ -210,14 +210,14 @@ export function AssistantChatView({ chat, onOpenSettings, onChooseFiles, onOpenT
         ) : items.length > 0 ? (
           <View style={styles.gate}>
             <Text style={styles.gateText}>{gateLine}</Text>
-            <Button label="Open settings" variant="secondary" onPress={onOpenSettings} />
+            <Button label="פתח הגדרות" variant="secondary" onPress={onOpenSettings} />
           </View>
         ) : null}
       </View>
-      <Sheet visible={confirmClear} onClose={() => setConfirmClear(false)} title="Clear this chat?" subtitle="Messages and cards go. Downloads stay.">
+      <Sheet visible={confirmClear} onClose={() => setConfirmClear(false)} title="לנקות את הצ'אט הזה?" subtitle="ההודעות והכרטיסים נמחקים. ההורדות נשארות.">
         <View style={styles.sheetActions}>
           <Button
-            label="Clear"
+            label="נקה"
             variant="danger"
             fullWidth
             onPress={() => {
@@ -225,7 +225,7 @@ export function AssistantChatView({ chat, onOpenSettings, onChooseFiles, onOpenT
               chat.clear();
             }}
           />
-          <Button label="Cancel" variant="secondary" fullWidth onPress={() => setConfirmClear(false)} />
+          <Button label="ביטול" variant="secondary" fullWidth onPress={() => setConfirmClear(false)} />
         </View>
       </Sheet>
       <CapabilitiesSheet visible={capsOpen} onClose={closeCaps} modelName={chat.modelName} providerName={chat.providerName} />

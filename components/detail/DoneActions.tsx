@@ -53,17 +53,17 @@ export function DoneActions({ id, files, onNotice }: DoneActionsProps) {
 
   return (
     <View style={styles.wrap}>
-      <Button label="Open" icon={isVideo ? 'play' : 'file'} size="lg" fullWidth onPress={onOpen} />
+      <Button label="פתח" icon={isVideo ? 'play' : 'file'} size="lg" fullWidth onPress={onOpen} />
       <View style={styles.row}>
         <View style={styles.half}>
-          <Button label="Share" icon="share" variant="secondary" fullWidth onPress={onShare} />
+          <Button label="שתף" icon="share" variant="secondary" fullWidth onPress={onShare} />
         </View>
         <View style={styles.half}>
-          <Button label="Open folder" icon="folder" variant="secondary" fullWidth onPress={() => void folder()} />
+          <Button label="פתח תיקייה" icon="folder" variant="secondary" fullWidth onPress={() => void folder()} />
         </View>
       </View>
       <Sheet visible={chooser !== null} onClose={() => setChooser(null)} title={chooser === 'share' ? 'Share which file?' : 'Open which file?'}>
-        <Text style={styles.hint}>This torrent has several videos.</Text>
+        <Text style={styles.hint}>ב-torrent הזה יש כמה סרטונים.</Text>
         {pick.videos.map((f) => (
           <ListRow key={f.index} title={fileName(f.path)} subtitle={formatBytes(f.length)} icon="file-video" onPress={() => choose(f.index)} />
         ))}
@@ -90,5 +90,5 @@ export function OpenFolderButton({ id, onNotice }: { id: string; onNotice: DoneA
       onNotice({ tone: 'danger', text: OPEN_FOLDER_FAILED_TEXT });
     }
   };
-  return <Button label="Open folder" icon="folder" variant="secondary" fullWidth onPress={() => void onPress()} />;
+  return <Button label="פתח תיקייה" icon="folder" variant="secondary" fullWidth onPress={() => void onPress()} />;
 }

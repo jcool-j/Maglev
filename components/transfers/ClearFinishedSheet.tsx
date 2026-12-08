@@ -18,7 +18,7 @@ export function ClearFinishedSheet({ visible, count, onClose, onConfirm }: Clear
     <Sheet visible={visible} onClose={onClose} title={copy.title} subtitle={copy.body}>
       <View style={styles.stack}>
         <Button label={copy.confirm} icon="check" fullWidth onPress={onConfirm} />
-        <Button label="Cancel" variant="ghost" fullWidth onPress={onClose} />
+        <Button label="ביטול" variant="ghost" fullWidth onPress={onClose} />
       </View>
     </Sheet>
   );

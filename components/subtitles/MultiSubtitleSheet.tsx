@@ -280,7 +280,7 @@ export function MultiSubtitleSheet({ visible, asks, mode, onConfirm, onClose, no
                   </PressableScale>
                 ) : null}
                 {editingRow ? (
-                  <Button label="Search" size="md" disabled={!draftOk} onPress={() => submit(a)} />
+                  <Button label="חיפוש" size="md" disabled={!draftOk} onPress={() => submit(a)} />
                 ) : canEdit ? (
                   <IconButton icon="pencil" accessibilityLabel={CHANGE_NAME_LABEL} onPress={() => startEdit(a)} />
                 ) : null}

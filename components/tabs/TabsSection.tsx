@@ -138,7 +138,7 @@ function DraggableRow({ id, index, count, name, locked, shown, drag, onReorder, 
           accessible
           accessibilityRole="adjustable"
           accessibilityLabel={`Reorder ${name}, position ${index + 1} of ${count}`}
-          accessibilityHint="Swipe up or down to move"
+          accessibilityHint="החלק למעלה או למטה כדי להזיז"
           accessibilityActions={[
             { name: 'increment', label: 'Move down' },
             { name: 'decrement', label: 'Move up' },

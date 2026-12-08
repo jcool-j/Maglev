@@ -98,37 +98,37 @@ export default function AutoDownloadSettings() {
   };
 
   return (
-    <SettingsPage title="Auto-download">
+    <SettingsPage title="הורדה אוטומטית">
       <Stack.Screen options={{ headerShown: false }} />
       <Card>
         <ListRow
           icon="feeds"
-          title="Download new items automatically"
-          subtitle="Checks your feeds in the background and adds matching torrents."
+          title="הורד פריטים חדשים אוטומטית"
+          subtitle="בודק את הפידים שלך ברקע ומוסיף torrents תואמים."
           accessory={
             <Toggle
               value={auto.enabled}
               onValueChange={(enabled) => updateFeedAutomation({ enabled })}
-              accessibilityLabel="Download new items automatically"
+              accessibilityLabel="הורד פריטים חדשים אוטומטית"
             />
           }
         />
       </Card>
 
       <ChipGroup
-        label="Check every"
+        label="בדוק כל"
         options={INTERVALS.map((m) => ({ value: m, label: `${m} min` }))}
         value={auto.intervalMins}
         onChange={(intervalMins) => updateFeedAutomation({ intervalMins })}
       />
 
       <View style={styles.section}>
-        <SectionHeader title="Rules" />
+        <SectionHeader title="כללים" />
         {loadedFeeds !== null && feeds.length === 0 ? (
-          <Caption>You do not follow any feeds yet. Add one in the Feeds tab, then make a rule here.</Caption>
+          <Caption>אתה עדיין לא עוקב אחרי פידים. הוסף אחד בלשונית הפידים, ואז צור כאן כלל.</Caption>
         ) : null}
         {auto.rules.length === 0 ? (
-          feeds.length > 0 ? <Caption>No rules yet. A rule picks which new items to download.</Caption> : null
+          feeds.length > 0 ? <Caption>עדיין אין כללים. כלל בוחר אילו פריטים חדשים להוריד.</Caption> : null
         ) : (
           <Card>
             {auto.rules.map((r) => (
@@ -143,25 +143,25 @@ export default function AutoDownloadSettings() {
           </Card>
         )}
         {feeds.length > 0 ? (
-          <Button label="Add rule" icon="plus" variant="secondary" onPress={() => setEditing({ rule: newFeedRule(), isNew: true })} />
+          <Button label="הוסף כלל" icon="plus" variant="secondary" onPress={() => setEditing({ rule: newFeedRule(), isNew: true })} />
         ) : (
-          <Button label="Open Feeds" icon="feeds" variant="secondary" onPress={() => router.navigate('/(tabs)/feeds')} />
+          <Button label="פתח פידים" icon="feeds" variant="secondary" onPress={() => router.navigate('/(tabs)/feeds')} />
         )}
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Status" />
+        <SectionHeader title="מצב" />
         <Card>
-          <ListRow title="Last checked" value={status?.lastRunAt ? relativeTime(status.lastRunAt) : 'Not yet'} />
-          <ListRow title="Added so far" value={String(status?.addedTotal ?? 0)} />
-          <ListRow title="Waiting to be added" value={String(status?.pending ?? 0)} />
+          <ListRow title="נבדק לאחרונה" value={status?.lastRunAt ? relativeTime(status.lastRunAt) : 'Not yet'} />
+          <ListRow title="נוספו עד כה" value={String(status?.addedTotal ?? 0)} />
+          <ListRow title="ממתינים להוספה" value={String(status?.pending ?? 0)} />
         </Card>
         {status?.lastError ? (
           <Text style={styles.error} accessibilityRole="alert">
             {status.lastError}
           </Text>
         ) : null}
-        <Button label="Check now" icon="recheck" variant="secondary" loading={checking} onPress={checkNow} />
+        <Button label="בדוק עכשיו" icon="recheck" variant="secondary" loading={checking} onPress={checkNow} />
       </View>
 
       {editing ? (

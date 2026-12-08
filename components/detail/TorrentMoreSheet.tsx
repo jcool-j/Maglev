@@ -50,7 +50,7 @@ export function TorrentMoreSheet({
   const busy = state === 'CHECKING' || state === 'INITIALIZING' || state === 'MOVING';
   const styles = useMemo(() => makeStyles(), []);
   return (
-    <Sheet visible={visible} onClose={onClose} title="Torrent options">
+    <Sheet visible={visible} onClose={onClose} title="אפשרויות torrent">
       <IconActionRow
         actions={[
           { key: 'folder', icon: 'folder', label: 'Folder', onPress: onOpenFolder },
@@ -59,7 +59,7 @@ export function TorrentMoreSheet({
           { key: 'delete', icon: 'trash', label: 'Delete', destructive: true, onPress: onDelete },
         ]}
       />
-      <ListRow title="Speed limit" value={limitSummary ?? 'No limit'} icon="speed-limit" onPress={onSpeedLimit} />
+      <ListRow title="מגבלת מהירות" value={limitSummary ?? 'No limit'} icon="speed-limit" onPress={onSpeedLimit} />
       {follow ? (
         <ListRow
           title={notificationsCopy.followTitle}
@@ -69,7 +69,7 @@ export function TorrentMoreSheet({
         />
       ) : null}
       <ListRow
-        title="Move to…"
+        title="העבר ל…"
         subtitle={state === 'MOVING' ? 'Moving now' : busy ? 'Wait for the current step to finish' : undefined}
         icon="move"
         disabled={busy}
@@ -85,14 +85,14 @@ export function TorrentMoreSheet({
         />
       ) : null}
       <ListRow
-        title="Save .torrent file"
+        title="שמור קובץ torrent"
         subtitle={state === 'INITIALIZING' ? 'Available once the torrent details load' : undefined}
         icon="file"
         disabled={state === 'INITIALIZING' || state === 'MOVING'}
         onPress={onSaveTorrent}
       />
       <View style={styles.gap} />
-      <ListRow title="Fix problems…" icon="recheck" onPress={onFixProblems} />
+      <ListRow title="תקן בעיות…" icon="recheck" onPress={onFixProblems} />
     </Sheet>
   );
 }
@@ -119,15 +119,15 @@ export function FixProblemsSheet({ visible, onClose, state, retryInSecs, onReche
       ? 'Asks trackers again now'
       : 'Available while downloading or seeding';
   return (
-    <Sheet visible={visible} onClose={onClose} title="Fix problems" subtitle="Use these when a download is stuck or a file looks wrong.">
+    <Sheet visible={visible} onClose={onClose} title="תקן בעיות" subtitle="השתמש בהן כשהורדה תקועה או שקובץ נראה לא תקין.">
       <ListRow
-        title="Recheck files"
+        title="בדוק קבצים מחדש"
         subtitle={storageGone ? "The SD card isn't there." : 'Checks every piece against the torrent'}
         icon="recheck"
         disabled={state === 'INITIALIZING' || state === 'CHECKING' || state === 'MOVING' || storageGone}
         onPress={onRecheck}
       />
-      <ListRow title="Find more peers" subtitle={peersSubtitle} icon="reannounce" disabled={!canReannounce || waiting} onPress={onReannounce} />
+      <ListRow title="מצא עוד peers" subtitle={peersSubtitle} icon="reannounce" disabled={!canReannounce || waiting} onPress={onReannounce} />
     </Sheet>
   );
 }

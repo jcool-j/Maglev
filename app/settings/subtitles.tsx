@@ -41,7 +41,7 @@ export default function SubtitlesSettings() {
       <Stack.Screen options={{ headerShown: false }} />
       <Card>
         <ListRow
-          title="Subtitles"
+          title="כתוביות"
           subtitle={SETTINGS_SWITCH_SUBTITLE}
           accessory={<Toggle value={sub.enabled} onValueChange={(enabled) => patch({ enabled })} accessibilityLabel={SETTINGS_TITLE} />}
         />
@@ -52,19 +52,19 @@ export default function SubtitlesSettings() {
         <View style={[styles.group, styles.below]}>
           <Card>
             <ListRow
-              title="Get subtitles for new videos"
+              title="קבל כתוביות לסרטונים חדשים"
               subtitle={AUTO_NEW_VIDEOS_SUBTITLE}
               accessory={<Toggle value={sub.autoNewVideos} onValueChange={(autoNewVideos) => {
                   // The switch stays off until Turn on; the sheet always shows.
                   if (autoNewVideos) consent.require(() => patch({ autoNewVideos: true }), { autoNewVideos: true }, { confirm: true });
                   else patch({ autoNewVideos: false });
-                }} accessibilityLabel="Get subtitles for new videos" />}
+                }} accessibilityLabel="קבל כתוביות לסרטונים חדשים" />}
             />
           </Card>
         </View>
 
         <View style={styles.group}>
-          <SectionHeader title="Looking for" />
+          <SectionHeader title="מחפש" />
           <Card>
             <ListRow
               icon="peers"
@@ -84,7 +84,7 @@ export default function SubtitlesSettings() {
         </View>
 
         <View style={[styles.group, styles.gap]}>
-          <SectionHeader title="Where from" />
+          <SectionHeader title="מאיפה" />
           <Card>
             <ListRow icon="network" title={copy.sources.title} value={sources} disabled={off} onPress={() => router.push('/settings/subtitle-sources' as never)} />
             <FocusAnchor anchorKey={rowKey('OpenSubtitles')}>

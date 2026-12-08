@@ -58,7 +58,7 @@ function AddFileRowBase({ file, checked, first, onToggle, onLongPress, fitsIfUnt
         {first && checked ? (
           <View style={styles.chip}>
             <PixelIcon name="priority-first" size={16} color={colors.firstFg} />
-            <Text style={styles.chipText}>First</Text>
+            <Text style={styles.chipText}>ראשון</Text>
           </View>
         ) : null}
       </PressableScale>

@@ -224,7 +224,7 @@ export function InputSheet({
         accessibilityLabel={title}
       />
       <View style={s.sheetActions}>
-        <Button label="Cancel" variant="ghost" onPress={onClose} />
+        <Button label="ביטול" variant="ghost" onPress={onClose} />
         <Button label={submitLabel} onPress={submit} disabled={!!error} />
       </View>
     </Sheet>

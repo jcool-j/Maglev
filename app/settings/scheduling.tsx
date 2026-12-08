@@ -77,18 +77,18 @@ export default function SchedulingSettings() {
   };
 
   return (
-    <SettingsPage title="Scheduling">
+    <SettingsPage title="תזמון">
       <Stack.Screen options={{ headerShown: false }} />
       <Card>
         <ListRow
           icon="schedule"
-          title="Use a schedule"
-          subtitle="Pause or slow downloads at set times."
+          title="השתמש בלוח זמנים"
+          subtitle="השהה או האט הורדות בשעות קבועות."
           accessory={
             <Toggle
               value={schedule.enabled}
               onValueChange={(enabled) => updateSchedule({ enabled })}
-              accessibilityLabel="Use a schedule"
+              accessibilityLabel="השתמש בלוח זמנים"
             />
           }
         />
@@ -110,9 +110,9 @@ export default function SchedulingSettings() {
       )}
 
       <View style={styles.section}>
-        <SectionHeader title="Rules" />
+        <SectionHeader title="כללים" />
         {schedule.rules.length === 0 ? (
-          <Caption>No rules yet. Add one to pause or limit speed at certain times.</Caption>
+          <Caption>עדיין אין כללים. הוסף אחד כדי להשהות או להגביל מהירות בשעות מסוימות.</Caption>
         ) : (
           <Card>
             {schedule.rules.map((r) => (
@@ -126,7 +126,7 @@ export default function SchedulingSettings() {
           </Card>
         )}
         <Button
-          label="Add rule"
+          label="הוסף כלל"
           icon="plus"
           variant="secondary"
           onPress={() => setEditing({ rule: pauseRule('09:00', '17:00'), isNew: true })}

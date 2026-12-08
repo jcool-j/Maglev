@@ -17,7 +17,7 @@ export interface SortSheetProps {
 
 export function SortSheet({ visible, sort, onChange, onClose, finishedCount = 0, onClearFinished }: SortSheetProps) {
   return (
-    <Sheet visible={visible} onClose={onClose} title="Sort by">
+    <Sheet visible={visible} onClose={onClose} title="מיין לפי">
       <View style={styles.dir}>
         <SegmentedControl<SortDir>
           value={sort.dir}
@@ -40,7 +40,7 @@ export function SortSheet({ visible, sort, onChange, onClose, finishedCount = 0,
         />
       ))}
       {finishedCount > 0 && onClearFinished ? (
-        <ListRow title="Clear finished" subtitle={`${finishedCount} done`} icon="trash" onPress={onClearFinished} />
+        <ListRow title="נקה שהסתיימו" subtitle={`${finishedCount} done`} icon="trash" onPress={onClearFinished} />
       ) : null}
     </Sheet>
   );

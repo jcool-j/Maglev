@@ -31,7 +31,7 @@ export function TimingRow({ timing, onOpen }: { timing: TimingInput; onOpen?: ()
         </Text>
       </View>
       <View style={s.cellBox}>
-        <Text style={s.k}>Avg download</Text>
+        <Text style={s.k}>הורדה ממוצעת</Text>
         <Text style={s.v} numberOfLines={1}>
           {v.avg ?? '—'}
         </Text>
@@ -55,7 +55,7 @@ export function TimingRow({ timing, onOpen }: { timing: TimingInput; onOpen?: ()
         style={[s.row, s.box]}
         accessibilityRole="button"
         accessibilityLabel={label}
-        accessibilityHint="Opens details"
+        accessibilityHint="פותח פרטים"
       >
         {cells}
         <View style={s.chev}>
@@ -63,7 +63,7 @@ export function TimingRow({ timing, onOpen }: { timing: TimingInput; onOpen?: ()
         </View>
       </PressableScale>
       {onOpen ? null : (
-        <Sheet visible={open} onClose={() => setOpen(false)} title="Timing" returnFocusRef={ref}>
+        <Sheet visible={open} onClose={() => setOpen(false)} title="תזמון" returnFocusRef={ref}>
           <TimingDetails timing={timing} />
         </Sheet>
       )}
@@ -83,7 +83,7 @@ function TimingDetails({ timing }: { timing: TimingInput }) {
       {v.span ? (
         <Strip
           s={s}
-          title="From added to finished"
+          title="מההוספה ועד הסיום"
           total={v.span.totalLabel}
           parts={[
             { label: 'Downloading', value: v.span.downloadingLabel, n: v.span.total === 0 ? 1 : v.span.downloading, color: colors.download },
@@ -94,7 +94,7 @@ function TimingDetails({ timing }: { timing: TimingInput }) {
       {v.network ? (
         <Strip
           s={s}
-          title="Network"
+          title="רשת"
           total={fmtSize(v.network.wifi + v.network.mobile)}
           parts={[
             { label: 'Wi-Fi', value: fmtSize(v.network.wifi), n: v.network.wifi, color: colors.download },

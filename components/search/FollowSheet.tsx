@@ -46,14 +46,14 @@ export function FollowSheet({ target, onClose, onDone }: FollowSheetProps) {
   };
 
   return (
-    <Sheet visible={!!target} onClose={onClose} title={target ? `Follow ${target.title}?` : 'Follow'} subtitle="New episodes appear in Feeds.">
+    <Sheet visible={!!target} onClose={onClose} title={target ? `Follow ${target.title}?` : 'Follow'} subtitle="פרקים חדשים מופיעים בפידים.">
       {target ? (
         <View style={styles.body}>
           <Text style={styles.note}>{SOURCE_NOTE[target.kind]}</Text>
           <ListRow
-            title="Download new episodes automatically"
+            title="הורד פרקים חדשים אוטומטית"
             subtitle={auto && globalOff ? 'This also turns on automatic downloads for feeds.' : undefined}
-            accessory={<Toggle value={auto} onValueChange={setAuto} accessibilityLabel="Download new episodes automatically" />}
+            accessory={<Toggle value={auto} onValueChange={setAuto} accessibilityLabel="הורד פרקים חדשים אוטומטית" />}
           />
           {error ? (
             <Text style={styles.error} accessibilityLiveRegion="assertive">
@@ -62,7 +62,7 @@ export function FollowSheet({ target, onClose, onDone }: FollowSheetProps) {
           ) : null}
           <View style={styles.actions}>
             <Button label={busy ? 'Following…' : 'Follow'} fullWidth onPress={submit} disabled={busy} />
-            <Button label="Cancel" variant="secondary" fullWidth onPress={onClose} />
+            <Button label="ביטול" variant="secondary" fullWidth onPress={onClose} />
           </View>
         </View>
       ) : null}

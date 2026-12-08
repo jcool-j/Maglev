@@ -79,7 +79,7 @@ export function ChangeLinkSheet({
         ) : (
           <>
             <LinkFields onSurface value={value} error={error} busy={busy} canFromPage={canFromPage} onChangeText={onChangeText} onPaste={onPaste} onUse={onUse} onFromPage={onFromPage} />
-            <Button label="Cancel" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
+            <Button label="ביטול" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
           </>
         )}
       </View>

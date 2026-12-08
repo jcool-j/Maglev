@@ -73,33 +73,33 @@ export function VideoSiteUpdates() {
     : ' ';
   return (
     <>
-      <SectionHeader title="Keeping video sites working" trailing={<ExperimentalTag />} />
+      <SectionHeader title="שמירה על אתרי וידאו פעילים" trailing={<ExperimentalTag />} />
       <Caption>{VIDEO_SITES_CAPTION}</Caption>
       <Card>
         <ListRow
-          title="Keep video sites working"
-          subtitle="Update the reader once a day, in the background, on Wi-Fi."
+          title="שמור על אתרי וידאו פעילים"
+          subtitle="עדכן את הקורא פעם ביום, ברקע, ב-Wi-Fi."
           accessory={
             <Toggle
               value={prefs.videoSitesAuto}
               onValueChange={(videoSitesAuto) => setPrefs({ videoSitesAuto })}
-              accessibilityLabel="Keep video sites working"
+              accessibilityLabel="שמור על אתרי וידאו פעילים"
             />
           }
         />
         <ListRow
-          title="Update on mobile data"
-          subtitle="Also update when you are not on Wi-Fi."
+          title="עדכן בנתונים סלולריים"
+          subtitle="עדכן גם כשאינך ב-Wi-Fi."
           accessory={
             <Toggle
               value={prefs.videoSitesMobile}
               onValueChange={(videoSitesMobile) => setPrefs({ videoSitesMobile })}
-              accessibilityLabel="Update on mobile data"
+              accessibilityLabel="עדכן בנתונים סלולריים"
             />
           }
         />
         <ListRow
-          title="Video site helper"
+          title="עוזר אתרי וידאו"
           subtitle={subtitle}
           accessory={
             <Button
@@ -107,7 +107,7 @@ export function VideoSiteUpdates() {
               variant="secondary"
               loading={checking}
               onPress={() => void check()}
-              accessibilityLabel="Check now: Video site helper"
+              accessibilityLabel="בדוק עכשיו: עוזר אתרי וידאו"
             />
           }
         />

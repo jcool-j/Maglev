@@ -185,12 +185,12 @@ export default function UpdatesSettings() {
   };
 
   return (
-    <SettingsPage title="Updates">
+    <SettingsPage title="עדכונים">
       <Stack.Screen options={{ headerShown: false }} />
-      <SectionHeader title="App" />
+      <SectionHeader title="אפליקציה" />
       <Card>
         <ListRow
-          title="App version"
+          title="גרסת האפליקציה"
           value={hasUpdate ? undefined : appVersion}
           accessory={
             hasUpdate ? (
@@ -289,7 +289,7 @@ export default function UpdatesSettings() {
           }
         />
       </Card>
-      <SectionHeader title="Lists" />
+      <SectionHeader title="רשימות" />
       <Caption>{LISTS_CAPTION}</Caption>
       <Card>
         <ListRow

@@ -137,9 +137,9 @@ function AddedTrayImpl({ view, onAsk, onStatus, onSkip, onView, onDismiss, onHol
       style={styles.viewAct}
       hitSlop={{ top: 2, bottom: 2 }}
       accessibilityRole="button"
-      accessibilityLabel="View in Transfers"
+      accessibilityLabel="הצג בהעברות"
     >
-      <Text style={styles.viewText}>View</Text>
+      <Text style={styles.viewText}>הצג</Text>
     </PressableScale>
   );
   const hasActions = !!a.main || a.skip || a.see;
@@ -222,15 +222,15 @@ function AddedTrayImpl({ view, onAsk, onStatus, onSkip, onView, onDismiss, onHol
               </>
             ) : null}
             {a.see ? (
-              <PressableScale onPress={onStatus} style={styles.mainAct} hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="button" accessibilityLabel="See which videos get subtitles">
+              <PressableScale onPress={onStatus} style={styles.mainAct} hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="button" accessibilityLabel="ראה לאילו סרטונים יהיו כתוביות">
                 <PixelIcon name="subtitles" size={20} color={colors.text} />
-                <Text style={styles.mainText}>See which</Text>
+                <Text style={styles.mainText}>ראה לאילו</Text>
               </PressableScale>
             ) : null}
             {!a.main && !a.see ? <View style={styles.spacer} /> : null}
             {a.skip ? (
-              <PressableScale onPress={onSkip} style={styles.skipAct} hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="button" accessibilityLabel="Skip subtitles">
-                <Text style={styles.skipText}>Skip</Text>
+              <PressableScale onPress={onSkip} style={styles.skipAct} hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="button" accessibilityLabel="דלג על כתוביות">
+                <Text style={styles.skipText}>דלג</Text>
               </PressableScale>
             ) : null}
             {viewAct}

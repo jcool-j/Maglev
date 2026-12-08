@@ -50,7 +50,7 @@ export function MoreBelowPill({ onPress }: { onPress: () => void }) {
       <PressableScale
         onPress={onPress}
         accessibilityRole="button"
-        accessibilityLabel="Scroll down for more settings"
+        accessibilityLabel="גלול למטה להגדרות נוספות"
         style={s.pill}
       >
         <Text style={s.text}>{MORE_BELOW_LABEL}</Text>

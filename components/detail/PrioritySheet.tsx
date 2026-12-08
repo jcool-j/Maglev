@@ -44,28 +44,28 @@ export function PrioritySheet({ visible, onClose, title, subtitle, current, onSe
       {error ? <Banner tone="warning" title={error} /> : null}
       <View style={styles.cards} accessibilityRole="radiogroup">
         <RadioCard
-          title="Download first"
-          description="Fetched before the other files. Same speed, earlier turn."
+          title="הורד קודם"
+          description="נטען לפני שאר הקבצים. אותה מהירות, תור מוקדם יותר."
           icon="priority-first"
           iconColor={colors.accentText}
           titleAccessory={
             <View style={styles.chip}>
               <PixelIcon name="priority-first" size={16} color={colors.firstFg} />
-              <Text style={styles.chipText}>First</Text>
+              <Text style={styles.chipText}>ראשון</Text>
             </View>
           }
           selected={current === 'first'}
           onPress={() => onSelect('first')}
         />
         <RadioCard
-          title="Normal"
-          description="In torrent order with the rest."
+          title="רגיל"
+          description="לפי סדר ה-torrent עם השאר."
           icon="file"
           selected={current === 'normal'}
           onPress={() => onSelect('normal')}
         />
         <RadioCard
-          title="Skip"
+          title="דלג"
           description={skipDesc}
           icon="file"
           iconColor={colors.textFaint}
@@ -76,10 +76,10 @@ export function PrioritySheet({ visible, onClose, title, subtitle, current, onSe
       </View>
       {onRemove ? (
         <View style={styles.remove}>
-          <Button label="Remove file" icon="trash" variant="danger" fullWidth onPress={onRemove} />
+          <Button label="הסר קובץ" icon="trash" variant="danger" fullWidth onPress={onRemove} />
         </View>
       ) : null}
-      <Text style={styles.foot}>Changes apply at once. You can change it again any time.</Text>
+      <Text style={styles.foot}>השינויים חלים מיד. אפשר לשנות שוב בכל עת.</Text>
     </Sheet>
   );
 }

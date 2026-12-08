@@ -46,21 +46,21 @@ export function QueueSection() {
     <>
       <Card>
         <ChipGroup
-          label="Active downloads"
-          caption="Extra torrents wait in the queue."
+          label="הורדות פעילות"
+          caption="torrents נוספים ממתינים בתור."
           options={options(b.maxActiveDownloads)}
           value={COUNTS.includes(b.maxActiveDownloads) ? b.maxActiveDownloads : -1}
           onChange={pickCount('maxActiveDownloads')}
         />
         <ChipGroup
-          label="Sharing at once"
+          label="שיתוף בו-זמנית"
           options={options(b.maxActiveUploads)}
           value={COUNTS.includes(b.maxActiveUploads) ? b.maxActiveUploads : -1}
           onChange={pickCount('maxActiveUploads')}
         />
         <ChipGroup
-          label="Give up on a stuck torrent after"
-          caption="A download that finds no one stops and frees its place. Keep trying brings it back."
+          label="ויתור על torrent תקוע אחרי"
+          caption={"הורדה שלא מוצאת אף אחד נעצרת ומפנה את מקומה. \"המשך לנסות\" מחזיר אותה."}
           options={PEER_TIMEOUTS}
           value={b.peerTimeoutMins}
           onChange={(v) => updateSettings((prev) => ({ bandwidth: { ...prev.bandwidth, peerTimeoutMins: v } }))}
@@ -68,15 +68,15 @@ export function QueueSection() {
       </Card>
       <Card>
         <ChipGroup
-          label="Share until I have uploaded N× the size"
-          caption="Stop sharing after you upload this many times the size. 1.0 means one full copy."
+          label="שתף עד שהעליתי N× מהגודל"
+          caption="הפסק לשתף אחרי שהעלית כך וכך פעמים את הגודל. 1.0 פירושו עותק מלא אחד."
           options={RATIOS}
           value={b.seedingRatioLimit}
           onChange={(v) => updateSettings((prev) => ({ bandwidth: { ...prev.bandwidth, seedingRatioLimit: v } }))}
         />
         <ChipGroup
-          label="Share for at most"
-          caption="Stop sharing after this long."
+          label="שתף לכל היותר"
+          caption="הפסק לשתף אחרי זמן זה."
           options={DURATIONS}
           value={b.seedingDurationLimitSeconds}
           onChange={(v) => updateSettings((prev) => ({ bandwidth: { ...prev.bandwidth, seedingDurationLimitSeconds: v } }))}
@@ -85,7 +85,7 @@ export function QueueSection() {
       <InputSheet
         visible={custom !== null}
         title={custom === 'maxActiveUploads' ? 'Sharing at once' : 'Active downloads'}
-        subtitle="Enter a number from 1 to 50."
+        subtitle="הזן מספר מ-1 עד 50."
         initial={custom ? String(b[custom]) : ''}
         numeric
         validate={(raw) => (parseIntIn(raw, 1, 50) === null ? 'Enter a whole number from 1 to 50.' : null)}

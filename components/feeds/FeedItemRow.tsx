@@ -31,7 +31,7 @@ function FeedItemRowImpl({ title, feedName, sizeBytes, publishedAt, hasSource, a
         <Text style={styles.title} numberOfLines={2}>
           {title}
         </Text>
-        {isNew ? <Text style={styles.newTag}>New</Text> : null}
+        {isNew ? <Text style={styles.newTag}>חדש</Text> : null}
         <Text style={styles.meta} numberOfLines={1}>
           {hasSource ? meta : `${meta} · No torrent link`}
         </Text>
