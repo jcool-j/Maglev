@@ -46,7 +46,7 @@ jobs:
       # name. Every other build is labelled dev.<run> (pushes to dev) or pr.<run>: its versionName gets that suffix and
       # its base versionCode is one below the release's (plugins/withAbiSplits.js), so a phone running one is always
       # offered the real release by the updater. The sign job below sets the same label for dev.
-      MAGLEV_BUILD_LABEL: ${{ format('he.{0}', github.run_number) }}
+      MAGLEV_BUILD_LABEL: ${{ format('pr.{0}', github.run_number) }}
       # The public test key (android-test-key/). It is not a secret: it only signs builds that are either re-signed
       # with the release key before anyone gets them, or that install as com.maglev.pr.
       MAGLEV_KEYSTORE_PATH: ${{ github.workspace }}/android-test-key/maglev-test.jks
