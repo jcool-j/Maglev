@@ -63,7 +63,7 @@ interface DebridView {
 }
 
 const RESOLVE_TIMEOUT_MS = 60_000;
-const INVALID_TEXT = "That isn't a link, magnet link or torrent file.";
+const INVALID_TEXT = "זה לא קישור, קישור magnet או קובץ torrent.";
 /** Android hands VIEW intents over as file:// or content:// URIs; Kotlin reads both. */
 const LOCAL_SOURCE = /^(file|content):\/\//i;
 /** The same file with its scheme stripped on the way in: an absolute path ending in .torrent. */
@@ -1043,7 +1043,7 @@ export default function AddTorrentScreen() {
         <View style={styles.destRow}>
           <View style={styles.destText}>
             <Text style={styles.meta}>שמור ב</Text>
-            <Text style={styles.dest} numberOfLines={1} ellipsizeMode="middle" accessibilityLabel={`Save to ${savePreview.destination}`}>{savePreview.destination}</Text>
+            <Text style={styles.dest} numberOfLines={1} ellipsizeMode="middle" accessibilityLabel={`שמור ב-${savePreview.destination}`}>{savePreview.destination}</Text>
             {savePreview.note ? <Text style={styles.meta}>{savePreview.note}</Text> : null}
           </View>
           <Button label="שנה" variant="secondary" disabled={adding} onPress={handleChangeFolder} />
@@ -1104,14 +1104,14 @@ export default function AddTorrentScreen() {
             morphed={adding}
             label={
               selected.size === 0
-                ? 'Select a file to start'
+                ? "בחר קובץ כדי להתחיל"
                 : debridOn
                   ? sizesKnown
                     ? debridCopy.startDownload(formatBytes(selectedBytes))
                     : debridCopy.download
                   : doesntFit
-                    ? 'Add paused'
-                    : `Start download · ${formatBytes(selectedBytes)}`
+                    ? "הוסף במצב מושהה"
+                    : `התחל הורדה · ${formatBytes(selectedBytes)}`
             }
             disabled={selected.size === 0}
             onPress={() =>
@@ -1146,7 +1146,7 @@ export default function AddTorrentScreen() {
       <Screen title="הוסף torrent" onBack={close} scroll contentStyle={styles.inputContent}>
         {riskyBanner}
         <Text style={styles.name} numberOfLines={3}>
-          {view.state === 'fileOnly' ? text || 'Torrent file' : magnetName(sourceRef.current)}
+          {view.state === 'fileOnly' ? text || "קובץ torrent" : magnetName(sourceRef.current)}
         </Text>
         {choiceNode}
         {view.state === 'fileOnly' ? (
@@ -1228,14 +1228,14 @@ export default function AddTorrentScreen() {
           title={empty.addTorrent.duplicate.title}
           body={empty.addTorrent.duplicate.body}
           primary={{
-            label: 'Open it',
+            label: "פתח אותו",
             // A copy already sent to a service is not a torrent here: its row is in Transfers.
             onPress: () =>
               dupId && !dupIsJob
                 ? router.replace({ pathname: '/torrent/[id]', params: { id: dupId } })
                 : router.replace('/'),
           }}
-          secondary={{ label: 'Back', onPress: () => setPhase('input') }}
+          secondary={{ label: "חזרה", onPress: () => setPhase('input') }}
         />
       </Screen>
     );
@@ -1257,9 +1257,9 @@ export default function AddTorrentScreen() {
           primary={
             addStopped
               ? { label: START_ENGINE_LABEL, onPress: () => void startEngineAndRetry() }
-              : { label: 'Retry', onPress: () => resolve(sourceRef.current) }
+              : { label: "נסה שוב", onPress: () => resolve(sourceRef.current) }
           }
-          secondary={isMagnetSource ? { label: 'Add anyway', onPress: () => doAdd(true) } : { label: 'Back', onPress: () => setPhase('input') }}
+          secondary={isMagnetSource ? { label: "הוסף בכל זאת", onPress: () => doAdd(true) } : { label: "חזרה", onPress: () => setPhase('input') }}
         />
       </Screen>
     );
@@ -1276,9 +1276,9 @@ export default function AddTorrentScreen() {
           primary={
             addStopped
               ? { label: START_ENGINE_LABEL, onPress: async () => { if (await restartEngine()) { setAddStopped(false); resolve(sourceRef.current); } } }
-              : { label: 'Retry', onPress: () => resolve(sourceRef.current) }
+              : { label: "נסה שוב", onPress: () => resolve(sourceRef.current) }
           }
-          secondary={{ label: 'Back', onPress: () => setPhase('input') }}
+          secondary={{ label: "חזרה", onPress: () => setPhase('input') }}
         />
       </Screen>
     );
@@ -1288,7 +1288,7 @@ export default function AddTorrentScreen() {
   const canSubmit = text.trim().length > 0 && phase !== 'added';
   const recognised = recognisedLink(text);
   return (
-    <Screen title={params.multiple ? addMenu.multipleTitle : 'Add a link'} onBack={close} scroll contentStyle={styles.inputContent}>
+    <Screen title={params.multiple ? addMenu.multipleTitle : "הוסף קישור"} onBack={close} scroll contentStyle={styles.inputContent}>
       <TextField
         ref={linkRef}
         label="קישור"
@@ -1300,7 +1300,7 @@ export default function AddTorrentScreen() {
         minLines={3}
         returnKeyType="go"
         onSubmitEditing={() => canSubmit && !manyLinks && submit(text)}
-        help={params.multiple ? 'One link on each line, or a block of text with links in it' : recognised ? recognisedCopy.line(recognised) : 'A video, web page, file, magnet or .torrent link'}
+        help={params.multiple ? "קישור אחד בכל שורה, או גוש טקסט עם קישורים" : recognised ? recognisedCopy.line(recognised) : "קישור לוידאו, דף אינטרנט, קובץ, magnet או torrent"}
         error={phase === 'invalid' && message ? message : undefined}
         accessibilityLabel="קישור"
       />

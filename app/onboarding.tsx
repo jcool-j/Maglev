@@ -145,7 +145,7 @@ export default function OnboardingScreen() {
   }, [next, refreshPermissions]);
 
   const folder = settings.downloadFolder;
-  const folderLabel = folder ? folder.displayName : storageStatus?.fallback ? 'App storage' : DEFAULT_FOLDER_LABEL;
+  const folderLabel = folder ? folder.displayName : storageStatus?.fallback ? "אחסון האפליקציה" : DEFAULT_FOLDER_LABEL;
 
   let content: React.ReactNode;
   if (step === 'welcome') {
@@ -185,7 +185,7 @@ export default function OnboardingScreen() {
         body={copy.folder.body}
         extra={
           <View style={styles.folderWrap}>
-            <View style={styles.folderRow} accessible accessibilityLabel={`Current folder ${folderLabel}`}>
+            <View style={styles.folderRow} accessible accessibilityLabel={`התיקייה הנוכחית ${folderLabel}`}>
               <PixelIcon name="folder" size={20} color={colors.textMuted} />
               <Text style={styles.folderText} numberOfLines={1} ellipsizeMode="middle">
                 {folderLabel}

@@ -296,7 +296,7 @@ export default function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
     if (!onVideoPage || list.some((f) => f.kind === 'video')) return list;
     const id = `page-video:${scanUrl}`;
     if (dismissed.has(id)) return list;
-    const own: FoundItem = { id, url: scanUrl, kind: 'video', mime: null, ext: null, name: scanTitle || 'Video on this page', size: null, width: null, height: null, source: 'page', stream: null, pageUrl: scanUrl, pageTitle: scanTitle };
+    const own: FoundItem = { id, url: scanUrl, kind: 'video', mime: null, ext: null, name: scanTitle || "סרטון בדף הזה", size: null, width: null, height: null, source: 'page', stream: null, pageUrl: scanUrl, pageTitle: scanTitle };
     return [own, ...list];
   }, [foundAll, dismissed, scanUrl, scanTitle]);
   const [trayOpen, setTrayOpen] = useState(false);
@@ -1114,7 +1114,7 @@ export default function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
       showNotice(
         {
           message: notices.browser.batchDone(result.added, result.duplicate, result.failed.length),
-          ...(result.failed.length > 0 ? { actionLabel: 'Retry', onAction: () => void runBatchFor(result.failed) } : {}),
+          ...(result.failed.length > 0 ? { actionLabel: "נסה שוב", onAction: () => void runBatchFor(result.failed) } : {}),
         },
         result.failed.length > 0 ? 8000 : 5000,
       );
@@ -1289,7 +1289,7 @@ export default function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
   const blockedHereTotal = blocked + popupsBlockedHere;
   const siteSummary = [
     prefs.adBlock ? (allowedHere || visitExempt ? pageMenuCopy.adsAllowed : pageMenuCopy.adsBlocked) : null,
-    pageMenuCopy.popupsSummary(effectivePopupMode === 'allow' ? 'Allow' : effectivePopupMode === 'block' ? 'Block' : 'Ask'),
+    pageMenuCopy.popupsSummary(effectivePopupMode === 'allow' ? "אפשר" : effectivePopupMode === 'block' ? "חסום" : "שאל"),
     blockedHereTotal > 0 ? pageMenuCopy.blockedHere(blockedHereTotal) : null,
   ]
     .filter(Boolean)
@@ -1466,7 +1466,7 @@ export default function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               accessibilityLabel="כתובת"
               accessibilityHint="הקש פעמיים כדי להקליד כתובת"
             >
-              {idleText || 'Search or type an address'}
+              {idleText || "חפש או הקלד כתובת"}
             </Text>
           </View>
         </View>
@@ -1478,7 +1478,7 @@ export default function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
           page in the column, not over it: a page's own heading would draw on top of an overlay. */}
       {relink.target ? (
         <View style={styles.relinkBanner}>
-          <Banner tone="info" title={RELINK.waitingBanner(relink.target.download.name)} actionLabel="Cancel" onAction={() => relink.end(false)} testID="relink-banner" />
+          <Banner tone="info" title={RELINK.waitingBanner(relink.target.download.name)} actionLabel="ביטול" onAction={() => relink.end(false)} testID="relink-banner" />
         </View>
       ) : null}
       <View style={styles.body} onLayout={(e: LayoutChangeEvent) => (pageWidth.value = e.nativeEvent.layout.width)}>
@@ -1577,7 +1577,7 @@ export default function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               title={empty.browser.crashed.title}
               body={empty.browser.crashed.body}
               primary={{
-                label: 'Reload',
+                label: "טען מחדש",
                 onPress: () => {
                   haptic('tap');
                   patch(activeId, (d) => void (d.crashed = false));
@@ -1605,10 +1605,10 @@ export default function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               </PressableScale>
             ) : null}
             <Button
-              label={`Files · ${found.length}`}
+              label={`קבצים · ${found.length}`}
               icon="file"
               variant="secondary"
-              accessibilityLabel={`Files, ${found.length} found`}
+              accessibilityLabel={`קבצים, נמצאו ${found.length}`}
               onPress={() => {
                 haptic('select');
                 setTrayOpen(true);

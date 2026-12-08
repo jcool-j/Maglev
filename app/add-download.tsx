@@ -60,7 +60,7 @@ const PAGE_READ_MS = 20_000;
 /** The read failures that prove a video is on an unlisted page, so they show their own message instead of "no video here". */
 const PAGE_READ_KEEPS: ReadonlySet<string> = new Set(['SITE_NEEDS_LOGIN', 'SITE_PROTECTED', 'VIDEO_SITES_OUTDATED', 'SITE_STREAM_ONLY', 'STREAM_LIVE', 'SITE_UPCOMING']);
 
-const INVALID_TEXT = "That isn't a link. Use a link that starts with http or https.";
+const INVALID_TEXT = "זה לא קישור. השתמש בקישור שמתחיל ב-http או https.";
 
 const PART_OPTIONS: { value: DownloadParts; label: string }[] = PART_CHOICES.map((n) => ({ value: n, label: String(n) }));
 
@@ -500,7 +500,7 @@ export default function AddDownloadScreen() {
 
   const nameProblem = baseNameProblem(baseName);
   const nameInvalid = nameProblem !== null;
-  const nameError = nameProblem === 'empty' ? 'Enter a file name.' : nameProblem === 'slash' ? "A file name can't contain a slash." : null;
+  const nameError = nameProblem === 'empty' ? "הזן שם קובץ." : nameProblem === 'slash' ? "שם קובץ לא יכול להכיל קו נטוי." : null;
   // The same link was downloaded before: say so, and still allow another copy.
   const already = phase === 'ready' || phase === 'adding' ? findFinishedDownload(urlRef.current, downloads) : null;
   const alreadyNote = already ? <Banner tone="info" title={notices.addDownload.alreadyDownloaded} body={already.name} /> : null;
@@ -643,7 +643,7 @@ export default function AddDownloadScreen() {
     return (
       <Screen title="הוסף קישור" onBack={close}>
         <View style={styles.centered}>
-          <Text style={styles.heading} accessibilityLiveRegion="polite">{pageRead ? 'Looking for a video on this page…' : 'Reading the video…'}</Text>
+          <Text style={styles.heading} accessibilityLiveRegion="polite">{pageRead ? "מחפש סרטון בדף הזה…" : "קורא את הסרטון…"}</Text>
           <View style={styles.loadingBar}>
             <ProgressBar indeterminate decorative />
           </View>
@@ -676,10 +676,10 @@ export default function AddDownloadScreen() {
           icon="warning"
           error
           // BLOCKED comes from Wi-Fi only or from the VPN rule; only the first is "waiting for Wi-Fi".
-          title={settings.network.wifiOnly ? empty.addDownload.waitingForNetwork.title : 'Blocked by your network settings'}
+          title={settings.network.wifiOnly ? empty.addDownload.waitingForNetwork.title : "נחסם על ידי הגדרות הרשת שלך"}
           body={errorView.body}
-          primary={{ label: 'Open settings', onPress: () => router.push(actionRoute('openNetworkSettings') ?? '/settings/network') }}
-          secondary={{ label: 'Add anyway', onPress: () => void start(true) }}
+          primary={{ label: "פתח הגדרות", onPress: () => router.push(actionRoute('openNetworkSettings') ?? '/settings/network') }}
+          secondary={{ label: "הוסף בכל זאת", onPress: () => void start(true) }}
         />
       </Screen>
     );
@@ -692,8 +692,8 @@ export default function AddDownloadScreen() {
           error
           title={empty.addDownload.deviceOnNetwork.title}
           body={errorView.body}
-          primary={{ label: 'Allow this device', onPress: () => void submit(urlRef.current, true) }}
-          secondary={{ label: 'Back', onPress: () => setPhase('input') }}
+          primary={{ label: "אפשר את ההתקן הזה", onPress: () => void submit(urlRef.current, true) }}
+          secondary={{ label: "חזרה", onPress: () => setPhase('input') }}
         />
       </Screen>
     );
@@ -722,7 +722,7 @@ export default function AddDownloadScreen() {
           title={empty.addDownload.badLink.title}
           body={errorView?.body}
           primary={{ label: videoSitesCopy.add.updateNow, onPress: () => void updateReaderAndRetry() }}
-          secondary={{ label: 'Back', onPress: () => setPhase('input') }}
+          secondary={{ label: "חזרה", onPress: () => setPhase('input') }}
         />
       </Screen>
     );
@@ -735,10 +735,10 @@ export default function AddDownloadScreen() {
           error
           title={empty.addDownload.badLink.title}
           body={errorView?.body}
-          primary={{ label: 'Back', onPress: () => setPhase('input') }}
+          primary={{ label: "חזרה", onPress: () => setPhase('input') }}
           secondary={
             videoSiteErrorAction(siteCode ?? undefined).secondary === 'browser'
-              ? { label: "Open in Maglev's browser", onPress: () => openBrowser(router, { url: urlRef.current }, 'replace') }
+              ? { label: "פתח בדפדפן של Maglev", onPress: () => openBrowser(router, { url: urlRef.current }, 'replace') }
               : undefined
           }
         />
@@ -755,17 +755,17 @@ export default function AddDownloadScreen() {
           body={errorView?.body}
           primary={
             notAFile
-              ? { label: 'Open in browser', onPress: () => openBrowser(router, { url: urlRef.current }, 'replace') }
+              ? { label: "פתח בדפדפן", onPress: () => openBrowser(router, { url: urlRef.current }, 'replace') }
               : errorView?.primary === 'pasteAnother'
-                ? { label: 'Paste another link', onPress: () => { setText(''); void handlePaste(); } }
-                : { label: 'Try again', onPress: () => void submit(urlRef.current, false, true) }
+                ? { label: "הדבק קישור אחר", onPress: () => { setText(''); void handlePaste(); } }
+                : { label: "נסה שוב", onPress: () => void submit(urlRef.current, false, true) }
           }
           secondary={
             notAFile
-              ? { label: 'Paste another link', onPress: () => { setText(''); void handlePaste(); } }
+              ? { label: "הדבק קישור אחר", onPress: () => { setText(''); void handlePaste(); } }
               : siteCode && videoSiteErrorAction(siteCode).secondary === 'browser'
-                ? { label: "Open in Maglev's browser", onPress: () => openBrowser(router, { url: urlRef.current }, 'replace') }
-                : { label: 'Back', onPress: () => setPhase('input') }
+                ? { label: "פתח בדפדפן של Maglev", onPress: () => openBrowser(router, { url: urlRef.current }, 'replace') }
+                : { label: "חזרה", onPress: () => setPhase('input') }
           }
         />
       </Screen>
@@ -850,7 +850,7 @@ export default function AddDownloadScreen() {
         <View style={styles.destRow}>
           <View style={styles.destText}>
             <Text style={styles.meta}>שמור ב</Text>
-            <Text style={styles.dest} numberOfLines={1} ellipsizeMode="middle" accessibilityLabel={`Save to ${savePreview.destination}`}>
+            <Text style={styles.dest} numberOfLines={1} ellipsizeMode="middle" accessibilityLabel={`שמור ב-${savePreview.destination}`}>
               {savePreview.destination}
             </Text>
             {savePreview.note ? <Text style={styles.meta}>{savePreview.note}</Text> : null}
@@ -900,15 +900,15 @@ export default function AddDownloadScreen() {
           error={nameError ?? undefined}
           accessibilityLabel="שם הקובץ"
         />
-        <Text style={styles.meta}>{size != null ? formatBytes(size) : 'Size unknown'}</Text>
+        <Text style={styles.meta}>{size != null ? formatBytes(size) : "גודל לא ידוע"}</Text>
         <Text style={styles.meta} numberOfLines={2}>{probe.urlDisplay}</Text>
         <Text style={styles.meta}>
-          {probe.resumable ? 'You can pause and resume this one.' : "This server can't resume. It starts over if it stops."}
+          {probe.resumable ? "אפשר להשהות ולהמשיך את זה." : "השרת הזה לא יכול להמשיך. זה מתחיל מחדש אם זה נעצר."}
         </Text>
         <View style={styles.destRow}>
           <View style={styles.destText}>
             <Text style={styles.meta}>שמור ב</Text>
-            <Text style={styles.dest} numberOfLines={1} ellipsizeMode="middle" accessibilityLabel={`Save to ${savePreview.destination}`}>
+            <Text style={styles.dest} numberOfLines={1} ellipsizeMode="middle" accessibilityLabel={`שמור ב-${savePreview.destination}`}>
               {savePreview.destination}
             </Text>
             {savePreview.note ? <Text style={styles.meta}>{savePreview.note}</Text> : null}

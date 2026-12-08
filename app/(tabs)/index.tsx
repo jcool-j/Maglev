@@ -367,7 +367,7 @@ export default function TransfersScreen() {
           const main = res.ok ? pickMainFile(res.files).main : null;
           if (!main) return toDetail();
           return maglevEngine.openFile(id, main.index).then((opened) => {
-            if (!opened.ok) showNotice({ message: opened.debugMessage || 'No app can open this file.' });
+            if (!opened.ok) showNotice({ message: opened.debugMessage || "אין אפליקציה שיכולה לפתוח את הקובץ הזה." });
           });
         })
         .catch(toDetail);
@@ -463,7 +463,7 @@ export default function TransfersScreen() {
     (deleteFiles: boolean) => {
       setDeleteOpen(false);
       if (deleteFiles) {
-        void bulk('Deleted', (id) => deleteTorrent(id, true), (id) => removeDownload(id, true), undefined, (r) => debrid.remove(r, true));
+        void bulk("נמחק", (id) => deleteTorrent(id, true), (id) => removeDownload(id, true), undefined, (r) => debrid.remove(r, true));
       } else {
         // Keep files: rows leave now and the notice offers Undo for 5 seconds, torrents and links alike.
         // A debrid job can't be brought back (its copy comes off the service), so it goes at once with no Undo.
@@ -615,7 +615,7 @@ export default function TransfersScreen() {
             <IconButton icon="sort" accessibilityLabel="מיין העברות" onPress={() => setSortOpen(true)} />
             <IconButton
               icon="search"
-              accessibilityLabel={searchOpen ? 'Close filter' : 'Filter transfers by name'}
+              accessibilityLabel={searchOpen ? "סגור סינון" : "סנן העברות לפי שם"}
               selected={searchOpen}
               color={searchOpen ? colors.accentText : undefined}
               onPress={toggleSearch}
@@ -630,7 +630,7 @@ export default function TransfersScreen() {
           <TextField
             leadingIcon="search"
             clearable
-            clearLabel="Clear filter text"
+            clearLabel="נקה את טקסט הסינון"
             size="lg"
             mono
             placeholder="סנן לפי שם"
@@ -698,7 +698,7 @@ export default function TransfersScreen() {
                 primary={
                   filtering
                     ? {
-                        label: 'Clear filters',
+                        label: "נקה סינונים",
                         onPress: () => {
                           setFilter('all');
                           setQuery('');
@@ -737,10 +737,10 @@ export default function TransfersScreen() {
           disabled={false}
           name={selectedName}
           onHeight={setBulkBarHeight}
-          onPause={() => void bulk('Paused', pauseTorrent, pauseDownload, undefined, (r) => debrid.setPaused(r, true))}
+          onPause={() => void bulk("מושהה", pauseTorrent, pauseDownload, undefined, (r) => debrid.setPaused(r, true))}
           onResume={() =>
             // A torrent held by a file health tag needs Recheck, so Resume skips it.
-            void bulk('Resumed', resumeTorrent, resumeDownload, (id) => {
+            void bulk("חודש", resumeTorrent, resumeDownload, (id) => {
               const t = all.find((x) => x.id === id);
               return !!t && isHeldByFiles(t);
             }, (r) => debrid.setPaused(r, false))

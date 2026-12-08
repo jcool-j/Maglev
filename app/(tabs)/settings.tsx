@@ -32,16 +32,16 @@ import { StopMaglevDialog, StopMaglevRow } from '../../components/settings/StopM
 import { SettingsSearchField, SettingsSearchResults } from '../../components/settings/SettingsSearch';
 
 const ACCENT_LABEL = {
-  lime: 'Lime',
-  cyan: 'Cyan',
-  pink: 'Pink',
-  orange: 'Orange',
-  violet: 'Violet',
-  blue: 'Blue',
-  amber: 'Amber',
-  mint: 'Mint',
+  lime: "ליים",
+  cyan: "ציאן",
+  pink: "ורוד",
+  orange: "כתום",
+  violet: "סגול",
+  blue: "כחול",
+  amber: "ענבר",
+  mint: "מנתה",
 } as const;
-const MODE_LABEL = { oled: 'OLED', dim: 'Dim', light: 'Light', system: 'System' } as const;
+const MODE_LABEL = { oled: "OLED", dim: "Dim", light: "בהיר", system: "מערכת" } as const;
 
 interface RowSpec {
   icon: PixelIconName;
@@ -62,7 +62,7 @@ function StatsRow() {
   const keep = useStatsPrefs().keepStats;
   const router = useRouter();
   const onPress = useCallback(() => router.push('/stats' as never), [router]);
-  return <ListRow icon="grid" title="Stats" value={keep ? 'Your downloads, by day' : 'Off'} onPress={onPress} />;
+  return <ListRow icon="grid" title="Stats" value={keep ? "ההורדות שלך, לפי יום" : "כבוי"} onPress={onPress} />;
 }
 
 /** Debrid row: what Kotlin saved about the accounts, read again each time Settings comes into view. It makes no call to a service. */
@@ -101,7 +101,7 @@ function NeedsAttention() {
           tone="warning"
           title={banners.settings.notificationsOff.title}
           body={banners.settings.notificationsOff.body}
-          actionLabel="Open settings"
+          actionLabel="פתח הגדרות"
           onAction={() => void Linking.openSettings()}
         />,
       );
@@ -112,7 +112,7 @@ function NeedsAttention() {
           key="battery"
           tone="warning"
           title={banners.settings.batteryRestricted.title}
-          actionLabel="Allow background"
+          actionLabel="אפשר ברקע"
           onAction={() => void maglevEngine.openBatterySettings().then(refreshPermissions)}
         />,
       );
@@ -124,7 +124,7 @@ function NeedsAttention() {
           tone="warning"
           title={banners.settings.legacyStorageDenied.title}
           body={banners.settings.legacyStorageDenied.body}
-          actionLabel="Grant access"
+          actionLabel="תן גישה"
           onAction={() => void maglevEngine.requestLegacyStorage().then(refreshPermissions)}
         />,
       );
@@ -136,7 +136,7 @@ function NeedsAttention() {
           tone="danger"
           title={banners.storage.folderAccessLost.title}
           body={banners.storage.folderAccessLost.body}
-          actionLabel="Pick again"
+          actionLabel="בחר שוב"
           onAction={() => router.push('/settings/storage')}
         />,
       );
@@ -147,7 +147,7 @@ function NeedsAttention() {
           tone="warning"
           title={banners.storage.appStorageFallback.title}
           body={banners.storage.appStorageFallback.body}
-          actionLabel="Fix"
+          actionLabel="תקן"
           onAction={() => router.push('/settings/storage')}
         />,
       );
@@ -212,57 +212,57 @@ export default function SettingsIndex() {
   // Strings only, so the memoised rows below see equal props until a value really changes.
   const limits =
     b.downloadLimitBytesPerSec <= 0 && b.uploadLimitBytesPerSec <= 0
-      ? 'Unlimited'
+      ? "ללא הגבלה"
       : `↓ ${formatLimit(b.downloadLimitBytesPerSec)} · ↑ ${formatLimit(b.uploadLimitBytesPerSec)}`;
   const power =
     p.batteryCutoffThreshold > 0
-      ? `Pause below ${p.batteryCutoffThreshold}%`
+      ? `השהה מתחת ל-${p.batteryCutoffThreshold}%`
       : p.downloadOnlyWhileCharging
-        ? 'Charging only'
-        : 'Off';
-  const queue = `${b.maxActiveDownloads} at a time`;
+        ? "בטעינה בלבד"
+        : "כבוי";
+  const queue = `${b.maxActiveDownloads} בו-זמנית`;
   const interfaceValue = `${MODE_LABEL[a.mode]} · ${ACCENT_LABEL[a.accent]}`;
-  const network = n.wifiOnly ? 'Wi-Fi only' : 'Any network';
+  const network = n.wifiOnly ? "Wi-Fi בלבד" : "כל רשת";
   const scheduling = scheduleSummary(schedule);
-  const providers = `${searchPrefs.enabled.length} on`;
+  const providers = `${searchPrefs.enabled.length} פועלים`;
   const auto = feedAutomationSummary(feedAuto);
 
-  const downloadsValue = linkPrefs.downloadParts === 1 ? '1 part' : `${linkPrefs.downloadParts} parts`;
-  const alerts = permissionStatus?.notifications === 'granted' ? 'On' : 'Off';
+  const downloadsValue = linkPrefs.downloadParts === 1 ? "חלק אחד" : `${linkPrefs.downloadParts} חלקים`;
+  const alerts = permissionStatus?.notifications === 'granted' ? "פועל" : "כבוי";
 
   const generalRows: RowSpec[] = [
-    { icon: 'interface', title: 'Appearance', value: interfaceValue, route: 'interface' },
-    { icon: 'assistant', title: 'Assistant', value: assistant.enabled ? 'Experimental · On' : 'Experimental · Off', route: 'assistant' },
-    { icon: 'browser', title: 'Browser', value: browserPrefs.adBlock ? 'Ad blocking on' : 'Ad blocking off', route: 'browser' },
-    { icon: 'bell', title: 'Notifications', value: alerts, route: 'notifications' },
-    { icon: 'upload', title: 'Backup and restore', value: 'Settings and downloads', route: 'backup' },
+    { icon: 'interface', title: "מראה", value: interfaceValue, route: 'interface' },
+    { icon: 'assistant', title: "עוזר", value: assistant.enabled ? "ניסיוני · פועל" : "ניסיוני · כבוי", route: 'assistant' },
+    { icon: 'browser', title: "דפדפן", value: browserPrefs.adBlock ? "חסימת פרסומות פועלת" : "חסימת פרסומות כבויה", route: 'browser' },
+    { icon: 'bell', title: "התראות", value: alerts, route: 'notifications' },
+    { icon: 'upload', title: "גיבוי ושחזור", value: "הגדרות והורדות", route: 'backup' },
   ];
   const findRows: RowSpec[] = [
-    { icon: 'search', title: 'Search sources', value: providers, route: 'search-providers' },
-    { icon: 'feeds', title: 'Auto-download', value: auto, route: 'feeds' },
-    { icon: 'subtitles', title: 'Subtitles', value: subtitles.enabled ? 'On' : 'Off', route: 'subtitles' },
+    { icon: 'search', title: "מקורות חיפוש", value: providers, route: 'search-providers' },
+    { icon: 'feeds', title: "הורדה אוטומטית", value: auto, route: 'feeds' },
+    { icon: 'subtitles', title: "כתוביות", value: subtitles.enabled ? "פועל" : "כבוי", route: 'subtitles' },
   ];
-  const downloadsRow: RowSpec = { icon: 'arrow-down', title: 'Adding and finishing', value: downloadsValue, route: 'downloads' };
-  const speedRow: RowSpec = { icon: 'bandwidth', title: 'Speed and sharing', value: `${limits} · ${queue}`, route: 'speed' };
+  const downloadsRow: RowSpec = { icon: 'arrow-down', title: "הוספה וסיום", value: downloadsValue, route: 'downloads' };
+  const speedRow: RowSpec = { icon: 'bandwidth', title: "מהירות ושיתוף", value: `${limits} · ${queue}`, route: 'speed' };
   const videoSitesRow: RowSpec = {
     icon: 'file-video',
-    title: 'Video sites',
+    title: "אתרי וידאו",
     value:
       browserPrefs.videoType === 'audio'
-        ? `Audio · ${audioCopy.qualities[browserPrefs.audioQuality]} · ${audioCopy.formats[browserPrefs.audioFormat]}`
-        : `Video · ${browserPrefs.streamQuality === 'ask' ? 'Ask for quality' : `${browserPrefs.streamQuality}p`}`,
+        ? `שמע · ${audioCopy.qualities[browserPrefs.audioQuality]} · ${audioCopy.formats[browserPrefs.audioFormat]}`
+        : `וידאו · ${browserPrefs.streamQuality === 'ask' ? 'שאל על איכות' : `${browserPrefs.streamQuality}p`}`,
     route: 'video-sites',
   };
-  const scheduleRow: RowSpec = { icon: 'schedule', title: 'Scheduling', value: scheduling, route: 'scheduling' };
+  const scheduleRow: RowSpec = { icon: 'schedule', title: "תזמון", value: scheduling, route: 'scheduling' };
   const watchRow: RowSpec = { icon: 'alarm', title: watchCopy.rowTitle, value: watchCopy.rowValue(watches.length), route: 'watch' };
   const networkRows: RowSpec[] = [
-    { icon: 'network', title: 'Network', value: network, route: 'network' },
-    { icon: 'power', title: 'Power', value: power, route: 'power' },
+    { icon: 'network', title: "רשת", value: network, route: 'network' },
+    { icon: 'power', title: "חשמל", value: power, route: 'power' },
   ];
   const tipsRow: RowSpec = { icon: 'card-text', title: tipsCopy.title, value: tipsCopy.rowValue, route: 'tips' };
   const appRows: RowSpec[] = [
-    { icon: 'about', title: 'About', value: APP_VERSION, route: 'about' },
-    { icon: 'download', title: 'Updates', value: updatePrefs.updateAutoCheck ? 'Checks daily' : 'Manual', route: 'updates' },
+    { icon: 'about', title: "אודות", value: APP_VERSION, route: 'about' },
+    { icon: 'download', title: "עדכונים", value: updatePrefs.updateAutoCheck ? "בודק מדי יום" : "ידני", route: 'updates' },
   ];
 
   // "More below": a fade over the bottom edge until the end is near, and a pill that stays until the end has been reached once (or it is tapped).

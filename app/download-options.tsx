@@ -453,7 +453,7 @@ function DownloadOptions({ url, holder, since, handoff, account, privateOpen }: 
   const nameProblem = baseNameProblem(baseName);
   // Save subtitles is on but no language is picked: nothing would be saved, so Download waits and says why.
   const needsLanguage = activeMode === 'video' && subsOn && (info?.subtitles.length ?? 0) > 0 && subLangs.length === 0;
-  const nameError = nameProblem === 'empty' ? 'Enter a file name.' : nameProblem === 'slash' ? "A file name can't contain a slash." : null;
+  const nameError = nameProblem === 'empty' ? "הזן שם קובץ." : nameProblem === 'slash' ? "שם קובץ לא יכול להכיל קו נטוי." : null;
 
   /**
    * Photo's and All's Download. One photo is a plain file; anything more goes to the playlist queue, one item per entry,
@@ -679,10 +679,10 @@ function DownloadOptions({ url, holder, since, handoff, account, privateOpen }: 
             canRetry
               ? { label: C.tryAgain, onPress: () => void startRead(true, null) }
               : toBrowser
-                ? { label: "Open in Maglev's browser", onPress: () => openBrowser(router, { url }, 'replace') }
+                ? { label: "פתח בדפדפן של Maglev", onPress: () => openBrowser(router, { url }, 'replace') }
                 : { label: C.close, onPress: close }
           }
-          secondary={canRetry && toBrowser ? { label: "Open in Maglev's browser", onPress: () => openBrowser(router, { url }, 'replace') } : undefined}
+          secondary={canRetry && toBrowser ? { label: "פתח בדפדפן של Maglev", onPress: () => openBrowser(router, { url }, 'replace') } : undefined}
         />
       </Screen>
     );
@@ -778,8 +778,8 @@ function DownloadOptions({ url, holder, since, handoff, account, privateOpen }: 
       ? photoCopy.youllGetOne(photos[0].width, photos[0].height)
       : all ? photoCopy.youllGetItems(photoPicks.length, videoPicks.length) : photoCopy.youllGetSome(photoPicks.length);
     const counted = [
-      `${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}`,
-      videoItems.length > 0 ? `${videoItems.length} ${videoItems.length === 1 ? 'video' : 'videos'}` : null,
+      `${photos.length} ${photos.length === 1 ? 'תמונה' : 'תמונות'}`,
+      videoItems.length > 0 ? `${videoItems.length} ${videoItems.length === 1 ? 'סרטון' : 'סרטונים'}` : null,
     ];
     const meta = [siteName, single ? null : counted.filter(Boolean).join(', ')].filter(Boolean).join(' · ');
     return (
@@ -905,7 +905,7 @@ function DownloadOptions({ url, holder, since, handoff, account, privateOpen }: 
   const mobileNote = mobileDataLine(onMeteredNetwork, settings.network.wifiOnly, shownPicked.estBytes, shownPicked.sizeExact);
   // Best quality is shown as the file it turns out to be ("Opus audio", "M4A audio", "Original audio (FLAC)").
   const shownFormat: AudioFormatPref = audioSource ? resolvedFormat(audioSource, audioFormat) : audioFormat;
-  const audioRate = mp3Mode ? (mp3Rate === 'variable' ? 'Variable' : `${mp3Rate} kbps`) : rung?.lossless ? 'Lossless' : rung?.kbps ? `${rung.kbps} kbps` : null;
+  const audioRate = mp3Mode ? (mp3Rate === 'variable' ? "משתנה" : `${mp3Rate} kbps`) : rung?.lossless ? "ללא אובדן" : rung?.kbps ? `${rung.kbps} kbps` : null;
   const summary = youllGet({
     mode: activeMode,
     picked: shownPicked,
