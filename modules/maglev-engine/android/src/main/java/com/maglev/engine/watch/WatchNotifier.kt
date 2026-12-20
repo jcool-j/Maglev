@@ -54,7 +54,7 @@ object WatchNotifier {
                 .setAutoCancel(true)
                 .setCategory(NotificationCompat.CATEGORY_RECOMMENDATION)
                 .setContentIntent(link(c, openUrl, nid))
-                .addAction(0, "Open", link(c, openUrl, nid))
+                .addAction(0, "פתח", link(c, openUrl, nid))
             if (!downloadUrl.isNullOrEmpty()) b.addAction(0, "הורד", link(c, downloadUrl, nid + 0x10000))
             val nm = NotificationManagerCompat.from(c)
             if (!nm.areNotificationsEnabled()) return false

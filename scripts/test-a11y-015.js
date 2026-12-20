@@ -39,16 +39,16 @@ check('IconButton can hand its pressable back for focus return', /pressableRef\?
 check('Transfers More sheet returns focus to its button', /returnFocusRef=\{moreRef\}/.test(transfers) && /pressableRef=\{moreRef\}/.test(transfers));
 
 console.log('Search announcements');
-check('announces Removed', /`Removed \$\{text\}`/.test(search));
-check('announces Recent searches cleared', /Recent searches cleared/.test(search));
+check('announces Removed', /`הוסר: \$\{text\}`/.test(search));
+check('announces Recent searches cleared', /announce\("החיפושים האחרונים נוקו"\)/.test(search));
 check('announces Added', /onAnnounce: announce/.test(search));
-check('announces Searching N sources', /Searching \$\{plural\(eligible\.length/.test(search));
-check('announces results and No results', /'No results'/.test(search) && /plural\(shown\.length, 'result', 'results'\)/.test(search));
-check('announces Hidden for a day', /Hidden for a day/.test(search));
-check('recents card is labelled', /accessibilityLabel="Recent searches"/.test(search));
+check('announces Searching N sources', /מחפש ב-\$\{plural\(eligible\.length/.test(search));
+check('announces results and No results', /"אין תוצאות"/.test(search) && /plural\(shown\.length, 'תוצאה', 'תוצאות'\)/.test(search));
+check('announces Hidden for a day', /announce\("מוסתר ליום"\)/.test(search));
+check('recents card is labelled', /accessibilityLabel="חיפושים אחרונים"/.test(search));
 check('fix line is one element', /accessible accessibilityLabel=\{fixLine\}/.test(search));
 check('no live region left in search', !/accessibilityLiveRegion/.test(search));
-check('category group is a radiogroup', /accessibilityRole="radiogroup" accessibilityLabel="Category"/.test(search));
+check('category group is a radiogroup', /accessibilityRole="radiogroup" accessibilityLabel="קטגוריה"/.test(search));
 check('category chips are radios', /role="radio" label=\{CATEGORY_LABEL/.test(search));
 check('recents and fix banner use Reveal', /<Reveal visible=\{showRecents\}>/.test(search) && /<Reveal visible animate=/.test(search));
 

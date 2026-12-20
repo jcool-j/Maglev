@@ -98,16 +98,16 @@ function check(name, cond, extra) {
   const code = strip(search);
   check('search: no SourceScoreboard', !/SourceScoreboard/.test(code) && !exists('components/search/SourceScoreboard.tsx'));
   check('search: no SourcesCard', !/SourcesCard/.test(code) && !exists('components/search/SourcesCard.tsx'));
-  check('search: Browser button, labelled, hidden when the Browser tab shows', />\s*Browser\s*</.test(code) && /Open the browser/.test(code) && /useTabPrefs/.test(code) && /'browse'/.test(code));
+  check('search: Browser button, labelled, hidden when the Browser tab shows', />\s*דפדפן\s*</.test(code) && /פתח את הדפדפן/.test(code) && /useTabPrefs/.test(code) && /'browse'/.test(code));
   check('search: header dot instead of a count badge', /dot=\{/.test(code) && !/badge=\{prefs\.enabled/.test(code));
   const copySrc = read('constants/copy.ts');
-  check('search: idle title and body come from copy', /empty\.search\.idle\(enabledCount, offCount > 0\)/.test(code) && /sources at once/.test(copySrc) && /Tap the box to see your recent searches\./.test(copySrc) && /Add more sources for wider results\./.test(copySrc) && /SEARCH_ADD_SOURCES/.test(code));
-  check('search: recent dropdown on focus, with remove and Clear', /onFocus/.test(code) && /onBlur/.test(code) && /removeRecentSearch/.test(code) && /Clear/.test(code));
-  check('search: one progress line while searching', /Searching… \$\{[^}]+\} of \$\{[^}]+\}/.test(code) && !/sources answered, results appear/.test(code));
-  check('search: exactly one Stop button', (code.match(/label="Stop"/g) || []).length === 1);
-  check('search: result count line', /'results'/.test(code));
+  check('search: idle title and body come from copy', /empty\.search\.idle\(enabledCount, offCount > 0\)/.test(code) && /מקורות[^\n]*בבת אחת/.test(copySrc) && /הקש על התיבה כדי לראות חיפושים אחרונים\./.test(copySrc) && /הוסף מקורות כדי להרחיב את התוצאות\./.test(copySrc) && /SEARCH_ADD_SOURCES/.test(code));
+  check('search: recent dropdown on focus, with remove and Clear', /onFocus/.test(code) && /onBlur/.test(code) && /removeRecentSearch/.test(code) && /label="נקה"[^>]*onPress=\{clearRecents\}/.test(code));
+  check('search: one progress line while searching', /מחפש… \$\{[^}]+\} מתוך \$\{[^}]+\} מקורות/.test(code) && !/sources answered, results appear/.test(code));
+  check('search: exactly one Stop button', (code.match(/label="עצור"/g) || []).length === 1);
+  check('search: result count line', /'תוצאות'/.test(code));
   check('search: source filter lives in the sort sheet', /Source/.test(code) && /sourceFilter/.test(code) && /setSourceFilter/.test(code));
-  check('search: fix line copy and actions', /need[s]? a quick check/.test(code) && /They'll add more results\./.test(code) && /Fix/.test(code) && /fixHintDismissedAt/.test(code) && /shouldShowFixHint/.test(code));
+  check('search: fix line copy and actions', /דורש(?:ים)? בדיקה מהירה/.test(code) && /בדיקת המקורות יכולה להוסיף תוצאות\./.test(code) && /label="תקן"/.test(code) && /fixHintDismissedAt/.test(code) && /shouldShowFixHint/.test(code));
   check('search: remembers needsCheck after a search and on solve', /nextNeedsCheck/.test(code) && /needsCheck/.test(code));
   const ib = read('components/ui/IconButton.tsx');
   check('IconButton: dot prop, badge kept', /dot\?: boolean/.test(ib) && /badge\?: number/.test(ib));
@@ -124,7 +124,7 @@ function check(name, cond, extra) {
 
   console.log('\n[settings: search sources]');
   const sp = read('app/settings/search-providers.tsx');
-  check('sources: needs-a-check section on top', /Needs a quick check/.test(sp) && /Tap \? to open the site once/.test(sp) && sp.indexOf('Needs a quick check') < sp.indexOf('What sources to show'));
+  check('sources: needs-a-check section on top', /דורש בדיקה מהירה/.test(sp) && /הקש \? כדי לפתוח את האתר פעם אחת/.test(sp) && sp.indexOf('דורש בדיקה מהירה') < sp.indexOf('אילו מקורות להציג'));
   check('sources: opens the solver and clears the flag on solve', /CloudflareSolverSheet/.test(sp) && /needsCheck/.test(sp));
   const pr = read('components/search-providers/ProviderRow.tsx');
   check('provider row: a ? button', /onCheck/.test(pr) && /\?/.test(pr));

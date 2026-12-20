@@ -25,8 +25,8 @@ function check(name, cond, extra) {
   console.log('[decision]');
   check('first install never shows', H.highlightToShow('0.30', null, true, true) === null && H.highlightToShow('0.30', '0.20', true, true) === null);
   check('first install does not advance either (onboarding sets the version)', H.highlightPlan('0.30', null, true, true).advanceSilently === false);
-  check('an upgrade across 0.30 shows Subtitles', title(H.highlightToShow('0.30', '0.27', false, true)) === 'Subtitles');
-  check('an install that never stored a version counts as an upgrade', title(H.highlightToShow('0.30', null, false, true)) === 'Subtitles');
+  check('an upgrade across 0.30 shows Subtitles', title(H.highlightToShow('0.30', '0.27', false, true)) === 'כתוביות');
+  check('an install that never stored a version counts as an upgrade', title(H.highlightToShow('0.30', null, false, true)) === 'כתוביות');
   check('the same version shows nothing', H.highlightToShow('0.30', '0.30', false, true) === null);
   check('a downgrade shows nothing and does not move the version', H.highlightToShow('0.27', '0.30', false, true) === null && H.highlightPlan('0.27', '0.30', false, true).advanceSilently === false);
   check('versions compare numerically, not as text (0.9 < 0.28)', H.compareVersions('0.28', '0.9') > 0 && H.compareVersions('0.9', '0.28') < 0 && H.compareVersions('1.0', '0.99') > 0 && H.compareVersions('0.28.0', '0.28') === 0);
@@ -47,7 +47,7 @@ function check(name, cond, extra) {
 
   console.log('[entry]');
   const e = HIGHLIGHTS['0.30'];
-  check('0.30 entry is exactly the agreed text', e && e.title === 'Subtitles' && e.body === "Find and save subtitles for videos you've downloaded, from free sources. No account needed." && e.icon === 'subtitles' && e.tryRoute === '/settings/subtitles' && e.tryLabel === 'Set up subtitles');
+  check('0.30 entry is exactly the agreed text', e && e.title === 'כתוביות' && e.body === "מצא ושמור כתוביות לסרטונים שהורדת, ממקורות חינמיים. לא צריך חשבון." && e.icon === 'subtitles' && e.tryRoute === '/settings/subtitles' && e.tryLabel === 'הגדר כתוביות');
   const gen = read('components/icons.generated.ts');
   check('the entry icon exists in the icon set', gen.includes(`"${e.icon}":`));
   const routeFile = `app${e.tryRoute}.tsx`;
@@ -55,7 +55,7 @@ function check(name, cond, extra) {
   const e10 = HIGHLIGHTS['1.0'];
   check('1.0 entry has icon, route, experimental and note', e10 && e10.icon === 'link' && e10.tryRoute === '/add-torrent' && e10.experimental === true && typeof e10.note === 'string' && e10.note.length > 0);
   const e13 = HIGHLIGHTS['1.3'];
-  check('1.3 lists its headline changes as short points, and says there is much more in the notes', e13 && Array.isArray(e13.points) && e13.points.length >= 4 && e13.points.every((p) => p.split(' ').length <= 10) && /release notes/i.test(e13.note || '') && typeof e13.notesLabel === 'string');
+  check('1.3 lists its headline changes as short points, and says there is much more in the notes', e13 && Array.isArray(e13.points) && e13.points.length >= 4 && e13.points.every((p) => p.split(' ').length <= 10) && /הערות המהדורה/.test(e13.note || '') && typeof e13.notesLabel === 'string');
   check('the sheet shows the points and the per-release notes label', /highlight\.points/.test(read('components/HighlightSheet.tsx')) && /highlight\.notesLabel \?\? highlightCopy\.allNotes/.test(read('components/HighlightSheet.tsx')));
   check('1.0 entry icon exists in the icon set', e10 && gen.includes(`"${e10.icon}":`));
   check('1.0 entry route is a real screen, registered in the layout', e10 && exists(`app${e10.tryRoute}.tsx`) && read('app/_layout.tsx').includes(`name="${e10.tryRoute.slice(1)}"`));
@@ -66,7 +66,7 @@ function check(name, cond, extra) {
   check('showHighlights defaults on; only false turns it off', prefs.defaultUpdatePrefs().showHighlights === true && prefs.normalizeUpdatePrefs({ showHighlights: false }).showHighlights === false && prefs.normalizeUpdatePrefs({ showHighlights: 0 }).showHighlights === true);
   check('UI only: toNativeConfig never reads it', !/showHighlights|highlights/i.test(read('modules/maglev-engine/src/toNativeConfig.ts')));
   const updates = read('app/settings/updates.tsx');
-  check('Settings > Updates has "Show new features after updates"', /highlightCopy\.settingTitle/.test(updates) && /prefs\.showHighlights/.test(updates) && /settingTitle: 'Show new features after updates'/.test(read('constants/copy.ts')));
+  check('Settings > Updates has "Show new features after updates"', /highlightCopy\.settingTitle/.test(updates) && /prefs\.showHighlights/.test(updates) && /settingTitle: "הצג תכונות חדשות אחרי עדכונים"/.test(read('constants/copy.ts')));
   const { SETTINGS_INDEX } = await import('../utils/settingsIndex.ts');
   check('the setting is in the search index under Updates', SETTINGS_INDEX.some((x) => x.title === 'Show new features after updates' && x.page === 'updates'));
   const kv = await import('../utils/prefs/highlights.ts');
@@ -75,7 +75,7 @@ function check(name, cond, extra) {
   console.log('[sheet]');
   const sheet = read('components/HighlightSheet.tsx');
   const copy = await import('../constants/copy.ts');
-  check('sheet copy is the exact text', copy.highlightCopy.notNow === 'Not now' && copy.highlightCopy.allNotes === 'All release notes' && copy.highlightCopy.footer === 'You can turn these off in Settings → Updates');
+  check('sheet copy is the exact text', copy.highlightCopy.notNow === 'לא עכשיו' && copy.highlightCopy.allNotes === 'כל הערות המהדורה' && copy.highlightCopy.footer === 'אפשר לכבות את אלה ב"הגדרות ← עדכונים"');
   check('the sheet shows icon, title, body, the try button, Not now, All release notes and the footer', /highlight\.icon/.test(sheet) && /title=\{highlight\.title\}/.test(sheet) && /highlight\.body/.test(sheet) && /highlight\.tryLabel/.test(sheet) && /highlightCopy\.notNow/.test(sheet) && /highlightCopy\.allNotes/.test(sheet) && /highlightCopy\.footer/.test(sheet));
   check('it reuses the Dialog from components/ui (a centred modal, not a bottom sheet), closed with Not now', /Dialog\b[^;]*from '\.\/ui'/.test(sheet) && /<Dialog\b/.test(sheet) && !/\bSheet\b(?!\.|')/.test(sheet.replace(/HighlightSheet|highlight-sheet/g, '').replace(/\/\*[\s\S]*?\*\//g, '')) && /onClose=\{onNotNow\}/.test(sheet) && /testID="highlight-sheet"/.test(sheet));
   const dialog = read('components/ui/Dialog.tsx');

@@ -1707,34 +1707,34 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
   /** watch_title: a card that saves a background watch once confirmed. */
   function watchProblem(query: string, category: string): string | null {
     const w = deps.watch;
-    if (!w) return 'Watching is not available right now.';
-    if (w.has(query, category)) return 'You are already watching that.';
-    if (w.count() >= WATCH_MAX) return `You can watch up to ${WATCH_MAX} titles. Delete one first.`;
+    if (!w) return "מעקב אחר כותרים לא זמין כרגע.";
+    if (w.has(query, category)) return "אתה כבר עוקב אחרי זה.";
+    if (w.count() >= WATCH_MAX) return `אפשר לעקוב אחרי עד ${WATCH_MAX} כותרים. מחק אחד קודם.`;
     return null;
   }
 
   function buildWatch(args: Data): Built | { error: string } {
     const query = clean(typeof args.query === 'string' ? args.query : '', 120);
-    if (query.length < 2) return { error: 'Give the title to watch for.' };
+    if (query.length < 2) return { error: "הזן את הכותר שתרצה לעקוב אחריו." };
     const category = typeof args.category === 'string' ? args.category : 'all';
     const problem = watchProblem(query, category);
     if (problem) return { error: problem };
     const minResolution = typeof args.min_resolution === 'number' ? args.min_resolution : undefined;
     const maxSizeGb = typeof args.max_size_gb === 'number' ? args.max_size_gb : undefined;
     const used = deps.watch?.count() ?? 0;
-    const facts = ['Checks every 6 hours · Wi-Fi only'];
+    const facts = ["בודק כל 6 שעות · Wi-Fi בלבד"];
     const limits: string[] = [];
-    if (minResolution !== undefined) limits.push(`${minResolution}p or better`);
-    if (maxSizeGb !== undefined) limits.push(`up to ${maxSizeGb} GB`);
+    if (minResolution !== undefined) limits.push(`${minResolution}p ומעלה`);
+    if (maxSizeGb !== undefined) limits.push(`עד ${maxSizeGb} GB`);
     if (limits.length > 0) facts.push(limits.join(' · '));
-    facts.push(`${used} of ${WATCH_MAX} watches used`);
+    facts.push(`${used} מתוך ${WATCH_MAX} מעקבים בשימוש`);
     return {
       action: { kind: 'watch', query, category, minResolution, maxSizeGb },
-      title: 'Watch for this title?',
+      title: "לעקוב אחרי הכותר הזה?",
       confirmLabel: "עקוב",
       facts,
       sourceName: query,
-      line: `Watch for ${query}`,
+      line: `עקוב אחרי ${query}`,
       danger: false,
       risky: false,
       target: undefined,
@@ -1886,7 +1886,7 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
       if ('error' in built) return built;
       cards.set(cardId, { cardId, tool, actions: [built.action], target: built.target, done: [null] });
       const view: ProposalCardView = {
-        cardId, tool, title: built.title, facts: built.facts, confirmLabel: built.confirmLabel, dismissLabel: 'Not now',
+        cardId, tool, title: built.title, facts: built.facts, confirmLabel: built.confirmLabel, dismissLabel: tool === "watch_title" ? "לא עכשיו" : 'Not now',
         danger: built.danger, risky: built.risky,
       };
       if (built.sourceName) view.sourceName = built.sourceName;

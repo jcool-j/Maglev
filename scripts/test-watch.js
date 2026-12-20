@@ -121,7 +121,7 @@ async function main() {
   check('add returns the watch', added.ok && added.watch.query === 'Primetime', added);
   const reread = createWatchStore(storage).list();
   check('round-trips through storage', reread.length === 1 && reread[0].minResolution === 2160 && reread[0].maxSizeGb === 20 && reread[0].mustContain[0] === 'hdr' && reread[0].intervalHours === 24 && reread[0].mobileData === true, reread);
-  check('duplicate query and category is refused plainly', (() => { const r = store.add({ query: ' primetime ', category: 'movies' }, NOW); return r.ok === false && /already/i.test(r.error); })());
+  check('duplicate query and category is refused plainly', (() => { const r = store.add({ query: ' primetime ', category: 'movies' }, NOW); return r.ok === false && /כבר עוקב/.test(r.error); })());
   check('same query, other category is fine', store.add({ query: 'Primetime', category: 'tv' }, NOW).ok === true);
   store.update(added.watch.id, { paused: true });
   check('update persists', createWatchStore(storage).list().find((w) => w.id === added.watch.id).paused === true);
@@ -141,12 +141,12 @@ async function main() {
 
   console.log('watch: notification text');
   const n = L.watchNotificationText(mk(), row({ name: 'Primetime.2025.2160p.WEB-DL.DDP5.1.H265-GRP', sizeBytes: 12.4 * GB, seeders: 340 }));
-  check('title names the release and resolution', n.title === 'Primetime 2160p is up', n);
-  check('body has size and sharing', n.text === '12.4 GB · 340 sharing', n);
+  check('title names the release and resolution', n.title === 'Primetime 2160p זמין', n);
+  check('body has size and sharing', n.text === '12.4 GB · 340 משתפים', n);
   const n2 = L.watchNotificationText(mk(), row({ name: 'Primetime.2025.WEB-DL-X', sizeBytes: undefined, seeders: undefined }));
-  check('unknown size and sharing are left out, never invented', n2.title === 'Primetime is up' && n2.text === 'New result', n2);
+  check('unknown size and sharing are left out, never invented', n2.title === 'Primetime זמין' && n2.text === 'תוצאה חדשה', n2);
   const n3 = L.watchNotificationText(mk(), row({ name: 'Primetime.2025.1080p.WEB-DL-X', sizeBytes: 3 * GB, seeders: 1 }));
-  check('one person sharing', n3.text === '3.0 GB · 1 sharing', n3);
+  check('one person sharing', n3.text === '3.0 GB · משתף אחד', n3);
   check('open link carries query and category', L.openUrl(mk({ query: 'Prime time', category: 'tv' })) === 'maglev://search?q=Prime%20time&c=tv', L.openUrl(mk({ query: 'Prime time', category: 'tv' })));
   check('download link is the Add screen with the magnet', L.downloadUrl(row({})) === `maglev://add-torrent?source=${encodeURIComponent(`magnet:?xt=urn:btih:${hash('a')}`)}`);
   check('no magnet, no download link', L.downloadUrl(row({ magnet: '' })) === undefined);
@@ -154,9 +154,9 @@ async function main() {
   check('notification id is stable and in range', L.notificationId('w_abc') === L.notificationId('w_abc') && L.notificationId('w_abc') >= 0x07000000 && L.notificationId('w_abc') < 0x07000000 + 65536);
 
   console.log('watch: list copy');
-  check('last checked text', L.lastCheckedText(0, NOW) === 'Not checked yet' && L.lastCheckedText(NOW - 2 * H, NOW) === 'Checked 2 h ago' && L.lastCheckedText(NOW - 5 * 60000, NOW) === 'Checked 5 min ago' && L.lastCheckedText(NOW - 30000, NOW) === 'Checked just now' && L.lastCheckedText(NOW - 50 * H, NOW) === 'Checked 2 days ago');
-  check('filters line', L.filtersLine(mk({ minResolution: 2160, maxSizeGb: 15, mustContain: ['hdr'] })) === '2160p or better · up to 15 GB · hdr' && L.filtersLine(mk()) === 'Any quality');
-  check('interval label', L.intervalLabel(1) === 'Every hour' && L.intervalLabel(6) === 'Every 6 hours' && L.intervalLabel(24) === 'Every day');
+  check('last checked text', L.lastCheckedText(0, NOW) === 'עוד לא נבדק' && L.lastCheckedText(NOW - 2 * H, NOW) === 'נבדק לפני 2 שע׳' && L.lastCheckedText(NOW - 5 * 60000, NOW) === 'נבדק לפני 5 דק׳' && L.lastCheckedText(NOW - 30000, NOW) === 'נבדק הרגע' && L.lastCheckedText(NOW - 50 * H, NOW) === 'נבדק לפני 2 ימים');
+  check('filters line', L.filtersLine(mk({ minResolution: 2160, maxSizeGb: 15, mustContain: ['hdr'] })) === '2160p ומעלה · עד 15 GB · hdr' && L.filtersLine(mk()) === 'כל איכות');
+  check('interval label', L.intervalLabel(1) === 'כל שעה' && L.intervalLabel(6) === 'כל 6 שעות' && L.intervalLabel(24) === 'כל יום');
 
   console.log('watch: the background cycle');
   function cycleWorld(o = {}) {
@@ -192,7 +192,7 @@ async function main() {
     w.results = [a, b];
     const r3 = await runWatchCycle({ ...w.deps, now: () => NOW + 7 * H });
     check('a new result notifies once', w.notes.length === 1 && r3.notified === 1, w.notes);
-    check('notification carries text, links and id', w.notes[0].title === 'Primetime 2160p is up' && w.notes[0].text === '12.0 GB · 12 sharing' && w.notes[0].openUrl.startsWith('maglev://search?q=Primetime') && w.notes[0].downloadUrl.startsWith('maglev://add-torrent?source=') && w.notes[0].id === 'w_one', w.notes[0]);
+    check('notification carries text, links and id', w.notes[0].title === 'Primetime 2160p זמין' && w.notes[0].text === '12.0 GB · 12 משתפים' && w.notes[0].openUrl.startsWith('maglev://search?q=Primetime') && w.notes[0].downloadUrl.startsWith('maglev://add-torrent?source=') && w.notes[0].id === 'w_one', w.notes[0]);
     check('lastNewAt and lastNewName are set', w.list[0].lastNewAt === NOW + 7 * H && /Primetime/.test(w.list[0].lastNewName), w.list[0]);
     const r4 = await runWatchCycle({ ...w.deps, now: () => NOW + 14 * H });
     check('the same results never notify twice', w.notes.length === 1 && r4.notified === 0);
@@ -260,8 +260,8 @@ async function main() {
   const extra = validateArgs('watch_title', { query: 'Primetime', interval: 1 }, runner.registry);
   check('an unknown field (interval) never reaches the card', extra.ok === false || !('interval' in extra.args), extra);
   const card = await runner.prepareCard('c1', 'watch_title', v.args);
-  check('builds a confirm card, nothing created yet', !('error' in card) && card.tool === 'watch_title' && card.title === 'Watch for this title?' && card.confirmLabel === 'Watch' && watchCalls.length === 0, card);
-  check('card facts say interval, network and filters', card.facts.some((f) => /6 hours/.test(f) && /Wi-Fi only/.test(f)) && card.facts.some((f) => /2160p/.test(f) && /15 GB/.test(f)) && card.facts.some((f) => /0 of 20|1 of 20|of 20/.test(f)), card.facts);
+  check('builds a confirm card, nothing created yet', !('error' in card) && card.tool === 'watch_title' && card.title === 'לעקוב אחרי הכותר הזה?' && card.confirmLabel === 'עקוב' && card.dismissLabel === 'לא עכשיו' && watchCalls.length === 0, card);
+  check('card facts say interval, network and filters', card.facts.some((f) => /6 שעות/.test(f) && /Wi-Fi בלבד/.test(f)) && card.facts.some((f) => /2160p/.test(f) && /15 GB/.test(f)) && card.facts.some((f) => /0 מתוך 20 מעקבים בשימוש/.test(f)), card.facts);
   check('card shows the query as the source name', card.sourceName === 'Primetime', card.sourceName);
   check('card is not danger', card.danger === false && card.risky === false);
   const rv = await runner.revalidate('c1');
@@ -271,7 +271,7 @@ async function main() {
   const again = await runner.execute('c1');
   check('a second Confirm does not create a second watch', watchCalls.length === 1 && again.ok === true);
   const dupCard = await runner.prepareCard('c2', 'watch_title', validateArgs('watch_title', { query: 'primetime', category: 'movies' }, runner.registry).args);
-  check('already watching: plain error, no card', 'error' in dupCard && /already/i.test(dupCard.error), dupCard);
+  check('already watching: plain error, no card', 'error' in dupCard && /כבר עוקב/.test(dupCard.error), dupCard);
   existing = Array.from({ length: 20 }, (_, i) => ({ q: `q${i}`, c: 'all' }));
   const capCard = await runner.prepareCard('c3', 'watch_title', validateArgs('watch_title', { query: 'Another', category: 'all' }, runner.registry).args);
   check('at 20 watches: plain error, no card', 'error' in capCard && /20/.test(capCard.error), capCard);

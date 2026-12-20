@@ -57,7 +57,7 @@ export const noSubtitlesFound = (language: string): string => `לא נמצאו �
 /** The detail line under it: what was searched and how many sources were asked. */
 export const noResultsDetail = (name: string, total: number, noAnswer: number): string => `עבור "${name}" \u00B7 ${sourcesWord(total)}${noAnswerTail(noAnswer)}`;
 /** The action that opens the sources screen, when some sources are off. */
-export const turnOnMoreSources = (k: number): string => `הפעל עוד ${k} ${k === 1 ? 'מקור' : 'מקורות'}`;
+export const turnOnMoreSources = (k: number): string => k === 1 ? "הפעל עוד מקור אחד" : `הפעל עוד ${k} מקורות`;
 export const OTHER_LANGUAGE_TAB = 'שפה אחרת…';
 export const HEARING_IMPAIRED_TAG = "לכבדי שמיעה";
 

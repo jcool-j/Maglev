@@ -224,7 +224,7 @@ export default function SearchScreen() {
     const debounce = setTimeout(() => {
       if (spoken.current.start !== mine) {
         spoken.current.start = mine;
-        announce(`Searching ${plural(eligible.length, 'source', 'sources')}`);
+        announce(`מחפש ב-${plural(eligible.length, 'מקור', 'מקורות')}`);
       }
       const current = getSearchPrefs();
       loadExtraProviders(current.torznab).then((extraProviders) =>
@@ -593,8 +593,8 @@ export default function SearchScreen() {
   }, [challenged]);
   const needsCheckOn = prefs.needsCheck.filter((id) => prefs.enabled.includes(id)).length > 0;
 
-  const fixLine = `${plural(challenged.length, 'source needs', 'sources need')} a quick check. They'll add more results.`;
-  const fixTitleText = challenged.length === 1 ? '1 source needs a quick check' : `${challenged.length} sources need a quick check`;
+  const fixTitleText = challenged.length === 1 ? "מקור אחד דורש בדיקה מהירה" : `${challenged.length} מקורות דורשים בדיקה מהירה`;
+  const fixLine = `${fixTitleText}. בדיקת המקורות יכולה להוסיף תוצאות.`;
   const dismissFix = useCallback(() => {
     updatePrefs({ fixHintDismissedAt: Date.now() });
     announce("מוסתר ליום");
@@ -620,7 +620,7 @@ export default function SearchScreen() {
           </View>
           <View style={styles.fixText} accessible accessibilityLabel={fixLine}>
             <Text style={styles.fixTitle}>{fixTitleText}</Text>
-            <Text style={styles.fixBody}>הם יוסיפו עוד תוצאות.</Text>
+            <Text style={styles.fixBody}>בדיקת המקורות יכולה להוסיף תוצאות.</Text>
           </View>
           <Button label="תקן" variant="ghost" buttonRef={fixBtnRef} onPress={startFix} accessibilityLabel="תקן מקורות שצריכים בדיקה מהירה" />
           <IconButton icon="close" size={16} onPress={dismissFix} accessibilityLabel="סגור" />
@@ -673,11 +673,11 @@ export default function SearchScreen() {
     if (searching || trimmed.length < MIN_QUERY || failed || (!update && !stopped)) return;
     if (spoken.current.end === reqId.current) return;
     spoken.current.end = reqId.current;
-    announce(shown.length === 0 ? "אין תוצאות" : plural(shown.length, 'result', 'results'));
+    announce(shown.length === 0 ? "אין תוצאות" : plural(shown.length, 'תוצאה', 'תוצאות'));
   }, [searching, trimmed, failed, update, stopped, shown.length]);
   const showRecents = focused && idle && recents.length > 0;
   useEffect(() => {
-    if (showRecents) announce(`Recent searches, ${recents.length}`);
+    if (showRecents) announce(`חיפושים אחרונים, ${recents.length}`);
     // Said when the list opens, not on each change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [showRecents]);
@@ -686,7 +686,7 @@ export default function SearchScreen() {
       const at = recents.indexOf(text);
       const next = removeRecentSearch(text);
       setRecents(next);
-      announce(`Removed ${text}`);
+      announce(`הוסר: ${text}`);
       const nextText = next[at] ?? next[at - 1];
       focusView(nextText !== undefined ? recentRows.current.get(nextText) : inputRef.current);
     },
@@ -808,7 +808,7 @@ export default function SearchScreen() {
           ) : (
             <View style={styles.summaryRow}>
               <View style={styles.summaryText}>
-                <Text style={styles.count} numberOfLines={1}>{`${stopped ? 'Stopped · ' : ''}${shown.length} ${shown.length === 1 ? 'result' : 'results'}`}</Text>
+                <Text style={styles.count} numberOfLines={1}>{`${stopped ? 'נעצר · ' : ''}${plural(shown.length, 'תוצאה', 'תוצאות')}`}</Text>
                 {srcLine ? (
                   <View style={styles.noteRow}>
                     <PressableScale
@@ -842,7 +842,7 @@ export default function SearchScreen() {
                     variant="ghost"
                     buttonRef={sortBtnRef}
                     onPress={() => setSortOpen(true)}
-                    accessibilityLabel={`Sort: ${SORT_LABEL[prefs.sort]}`}
+                    accessibilityLabel={`מיון: ${SORT_LABEL[prefs.sort]}`}
                   />
                 ) : null}
               </View>
@@ -932,7 +932,7 @@ export default function SearchScreen() {
                       inputRef.current?.blur();
                     }}
                     accessibilityRole="button"
-                    accessibilityLabel={`Search ${r}`}
+                    accessibilityLabel={`חפש ${r}`}
                   >
                     <PixelIcon name="clock" size={16} color={colors.textMuted} />
                     <Text style={styles.recentText} numberOfLines={1}>

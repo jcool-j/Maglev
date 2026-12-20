@@ -22,11 +22,11 @@ async function main() {
   const none = {};
 
   const rows = [
-    ['DISK_FULL', none, { message: 'Storage full.', primary: 'freeSpace', secondary: 'move' }],
+    ['DISK_FULL', none, { message: "האחסון מלא.", primary: 'freeSpace', secondary: 'move' }],
     ['PERMISSION', none, { message: "Maglev לא יכול לכתוב בתיקייה הזו.", primary: 'pickFolder' }],
     ['FILES_MISSING', none, { message: 'Some files are missing.', primary: 'filesMissing' }],
     ['storage_unavailable', { pausedBy: 'storage_unavailable' }, { message: "כרטיס ה-SD לא נמצא.", primary: 'none', secondary: 'move' }],
-    ['storage_full', { pausedBy: 'storage_full' }, { message: 'Storage full.', primary: 'freeSpace', secondary: 'move' }],
+    ['storage_full', { pausedBy: 'storage_full' }, { message: "האחסון מלא.", primary: 'freeSpace', secondary: 'move' }],
     ['NETWORK', none, { message: "Can't reach anyone right now.", primary: 'retry' }],
     ['TRACKER', none, { message: "Can't reach anyone right now.", primary: 'retry' }],
     ['INTERNAL', none, { message: 'משהו השתבש.', primary: 'retry', secondary: 'recheck' }],

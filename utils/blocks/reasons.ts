@@ -88,7 +88,7 @@ export function reasonFor(key: string | null | undefined, ctx: BlockContext = {}
     case 'vpn_required':
       return fixed(key, "ממתין ל-VPN", "ממתין ל-VPN", "\"רק דרך VPN\" פועל, ואין VPN מחובר.", { label: "רק דרך VPN", route: '/settings/network' }, false);
     case 'offline':
-      return fixed(key, "אין חיבור לאינטרנט", "אין חיבור לאינטרנט", "Transfers go on when the connection is back.", null, false);
+      return fixed(key, "אין חיבור לאינטרנט", "אין חיבור לאינטרנט", "ההעברות יתחדשו כשהחיבור יחזור.", null, false);
     case 'schedule': {
       // A time that has already passed is stale: say the generic line instead of a past clock time.
       const at = block?.resumesAtMs != null && block.resumesAtMs > (ctx.nowMs ?? Date.now()) ? block.resumesAtMs : null;
@@ -106,8 +106,8 @@ export function reasonFor(key: string | null | undefined, ctx: BlockContext = {}
       const has = n != null && n > 0;
       return fixed(
         key,
-        has ? `בתור · ${n} בו-זמנית` : 'Queued',
-        'Queued',
+        has ? `בתור · ${n} בו-זמנית` : "בתור",
+        "בתור",
         has ? `${n} הורדות רצות בו-זמנית. ההורדה הזו מתחילה כשאחת מסתיימת.` : "רק חלק מההורדות רצות בו-זמנית. ההורדה הזו מתחילה כשאחת מסתיימת.",
         { label: "הורדות פעילות", route: '/settings/speed' },
         false,

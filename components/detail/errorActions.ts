@@ -12,7 +12,7 @@ export interface ErrorActions {
   secondary?: ErrorAction;
 }
 
-const DISK_FULL: ErrorActions = { message: 'Storage full.', primary: 'freeSpace', secondary: 'move' };
+const DISK_FULL: ErrorActions = { message: "האחסון מלא.", primary: 'freeSpace', secondary: 'move' };
 const PERMISSION: ErrorActions = { message: "Maglev לא יכול לכתוב בתיקייה הזו.", primary: 'pickFolder' };
 const FILES_MISSING: ErrorActions = { message: 'Some files are missing.', primary: 'filesMissing' };
 const STORAGE_UNAVAILABLE: ErrorActions = { message: "כרטיס ה-SD לא נמצא.", primary: 'none', secondary: 'move' };

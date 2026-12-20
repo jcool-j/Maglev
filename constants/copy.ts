@@ -250,7 +250,7 @@ export const banners = {
 export const SEARCH_TURN_ON_MORE = "הפעל עוד מקורות";
 /** The button on the idle Search screen that opens Settings → Search sources. */
 export const SEARCH_ADD_SOURCES = "הוסף מקורות";
-export const offSourcesSentence = (k: number): string => (k === 1 ? "עוד מקור אחד כבוי." : `${k} מקורות כבויים.`);
+export const offSourcesSentence = (k: number): string => (k === 1 ? "עוד מקור אחד כבוי." : `${k} מקורות נוספים כבויים.`);
 
 export const empty = {
   statsCargo: { title: "שום דבר לא הסתיים כאן", body: "הורדות שהסתיימו בטווח הזה יופיעו כאן, לפי המקור שלהן." },
@@ -2271,13 +2271,13 @@ export const existingFilesCopy = {
   },
   differ: {
     title: (n: number) => (n === 1 ? "קובץ אחד שונה" : `${n} קבצים שונים`),
-    more: (n: number) => `ועוד ${n} more`,
+    more: (n: number) => `ועוד ${n}`,
     // Another app made the file again while Maglev swapped its copy in, so Maglev's copy was saved under a new name.
     keptAside: (names: string) => `העותק של Maglev נשמר כ-${names}`,
   },
   cantUse: {
     title: "אי אפשר להשתמש בקבצים האלה",
-    space: (more: string) => `אין מספיק מקום · חסרים ${more} more`,
+    space: (more: string) => `אין מספיק מקום · חסרים ${more}`,
     access: "אין גישה לתיקייה הזו",
     removed: "האחסון הוסר",
   },
@@ -2478,7 +2478,7 @@ export const torrentLinkCopy = {
  */
 export const existingFile = {
   /** The card's status line, and its one button. */
-  status: 'Already here · choose',
+  status: "הקובץ כבר כאן · בחר מה לעשות",
   choose: "בחר",
   /** Keep file on a file Maglev can't open adds nothing to Transfers; this says so. */
   keptNotice: "הקובץ שכבר היה שם נשמר.",
@@ -2503,7 +2503,7 @@ export const existingFile = {
     sound: "צליל",
     whole: "הורד",
     /** A stream track counts whole parts, not bytes. */
-    parts: (done: number, total: number) => `${done} of ${total} ${total === 1 ? "חלק" : "חלקים"}`,
+    parts: (done: number, total: number) => `${done} מתוך ${total} ${total === 1 ? "חלק" : "חלקים"}`,
     details: "Maglev שמר את החלק הזה קודם. \"התחל מחדש\" מוחק אותו ומוריד שוב.",
     // Another downloader's shorter file of the same name: Continue takes it over once the folder is allowed.
     detailsOther: "אפליקציה אחרת שמרה אותו. Android יבקש ממך לפתוח את התיקייה הזו עבור Maglev. \"התחל מחדש\" שומר עותק בשם חדש.",

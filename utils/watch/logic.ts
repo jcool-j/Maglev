@@ -260,7 +260,6 @@ export function networkAllows(w: Watch, net: NetworkState): boolean {
 
 // ---------------------------------------------------------------- notification
 
-const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 
 /**
  * How a notification treats a copy that only risky sources list. 'none': not risky. 'held': no Download, the title
@@ -272,11 +271,11 @@ export type RiskHandling = 'none' | 'held' | 'marked';
 export function watchNotificationText(w: Watch, r: MergedResult, risk: RiskHandling = 'none'): { title: string; text: string } {
   const p = parseRelease(r.name);
   const name = (p.title ?? '').trim() || w.query;
-  const title = `${name}${p.resolution ? ` ${p.resolution}p` : ''} is up${risk === 'held' ? ' on a risky source' : ''}`;
+  const title = `${name}${p.resolution ? ` ${p.resolution}p` : ''} זמין${risk === 'held' ? ' במקור מסוכן' : ''}`;
   const parts: string[] = [];
   if (r.sizeBytes !== undefined && r.sizeBytes > 0) parts.push(formatBytes(r.sizeBytes));
-  if (r.seeders !== undefined && r.seeders >= 0) parts.push(`${r.seeders} sharing`);
-  if (risk === 'marked') parts.push('risky source');
+  if (r.seeders !== undefined && r.seeders >= 0) parts.push(r.seeders === 1 ? "משתף אחד" : `${r.seeders} משתפים`);
+  if (risk === 'marked') parts.push("מקור מסוכן");
   return { title, text: parts.length > 0 ? parts.join(' · ') : "תוצאה חדשה" };
 }
 
@@ -351,7 +350,7 @@ export function lastCheckedText(at: number, now: number): string {
   const hours = Math.floor(mins / 60);
   if (hours < 24) return `נבדק לפני ${hours} שע׳`;
   const days = Math.floor(hours / 24);
-  return `Checked ${days} ${plural(days, 'day', 'days')} ago`;
+  return days === 1 ? "נבדק אתמול" : `נבדק לפני ${days} ימים`;
 }
 
 export function filtersLine(w: Watch): string {
@@ -363,5 +362,5 @@ export function filtersLine(w: Watch): string {
 }
 
 export function intervalLabel(h: IntervalHours): string {
-  return h === 1 ? "כל שעה" : h === 24 ? "כל יום" : `Every ${h} hours`;
+  return h === 1 ? "כל שעה" : h === 24 ? "כל יום" : `כל ${h} שעות`;
 }

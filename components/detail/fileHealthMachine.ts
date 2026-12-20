@@ -27,7 +27,7 @@ export interface FileHealthState {
 export type FileHealthEvent =
   | { type: 'SYNC'; health: string | null; missing: number[] }
   | { type: 'STOP' }
-  /** Use same folder, for deleted files: download the missing parts again in place. */
+  /** השתמש באותה תיקייה, for deleted files: download the missing parts again in place. */
   | { type: 'AGAIN' }
   | { type: 'PICK_FOLDER' }
   | { type: 'FOLDER_PICKED'; dir: string }
@@ -120,7 +120,7 @@ export function fileHealthStep(state: FileHealthState, event: FileHealthEvent): 
     }
     case 'foreign': {
       // Pick a folder is the only way forward: Android doesn't let this install write to an earlier install's files,
-      // so there is no Use same folder here. The picked folder is checked again by the engine.
+      // so there is no השתמש באותה תיקייה here. The picked folder is checked again by the engine.
       if (event.type === 'PICK_FOLDER') {
         return {
           state: { kind: 'picking', indices: [], back: 'foreign', action: 'folder' },
@@ -221,14 +221,14 @@ export interface HealthBanner {
 
 /**
  * The Needs your choice buttons for an earlier install's files: Pick a folder only. Android refuses this install's
- * writes to those files even with the folder granted, so Use same folder would only lead back here.
+ * writes to those files even with the folder granted, so השתמש באותה תיקייה would only lead back here.
  */
 const FOREIGN_BUTTONS: BannerButton[] = [{ id: 'folder', label: "בחר תיקייה", variant: 'primary' }];
 
-const FOREIGN_TITLE = 'Files from an earlier install are in this folder.';
+const FOREIGN_TITLE = 'בתיקייה הזו יש קבצים מהתקנה קודמת.';
 /** The one-line reason under the title, in plain words. */
-export const FOREIGN_REASON = "Android doesn't let this install of Maglev change files an earlier install made.";
-const MISSING_TITLE = 'Some files were deleted outside Maglev.';
+export const FOREIGN_REASON = "Android לא מאפשר להתקנה הזו של Maglev לשנות קבצים שנוצרו בהתקנה קודמת.";
+const MISSING_TITLE = 'חלק מהקבצים נמחקו מחוץ ל-Maglev.';
 
 /** Why a `files_foreign` hold waits, from the snapshot: `longer` is a bigger file of the same name in the folder. */
 export type HoldReason = 'longer' | null | undefined;
@@ -253,10 +253,10 @@ export function fileHealthBanner(state: FileHealthState, holdReason?: HoldReason
     const n = state.indices.length;
     return {
       tone: 'warning',
-      title: n === 1 ? '1 file was deleted outside Maglev.' : `${n} files were deleted outside Maglev.`,
+      title: n === 1 ? 'קובץ אחד נמחק מחוץ ל-Maglev.' : `${n} קבצים נמחקו מחוץ ל-Maglev.`,
       buttons: [
-        { id: 'stop', label: 'Stop downloading them', variant: 'secondary' },
-        { id: 'again', label: 'Use same folder', variant: 'primary' },
+        { id: 'stop', label: 'הפסק להוריד אותם', variant: 'secondary' },
+        { id: 'again', label: 'השתמש באותה תיקייה', variant: 'primary' },
         { id: 'folder', label: "בחר תיקייה", variant: 'secondary' },
       ],
     };
@@ -264,10 +264,10 @@ export function fileHealthBanner(state: FileHealthState, holdReason?: HoldReason
   if (state.kind === 'changed' || (state.kind === 'working' && state.back === 'changed')) {
     return {
       tone: 'warning',
-      title: 'Files were changed after downloading. Recheck before sharing them?',
+      title: 'הקבצים השתנו אחרי ההורדה. לבדוק שוב לפני השיתוף?',
       buttons: [
-        { id: 'recheck', label: 'Recheck', variant: 'primary' },
-        { id: 'stopSharing', label: 'Stop sharing', variant: 'secondary' },
+        { id: 'recheck', label: 'בדוק שוב', variant: 'primary' },
+        { id: 'stopSharing', label: 'הפסק לשתף', variant: 'secondary' },
       ],
     };
   }
@@ -277,7 +277,7 @@ export function fileHealthBanner(state: FileHealthState, holdReason?: HoldReason
 export interface FolderChoiceDialog {
   title: string;
   body: string;
-  /** Use same folder (deleted files only) and Pick a folder; Cancel is always added by the dialog itself. */
+  /** השתמש באותה תיקייה (deleted files only) and Pick a folder; Cancel is always added by the dialog itself. */
   buttons: BannerButton[];
 }
 
@@ -294,16 +294,16 @@ export function folderChoiceDialog(state: FileHealthState, holdReason?: HoldReas
   if (state.kind === 'foreign') {
     return {
       title: FOREIGN_TITLE,
-      body: `${FOREIGN_REASON} Pick a different folder, not the one that holds the old files. The old files stay where they are.`,
+      body: `${FOREIGN_REASON} בחר תיקייה אחרת, לא את התיקייה שבה נמצאים הקבצים הישנים. הם יישארו במקומם.`,
       buttons: FOREIGN_BUTTONS,
     };
   }
   if (state.kind === 'missing') {
     return {
       title: MISSING_TITLE,
-      body: 'Use same folder downloads the missing parts again here. Files that are still there keep their progress.',
+      body: 'השתמש באותה תיקייה כדי להוריד כאן שוב את החלקים החסרים. הקבצים שנותרו ימשיכו מהמקום שבו נעצרו.',
       buttons: [
-        { id: 'again', label: 'Use same folder', variant: 'primary' },
+        { id: 'again', label: 'השתמש באותה תיקייה', variant: 'primary' },
         { id: 'folder', label: "בחר תיקייה", variant: 'secondary' },
       ],
     };
@@ -317,22 +317,22 @@ export function healthBannerFor(tag: string | null | undefined): HealthBanner | 
     case 'storage_full':
       return {
         tone: 'warning',
-        title: 'Storage full.',
+        title: 'האחסון מלא.',
         buttons: [
           { id: 'freeSpace', label: "פנה מקום", variant: 'primary' },
-          { id: 'move', label: 'Move', variant: 'secondary' },
+          { id: 'move', label: 'העבר', variant: 'secondary' },
         ],
       };
     case 'storage_unavailable':
       return {
         tone: 'warning',
         title: "כרטיס ה-SD לא נמצא.",
-        buttons: [{ id: 'move', label: 'Move', variant: 'secondary' }],
+        buttons: [{ id: 'move', label: 'העבר', variant: 'secondary' }],
       };
     case 'no_peers':
       return {
         tone: 'info',
-        title: 'No one is sharing this yet',
+        title: 'אף אחד עדיין לא משתף את זה',
         buttons: [
           { id: 'keepTrying', label: "המשך לנסות", variant: 'primary' },
           { id: 'remove', label: "הסר", variant: 'secondary' },
@@ -349,15 +349,15 @@ export function healthLabel(tag: string | null | undefined): string | undefined 
     case 'files_missing':
     case 'files_foreign':
     case 'files_mismatch':
-      return 'Needs your choice';
+      return 'דרושה בחירה שלך';
     case 'files_changed':
-      return 'Files changed';
+      return 'הקבצים השתנו';
     case 'storage_full':
-      return 'Storage full';
+      return 'האחסון מלא';
     case 'storage_unavailable':
-      return 'SD card removed';
+      return 'כרטיס ה-SD הוסר';
     case 'no_peers':
-      return 'No one sharing';
+      return 'אף אחד לא משתף';
     default:
       return undefined;
   }

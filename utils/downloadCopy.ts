@@ -195,7 +195,7 @@ export function downloadProgressLabel(d: DownloadSnapshot): string {
   // A finished file is known by its size, or by the bytes it has when the server never said.
   if (d.state === 'finished') {
     const known = d.size && d.size > 0 ? d.size : d.downloaded;
-    return known > 0 ? `הושלם, ${formatBytes(known)}` : 'done';
+    return known > 0 ? `הושלם, ${formatBytes(known)}` : "הושלם";
   }
   if (audioConvertFraction(d) === null && isSizeUnknown(d)) return d.downloaded > 0 ? `${formatBytes(d.downloaded)} עד כה` : "גודל לא ידוע";
   return `${Math.round(downloadProgress(d) * 100)} אחוז`;
@@ -577,8 +577,8 @@ export function openFailureText(code: string | undefined): string {
   const c = (code ?? '').toUpperCase();
   if (c === 'NO_APP') return NO_APP_TEXT;
   if (c === 'PERMISSION') return FOLDER_UNREADABLE_TEXT;
-  if (c === 'NOT_FOUND') return "That file isn't there any more.";
-  return "Couldn't open that file.";
+  if (c === 'NOT_FOUND') return "הקובץ כבר לא נמצא.";
+  return "לא ניתן היה לפתוח את הקובץ.";
 }
 
 /** The card's one button, or null when nothing can be done now. */
@@ -705,19 +705,19 @@ export function sourceHost(urlDisplay: string): string {
 export const whyCopy = {
   connectingTitle: "למה זה לא התחיל",
   waitingTitle: "למה זה נעצר",
-  torrentConnecting: "Maglev יודע מי יש לו את זה ומתחבר אליהם. torrents פופולריים בדרך כלל מתחילים תוך דקה.",
+  torrentConnecting: "Maglev מצא peers שמחזיקים בקבצים ומנסה להתחבר אליהם. torrents פופולריים בדרך כלל מתחילים תוך דקה.",
   torrentNoPeers: "עדיין לא נמצא אף אחד ששיתף את זה. Maglev ממשיך לשאול trackers ו-peers אחרים.",
   /** Peers are known but none has answered yet. */
   torrentNoneReached: (found: number) =>
     `Maglev מצא ${found.toLocaleString('en-US')} ${found === 1 ? 'peer' : 'peers'} אבל אף אחד עוד לא ענה. רבים נמצאים מאחורי רשתות ביתיות או סלולריות שלא יכולות לקבל חיבור. Maglev ממשיך לנסות את השאר.`,
   /** Peers are connected but none has sent anything yet. */
   torrentConnectedNoData: (n: number) =>
-    `מחובר ל-${n} ${n === 1 ? 'peer' : 'peers'}, ממתין שאחד ישלח נתונים. peers לעיתים גורמים לחדש לחכות קצת.`,
-  torrentWaiting: (quiet: string) => `אין נתונים כבר ${quiet}. ה-peers שהיו עצרו לשלוח. Maglev ממשיך לחפש.`,
+    `מחובר ל-${n} ${n === 1 ? 'peer' : 'peers'}, ממתין שאחד ישלח נתונים. לפעמים לוקח קצת זמן עד שמתחילים לקבל נתונים.`,
+  torrentWaiting: (quiet: string) => `אין נתונים כבר ${quiet}. ה-peers שהיו מחוברים הפסיקו לשלוח נתונים. Maglev ממשיך לחפש.`,
   stopsWaiting: (limit: string) => ` אחרי ${limit} בלי אף אחד שמשתף, הוא מפסיק להמתין.`,
   /** A torrent that has no file list yet. */
   resolvingSentence: "Maglev צריך את רשימת הקבצים של ה-torrent הזה ממי שיש לו אותו.",
-  resolvingNoPeers: "` עדיין לא נמצא אף אחד ששיתף אותו.`",
+  resolvingNoPeers: " עדיין לא נמצא אף אחד ששיתף אותו.",
   // Addresses the network returned: nothing says they have this torrent, so they are not called peers.
   resolvingAsking: (n: number) => ` מנסה ${n.toLocaleString('en-US')} ${n === 1 ? 'כתובת' : 'כתובות'} שהרשת החזירה.`,
   askTrackers: "שאל trackers שוב",
@@ -760,7 +760,7 @@ export function peerLimitText(mins: number): string | null {
   if (!(mins > 0)) return null;
   if (mins < 60) return `${mins} דק׳`;
   const h = mins / 60;
-  return `${h} ${h === 1 ? 'hour' : 'hours'}`;
+  return h === 1 ? "שעה" : `${h} שעות`;
 }
 
 /** The "found" row, or nothing when no count was measured. */
@@ -774,7 +774,7 @@ function foundRow(peersTotal: number | null): { label: string; value: string }[]
  */
 function trackersRow(trackers: readonly { status: string }[]): { label: string; value: string }[] {
   if (trackers.every((t) => t.status === 'unknown')) return [];
-  return [{ label: whyCopy.labels.trackers, value: `${trackers.filter((t) => t.status === 'working').length} of ${trackers.length}` }];
+  return [{ label: whyCopy.labels.trackers, value: `${trackers.filter((t) => t.status === 'working').length} מתוך ${trackers.length}` }];
 }
 
 export interface TorrentWhyInput {
@@ -831,7 +831,7 @@ export function torrentWhy(i: TorrentWhyInput): WhyModel {
     stats: [
       ...foundRow(i.peersTotal),
       { label: L.connected, value: `${i.peersConnected}${sending ? '' : whyCopy.none}` },
-      { label: L.lastData, value: i.lastDataAgoMs == null ? '—' : `${formatSpan(i.lastDataAgoMs)} ago` },
+      { label: L.lastData, value: i.lastDataAgoMs == null ? '—' : `לפני ${formatSpan(i.lastDataAgoMs)}` },
     ],
     askTrackers: true,
   };
@@ -886,7 +886,7 @@ export function linkWhy(i: LinkWhyInput): WhyModel {
     title: whyCopy.waitingTitle,
     sentence: whyCopy.linkWaiting(i.host),
     note: i.resumable ? undefined : CANT_RESUME_HINT,
-    stats: [{ label: L.server, value: i.host }, { label: L.lastData, value: i.lastDataAgoMs == null ? '—' : `${formatSpan(i.lastDataAgoMs)} ago` }],
+    stats: [{ label: L.server, value: i.host }, { label: L.lastData, value: i.lastDataAgoMs == null ? '—' : `לפני ${formatSpan(i.lastDataAgoMs)}` }],
     askTrackers: false,
   };
 }

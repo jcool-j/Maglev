@@ -454,9 +454,9 @@ export function finishedTransfers(
 /** Sheet copy for "Clear finished". Files always stay on the device. */
 export function clearFinishedCopy(count: number): { title: string; body: string; confirm: string } {
   return {
-    title: `לנקות ${count} finished ${count === 1 ? 'העברה שהסתיימה' : 'העברות שהסתיימו'}?`,
-    body: "כל מה שעדיין משתף ייעצר. הן יוסרו מהרשימה הזו. הקבצים נשארים בהתקן שלך.",
-    confirm: 'Clear',
+    title: count === 1 ? "להסיר העברה אחת שהסתיימה?" : `להסיר ${count} העברות שהסתיימו?`,
+    body: "השיתוף הפעיל ייפסק וההעברות יוסרו מהרשימה. הקבצים יישארו במכשיר שלך.",
+    confirm: "הסר",
   };
 }
 
