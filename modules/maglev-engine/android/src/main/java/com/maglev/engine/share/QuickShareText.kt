@@ -20,6 +20,17 @@ object QuickShareText {
     const val SERVER_BUSY = "השרת עסוק"
     const val COULD_NOT_CHECK = "לא ניתן היה לבדוק את הקישור הזה"
     const val TRY_AGAIN = "נסה שוב"
+    const val PASTE_ANOTHER = "הדבק קישור אחר"
+
+    /** The card's title over a share link's own words (`SHARE_*`, http_dl/share_link.rs), short enough for one line. */
+    fun shareTitle(code: String): String = when (code) {
+        "SHARE_PRIVATE" -> "קובץ פרטי"
+        "SHARE_QUOTA" -> "יותר מדי הורדות היום"
+        "SHARE_NOT_A_FILE" -> "זה אינו קישור להורדה"
+        "SHARE_FOLDER" -> "זו תיקייה, לא קובץ"
+        "SHARE_GONE" -> "לא ניתן למצוא את הקובץ"
+        else -> "לא ניתן למצוא את הקובץ"
+    }
     const val NO_LINK = "אין קישור במה ששיתפת"
     const val COPY_DETAILS = "העתק פרטים"
     const val DETAILS_COPIED = "הועתק. הדבק אותו בדוח הבאג שלך."
@@ -45,6 +56,7 @@ object QuickShareText {
     const val LOOKING_FOR_VIDEO = "מחפש סרטון בדף הזה…"
     const val READING_PLAYLIST = "קורא את רשימת ההשמעה…"
     const val STILL_READING = "עדיין קורא. חלק מהאתרים לוקחים זמן."
+    const val DOWNLOAD_AFTER_READ = "בחירה בהורדה שומרת את הקישור מיד אחרי קריאתו."
     const val GETTING_READY = "מכין את תמיכת הווידאו…"
     const val MORE_OPTIONS = "עוד אפשרויות"
     const val PICK_QUALITY = "בחר איכות"
@@ -53,6 +65,7 @@ object QuickShareText {
     const val PART_OF_PLAYLIST = "חלק מרשימת השמעה"
     const val GET_PLAYLIST = "קבל את רשימת ההשמעה"
     const val CHOOSE_VIDEOS = "בחר סרטונים"
+    const val CHOOSE_SONGS = "בחר שירים"
     const val OPEN_IN_BROWSER = "פתח בדפדפן של Maglev"
     const val UPDATE_NOW = "עדכן עכשיו"
     const val ADDING_TO_MAGLEV = "מוסיף ל-Maglev"
@@ -77,7 +90,7 @@ object QuickShareText {
     fun barLine(site: String, what: String) = "$site · $what"
     const val STORAGE_TITLE = "Maglev לא יכול לשמור בתיקיית ההורדות שלך"
     const val STORAGE_BODY = "בחר את התיקייה שוב בהגדרות האחסון."
-    const val OPEN_STORAGE = "פתח את הגדרות האחסון"
+    const val OPEN_STORAGE = "הגדרות אחסון"
 
     // Sign-in for video sites. Mirrors `signInCopy` in constants/copy.ts (the card's words).
     const val NEEDS_TITLE_SHORT = "דורש את החשבון שלך"
@@ -97,7 +110,7 @@ object QuickShareText {
     fun signedInTo(site: String) = "מחובר אל $site"
     fun askNextTime(site: String) = "להשתמש בחשבון שלך ב-$site אוטומטית בפעם הבאה?"
 
-    /** The site's name in a sentence, or "This site" when the read didn't name one. */
+    /** The site's name in a sentence, or "האתר הזה" when the read didn't name one. */
     private fun siteOr(site: String?) = site?.takeIf { it.isNotEmpty() } ?: "האתר הזה"
 
     /** The quality line before the read: the setting, never a claim about the video. */
@@ -136,14 +149,18 @@ object QuickShareText {
 
     /** "You'll get 1080p video · 252 MB", "You'll get 1080p video · ~252 MB", "You'll get M4A audio · size unknown": what the read says the file will be. */
     /** [size] is already a size label from `VideoSiteInfo.sizeLabel`, null when the site gave none. */
-    fun youllGet(what: String, size: String?) = "תקבל $what · ${size ?: "גודל לא ידוע"}"
+    fun youllGet(what: String, size: String?) = "You'll get $what · ${size ?: "size unknown"}"
     /** [line] is the Audio plan's own line ("Opus audio, 160 kbps · ~4.1 MB"): the kind, the bitrate and the size in one. */
     fun youllGetLine(line: String) = "תקבל $line"
     fun postVideos(n: Int) = "בפוסט הזה יש $n סרטונים. Maglev שומר את הראשון."
-    fun playlistMeta(n: Int) = if (n == 1) "רשימת השמעה · סרטון אחד" else "רשימת השמעה · $n סרטונים"
+    fun playlistMeta(n: Int, music: Boolean = false) =
+        if (music) (if (n == 1) "רשימת השמעה · שיר אחד" else "רשימת השמעה · $n שירים")
+        else if (n == 1) "רשימת השמעה · סרטון אחד" else "רשימת השמעה · $n סרטונים"
     fun firstOf(shown: Int, total: Int) = "מוצגים הראשונים $shown מתוך $total"
-    fun unavailableLine(n: Int) =
-        if (n == 1) "אי אפשר להוריד סרטון אחד. הוא פרטי או הוסר." else "אי אפשר להוריד $n סרטונים. הם פרטיים או הוסרו."
+    fun unavailableLine(n: Int, songs: Boolean = false): String {
+        val one = if (songs) "song" else "video"
+        return if (n == 1) "1 $one can't be downloaded. It's private or removed." else "$n ${one}s can't be downloaded. They're private or removed."
+    }
     fun tooLong(host: String) = "$host לקח יותר מדי זמן להשיב"
     fun freeUp(size: String) = "פנה $size כדי להוריד אותו."
 
@@ -173,6 +190,7 @@ object QuickShareText {
         "SITE_UPCOMING" -> "הסרטון הזה עוד לא התחיל"
         "NETWORK" -> "אתה לא מחובר לאינטרנט"
         "VIDEO_SITES_OUTDATED" -> "תמיכת הווידאו צריכה עדכון"
+        "SITE_JS_ENGINE_FAILED" -> "לא ניתן לקרוא את YouTube במכשיר הזה"
         "VIDEO_SITES_UNAVAILABLE" -> "אתרי וידאו אינם זמינים"
         "PLAYLIST_EMPTY" -> "אין מה להוריד ברשימת ההשמעה הזו"
         "LAN_ADDRESS" -> "הכתובת הזו נמצאת ברשת שלך"
@@ -191,16 +209,16 @@ object QuickShareText {
         "SITE_NO_FORMAT" -> "האתר מציע אותו בצורה ש-Maglev עדיין לא יכול לשמור. פתח אותו בדפדפן של Maglev כדי לחפש עותק אחר."
         "SITE_PROTECTED" -> "האתר נועל את הסרטון הזה, ולכן Maglev לא יכול לשמור אותו."
         "SITE_UNAVAILABLE" -> "ייתכן שהוא פרטי, הוסר או חסום במקום שבו אתה נמצא."
-        "SITE_NEEDS_LOGIN" -> "${siteOr(site)} מציג את ${if (post) "הפוסט" else "הסרטון"} הזה רק למי שמחובר."
+        "SITE_NEEDS_LOGIN" -> "${siteOr(site)} only shows this ${if (post) "post" else "video"} to people who are signed in."
         "SITE_SIGN_IN_REFUSED" ->
-            if (post) "החשבון שלך${if (site != null) " ב-$site" else ""} לא יכול לראות את הפוסט הזה. ייתכן שהוא לחברים בלבד או פרטי."
-            else "החשבון שלך${if (site != null) " ב-$site" else ""} לא יכול לצפות בסרטון הזה. ייתכן שהוא לחברים בלבד או פרטי."
+            if (post) "Your ${if (site != null) "$site " else ""}account can't see this post. It may be for members only or private."
+            else "Your ${if (site != null) "$site " else ""}account can't watch this video. It may be for members only or private."
         "SITE_BLOCKED_WITH_SIGN_IN" -> "YouTube חסם את הסרטון הזה גם עם החשבון שלך. התחברות מחדש לא תעזור. נסה שוב מאוחר יותר."
         "SITE_RATE_LIMITED" -> "YouTube מגביל את החשבון או את החיבור שלך לעד שעה. נסה שוב מאוחר יותר."
         "SIGN_IN_PRIVATE" -> "כבה גלישה פרטית כדי להשתמש בחשבון שלך. בטלפון הזה, כיבוי שלה גם מנתק אותך מכל אתר בדפדפן של Maglev."
         "SIGN_IN_BROWSER_UNSUPPORTED" -> "הדפדפן של Maglev לא יכול לשתף את ההתחברות שלו בטלפון הזה."
         "SIGN_IN_MISSING" ->
-            if (source == "file") "בקובץ ה-cookies שייבאת אין כלום עבור ${site ?: "האתר הזה"}." else "${siteOr(site)} מציג את ${if (post) "הפוסט" else "הסרטון"} הזה רק למי שמחובר."
+            if (source == "file") "The cookies file you imported has nothing for ${site ?: "this site"}." else "${siteOr(site)} only shows this ${if (post) "post" else "video"} to people who are signed in."
         "SIGN_IN_FILE_UNREADABLE" -> "Maglev כבר לא יכול לפתוח את קובץ ה-cookies שייבאת."
         "SIGN_IN_UNAVAILABLE" -> "Maglev לא הצליח להשתמש בחשבון שלך כרגע. נסה שוב."
         "SITE_NO_VIDEO" -> "אין סרטון בפוסט הזה. פתח אותו בדפדפן של Maglev כדי לראות אותו."
@@ -211,6 +229,7 @@ object QuickShareText {
         "READ_TIMEOUT" -> "האתר לא ענה בזמן. נסה שוב."
         "NETWORK" -> "התחבר לאינטרנט ונסה שוב."
         "VIDEO_SITES_OUTDATED" -> "תמיכת הווידאו עדיין רצה על הגרסה שהגיעה עם האפליקציה, ואתרים דוחים אותה. Maglev מקבל את החדשה בעצמו ב-Wi-Fi, או שאפשר להקיש \"עדכן עכשיו\"."
+        "SITE_JS_ENGINE_FAILED" -> "כדי לקרוא את YouTube דרוש רכיב של Maglev שלא פועל במכשיר הזה. התקנה מחדש של Maglev עשויה לעזור."
         "VIDEO_SITES_UNAVAILABLE" -> "אתרי וידאו אינם זמינים בגרסה הזו."
         "PLAYLIST_EMPTY" -> "הוא ריק, או שכל הסרטונים בו פרטיים או הוסרו."
         "LAN_ADDRESS" -> "Maglev לא קורא וידאו מכתובות ברשת שלך."
@@ -238,7 +257,7 @@ object VideoErrorSteps {
         "SITE_NOT_SUPPORTED", "SITE_NO_FORMAT", "SITE_STREAM_ONLY", "SITE_UNAVAILABLE", "SITE_NO_VIDEO", "PLAYLIST_EMPTY" ->
             ErrorStep.BROWSER to ErrorStep.CLOSE
         "SITE_PROTECTED", "SITE_UPCOMING", "SITE_SNAPCHAT_DOWN", "SITE_SNAPCHAT_STORY", "LAN_ADDRESS", "VIDEO_SITES_UNAVAILABLE" -> ErrorStep.CLOSE to null
-        "STREAM_LIVE" -> ErrorStep.CLOSE to ErrorStep.BROWSER
+        "STREAM_LIVE", "SITE_JS_ENGINE_FAILED" -> ErrorStep.CLOSE to ErrorStep.BROWSER
         "VIDEO_SITES_OUTDATED" -> ErrorStep.UPDATE to ErrorStep.CLOSE
         "NETWORK" -> ErrorStep.RETRY to ErrorStep.CLOSE
         else -> ErrorStep.RETRY to ErrorStep.BROWSER

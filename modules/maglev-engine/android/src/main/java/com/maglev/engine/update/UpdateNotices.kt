@@ -85,7 +85,22 @@ object UpdateNotices {
         return true
     }
 
-    /** "Ready, Install" whose tap opens the system confirm screen. Used when the confirm intent arrives in the background. */
+    /**
+     * "Maglev was updated to {version}, Tap to open Maglev" after an update the user started from the open app, on an
+     * Android that doesn't let the app open itself. The tap opens Maglev where it starts.
+     */
+    fun showUpdatedOpen(context: Context, version: String) {
+        val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
+        val tap = if (launch == null) {
+            aboutIntent(context)
+        } else {
+            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            PendingIntent.getActivity(context, ID_UPDATED, launch, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        }
+        post(context, ID_UPDATED, "Maglev עודכן לגרסה $version", "לחץ כדי לפתוח את Maglev", tap)
+    }
+
+    /** "מוכן להתקנה" whose tap opens the system confirm screen. Used when the confirm intent arrives in the background. */
     fun showConfirm(context: Context, version: String?, confirm: Intent) {
         confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val tap = PendingIntent.getActivity(context, 4202, confirm, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)

@@ -14,7 +14,7 @@ import { CARD_HEIGHT, NAME_LINE, cardMinHeights } from '../TransferCard';
 import { DEFAULT_NAME_LINES, type NameLines } from '../../utils/prefs/transfers';
 import { useBlockContext } from '../../utils/blocks/useActiveBlocks';
 import { SwipeRow } from './SwipeRow';
-import { swipePlan } from './swipe';
+import { swipePlan, SELECT_HOLD_MS } from './swipe';
 import { debridActions, debridBar, debridRowButton, debridProgress, debridStatus, debridTotals, type DebridRow } from './model';
 
 export interface DebridCardProps {
@@ -63,11 +63,12 @@ function DebridCardImpl({ row, onPress, onAction, selectionMode = false, selecte
       <PressableScale
         onPress={() => onPress(job.id)}
         onLongPress={onLongPress ? () => onLongPress(job.id) : undefined}
+        delayLongPress={SELECT_HOLD_MS}
         scaleTo={0.99}
         accessibilityRole="button"
-        accessibilityLabel={`${job.name}, ${status.text}, ${pct} percent${selectionMode && selected ? ', selected' : ''}`}
+        accessibilityLabel={`${job.name}, ${status.text}, ${pct} percent${selectionMode && selected ? ", נבחר" : ''}`}
         accessibilityActions={[
-          { name: 'activate', label: selectionMode ? (selected ? 'Deselect' : 'Select') : 'Open' },
+          { name: 'activate', label: selectionMode ? (selected ? 'Deselect' : 'Select') : "פתח" },
           ...(action && !selectionMode ? [{ name: action.kind, label: action.label }] : []),
           ...(onRemove && !selectionMode ? [{ name: 'remove', label: debridActionLabel('remove', job.service) }] : []),
         ]}

@@ -73,8 +73,8 @@ export default function NetworkAdvancedSettings() {
           <>
             <ListRow title="מארח" value={proxyHostValue} onPress={() => setField('proxyHost')} />
             <ListRow title="פורט" value={String(n.proxy.port)} onPress={() => setField('proxyPort')} />
-            <ListRow title="שם משתמש" value={n.proxy.username || "ללא"} onPress={() => setField('proxyUser')} />
-            <ListRow title="סיסמה" value={n.proxy.password ? '••••••' : "ללא"} onPress={() => setField('proxyPass')} />
+            <ListRow title="שם משתמש" value={n.proxy.username || 'None'} onPress={() => setField('proxyUser')} />
+            <ListRow title="סיסמה" value={n.proxy.password ? '••••••' : 'None'} onPress={() => setField('proxyPass')} />
           </>
         ) : null}
       </Card>
@@ -95,7 +95,7 @@ export default function NetworkAdvancedSettings() {
           accessory={sw("חסום כתובות רעות", n.ipFilterEnabled && !!n.ipFilterPath, (v) => set({ ipFilterEnabled: v && !!n.ipFilterPath }))}
         />
       </Card>
-      {fileError ? <Banner tone="danger" title={fileError} actionLabel="נסה שוב" onAction={pickBlocklist} /> : null}
+      {fileError ? <Banner tone="danger" title={fileError} actionLabel="Retry" onAction={pickBlocklist} /> : null}
       <Button label={n.ipFilterPath ? "בחר קובץ אחר" : "בחר קובץ רשימת חסימה"} variant="secondary" onPress={pickBlocklist} />
 
       <Sheet visible={encryptionOpen} onClose={() => setEncryptionOpen(false)} title={copy.encryptionTitle} returnFocusRef={encryptionRowRef} testID="encryption-sheet">

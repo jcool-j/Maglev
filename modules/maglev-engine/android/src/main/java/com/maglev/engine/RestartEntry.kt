@@ -16,7 +16,7 @@ enum class RestartEntryKind { BootCompleted, PackageReplaced, StickyRestart, App
 data class RestartPlan(
     /** Try a headless foreground start. */
     val start: Boolean,
-    /** Post the "Tap to continue" reminder when no start happened (not tried, or refused). */
+    /** Post the "לחץ כדי להמשיך" reminder when no start happened (not tried, or refused). */
     val remind: Boolean,
 )
 
@@ -102,7 +102,7 @@ object RestartPrefs {
 /** Android side of the restart-after-boot rules. Every entry point (boot, package update, sticky restart) runs [run]. */
 object RestartEntry {
     private const val TAG = "MaglevRestart"
-    const val STOPPED_NOTICE = "Maglev was stopped by Android. Downloads resumed."
+    const val STOPPED_NOTICE = "Android עצר את Maglev. ההורדות חודשו."
 
     fun run(context: Context, kind: RestartEntryKind) {
         val c = context.applicationContext

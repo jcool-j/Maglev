@@ -4,7 +4,7 @@
  */
 /** Settings › Browser › Blocking › Filter lists. One plain line per list; the names are the lists' own. */
 export const filterListsCopy = {
-  sections: { ads: "פרסומות", privacy: "פרטיות", security: "אבטחה", fixes: "תיקונים", hosts: "Hosts" },
+  sections: { ads: "פרסומות", privacy: "פרטיות", security: "אבטחה", fixes: "תיקונים", hosts: 'Hosts' },
   lists: {
     easylist: { name: 'EasyList', line: "פרסומות ברוב האתרים." },
     'ubo-filters': { name: 'uBlock Origin filters', line: "עוד פרסומות וחלונות קופצים ש-EasyList מפספס." },
@@ -13,8 +13,8 @@ export const filterListsCopy = {
     'ubo-badware': { name: 'uBlock Origin badware', line: "אתרים הידועים בהונאות ובנוזקות." },
     'ubo-unbreak': { name: 'uBlock Origin unbreak', line: "מאפשר את מה שאתרים צריכים כדי לעבוד." },
     'ubo-quick-fixes': { name: 'uBlock Origin quick fixes', line: "תיקונים לאתרים שהרשימות האחרות שוברות, לרוב באותו יום." },
-    'maglev-fixes': { name: "תיקוני Maglev", line: "חלונות התחברות קופצים ובאנרים של \"פתח באפליקציה\" שרשימות אחרות מפספסות." },
-    'hagezi-pro': { name: "HaGeZi Pro: מעקבים וטלמטריה", line: "שרתי מעקב, טלמטריה ופרסומות שחוסמי DNS תופסים." },
+    'maglev-fixes': { name: 'Maglev fixes', line: "חלונות התחברות קופצים ובאנרים של \"פתח באפליקציה\" שרשימות אחרות מפספסות." },
+    'hagezi-pro': { name: 'HaGeZi Pro: trackers and telemetry', line: "שרתי מעקב, טלמטריה ופרסומות שחוסמי DNS תופסים." },
     stevenblack: { name: 'StevenBlack hosts', line: "רשימה גדולה של כתובות פרסומות ונוזקות." },
   } as Record<string, { name: string; line: string }>,
   /** The groups of uBlock Origin's catalog, in its order after Maglev's own lists. */
@@ -41,12 +41,16 @@ export const filterListsCopy = {
   /** The line under the title. */
   status: {
     ready: (n: number, auto: boolean) =>
-      `${n} ${n === 1 ? 'רשימה פועלת' : 'רשימות פועלות'}.${auto ? ' Maglev בודק גרסאות חדשות פעם ביום ב-Wi-Fi, גם כשהוא סגור.' : ''}`,
-    applying: "מחיל שינויים",
-    applyingBody: "דף שתפתח עכשיו ימתין עד שזה יסתיים.",
-    updating: (n: number) => `בודק ${n} ${n === 1 ? 'רשימה' : 'רשימות'} לגרסאות חדשות`,
-    updatingBody: "החסימה ממשיכה לעבוד בינתיים.",
-    starting: "מכין את הרשימות.",
+      `${n} ${n === 1 ? 'list' : 'lists'} on.${auto ? " Maglev checks for new versions once a day on Wi-Fi, even when it's closed." : ''}`,
+    applying: 'Applying changes',
+    applyingBody: "A page you open now waits until it's done.",
+    updating: (n: number) => `Checking ${n} ${n === 1 ? 'list' : 'lists'} for new versions`,
+    updatingBody: 'Blocking keeps working meanwhile.',
+    starting: 'Getting the lists ready.',
+    /** No engine yet on a 2 GB phone: it comes into memory only with the browser. */
+    loadsWithBrowser: 'The lists load when you first open the browser, to save memory.',
+    /** A phone with no working WebView: there is no browser to block for. */
+    noBrowser: "The browser can't open on this phone, so the lists aren't in use.",
   },
   /** A row's last line. */
   row: {

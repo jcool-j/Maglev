@@ -75,10 +75,10 @@ export function vsLastWeek(daily: readonly DailyRow[], range: StatsRange, today:
   const diff = now - before;
   if (diff === 0) return { dir: 'same', bytes: 0, text: `זהה ל${tail}` };
   const bytes = Math.abs(diff);
-  return { dir: diff > 0 ? 'up' : 'down', bytes, text: `${fmtSize(bytes)} ${diff > 0 ? 'יותר' : 'פחות'} מ${tail}` };
+  return { dir: diff > 0 ? 'up' : 'down', bytes, text: `${fmtSize(bytes)} ${diff > 0 ? 'more' : 'less'} מ${tail}` };
 }
 
-const MONTH_NAMES = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /**
  * Month and year ranges against the one before, the same rule as the week. While the range is open it compares the same number of
@@ -97,7 +97,7 @@ export function vsPrevious(daily: readonly DailyRow[], range: StatsRange, today:
   const diff = now - before;
   if (diff === 0) return { dir: 'same', bytes: 0, text: `זהה ל-${what}${open ? ' עד כה' : ''}` };
   const bytes = Math.abs(diff);
-  return { dir: diff > 0 ? 'up' : 'down', bytes, text: `${fmtSize(bytes)} ${diff > 0 ? 'יותר' : 'פחות'} מ-${what}${open ? ' עד כה' : ''}` };
+  return { dir: diff > 0 ? 'up' : 'down', bytes, text: `${fmtSize(bytes)} ${diff > 0 ? 'more' : 'less'} מ-${what}${open ? ' עד כה' : ''}` };
 }
 
 /** Adds what the recorder has counted but not written yet to the stored rows, so today moves while a download runs. */

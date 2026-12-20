@@ -9,7 +9,10 @@ export const videoSitesCopy = {
   builtIn: "עדיין הגרסה שהגיעה עם האפליקציה, שאתרים דוחים. היא מתעדכנת ב-Wi-Fi, או שאפשר להקיש \"בדוק עכשיו\".",
   results: {
     blocked: "הגדרות הרשת שלך חוסמות את ההורדה הזו כרגע.",
-    rolledBack: "הגרסה החדשה ביותר לא רצה בטלפון הזה, ולכן Maglev השאיר את זו שעובדת. הוא ינסה שוב כשתצא חדשה יותר.",
+    rolledBack: "הגרסה החדשה לא פעלה במכשיר הזה, לכן Maglev שמר את הגרסה שעובדת. לחץ על ״בדוק עכשיו״ כדי לנסות שוב.",
+    /** Under the rolled-back line: which kind of failure it was. The run's own text stays in the debug log. */
+    rolledBackError: "הפעולה נעצרה בגלל שגיאה.",
+    rolledBackTimeout: "הפעולה נמשכה זמן רב מדי.",
     failed: (why: string | null) => (why ? `הבדיקה האחרונה לא הסתיימה: ${why}` : "הבדיקה האחרונה לא הסתיימה. Maglev ינסה שוב מאוחר יותר."),
   },
   notices: {

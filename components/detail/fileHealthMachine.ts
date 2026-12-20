@@ -223,7 +223,7 @@ export interface HealthBanner {
  * The Needs your choice buttons for an earlier install's files: Pick a folder only. Android refuses this install's
  * writes to those files even with the folder granted, so Use same folder would only lead back here.
  */
-const FOREIGN_BUTTONS: BannerButton[] = [{ id: 'folder', label: 'Pick a folder', variant: 'primary' }];
+const FOREIGN_BUTTONS: BannerButton[] = [{ id: 'folder', label: "בחר תיקייה", variant: 'primary' }];
 
 const FOREIGN_TITLE = 'Files from an earlier install are in this folder.';
 /** The one-line reason under the title, in plain words. */
@@ -257,7 +257,7 @@ export function fileHealthBanner(state: FileHealthState, holdReason?: HoldReason
       buttons: [
         { id: 'stop', label: 'Stop downloading them', variant: 'secondary' },
         { id: 'again', label: 'Use same folder', variant: 'primary' },
-        { id: 'folder', label: 'Pick a folder', variant: 'secondary' },
+        { id: 'folder', label: "בחר תיקייה", variant: 'secondary' },
       ],
     };
   }
@@ -304,7 +304,7 @@ export function folderChoiceDialog(state: FileHealthState, holdReason?: HoldReas
       body: 'Use same folder downloads the missing parts again here. Files that are still there keep their progress.',
       buttons: [
         { id: 'again', label: 'Use same folder', variant: 'primary' },
-        { id: 'folder', label: 'Pick a folder', variant: 'secondary' },
+        { id: 'folder', label: "בחר תיקייה", variant: 'secondary' },
       ],
     };
   }
@@ -319,14 +319,14 @@ export function healthBannerFor(tag: string | null | undefined): HealthBanner | 
         tone: 'warning',
         title: 'Storage full.',
         buttons: [
-          { id: 'freeSpace', label: 'Free up space', variant: 'primary' },
+          { id: 'freeSpace', label: "פנה מקום", variant: 'primary' },
           { id: 'move', label: 'Move', variant: 'secondary' },
         ],
       };
     case 'storage_unavailable':
       return {
         tone: 'warning',
-        title: "The SD card isn't there.",
+        title: "כרטיס ה-SD לא נמצא.",
         buttons: [{ id: 'move', label: 'Move', variant: 'secondary' }],
       };
     case 'no_peers':
@@ -334,8 +334,8 @@ export function healthBannerFor(tag: string | null | undefined): HealthBanner | 
         tone: 'info',
         title: 'No one is sharing this yet',
         buttons: [
-          { id: 'keepTrying', label: 'Keep trying', variant: 'primary' },
-          { id: 'remove', label: 'Remove', variant: 'secondary' },
+          { id: 'keepTrying', label: "המשך לנסות", variant: 'primary' },
+          { id: 'remove', label: "הסר", variant: 'secondary' },
         ],
       };
     default:

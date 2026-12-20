@@ -12,6 +12,7 @@ import { useTransferNameLines, type NameLines } from '../../utils/prefs/transfer
 import { FontStyle, TelemetryDensity } from 'maglev-engine';
 import { fontFamilies, resolveFontStyle } from '../../constants/fontStyles';
 import { fontStyleCopy, tabsCopy } from '../../constants/copy';
+import { haptic, setHapticsEnabled } from '../../constants/haptics';
 import { DensityThumb } from '../../components/settings/DensityThumb';
 import { DensitySheet } from '../../components/settings/DensitySheet';
 import { TabsSection } from '../../components/tabs/TabsSection';
@@ -26,8 +27,8 @@ const MODES = [
 ] as const;
 // The row's second line and its spoken label, one pair per layout.
 const DENSITY_ROW: Record<TelemetryDensity, { line: string; spoken: string }> = {
-  COMPACT: { line: "קומפקטי: מהירות וזמן שנותר", spoken: "דף ההורדה, קומפקטי, מהירות וזמן שנותר" },
-  VERBOSE: { line: "מפורט: מוסיף כמויות, חיבורים ותזמון", spoken: "דף ההורדה, מפורט, מוסיף כמויות, חיבורים ותזמון" },
+  COMPACT: { line: "קומפקטי: מהירות וזמן שנותר", spoken: 'Download page look, Compact, speed and time left' },
+  VERBOSE: { line: "מפורט: מוסיף כמויות, חיבורים ותזמון", spoken: 'Download page look, Detailed, adds amounts, connections and timing' },
 };
 const ACCENTS: { name: AccentName; label: string }[] = [
   { name: 'lime', label: "ליים" },
@@ -126,12 +127,12 @@ export default function InterfaceSettings() {
           })}
           <Caption>{fontStyleCopy.hint}</Caption>
         </View>
-        {/* The "Transfers" heading, then the Download page row (the old Transfer details control is gone). */}
+        {/* The "Transfers" heading, then the Download page look row (the old Transfer details control is gone). */}
         <Text style={s.sectionLabel} accessibilityRole="header">
           העברות
         </Text>
         <ListRow
-          title="דף ההורדה"
+          title="מראה דף ההורדה"
           subtitle={DENSITY_ROW[a.telemetryDensity].line}
           accessory={
             <View style={s.thumbWrap}>
@@ -146,7 +147,7 @@ export default function InterfaceSettings() {
         />
         <ChipGroup
           label="שורות שם ההעברה"
-          caption={"כמה שורות שם ארוך יכול לתפוס בכל כרטיס בהעברות. \"שם מלא\" מציג את כולו."}
+          caption="How many lines a long name can use on each card in Transfers. Full name shows all of it."
           options={TRANSFER_LINE_CHOICES}
           value={transferNameLines}
           onChange={setTransferNameLines}
@@ -154,7 +155,7 @@ export default function InterfaceSettings() {
         />
         <ListRow
           title="סך המהירויות"
-          subtitle={"מציג את סך מהירות ההורדה וההעלאה מעל ההעברות שלך, עם \"השהה הכול\"."}
+          subtitle="Shows total download and upload speed above your transfers, with Pause all."
           accessory={
             <Toggle
               value={a.showSpeedTotals}
@@ -171,6 +172,23 @@ export default function InterfaceSettings() {
               value={a.swipeActions}
               onValueChange={(swipeActions) => set({ swipeActions })}
               accessibilityLabel="החלק להשהיה או להסרה"
+            />
+          }
+        />
+        <ListRow
+          title="רטט"
+          subtitle="רטט קצר בלחיצה, בתחילת הורדה ובסיומה. רטט להתראות מוגדר ב-Android."
+          accessory={
+            <Toggle
+              value={a.vibration}
+              silent
+              onValueChange={(vibration) => {
+                set({ vibration });
+                // The switch is silent itself so the flag is set first: turning it off never buzzes, turning it on confirms.
+                setHapticsEnabled(vibration);
+                if (vibration) haptic('select');
+              }}
+              accessibilityLabel="רטט"
             />
           }
         />

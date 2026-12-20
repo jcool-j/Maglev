@@ -6,9 +6,13 @@ import type { DownloadSnapshot } from 'maglev-engine';
 import { formatBytes, formatCompactAmount, formatSpeed } from '../constants/format.ts';
 import { formatEta, smoothRate } from './rates.ts';
 import { doneLead } from './stats/format.ts';
-import { reasonFor, wifiOverrideAllowed, type BlockContext } from './blocks/reasons.ts';
+import { displayHold, reasonFor, wifiOverrideAllowed, type BlockContext } from './blocks/reasons.ts';
 import { QUIET_MS } from '../components/transfers/flowClock.ts';
 import { offersFreshLink } from './videoSiteRefresh.ts';
+import { isVideoSiteUrl } from './videoSites.ts';
+import { scrubUrl } from './backup/format.ts';
+import { isApk } from './fileKind.ts';
+import { canInstallApks } from './installFlag.ts';
 import { audioCopy, existingFile, sortByTypeCopy } from '../constants/copy.ts';
 import { debridRowCopy } from './debridCopy.ts';
 import type { DebridService } from 'maglev-engine';
@@ -22,6 +26,7 @@ export type DownloadActionKind =
   | 'restart'
   | 'downloadAgain'
   | 'newLink'
+  | 'pasteAnother'
   | 'freshLink'
   | 'allowDevice'
   | 'remove'
@@ -34,7 +39,7 @@ export type DownloadActionKind =
 export interface DownloadAction {
   kind: DownloadActionKind;
   /** Icon name from the generated Pixelarticons set. */
-  icon: 'pause' | 'play' | 'retry' | 'link' | 'trash' | 'folder' | 'settings' | 'external';
+  icon: 'pause' | 'play' | 'retry' | 'link' | 'trash' | 'folder' | 'settings' | 'external' | 'file-app';
   label: string;
   /** The settings screen a settings action opens, when it is not the default for its kind. */
   route?: string;
@@ -49,6 +54,8 @@ const LAN_ADDRESS_TEXT = "הכתובת הזו מצביעה על התקן ברש�
 const LAN_ADDRESS_BODY = "אם זה השרת שלך, אפשר להתיר את ההתקן הזה. עשה זאת רק עבור התקנים שאתה סומך עליהם.";
 const POLICY_BLOCKED_TEXT = "נחסם על ידי ההגדרה \"Wi-Fi בלבד\" או VPN.";
 const PERMISSION_TEXT = "ל-Maglev אין הרשאה לכתוב בתיקייה הזו.";
+/** The card line for it: the full sentence is wider than the row once the amount sits beside it. */
+const PERMISSION_CARD = "לא ניתן לכתוב לתיקייה";
 export const WIFI_ANYWAY_NOTE = "רק הפעם. \"Wi-Fi בלבד\" נשאר פועל.";
 const NOT_A_FILE_BODY =
   "זה דף אינטרנט, לא קובץ. בדף, לחץ לחיצה ארוכה על כפתור ההורדה, הקש \"העתק כתובת קישור\", ואז הדבק כאן.";
@@ -57,6 +64,11 @@ const CONNECTING_SERVER_TEXT = "מתחבר לשרת";
 const STALLED_ERROR_TEXT = "השרת הפסיק לשלוח נתונים.";
 const AUTH_REQUIRED_TEXT = "הקישור הזה דורש שתיכנס שוב. הדבק את הקישור שוב.";
 const NO_APP_TEXT = "אין בטלפון הזה אפליקציה שיכולה לפתוח את הקובץ הזה.";
+/** Open on a file in a folder Maglev can't read any more (the grant was withdrawn or the folder moved). */
+export const FOLDER_UNREADABLE_TEXT = "Maglev כבר לא יכול לפתוח את התיקייה הזאת.";
+export const NO_APP_HELP_TEXT = "אין אפליקציה שיכולה לפתוח את הקובץ הזה.";
+/** Open on a file whose folder lost its grant, when picking the download folder again would not bring it back. */
+export const FOLDER_ACCESS_LOST_TEXT = "Maglev איבד את הגישה לתיקייה שבה נמצא הקובץ.";
 /** A finished download whose file a check found gone. Same words as the torrent banner ("1 file was deleted outside Maglev."). */
 export const FILE_MISSING_LEAD = "הקובץ נמחק מחוץ ל-Maglev";
 /** A finished download whose move into the chosen folder failed. The file is safe in app storage and the move is tried again. */
@@ -105,6 +117,8 @@ type ErrorKind =
   | 'linkRefused'
   | 'stalled'
   | 'network'
+  /** A Drive, MediaFire or OneDrive link with no file behind it (a Docs file, a folder, a deleted file): a second try won't change it. */
+  | 'shareNoFile'
   | 'other';
 
 /** True for a 4xx that a second try will not change (not "request timeout" or "too many requests"). */
@@ -130,6 +144,9 @@ function errorKind(c: NonNullable<DownloadSnapshot['error']>['code'] | undefined
   if (c === 'AUTH_REQUIRED') return 'authRequired';
   if (c === 'LINK_REFUSED') return 'linkRefused';
   if (c === 'STALLED') return 'stalled';
+  // SHARE_PRIVATE, SHARE_QUOTA and SHARE_CHANGED can pass (the owner shares it, the quota resets, the page answers):
+  // they stay 'other', which shows the engine's words with Retry.
+  if (c === 'SHARE_NOT_A_FILE' || c === 'SHARE_FOLDER' || c === 'SHARE_GONE') return 'shareNoFile';
   return 'other';
 }
 
@@ -141,10 +158,11 @@ export function isSizeUnknown(d: DownloadSnapshot): boolean {
 /**
  * True while a download is turning its sound into an MP3 or an Opus file: from the moment its parts are in, until the
  * engine has the finished file. The whole stretch says what is being made ("Making MP3…", "Making the Opus file…"), so
- * the row never falls back to a bare "Finishing" in the middle. The name keeps its old spelling.
+ * the row never falls back to a bare "Finishing" in the middle. An M4A only gets its tags written, a short step that
+ * says "Finishing" like any other. The name keeps its old spelling.
  */
 export function isMakingMp3(d: DownloadSnapshot): boolean {
-  return d.state === 'verifying' && !!d.audioConvert && !(typeof d.muxProgress === 'number' && d.muxProgress >= MUX_DONE);
+  return d.state === 'verifying' && !!d.audioConvert && d.audioConvert.format !== 'm4a' && !(typeof d.muxProgress === 'number' && d.muxProgress >= MUX_DONE);
 }
 
 /** The lead of a converting row: the Opus rewrap is not an MP3 and must not say so. */
@@ -295,7 +313,7 @@ export function downloadStatus(
       const flowing = situation === 'flowing';
       const eta = etaLabel ?? formatEta(d.eta, null);
       const hasEta = !isSizeUnknown(d) && d.eta >= 0 && eta !== '—';
-      const lead = hasEta ? `נשארו ${eta}` : "מוריד";
+      const lead = hasEta ? `${eta} left` : "מוריד";
       const pct = hasEta || flowing ? wholePercent(d) : startedPct(d);
       if (flowing) {
         // Right side: the amount in the telemetry colour, then the speed.
@@ -312,7 +330,7 @@ export function downloadStatus(
       // Same as a torrent: danger, with the card's button ("Free up space") as the way out.
       if (d.pausedBy === 'storage_full') return held(reasonFor('storage_full')!.short, 'danger');
       if (d.pausedBy === 'storage_unavailable') return held(FOLDER_GONE_CARD, 'danger', FOLDER_GONE_TEXT);
-      return held(reasonFor(d.pausedBy, ctx)?.short ?? "מושהה", 'muted');
+      return held(reasonFor(displayHold(d.pausedBy, ctx.blocks), ctx)?.short ?? 'Paused', 'muted');
     }
     case 'verifying': {
       // A conversion (MP3 or Opus) says so for its whole length. The percent shows once the conversion has reported one; before
@@ -323,10 +341,12 @@ export function downloadStatus(
         const converting = audioConvertFraction(d);
         return mk(makingLead(d), 'muted', converting === null ? null : Math.floor(Math.round(converting * 1000) / 10), size, 'size');
       }
-      return mk("מסיים", 'muted', null, size, 'size');
+      return mk('Finishing', 'muted', null, size, 'size');
     }
     case 'finished':
       if (d.copyFailed) return mk(COPY_FAILED_LEAD, 'danger', null, d.size ? formatBytes(d.size) : undefined, d.size ? 'size' : undefined, COPY_FAILED_TEXT);
+      // Still in app storage: the move into the folder is running and may yet fail, so it is not Done.
+      if (d.copyPending) return mk('Finishing', 'muted', null, d.size ? formatBytes(d.size) : undefined, d.size ? 'size' : undefined);
       if (d.fileMissing) return mk(FILE_MISSING_LEAD, 'danger', null, d.size ? formatBytes(d.size) : undefined, d.size ? 'size' : undefined, FILE_MISSING_TEXT);
       if (d.sortFallback) {
         const rootLeaf = opts.rootName || (d.folder.split(/[\\/]/).filter(Boolean).pop() || 'Maglev');
@@ -347,8 +367,9 @@ export function downloadStatus(
         'danger',
       );
     case 'error':
-      // The folder message is long; the card says it short and the full text stays for screen readers and the sheet.
+      // The folder and write messages are long; the card says them short and the full text stays for screen readers and the sheet.
       if (errorKind(d.error?.code, d.error?.httpStatus) === 'folderGone') return held(FOLDER_GONE_CARD, 'danger', FOLDER_GONE_TEXT);
+      if (errorKind(d.error?.code, d.error?.httpStatus) === 'permission') return held(PERMISSION_CARD, 'danger', PERMISSION_TEXT);
       return held(errorLine(d), 'danger');
     default:
       return mk("מקבל מידע", 'muted', null, '—', 'size');
@@ -444,7 +465,10 @@ const A = {
   removeFromList: { kind: 'remove', icon: 'trash', label: "הסר מהרשימה" },
   allowDevice: { kind: 'allowDevice', icon: 'link', label: "אפשר את ההתקן הזה" },
   open: { kind: 'open', icon: 'external', label: "פתח" },
+  install: { kind: 'open', icon: 'file-app', label: "התקן" },
   newLink: { kind: 'newLink', icon: 'link', label: "הדבק קישור חדש" },
+  // A share link with no file behind it can't take a new link (that keeps the bytes of the same file): Add a link opens.
+  pasteAnother: { kind: 'pasteAnother', icon: 'link', label: "הדבק קישור אחר" },
   freshLink: { kind: 'freshLink', icon: 'retry', label: "עדכן" },
   debridFresh: { kind: 'freshLink', icon: 'retry', label: "קבל קישור חדש" },
   remove: { kind: 'remove', icon: 'trash', label: "הסר" },
@@ -466,7 +490,7 @@ export function downloadActions(d: DownloadSnapshot, ctx: BlockContext = {}): Do
       // A file already in the folder needs its answer before anything is fetched; Resume would only be refused.
       if (d.existing) return [A.chooseExisting];
       if (d.pausedBy === 'storage_unavailable') return [A.pickFolder];
-      if (d.pausedBy === 'storage_full') return [A.freeSpace];
+      if (d.pausedBy === 'storage_full') return [A.resume, A.freeSpace];
       if (d.pausedBy === 'fgs_timeout') return [A.resume];
       if (isGovernancePause(d.pausedBy)) {
         // The table decides: a rule that allows an override offers it, then the setting that holds it.
@@ -478,11 +502,18 @@ export function downloadActions(d: DownloadSnapshot, ctx: BlockContext = {}): Do
       }
       return [A.resume];
     }
-    case 'needs_link':
-      return offersFreshLink(d) ? [A.freshLink, A.newLink] : [A.newLink];
+    case 'needs_link': {
+      const links = offersFreshLink(d) ? [A.freshLink, A.newLink] : [A.newLink];
+      // Bytes kept for a link that sends the file whole with nothing to compare (`unprovenWhole`): Start over drops them
+      // and downloads the file again from the start on that link. Only then: any other wait keeps its bytes for a new
+      // link, since a probe of a link that ran out (or lost its secret to a restart) would fail with the bytes gone.
+      return d.unprovenWhole === true && !d.stream ? [...links, A.restart] : links;
+    }
     case 'finished':
       // Open needs the file. When a check found it gone, offer what the torrent banner offers for a deleted file.
-      return d.fileMissing ? [A.downloadAgain, A.removeFromList] : [A.open];
+      // While the move into the chosen folder runs there is no file there to open yet.
+      if (d.copyPending) return [];
+      return d.fileMissing ? [A.downloadAgain, A.removeFromList] : [isApk(d.name) && canInstallApks() ? A.install : A.open];
     case 'error':
       switch (errorKind(d.error?.code, d.error?.httpStatus)) {
         case 'fileChanged':
@@ -490,12 +521,17 @@ export function downloadActions(d: DownloadSnapshot, ctx: BlockContext = {}): Do
         // The finished file is kept but can't be trusted, so it is never offered to open.
         case 'changedWhileDownloading':
           return [A.downloadAgain];
+        // A missing file (404, 410) can come back, so it keeps Retry; Remove lives in the menu.
+        case 'httpGone':
+          return [A.retry];
         // These will not change on a second try, so no Retry.
         case 'notAFile':
         case 'checksum':
         case 'localBlocked':
-        case 'httpGone':
           return [A.remove];
+        // A folder, a Docs file, a deleted file or a wrong link: the file is behind another link.
+        case 'shareNoFile':
+          return [A.pasteAnother, A.remove];
         case 'authRequired':
         case 'linkRefused':
           return [A.newLink];
@@ -535,10 +571,13 @@ export function allowDeviceFailureText(code: string | undefined, message?: strin
   return message || "לא ניתן היה להתיר את ההתקן הזה.";
 }
 
-/** What to tell the user when Open fails. */
-export function openFailureText(code: string | undefined, message?: string): string {
-  if ((code ?? '').toUpperCase() === 'NO_APP') return NO_APP_TEXT;
-  return message || "לא ניתן היה לפתוח את הקובץ הזה.";
+/** What to tell the user when Open fails. The engine's own text never reaches the screen: an unknown code gets the plain line. */
+export function openFailureText(code: string | undefined): string {
+  const c = (code ?? '').toUpperCase();
+  if (c === 'NO_APP') return NO_APP_TEXT;
+  if (c === 'PERMISSION') return FOLDER_UNREADABLE_TEXT;
+  if (c === 'NOT_FOUND') return "That file isn't there any more.";
+  return "Couldn't open that file.";
 }
 
 /** The card's one button, or null when nothing can be done now. */
@@ -551,8 +590,12 @@ export function actionRoute(kind: DownloadActionKind, route?: string | null): st
   if (kind === 'pickFolder') return '/settings/storage';
   if (kind === 'openNetworkSettings') return route || '/settings/network';
   if (kind === 'freeSpace') return '/free-space';
+  if (kind === 'pasteAnother') return '/add-download';
   return null;
 }
+
+const NO_CONNECTION_TITLE = "אין חיבור";
+const NO_CONNECTION_BODY = "בדוק את החיבור ונסה שוב.";
 
 /** What the add screen says when checking a link fails, and what its main button does. */
 export function probeErrorView(
@@ -561,8 +604,10 @@ export function probeErrorView(
   httpStatus?: number | null,
   /** 'sheet': a sheet in the browser, which has no field to paste into, so the lines send people back to the page. */
   where: 'add' | 'sheet' = 'add',
-): { body: string; primary: 'pasteAnother' | 'retry' | 'blocked' | 'allowDevice' } {
+): { body: string; primary: 'pasteAnother' | 'retry' | 'blocked' | 'allowDevice'; title?: string } {
   const k = (code ?? '').toUpperCase();
+  // No connection says nothing is wrong with the link, so the page must not blame it.
+  if (k === 'NETWORK') return { title: NO_CONNECTION_TITLE, body: NO_CONNECTION_BODY, primary: 'retry' };
   if (where === 'sheet') {
     if (k === 'NOT_A_FILE') return { body: "זה דף אינטרנט, לא קובץ. פתח את הדף והשתמש בכפתור ההורדה שלו.", primary: 'pasteAnother' };
     if (k === 'AUTH_REQUIRED') return { body: "האתר הזה רוצה שתיכנס. היכנס לאתר, ואז השתמש שוב בכפתור ההורדה שלו.", primary: 'pasteAnother' };
@@ -575,6 +620,8 @@ export function probeErrorView(
   if (k === 'AUTH_REQUIRED') return { body: AUTH_BODY, primary: 'pasteAnother' };
   if (k === 'LINK_REFUSED') return { body: LINK_REFUSED_PROBE_BODY, primary: 'pasteAnother' };
   const body = message || "משהו השתבש.";
+  // A share link the engine read and found no file behind: its own words, and Retry only where waiting can help.
+  if (k === 'SHARE_PRIVATE' || k === 'SHARE_NOT_A_FILE' || k === 'SHARE_FOLDER' || k === 'SHARE_GONE') return { body, primary: 'pasteAnother' };
   // A missing file will not appear on a second try; a network drop or a busy server might.
   if (k === 'HTTP_STATUS' && isFinal4xx(httpStatus)) return { body, primary: 'pasteAnother' };
   return { body, primary: 'retry' };
@@ -628,6 +675,17 @@ export function linkProblem(d: DownloadSnapshot): { title: string; body: string 
   if (d.error?.code === 'AUTH_REQUIRED') return { title: "דרושה התחברות", body: AUTH_BODY };
   if (d.error?.code === 'LINK_REFUSED') return { title: "האתר סירב", body: LINK_REFUSED_TEXT };
   return { title: "הקישור פג תוקף", body: d.error?.message || "השרת כבר לא מקבל את הקישור הזה." };
+}
+
+/**
+ * The address the Link row shows and Copy copies. A download a video site read started points at a stream server whose
+ * address expires and says nothing to the user, so it is the page the user added (the watch link). A plain file, a
+ * browser find and a record with no page keep the file's own address.
+ */
+export function shownLink(d: Pick<DownloadSnapshot, 'urlDisplay' | 'pageUrl' | 'fromRead'>): string {
+  const page = d.pageUrl?.trim();
+  if (page && /^https?:\/\//i.test(page) && (d.fromRead || isVideoSiteUrl(page))) return scrubUrl(page);
+  return d.urlDisplay;
 }
 
 /** The host of a download's address and nothing after it: never the path, a query or anything more. */
@@ -697,7 +755,7 @@ export function peerLimitText(mins: number): string | null {
   if (!(mins > 0)) return null;
   if (mins < 60) return `${mins} דק׳`;
   const h = mins / 60;
-  return `${h} ${h === 1 ? 'שעה' : 'שעות'}`;
+  return `${h} ${h === 1 ? 'hour' : 'hours'}`;
 }
 
 /** The "found" row, or nothing when no count was measured. */
@@ -711,7 +769,7 @@ function foundRow(peersTotal: number | null): { label: string; value: string }[]
  */
 function trackersRow(trackers: readonly { status: string }[]): { label: string; value: string }[] {
   if (trackers.every((t) => t.status === 'unknown')) return [];
-  return [{ label: whyCopy.labels.trackers, value: `${trackers.filter((t) => t.status === 'working').length} מתוך ${trackers.length}` }];
+  return [{ label: whyCopy.labels.trackers, value: `${trackers.filter((t) => t.status === 'working').length} of ${trackers.length}` }];
 }
 
 export interface TorrentWhyInput {
@@ -768,7 +826,7 @@ export function torrentWhy(i: TorrentWhyInput): WhyModel {
     stats: [
       ...foundRow(i.peersTotal),
       { label: L.connected, value: `${i.peersConnected}${sending ? '' : whyCopy.none}` },
-      { label: L.lastData, value: i.lastDataAgoMs == null ? '—' : `לפני ${formatSpan(i.lastDataAgoMs)}` },
+      { label: L.lastData, value: i.lastDataAgoMs == null ? '—' : `${formatSpan(i.lastDataAgoMs)} ago` },
     ],
     askTrackers: true,
   };
@@ -823,7 +881,7 @@ export function linkWhy(i: LinkWhyInput): WhyModel {
     title: whyCopy.waitingTitle,
     sentence: whyCopy.linkWaiting(i.host),
     note: i.resumable ? undefined : CANT_RESUME_HINT,
-    stats: [{ label: L.server, value: i.host }, { label: L.lastData, value: i.lastDataAgoMs == null ? '—' : `לפני ${formatSpan(i.lastDataAgoMs)}` }],
+    stats: [{ label: L.server, value: i.host }, { label: L.lastData, value: i.lastDataAgoMs == null ? '—' : `${formatSpan(i.lastDataAgoMs)} ago` }],
     askTrackers: false,
   };
 }

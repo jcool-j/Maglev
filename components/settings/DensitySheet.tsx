@@ -8,7 +8,7 @@ import { PressableScale, SegmentedControl, Sheet } from '../ui';
 import { DensityPreview, type PreviewKind } from './DensityPreview';
 
 const KINDS = [
-  { value: 'link', label: 'Link' },
+  { value: 'link', label: "קישור" },
   { value: 'torrent', label: 'Torrent' },
 ] as const;
 
@@ -38,7 +38,7 @@ export function DensitySheet({ visible, onClose, value, onChange }: DensitySheet
     <Sheet
       visible={visible}
       onClose={onClose}
-      title="דף ההורדה"
+      title="מראה דף ההורדה"
       subtitle="כמה אתה רואה כשאתה מקיש על הורדה בהעברות. הכפתורים והקבצים זהים בשניהם."
       testID="density-sheet"
       scroll={false}
@@ -50,7 +50,7 @@ export function DensitySheet({ visible, onClose, value, onChange }: DensitySheet
             <SegmentedControl<PreviewKind> options={KINDS} value={kind} onChange={setKind} accessibilityLabel="תצוגה מקדימה" />
           </View>
         </View>
-        <View style={s.cards} accessibilityRole="radiogroup" accessibilityLabel="דף ההורדה">
+        <View style={s.cards} accessibilityRole="radiogroup" accessibilityLabel="מראה דף ההורדה">
           {OPTIONS.map((o) => {
             const selected = value === o.value;
             return (

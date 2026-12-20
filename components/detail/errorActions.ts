@@ -13,11 +13,11 @@ export interface ErrorActions {
 }
 
 const DISK_FULL: ErrorActions = { message: 'Storage full.', primary: 'freeSpace', secondary: 'move' };
-const PERMISSION: ErrorActions = { message: "Maglev can't write to this folder.", primary: 'pickFolder' };
+const PERMISSION: ErrorActions = { message: "Maglev לא יכול לכתוב בתיקייה הזו.", primary: 'pickFolder' };
 const FILES_MISSING: ErrorActions = { message: 'Some files are missing.', primary: 'filesMissing' };
-const STORAGE_UNAVAILABLE: ErrorActions = { message: "The SD card isn't there.", primary: 'none', secondary: 'move' };
+const STORAGE_UNAVAILABLE: ErrorActions = { message: "כרטיס ה-SD לא נמצא.", primary: 'none', secondary: 'move' };
 const NETWORK: ErrorActions = { message: "Can't reach anyone right now.", primary: 'retry' };
-const INTERNAL: ErrorActions = { message: 'Something went wrong.', primary: 'retry', secondary: 'recheck' };
+const INTERNAL: ErrorActions = { message: "משהו השתבש.", primary: 'retry', secondary: 'recheck' };
 
 /**
  * Maps an engine error code (plus the torrent's pausedBy reason) to a banner message and buttons.

@@ -77,7 +77,7 @@ export function HeaderBar({ actions, selection, cruising = false }: HeaderBarPro
         </Text>
         <IconButton
           icon="select"
-          accessibilityLabel={selection.allSelected ? 'All selected' : 'Select all'}
+          accessibilityLabel={selection.allSelected ? 'All selected' : "בחר הכול"}
           selected={selection.allSelected}
           color={selection.allSelected ? colors.accentText : colors.text}
           onPress={selection.onSelectAll}

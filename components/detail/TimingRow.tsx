@@ -98,7 +98,7 @@ function TimingDetails({ timing }: { timing: TimingInput }) {
           total={fmtSize(v.network.wifi + v.network.mobile)}
           parts={[
             { label: 'Wi-Fi', value: fmtSize(v.network.wifi), n: v.network.wifi, color: colors.download },
-            { label: 'Mobile', value: fmtSize(v.network.mobile), n: v.network.mobile, color: colors.borderStrong },
+            { label: "נייד", value: fmtSize(v.network.mobile), n: v.network.mobile, color: colors.borderStrong },
           ]}
         />
       ) : null}

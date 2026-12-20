@@ -215,7 +215,7 @@ export const askedAsks = (s: TrayState): SubtitleAsk[] => s.items.filter((x) => 
 /** "{A}", "{A}, {B}", "{A}, {B} and {k} more". */
 function nameList(names: readonly string[]): string {
   if (names.length <= 2) return names.join(', ');
-  return `${names[0]}, ${names[1]} ועוד ${names.length - 2}`;
+  return `${names[0]}, ${names[1]} ועוד ${names.length - 2} more`;
 }
 
 /**
@@ -287,7 +287,7 @@ export function liveLabel(askedKeys: readonly string[], phases: Record<string, R
   if (count((p) => p === 'failed') > 0) return "המקורות לא ענו";
   if (count((p) => p === 'unavailable') > 0) return "לא ניתן לשמור כאן";
   if (count((p) => p === 'has-already') === n) return "כבר יש כתוביות";
-  if (count((p) => p === 'skipped') === n) return "דולג";
+  if (count((p) => p === 'skipped') === n) return 'Skipped';
   return "לא נמצאו כתוביות";
 }
 

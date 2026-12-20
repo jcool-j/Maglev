@@ -121,7 +121,7 @@ export function ResultPreviewSheet({ result, onClose, onAdd, onOpenInBrowser, li
           </View>
         ))}
         {hint ? <Text style={styles.warn}>{hint}</Text> : null}
-        <Button label={result?.added ? 'Already added' : 'Add'} icon="download" fullWidth disabled={result?.added} onPress={onAdd} />
+        <Button label={result?.added ? 'Already added' : "הוסף"} icon="download" fullWidth disabled={result?.added} onPress={onAdd} />
         {linkKind || result?.detailUrl ? (
           <View style={styles.row}>
             {linkKind ? (

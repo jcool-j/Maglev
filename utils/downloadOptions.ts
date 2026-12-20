@@ -123,7 +123,7 @@ export function youllGet(p: {
     parts.push('M4A audio');
     if (p.soundQuality) parts.push(`${p.soundQuality === 'small' ? 'Small' : 'Normal'} quality`);
   } else {
-    parts.push(p.picked.height ? `${p.picked.height}p${p.picked.hdr ? ' HDR' : ''} video` : "וידאו");
+    parts.push(p.picked.height ? `${p.picked.height}p${p.picked.hdr ? ' HDR' : ''} video` : 'Video');
     if (p.soundLanguage) parts.push(`${p.soundLanguage} sound`);
     if (p.subtitleCount > 0) parts.push(`${p.subtitleCount} ${p.subtitleCount === 1 ? 'subtitle' : 'subtitles'}`);
   }
@@ -135,7 +135,7 @@ export function youllGet(p: {
   return `${parts.join(', ')} · ${size}`;
 }
 
-const AUDIO_FORMAT_NAME: Record<AudioFormatPref, string> = { best: "הטוב ביותר", original: "מקורי", opus: 'Opus', m4a: 'M4A', mp3: 'MP3' };
+const AUDIO_FORMAT_NAME: Record<AudioFormatPref, string> = { best: 'Best', original: 'Original', opus: 'Opus', m4a: 'M4A', mp3: 'MP3' };
 
 const CONTAINER_NAME: Record<string, string> = { webm: 'WebM', m4a: 'M4A', mp4: 'M4A', mp3: 'MP3', opus: 'Opus', ogg: 'Ogg', flac: 'FLAC', wav: 'WAV' };
 
@@ -151,7 +151,7 @@ export function mp3RowLabel(estBytes: number | null): string {
 
 /** The Languages row's value: the picked names, or "None". */
 export function subtitleSummary(picked: readonly string[]): string {
-  if (picked.length === 0) return "ללא";
+  if (picked.length === 0) return 'None';
   return picked.map((l) => languageName(l) || l).join(', ');
 }
 
@@ -171,25 +171,25 @@ export const OPTIONS_COPY = {
   readThisFrom: (host: string) => `קרא את הסרטון הזה מ-${host}`,
   pickLanguage: "בחר שפת כתוביות, או כבה את \"שמור כתוביות\".",
   updated: "עודכן. הקש \"הורד\" שוב.",
-  video: "וידאו",
-  audio: "שמע",
+  video: 'Video',
+  audio: 'Audio',
   youllGet: "You'll get",
   saves: "שמור בתור",
-  sound: "צליל",
+  sound: 'Sound',
   soundLanguage: "שפת צליל",
   soundQuality: "איכות צליל",
-  audioFormat: "פורמט",
-  subtitles: "כתוביות",
+  audioFormat: 'Format',
+  subtitles: 'Subtitles',
   saveSubtitles: "שמור כתוביות",
   saveSubtitlesBody: "נשמר כקובץ נפרד לצד הסרטון.",
-  languages: "שפות",
+  languages: 'Languages',
   subtitleLanguages: "שפות כתוביות",
   subtitleLanguagesBody: "כל אחת נשמרת כקובץ משלה.",
   madeAutomatically: "נוצר אוטומטית",
   madeAutomaticallyBody: "נוצר על ידי האתר, ייתכנו טעויות",
-  done: "סיום",
+  done: 'Done',
   saveTo: "שמור ב",
-  download: "הורד",
+  download: 'Download',
   tryAgain: "נסה שוב",
-  close: "סגור",
+  close: 'Close',
 } as const;

@@ -45,7 +45,7 @@ function universalProblems(text, acronyms, proper, glossary) {
   if (/…|\.\.\./.test(text)) p.push('has an ellipsis');
   if (/\b(could not|cannot|please)\b|^(unable to|failed to)\b/i.test(text)) p.push('uses a banned phrase (use Couldn\'t / Can\'t, no please)');
   if (/\s{2,}/.test(text) || text !== text.trim()) p.push('has stray spaces');
-  if (!/^[A-Z.0-9]/.test(text)) p.push('does not start with a capital');
+  if (!/^[A-Zא-ת.0-9]/.test(text)) p.push('does not start with a Hebrew letter, capital, digit or period');
   const noQuotes = text.replace(/"[^"]*"/g, '');
   for (const w of noQuotes.match(/[A-Za-z][A-Za-z'-]*/g) ?? []) {
     if (w.length > 1 && w === w.toUpperCase() && /[A-Z]{2}/.test(w) && !acronyms.includes(w)) p.push(`ALL CAPS word "${w}"`);
@@ -75,6 +75,7 @@ async function main() {
   for (const o of copy.fontStyleCopy.options) collect(o.description, ['fontStyleCopy', o.value], 'banner.body', items);
   // In-app updates: notices and hints follow the notice and banner body rules.
   collect(copy.updateCopy.notices, ['updateCopy', 'notices'], 'notice', items);
+  collect(copy.messageBarCopy.notices, ['messageBarCopy', 'notices'], 'notice', items);
   collect(copy.updateCopy.hints, ['updateCopy', 'hints'], 'banner.body', items);
   for (const m of copy.updateCopy.modes) collect(m.description, ['updateCopy', 'modes', m.value], 'banner.body', items);
   // Self-updating lists: sentences follow the banner body rules, row values the universal rules.
@@ -95,7 +96,7 @@ async function main() {
   for (const it of items) {
     // Stats labels are fragments ("of finished bytes", "1080p") and can start in lower case or with a space; unit names, months and the board's platform names are fine.
     const frag = it.kind.startsWith('fragment');
-    const prob = universalProblems(frag ? it.text.trim() : it.text, frag ? [...ACRONYMS, 'MB', 'KB', 'GB', 'TB', 'MAGLEV'] : ACRONYMS, PROPER_WORDS, glossary).filter((x) => !(frag && /^(does not start with a capital|Title Case word)/.test(x)));
+    const prob = universalProblems(frag ? it.text.trim() : it.text, frag ? [...ACRONYMS, 'MB', 'KB', 'GB', 'TB', 'MAGLEV'] : ACRONYMS, PROPER_WORDS, glossary).filter((x) => !(frag && /^(does not start with a Hebrew letter, capital, digit or period|Title Case word)/.test(x)));
     const n = words(it.text).length;
     const endsPeriod = /\.$/.test(it.text);
     switch (it.kind) {

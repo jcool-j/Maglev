@@ -53,60 +53,60 @@ export function debridErrorCopy(code: string, service: DebridService, opts: { vp
   const c: DebridCode = isDebridCode(code) ? code : 'DEBRID_UNKNOWN';
   switch (c) {
     case 'DEBRID_SIGN_IN':
-      return { title: `${n} ניתק אותך`, body: "היכנס שוב כדי להמשיך.", actions: ['signInAgain', 'downloadWithMaglev'] };
+      return { title: `${n} signed you out`, body: "היכנס שוב כדי להמשיך.", actions: ['signInAgain', 'downloadWithMaglev'] };
     case 'DEBRID_CONFIRM':
       return {
-        title: `${n} רוצה לאשר את ההתחברות הזו`,
+        title: `${n} wants to confirm this sign-in`,
         body: `פתח את האימייל ש-${n} שלח לך, ואז נסה שוב.`,
         actions: ['tryAgain', 'downloadWithMaglev'],
       };
     case 'DEBRID_ACCOUNT_CLOSED':
-      return { title: `${n} סגר את החשבון הזה`, body: "נתק אותו, או הורד ישירות במקום.", actions: ['disconnect', 'downloadWithMaglev'] };
+      return { title: `${n} has closed this account`, body: "נתק אותו, או הורד ישירות במקום.", actions: ['disconnect', 'downloadWithMaglev'] };
     case 'DEBRID_PLAN':
-      return { title: `התוכנית שלך ב-${n} לא מאפשרת את זה`, body: "הורד ישירות במקום.", actions: ['downloadWithMaglev', 'remove'] };
+      return { title: `Your ${n} plan doesn't allow this`, body: "הורד ישירות במקום.", actions: ['downloadWithMaglev', 'remove'] };
     case 'DEBRID_PLAN_NO_APPS':
       return {
-        title: `אי אפשר להשתמש בתוכנית שלך ב-${n} מאפליקציות`,
-        body: `הורד ישירות, או עבור לתוכנית בתשלום ב-${n}.`,
+        title: `Your ${n} plan can't be used from apps`,
+        body: `הורד ישירות, או עבור לתוכנית בתשלום ב-${n} plan.`,
         actions: ['downloadWithMaglev', 'remove'],
       };
     case 'DEBRID_TOO_LARGE':
       return {
-        title: `גדול מדי לתוכנית שלך ב-${n}`,
+        title: `Too big for your ${n} plan`,
         body: opts.freePlan
-          ? `חשבונות חינמיים ב-${n} מקבלים torrents עד 10 GB. הורד ישירות, או השתמש בתוכנית בתשלום ב-${n}.`
+          ? `${n} מקבלים torrents עד 10 GB. הורד ישירות, או השתמש בתוכנית בתשלום ב-${n} plan.`
           : `ה-torrent הזה חורג ממגבלת הגודל של התוכנית שלך ב-${n}. הורד ישירות במקום.`,
         actions: ['downloadWithMaglev', 'remove'],
       };
     case 'DEBRID_LIMIT':
       return {
-        title: `החשבון שלך ב-${n} מלא`,
+        title: `Your ${n} account is full`,
         body: "כל ההורדות הפעילות בו בשימוש. נסה שוב כשאחת מסתיימת.",
         actions: ['tryAgain', 'downloadWithMaglev'],
       };
     case 'DEBRID_QUOTA':
-      return { title: `ניצלת את מכסת ההורדות של היום ב-${n}`, body: "נסה שוב מאוחר יותר, או הורד ישירות.", actions: ['tryAgain', 'downloadWithMaglev'] };
+      return { title: `You've used today's ${n} download allowance`, body: "נסה שוב מאוחר יותר, או הורד ישירות.", actions: ['tryAgain', 'downloadWithMaglev'] };
     case 'DEBRID_UNAVAILABLE':
-      return { title: `${n} לא עונה`, body: "Maglev ינסה שוב בעצמו.", actions: ['downloadWithMaglev'] };
+      return { title: `${n} isn't answering`, body: "Maglev ינסה שוב בעצמו.", actions: ['downloadWithMaglev'] };
     case 'DEBRID_FAILED':
-      return { title: `${n} לא הצליח להביא את ה-torrent הזה`, body: "ייתכן שאף אחד לא משתף אותו.", actions: ['downloadWithMaglev', 'remove'] };
+      return { title: `${n} couldn't fetch this torrent`, body: "ייתכן שאף אחד לא משתף אותו.", actions: ['downloadWithMaglev', 'remove'] };
     case 'DEBRID_REFUSED':
-      return { title: `${n} סירב ל-torrent הזה`, body: "הורד ישירות במקום.", actions: ['downloadWithMaglev', 'remove'] };
+      return { title: `${n} refused this torrent`, body: "הורד ישירות במקום.", actions: ['downloadWithMaglev', 'remove'] };
     case 'DEBRID_NETWORK_REFUSED':
       return {
-        title: `${n} לא מאפשר את הרשת הזו`,
+        title: `${n} doesn't allow this network`,
         body: opts.vpnOnly
           ? "ההגדרה \"רק דרך VPN\" של Maglev שומרת אותך ב-VPN. הורד ישירות במקום."
           : "כבה את ה-VPN או נסה רשת אחרת.",
         actions: ['tryAgain', 'downloadWithMaglev'],
       };
     case 'DEBRID_GONE':
-      return { title: `ה-torrent הזה כבר לא ב-${n}`, body: "הוא הוסר שם.", actions: ['sendAgain', 'downloadWithMaglev', 'remove'] };
+      return { title: `This torrent is no longer on ${n}`, body: "הוא הוסר שם.", actions: ['sendAgain', 'downloadWithMaglev', 'remove'] };
     case 'DEBRID_OTHER_ACCOUNT':
-      return { title: `זה נשלח עם חשבון אחר ב-${n}`, body: "שלח שוב עם החשבון שבו אתה משתמש עכשיו.", actions: ['sendAgain', 'remove'] };
+      return { title: `This was sent with another ${n} account`, body: "שלח שוב עם החשבון שבו אתה משתמש עכשיו.", actions: ['sendAgain', 'remove'] };
     case 'DEBRID_UNKNOWN':
     default:
-      return { title: `ל-${n} הייתה בעיה`, body: "משהו השתבש. נסה שוב, או הורד ישירות.", actions: ['tryAgain', 'downloadWithMaglev'] };
+      return { title: `${n} had a problem`, body: "משהו השתבש. נסה שוב, או הורד ישירות.", actions: ['tryAgain', 'downloadWithMaglev'] };
   }
 }
 
@@ -148,7 +148,7 @@ export function debridActionLabel(kind: DebridRowActionKind, service: DebridServ
     case 'maglev':
       return "הורד ישירות";
     case 'remove':
-      return "הסר";
+      return 'Remove';
     case 'retry':
       return "נסה שוב";
     case 'chooseFiles':
@@ -156,21 +156,21 @@ export function debridActionLabel(kind: DebridRowActionKind, service: DebridServ
     case 'downloadAll':
       return "הורד הכול";
     case 'pause':
-      return "השהה";
+      return 'Pause';
     case 'resume':
-      return "המשך";
+      return 'Resume';
     case 'signIn':
       return "היכנס שוב";
     case 'resend':
       return "שלח שוב";
     case 'disconnect':
-      return "נתק";
+      return 'Disconnect';
     case 'open':
-      return "פתח";
+      return 'Open';
     case 'openFolder':
       return "פתח תיקייה";
     case 'share':
-      return "שתף";
+      return 'Share';
   }
 }
 
@@ -179,16 +179,16 @@ export const debridRowCopy = {
   via: (service: DebridService) => `דרך ${DEBRID_NAMES[service]}`,
   checking: (service: DebridService) => `בודק את ${DEBRID_NAMES[service]}`,
   adding: (service: DebridService) => `שולח אל ${DEBRID_NAMES[service]}`,
-  ask: (service: DebridService) => `ל-${DEBRID_NAMES[service]} עוד אין את זה`,
+  ask: (service: DebridService) => `${DEBRID_NAMES[service]} עוד אין את זה`,
   limit: (service: DebridService) => `החשבון שלך ב-${DEBRID_NAMES[service]} מלא`,
   fetching: (service: DebridService) => `${DEBRID_NAMES[service]} מביא את זה`,
   noPeers: (service: DebridService) => `${DEBRID_NAMES[service]} עדיין לא מוצא מי משתף את זה`,
   /** A torrent that was already on the account waits for its owner to pick the files there. Maglev doesn't pick for them. */
-  chooseOnService: (service: DebridService) => `בחר קודם את הקבצים ב-${DEBRID_NAMES[service]}`,
+  chooseOnService: (service: DebridService) => `בחר קודם את הקבצים ב-${DEBRID_NAMES[service]} first`,
   choose: (service: DebridService) => `מוכן ב-${DEBRID_NAMES[service]} · בחר קבצים`,
   ready: (service: DebridService) => `מקבל קישור מ-${DEBRID_NAMES[service]}`,
   freshLink: (service: DebridService | null) => (service ? `מקבל קישור חדש מ-${DEBRID_NAMES[service]}` : "מקבל קישור חדש"),
-  signIn: (service: DebridService) => `היכנס שוב ל-${DEBRID_NAMES[service]}`,
+  signIn: (service: DebridService) => `היכנס שוב ל-${DEBRID_NAMES[service]} again`,
   failed: (service: DebridService) => `${DEBRID_NAMES[service]} לא הצליח להביא את זה`,
   removing: (service: DebridService) => `מסיר מ-${DEBRID_NAMES[service]}`,
   done: "הורד",
@@ -217,7 +217,6 @@ export const debridDetailCopy = {
   chooseTitle: "בחר קבצים",
   chooseHint: "בחר מה להוריד. השאר נשאר בשירות.",
   chooseStart: (count: number, bytes: string) => (count === 0 ? "בחר קובץ כדי להתחיל" : `התחל הורדה · ${bytes}`),
-  allNone: { all: "הכול", none: "כלום" },
   copyMagnet: "העתק קישור magnet",
   magnetCopied: "קישור magnet הועתק",
   magnetFailed: "לא ניתן היה להעתיק את קישור ה-magnet",

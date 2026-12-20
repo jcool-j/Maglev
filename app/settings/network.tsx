@@ -83,7 +83,7 @@ export default function NetworkSettings() {
         validate={(r) =>
           !r ? "הזן שם רשת." : n.allowedSsids.includes(r) ? "הרשת הזו כבר ברשימה." : null
         }
-        submitLabel="הוסף"
+        submitLabel="Add"
         onClose={() => setField(null)}
         onSubmit={(r) => {
           set({ allowedSsids: [...n.allowedSsids, r] });

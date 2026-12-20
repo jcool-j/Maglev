@@ -140,8 +140,8 @@ function DraggableRow({ id, index, count, name, locked, shown, drag, onReorder, 
           accessibilityLabel={`Reorder ${name}, position ${index + 1} of ${count}`}
           accessibilityHint="החלק למעלה או למטה כדי להזיז"
           accessibilityActions={[
-            { name: 'increment', label: 'Move down' },
-            { name: 'decrement', label: 'Move up' },
+            { name: 'increment', label: "הזז למטה" },
+            { name: 'decrement', label: "הזז למעלה" },
           ]}
           onAccessibilityAction={(e) => {
             const dir = e.nativeEvent.actionName === 'decrement' ? 'up' : 'down';

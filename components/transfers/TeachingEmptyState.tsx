@@ -6,6 +6,9 @@ import { PixelIcon, type PixelIconName } from '../PixelIcon';
 import { Button, PressableScale } from '../ui';
 import { empty } from '../../constants/copy';
 
+/** Room under the content for the + button, which floats over this screen's bottom corner. */
+const FAB_CLEARANCE = 96;
+
 export interface TeachingEmptyStateProps {
   /** Opens the add screen, where a link can be typed or pasted. The main button. */
   onAdd: () => void;
@@ -60,7 +63,7 @@ export function TeachingEmptyState({ onAdd, onOpenFile, onSearch, onBrowse, sear
         <View style={styles.rule} />
       </View>
       <View style={styles.finders}>
-        <FinderTile icon="search" title="חיפוש" subtitle={`${searchSources} ${searchSources === 1 ? 'source' : 'sources'} at once`} onPress={onSearch} />
+        <FinderTile icon="search" title="חיפוש" subtitle={`${searchSources} ${searchSources === 1 ? "מקור" : "מקורות"} at once`} onPress={onSearch} />
         <FinderTile icon="network" title="דפדפן" subtitle="מצא סרטונים בדף" onPress={onBrowse} />
       </View>
       <View style={styles.hint} accessible accessibilityLabel={hint}>
@@ -78,7 +81,7 @@ export function TeachingEmptyState({ onAdd, onOpenFile, onSearch, onBrowse, sear
 
 const makeStyles = (c: ThemeColors) =>
   StyleSheet.create({
-    root: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xxl, paddingVertical: spacing.xxxl },
+    root: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xxl, paddingTop: spacing.xxxl, paddingBottom: FAB_CLEARANCE },
     tile: {
       width: 56,
       height: 56,

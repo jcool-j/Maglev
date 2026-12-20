@@ -82,7 +82,7 @@ export function Speedo({ v, max, ink }: { v: number; max: number; ink: StatsInk 
   P.h(3, 17, 17, 's');
   const ang = Math.PI * (1 - f);
   P.line(cx, cy, Math.round(cx + 5 * Math.cos(ang)), Math.round(cy - 5 * Math.sin(ang)), f > 0 ? 'a' : 's');
-  return pic(P, ink.pic, ink.data, "מד מהירות");
+  return pic(P, ink.pic, ink.data, 'Speedometer');
 }
 
 /** A 12-hour face with one lime hand, and a tiny moon (pm) or sun (am) in the corner. `hour` null: not enough data, no accent. */
@@ -145,7 +145,7 @@ export function Battery({ used, limit, ink }: { used: number; limit: number; ink
 export function Phone({ ink }: { ink: StatsInk }) {
   const P = new Pix(N);
   P.frame(5, 1, 10, 18, 's').h(8, 11, 16, 'a');
-  return pic(P, ink.pic, ink.data, "סלולרי");
+  return pic(P, ink.pic, ink.data, 'Mobile');
 }
 
 /** Downloaded against uploaded: two bars under two arrows. */

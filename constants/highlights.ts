@@ -26,14 +26,14 @@ export interface Highlight {
 
 export const HIGHLIGHTS: Record<string, Highlight> = {
   '0.30': {
-    title: 'Subtitles',
+    title: "כתוביות",
     body: "Find and save subtitles for videos you've downloaded, from free sources. No account needed.",
     icon: 'subtitles',
     tryRoute: '/settings/subtitles',
     tryLabel: 'Set up subtitles',
   },
   '1.0': {
-    title: 'Download almost any link',
+    title: "הורד כמעט כל קישור",
     body: 'Share or paste a YouTube, X or Instagram link and pick a quality. Files, magnets and torrents work as before.',
     icon: 'link',
     tryRoute: '/add-torrent',

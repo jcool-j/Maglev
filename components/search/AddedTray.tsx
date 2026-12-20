@@ -155,7 +155,7 @@ function AddedTrayImpl({ view, onAsk, onStatus, onSkip, onView, onDismiss, onHol
         onTouchStart={() => onHold(true)}
         onTouchEnd={() => onHold(false)}
         onTouchCancel={() => onHold(false)}
-        accessibilityActions={[{ name: 'dismiss', label: 'Dismiss' }]}
+        accessibilityActions={[{ name: 'dismiss', label: "סגור" }]}
         onAccessibilityAction={(e) => {
           if (e.nativeEvent.actionName === 'dismiss') onDismiss();
         }}

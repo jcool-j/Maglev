@@ -83,7 +83,7 @@ export function RuleSheet({ visible, rule, isNew, onClose, onSave, onDelete }: R
         <SegmentedControl
           accessibilityLabel="פעולת הכלל"
           options={[
-            { value: 'pause', label: 'Pause' },
+            { value: 'pause', label: "השהה" },
             { value: 'limit', label: 'Limit speed' },
           ]}
           value={draft.action}

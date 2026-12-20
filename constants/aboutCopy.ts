@@ -6,14 +6,16 @@ export const SPONSORS_URL = 'https://github.com/sponsors/Kaos599';
 export const KOFI_URL = 'https://ko-fi.com/kaos599';
 export const REDDIT_URL = 'https://www.reddit.com/r/MaglevDownloader/';
 export const UPI_ID = 'dayal.28@superyes';
-// The UPI ID stays literal: its @ must not be escaped. Name and note are escaped. No amount, so the payer chooses it.
-export const UPI_URL = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent('Maglev')}&tn=${encodeURIComponent('Maglev tip')}&cu=INR`;
 
 export const aboutExtrasCopy = {
   tagline: "מוריד כמעט כל קישור: סרטונים, קבצים, קישורי magnet ו-torrents.",
   licence: { title: "רישיון קוד פתוח", value: 'GPL-3.0', hint: "פותח את דף הרישיון" },
+  website: { title: "אתר", hint: "פותח את האתר של Maglev בדפדפן" },
+  privacy: { title: "מדיניות פרטיות", hint: "פותח את מדיניות הפרטיות בדפדפן" },
   reddit: { title: "קהילת Reddit", subtitle: 'r/MaglevDownloader', hint: "פותח את קהילת Maglev ב-Reddit" },
+  sections: { help: "עזרה", community: "קהילה", legal: "מידע משפטי" },
   releaseNotes: "הערות מהדורה",
+  openFailed: "לא ניתן היה לפתוח את הקישור. נסה שוב בדפדפן.",
   releaseNotesFor: (version: string) => `הערות מהדורה עבור ${version}`,
   licences: {
     title: "רישיונות",
@@ -43,33 +45,30 @@ export const aboutExtrasCopy = {
     intro:
       "Maglev חינמי וקוד פתוח, בלי פרסומות ובלי גרסה בתשלום. התמיכה משלמת על הזמן שמושקע בתיקון באגים, בדיקות בטלפונים אמיתיים ובניית מה שאנשים מבקשים.",
     sponsors: {
-      title: "GitHub Sponsors",
+      title: 'GitHub Sponsors',
       subtitle: "חודשי או חד-פעמי",
       hint: "פותח את GitHub Sponsors",
       linkCopied: "לא ניתן היה לפתוח את הקישור. הקישור הועתק.",
       linkFailed: (url: string) => `לא ניתן היה לפתוח את הקישור. ${url}`,
     },
     kofi: {
-      title: "Ko-fi",
+      title: 'Ko-fi',
       subtitle: "תרומות חד-פעמיות",
       hint: "פותח את Ko-fi",
       linkCopied: "לא ניתן היה לפתוח את הקישור. הקישור הועתק.",
       linkFailed: (url: string) => `לא ניתן היה לפתוח את הקישור. ${url}`,
     },
     upi: {
-      title: "UPI",
-      subtitle: "סרוק את הקוד או פתח את אפליקציית UPI",
+      title: 'UPI',
+      subtitle: "סרוק את הקוד או העתק את ה-ID",
       hint: "מציג את קוד ה-UPI והמזהה",
       back: "חזרה",
       backHint: "חוזר לאפשרויות התמיכה",
-      noApp: "לא נמצאה אפליקציית UPI. מזהה ה-UPI הועתק.",
-      noAppNoCopy: `לא נמצאה אפליקציית UPI. מזהה UPI: ${UPI_ID}`,
-      copied: "מזהה ה-UPI הועתק",
+      copied: "ה-ID הועתק",
       copyFailed: `מזהה UPI: ${UPI_ID}`,
       qrLabel: `קוד QR של UPI עבור ${UPI_ID}`,
-      copy: "העתק מזהה UPI",
-      open: "פתח אפליקציית UPI",
-      note: "אם אפליקציית ה-UPI שלך לא משלמת מקישור, העתק את המזהה או סרוק את קוד ה-QR.",
+      copy: "העתק ID",
+      note: "סרוק את הקוד או העתק את ה-ID לאפליקציית התשלומים.",
     },
     ticket: {
       top: "חינם · בלי פרסומות · קוד פתוח",

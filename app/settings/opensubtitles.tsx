@@ -361,7 +361,7 @@ export default function OpenSubtitlesSettings() {
               <View style={s.quotaHeader}>
                 <Text style={s.quotaCount}>
                   {allowance.remaining !== null || allowance.state === 'exhausted'
-                    ? `נותרו ${quotaLeft} מתוך ${quotaLimit} הורדות`
+                    ? `${quotaLeft} מתוך ${quotaLimit} הורדות`
                     : `${quotaLimit} הורדות ביום`}
                 </Text>
                 {allowance.resetAt ? <Text style={s.meta}>{`Resets ${formatResetClock(allowance.resetAt)}`}</Text> : null}

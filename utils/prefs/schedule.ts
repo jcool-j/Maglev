@@ -7,7 +7,7 @@ import type { ScheduleConfig, ScheduleRule } from 'maglev-engine';
 const KEY = 'maglev.schedule.v1';
 const MB = 1_048_576;
 
-export const DAY_LABELS = ["ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳", "א׳"] as const;
+export const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
 
 /** Speed presets in bytes per second. 0 means no limit in that direction. */
@@ -129,7 +129,7 @@ function speedLabel(bps: number | undefined): string {
 
 /** "Limit 1 MB/s down, 256 KB/s up", or "Pause". */
 export function actionLabel(r: ScheduleRule): string {
-  if (r.action === 'pause') return "השהה";
+  if (r.action === 'pause') return 'Pause';
   const parts: string[] = [];
   if (r.downBps) parts.push(`${speedLabel(r.downBps)} down`);
   if (r.upBps) parts.push(`${speedLabel(r.upBps)} up`);
@@ -139,14 +139,14 @@ export function actionLabel(r: ScheduleRule): string {
 export function daysLabel(days: number[]): string {
   if (days.length === 7) return "כל יום";
   if (days.length === 0) return "אין ימים";
-  if (days.join() === '0,1,2,3,4') return "ימי חול";
-  if (days.join() === '5,6') return "סופי שבוע";
+  if (days.join() === '0,1,2,3,4') return 'Weekdays';
+  if (days.join() === '5,6') return 'Weekends';
   return days.map((d) => DAY_LABELS[d]).join(' ');
 }
 
 /** Short value for the Settings list. */
 export function scheduleSummary(s: ScheduleConfig): string {
-  if (!s.enabled) return "כבוי";
+  if (!s.enabled) return 'Off';
   if (s.rules.length === 0) return "אין כללים";
   if (s.rules.length === 1) {
     const r = s.rules[0];

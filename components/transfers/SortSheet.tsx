@@ -40,7 +40,7 @@ export function SortSheet({ visible, sort, onChange, onClose, finishedCount = 0,
         />
       ))}
       {finishedCount > 0 && onClearFinished ? (
-        <ListRow title="נקה שהסתיימו" subtitle={`${finishedCount} done`} icon="trash" onPress={onClearFinished} />
+        <ListRow title="נקה שהסתיימו" value={`${finishedCount} done`} icon="trash" onPress={onClearFinished} />
       ) : null}
     </Sheet>
   );

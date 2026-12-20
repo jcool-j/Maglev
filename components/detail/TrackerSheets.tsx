@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
 import { ThemeColors, spacing, touch, type } from '../../constants/theme';
-import { Button, Sheet, TextField } from '../ui';
+import { Button, ButtonPair, Sheet, TextField } from '../ui';
 
 interface AddProps {
   visible: boolean;
@@ -48,7 +48,7 @@ export function AddTrackerSheet({ visible, onClose, busy, text, onTextChange, er
       />
       <View style={s.actions}>
         <Button label="ביטול" variant="ghost" disabled={busy} onPress={onClose} />
-        <Button label={count > 1 ? `Add ${count}` : 'Add'} loading={busy} disabled={busy} onPress={onSubmit} />
+        <Button label={count > 1 ? `Add ${count}` : "הוסף"} loading={busy} disabled={busy} onPress={onSubmit} />
       </View>
     </Sheet>
   );
@@ -77,8 +77,10 @@ export function RemoveTrackerSheet({ url, last, busy, onClose, onRemove }: Remov
           : 'Maglev stops asking this tracker for peers. The other trackers keep working.'}
       </Text>
       <View style={s.stack}>
-        <Button label="הסר" variant="danger" fullWidth loading={busy} onPress={onRemove} />
-        <Button label="ביטול" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
+        <ButtonPair>
+          <Button label="הסר" variant="danger" fullWidth loading={busy} onPress={onRemove} />
+          <Button label="ביטול" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
+        </ButtonPair>
       </View>
     </Sheet>
   );

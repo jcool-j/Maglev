@@ -23,7 +23,7 @@ export interface TorrentStatsProps {
 
 /**
  * The torrent page's Detailed numbers (the six boxes and the Timing row), as one component so the
- * page and the preview in the Download page sheet draw the same thing. The row sits under the grid with the grid's own gap.
+ * page and the preview in the Download page look sheet draw the same thing. The row sits under the grid with the grid's own gap.
  */
 export function TorrentStats(p: TorrentStatsProps) {
   const { colors } = useTheme();
@@ -34,11 +34,11 @@ export function TorrentStats(p: TorrentStatsProps) {
       <StatGrid
         stats={[
           { label: 'Download', value: formatSpeed(p.downBps), tint: colors.download },
-          { label: 'Upload', value: formatSpeed(p.upBps), tint: colors.upload },
+          { label: "העלאה", value: formatSpeed(p.upBps), tint: colors.upload },
           { label: 'ETA', value: p.etaSecs > 0 ? formatEta(p.etaSecs) : '—' },
           { label: 'Ratio', value: p.ratio >= 0 ? p.ratio.toFixed(2) : '—' },
           { label: 'Peers', value: peers, note: mobile > 0 ? networkCopy.boost.connectionsOnMobile(mobile) : undefined },
-          { label: 'Size', value: p.totalBytes > 0 ? formatBytes(p.totalBytes) : '—' },
+          { label: "גודל", value: p.totalBytes > 0 ? formatBytes(p.totalBytes) : '—' },
         ]}
       />
       <TimingRow timing={p.timing} />

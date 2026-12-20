@@ -21,7 +21,7 @@ const POPUP_CHOICES: { value: PopupPolicy; title: string; line: string; icon: Pi
 ];
 
 /** Trailing text for a site list row: the count, or None. */
-const countText = (n: number) => (n === 0 ? "ללא" : String(n));
+const countText = (n: number) => (n === 0 ? 'None' : String(n));
 
 /** Rows under a main switch that is off: dimmed, and still there to open. */
 function Dim({ off, children }: { off: boolean; children: React.ReactNode }) {
@@ -94,7 +94,7 @@ export default function BrowserBlockingSettings() {
         <Card>
           <ListRow
             title={browserSettingsCopy.blockedPopups.row}
-            subtitle={siteCountText(blockedSites)}
+            value={siteCountText(blockedSites)}
             onPress={() => router.push('/settings/browser-blocked-popups' as never)}
           />
           <ListRow

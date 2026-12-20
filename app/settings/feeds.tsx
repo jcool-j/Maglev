@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Stack, useRouter } from 'expo-router';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState, StyleSheet, Text, View } from 'react-native';
+import { Stack, useIsFocused, useRouter } from 'expo-router';
 import { maglevEngine } from 'maglev-engine';
 import type { FeedAutomationStatus, FeedRule } from 'maglev-engine';
 import { useTheme } from '../../context/ThemeContext';
@@ -8,9 +8,11 @@ import { ThemeColors, spacing, type } from '../../constants/theme';
 import { Button, ListRow, SectionHeader, Toggle } from '../../components/ui';
 import { Caption, Card, ChipGroup, SettingsPage } from '../../components/settings/SettingsParts';
 import { RuleEditorSheet } from '../../components/feeds/RuleEditorSheet';
+import { sameFields } from '../../components/transfers/snapshots';
 import { Feed, FeedItem, fetchFeed, loadFeeds, relativeTime } from '../../utils/feeds';
 import { INTERVALS, newFeedRule, updateFeedAutomation, useFeedAutomation } from '../../utils/prefs/feedAutomation';
-
+import { useForegroundPoll } from '../../utils/useForegroundPoll';
+import { useOpenFeeds } from '../../components/tabs/useOpenFeeds';
 const STATUS_REFRESH_MS = 20_000;
 /** Let the push transition finish before reading storage or calling native (InteractionManager is gone from RN 0.88). */
 const SETTLE_MS = 250;
@@ -22,9 +24,11 @@ function ruleSubtitle(r: FeedRule, feeds: Feed[]): string {
 
 export default function AutoDownloadSettings() {
   const router = useRouter();
+  const focused = useIsFocused();
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const [auto] = useFeedAutomation();
+  const { open: openFeeds, dialog: openFeedsDialog } = useOpenFeeds();
   // The saved feed list is read after the transition, not during the first render.
   const [loadedFeeds, setFeeds] = useState<Feed[] | null>(null);
   const feeds = useMemo(() => loadedFeeds ?? [], [loadedFeeds]);
@@ -55,29 +59,53 @@ export default function AutoDownloadSettings() {
     };
   }, [feeds]);
 
-  const refresh = useCallback(async () => {
+  const checkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const focusedRef = useRef(focused);
+  focusedRef.current = focused;
+
+  const refresh = useCallback(async (isAlive: () => boolean = () => true) => {
     try {
-      setStatus(await maglevEngine.getFeedAutomationStatus());
+      const next = await maglevEngine.getFeedAutomationStatus();
+      if (!isAlive()) return;
+      setStatus((prev) => (prev && sameFields(prev, next) ? prev : next));
     } catch {
-      setStatus(null);
+      if (!isAlive()) return;
+      setStatus((prev) => (prev === null ? prev : null));
     }
   }, []);
 
+  useForegroundPoll(refresh, {
+    enabled: focused,
+    intervalMs: STATUS_REFRESH_MS,
+    initialDelayMs: SETTLE_MS,
+  });
+
   useEffect(() => {
-    const first = setTimeout(() => void refresh(), SETTLE_MS);
-    const timer = setInterval(() => void refresh(), STATUS_REFRESH_MS);
+    if (!focused && checkTimerRef.current !== null) {
+      clearTimeout(checkTimerRef.current);
+      checkTimerRef.current = null;
+    }
+  }, [focused]);
+
+  useEffect(() => {
     return () => {
-      clearTimeout(first);
-      clearInterval(timer);
+      if (checkTimerRef.current !== null) {
+        clearTimeout(checkTimerRef.current);
+        checkTimerRef.current = null;
+      }
     };
-  }, [refresh]);
+  }, []);
 
   const checkNow = async () => {
     setChecking(true);
     try {
       await maglevEngine.runFeedCheckNow();
       // The check runs in the background; look again once it has had time to start.
-      setTimeout(() => void refresh(), 2500);
+      if (checkTimerRef.current !== null) clearTimeout(checkTimerRef.current);
+      checkTimerRef.current = setTimeout(() => {
+        checkTimerRef.current = null;
+        if (focusedRef.current && AppState.currentState === 'active') void refresh();
+      }, 2500);
     } catch {
       // Status below keeps showing the last known state.
     } finally {
@@ -125,7 +153,7 @@ export default function AutoDownloadSettings() {
       <View style={styles.section}>
         <SectionHeader title="כללים" />
         {loadedFeeds !== null && feeds.length === 0 ? (
-          <Caption>אתה עדיין לא עוקב אחרי פידים. הוסף אחד בלשונית הפידים, ואז צור כאן כלל.</Caption>
+          <Caption>עדיין אין פידים במעקב. הוסף פיד במסך הפידים, ואז צור כאן כלל.</Caption>
         ) : null}
         {auto.rules.length === 0 ? (
           feeds.length > 0 ? <Caption>עדיין אין כללים. כלל בוחר אילו פריטים חדשים להוריד.</Caption> : null
@@ -136,7 +164,7 @@ export default function AutoDownloadSettings() {
                 key={r.id}
                 title={r.name || "כלל ללא שם"}
                 subtitle={ruleSubtitle(r, feeds)}
-                value={r.enabled ? undefined : "כבוי"}
+                value={r.enabled ? undefined : 'Off'}
                 onPress={() => setEditing({ rule: r, isNew: false })}
               />
             ))}
@@ -145,14 +173,14 @@ export default function AutoDownloadSettings() {
         {feeds.length > 0 ? (
           <Button label="הוסף כלל" icon="plus" variant="secondary" onPress={() => setEditing({ rule: newFeedRule(), isNew: true })} />
         ) : (
-          <Button label="פתח פידים" icon="feeds" variant="secondary" onPress={() => router.navigate('/(tabs)/feeds')} />
+          <Button label="פתח פידים" icon="feeds" variant="secondary" onPress={openFeeds} />
         )}
       </View>
 
       <View style={styles.section}>
         <SectionHeader title="מצב" />
         <Card>
-          <ListRow title="נבדק לאחרונה" value={status?.lastRunAt ? relativeTime(status.lastRunAt) : "עדיין לא"} />
+          <ListRow title="נבדק לאחרונה" value={status?.lastRunAt ? relativeTime(status.lastRunAt) : 'Not yet'} />
           <ListRow title="נוספו עד כה" value={String(status?.addedTotal ?? 0)} />
           <ListRow title="ממתינים להוספה" value={String(status?.pending ?? 0)} />
         </Card>
@@ -176,6 +204,7 @@ export default function AutoDownloadSettings() {
           onDelete={() => deleteRule(editing.rule.id)}
         />
       ) : null}
+      {openFeedsDialog}
     </SettingsPage>
   );
 }

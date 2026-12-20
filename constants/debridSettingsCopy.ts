@@ -12,10 +12,10 @@ export const debridSettingsCopy = {
   servicesHeader: "שירותים",
   notConnected: "לא מחובר",
   signedOut: "מנותק · היכנס שוב",
-  connectedAs: (name: string | null, plan: string | null) => ["מחובר", name ? `בתור ${name}` : null].filter(Boolean).join(' ') + (plan ? ` · ${plan}` : ''),
+  connectedAs: (name: string | null, plan: string | null) => ["מחובר", name ? `as ${name}` : null].filter(Boolean).join(' ') + (plan ? ` · ${plan}` : ''),
   planFree: "תוכנית חינמית",
   planTrial: "ניסיון",
-  planPremium: "Premium",
+  planPremium: 'Premium',
   premiumUntil: (date: string) => `Premium עד ${date}`,
   addingHeader: "הוספת torrents",
   useDebridTitle: "השתמש ב-debrid",
@@ -48,28 +48,30 @@ export const debridSettingsCopy = {
 } as const;
 
 /** One account sheet. `code` is "code" for TorBox and Real-Debrid, "PIN" for AllDebrid; Offcloud has only a pasted key. */
+const displayCodeWord = (word: string): string => word === 'PIN' ? 'PIN' : 'קוד';
+
 export const debridSheetCopy = {
   connectTitle: (service: string) => `חבר את ${service}`,
   connectBody: (service: string) => `היכנס באתר של ${service}, או הדבק את מפתח ה-API שלך.`,
   /** For a service with no sign-in on its website (Offcloud). */
-  connectBodyKeyOnly: (service: string) => `הדבק את מפתח ה-API שלך ב-${service}.`,
+  connectBodyKeyOnly: (service: string) => `הדבק את מפתח ה-API שלך ב-${service} API key.`,
   experimental: (service: string) =>
     `ניסיוני: דורש תוכנית ${service} בתשלום ועלול לא לעבוד בכל חשבון. ספר לנו איך זה הולך ב-GitHub.`,
   signInButton: (service: string) => `היכנס עם ${service}`,
   pasteKeyButton: "הדבק מפתח API",
   signedOutBody: (service: string) => `${service} ניתק אותך. היכנס שוב כדי להמשיך את ההעברות שלך.`,
-  openBody: (service: string, word: string) => `פתח את ${service} והזן את ה${word} הזה.`,
-  codeWord: { torbox: "קוד", alldebrid: "קוד PIN", realdebrid: "קוד", offcloud: "קוד" },
+  openBody: (service: string, word: string) => `פתח את ${service} והזן את ה-${displayCodeWord(word)}.`,
+  codeWord: { torbox: 'code', alldebrid: 'PIN', realdebrid: 'code', offcloud: 'code' },
   openButton: (service: string) => `פתח את ${service}`,
-  copyButton: (word: string) => `העתק ${word}`,
-  copied: (word: string) => (word.includes('PIN') ? "קוד PIN הועתק." : "הקוד הועתק."),
+  copyButton: (word: string) => `העתק ${displayCodeWord(word)}`,
+  copied: (word: string) => word === 'PIN' ? 'ה-PIN הועתק.' : 'הקוד הועתק.',
   copyFailed: "לא ניתן היה להעתיק. בחר את הטקסט והעתק אותו.",
   openFailed: (service: string) => `לא ניתן היה לפתוח את ${service}. העתק את הקוד ופתח אותו בעצמך.`,
   footer: (minutes: number) => `הקוד תקף ל-${minutes} דקות.`,
   footerPin: "קוד ה-PIN תקף ל-10 דקות.",
-  expired: (word: string) => `ה${word} פג תוקף.`,
-  newCode: (word: string) => `קבל ${word} חדש`,
-  denied: (service: string) => `ההתחברות בוטלה ב-${service}.`,
+  expired: (word: string) => `תוקף ה-${displayCodeWord(word)} פג.`,
+  newCode: (word: string) => `קבל ${displayCodeWord(word)} חדש`,
+  denied: (service: string) => `הכניסה לחשבון בוטלה ב- ${service}.`,
   tryAgain: "נסה שוב",
   noNetwork: (service: string) => `לא ניתן היה להגיע ל-${service}. בדוק את החיבור.`,
   waiting: "ממתין שתאשר…",
@@ -90,9 +92,9 @@ export const debridSheetCopy = {
   disconnectTitle: (service: string) => `לנתק את ${service}?`,
   disconnectBody: (service: string) => `Maglev שוכח את המפתח שלך. Torrents שכבר ב-${service} נשארים בחשבון ה-${service} שלך.`,
   disconnectJobs: (n: number, service: string) =>
-    `${n === 1 ? 'העברה אחת שמשתמשת' : `${n} העברות שמשתמשות`} ב-${service} ${n === 1 ? 'תיעצר' : 'ייעצרו'}. הקבצים שלא הסתיימו נשארים בהורדות שלך ושום דבר לא נמחק.`,
+    `${n === 1 ? 'העברה אחת שמשתמשת' : `${n} העברות שמשתמשות`} ${service} will stop. Their unfinished files stay in your downloads and nothing is deleted.`,
   cancel: "ביטול",
   disconnected: (service: string) => `נותק מ-${service}.`,
-  stopped: (n: number, service: string) => `${n === 1 ? 'העברה אחת נעצרה' : `${n} העברות נעצרו`} ב-${service}.`,
+  stopped: (n: number, service: string) => `Stopped ${n === 1 ? 'העברה אחת נעצרה' : `${n} העברות נעצרו`} ב-${service}.`,
   disconnectFailed: "לא ניתן היה לנתק. נסה שוב.",
 } as const;

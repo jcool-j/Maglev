@@ -186,7 +186,7 @@ export default function SearchProvidersSettings() {
   return (
     <SettingsPage title="מקורות חיפוש">
       <Stack.Screen options={{ headerShown: false }} />
-      <Caption>Maglev שואל כל מקור שהפעלת בו-זמנית. פתח מקור כדי לקבוע איזה מנצח כששניים מחזירים את אותו torrent.</Caption>
+      <Caption>Maglev asks every source you turn on at the same time. Open a source to set which one wins when two return the same torrent.</Caption>
 
       {checkList.length > 0 ? (
         <View style={styles.section}>
@@ -219,9 +219,9 @@ export default function SearchProvidersSettings() {
           />
           {prefs.adult ? (
             <ListRow
-              title={"כלול תוצאות למבוגרים ב\"הכול\""}
-              subtitle={"כבוי משאיר תוצאות למבוגרים רק תחת הצ'יפ \"למבוגרים\"."}
-              accessory={<Toggle value={prefs.adultInAll} onValueChange={(adultInAll) => update({ adultInAll })} accessibilityLabel={"כלול תוצאות למבוגרים ב\"הכול\""} />}
+              title="Include adult results in All"
+              subtitle="Off keeps adult results under the Adult chip only."
+              accessory={<Toggle value={prefs.adultInAll} onValueChange={(adultInAll) => update({ adultInAll })} accessibilityLabel="Include adult results in All" />}
             />
           ) : null}
           <ListRow
@@ -347,7 +347,7 @@ export default function SearchProvidersSettings() {
         </Card>
       </View>
 
-      <Caption>Maglev לא מארח ולא מאנדקס שום דבר. המקורות הם אתרי צד שלישי; אתה אחראי על מה שאתה מוריד.</Caption>
+      <Caption>Maglev doesn't host or index anything. Sources are third-party websites; you're responsible for what you download.</Caption>
 
       <ProviderSheet
         provider={open}

@@ -119,7 +119,7 @@ object DownloadNoticeText {
     private fun rulesOnly(s: TransferSummary) = s.busy == 0 && s.pausedByRules > 0
 
     internal fun reasonLabel(reason: String?): String = when (reason) {
-        "battery" -> "הסוללה"
+        "הסוללה" -> "הסוללה"
         "charging_only" -> "טעינה"
         "storage_full" -> "מקום פנוי"
         "storage_unavailable" -> "כרטיס ה-SD"

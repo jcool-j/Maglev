@@ -83,15 +83,15 @@ export const browserSettingsCopy = {
     addEngineSubtitle: "השתמש באתר כמו SearXNG או Kagi.",
     editEngine: "ערוך מנוע חיפוש",
     nameField: "שם",
-    namePlaceholder: "SearXNG",
+    namePlaceholder: 'SearXNG',
     addressField: "כתובת חיפוש",
     addressHelper: "השתמש ב-%s במקום שבו מילות החיפוש נכנסות, כמו https://example.com/search?q=%s",
     save: "שמור",
     full: (max: number) => `אפשר להוסיף עד ${max} מנועי חיפוש. הסר אחד כדי להוסיף אחר.`,
     editLabel: (name: string) => `ערוך את ${name}`,
     deleteLabel: (name: string) => `מחק את ${name}`,
-    deleted: (name: string) => `${name} הוסר.`,
-    deletedFallback: (name: string) => `${name} הוסר. מחפש עכשיו עם DuckDuckGo.`,
+    deleted: (name: string) => `Removed ${name}.`,
+    deletedFallback: (name: string) => `Removed ${name} הוסר. מחפש עכשיו עם DuckDuckGo.`,
     undo: "בטל",
   },
   startPage: {
@@ -108,7 +108,7 @@ export const browserSettingsCopy = {
     blocklists: "רשימות סינון",
     blocklistsSubtitle: "רשימות הפרסומות והמעקבים ש-Maglev חוסם.",
     /** "7 lists on, updated 3 h ago". */
-    listsSummary: (n: number, when: string | null) => `${n} ${n === 1 ? 'רשימה פועלת' : 'רשימות פועלות'}${when ? `, עודכנו ${when}` : ''}`,
+    listsSummary: (n: number, when: string | null) => `${n} ${n === 1 ? 'רשימה פועלת' : 'רשימות פועלות'} on${when ? `, עודכנו ${when}` : ''}`,
     offSummary: "כבוי כש\"חסימת פרסומות\" כבויה",
     adSites: "אתרים מורשים",
     adSitesCaption: "אתרים שבהם \"חסימה באתר הזה\" כבויה. כבה אותה מתפריט ⋮ של הדף, ב\"הגדרות אתר\". הסר אתר כדי לחסום בו שוב.",
@@ -196,7 +196,7 @@ export const browserSettingsCopy = {
 
 /** The live one-line summaries the hub shows under each section. */
 export function hubSummaries(p: BrowserPrefs): Record<HubSection, string> {
-  const start = [p.showFrequentSites && "אתרים שמבקרים בהם הרבה", p.showBookmarksOnStart && "סימניות"].filter(Boolean);
+  const start = [p.showFrequentSites && 'Often visited sites', p.showBookmarksOnStart && "סימניות"].filter(Boolean);
   return {
     general: `${engineName(p.searchEngine, p.customEngines)} · טקסט ${p.browserTextZoom}% · ${p.darkPages ? 'דפים כהים פועלים' : 'דפים כהים כבויים'}`,
     startPage: start.length ? start.join(' · ') : "שום דבר לא מוצג",
