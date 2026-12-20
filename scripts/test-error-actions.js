@@ -23,14 +23,14 @@ async function main() {
 
   const rows = [
     ['DISK_FULL', none, { message: 'Storage full.', primary: 'freeSpace', secondary: 'move' }],
-    ['PERMISSION', none, { message: "Maglev can't write to this folder.", primary: 'pickFolder' }],
+    ['PERMISSION', none, { message: "Maglev לא יכול לכתוב בתיקייה הזו.", primary: 'pickFolder' }],
     ['FILES_MISSING', none, { message: 'Some files are missing.', primary: 'filesMissing' }],
-    ['storage_unavailable', { pausedBy: 'storage_unavailable' }, { message: "The SD card isn't there.", primary: 'none', secondary: 'move' }],
+    ['storage_unavailable', { pausedBy: 'storage_unavailable' }, { message: "כרטיס ה-SD לא נמצא.", primary: 'none', secondary: 'move' }],
     ['storage_full', { pausedBy: 'storage_full' }, { message: 'Storage full.', primary: 'freeSpace', secondary: 'move' }],
     ['NETWORK', none, { message: "Can't reach anyone right now.", primary: 'retry' }],
     ['TRACKER', none, { message: "Can't reach anyone right now.", primary: 'retry' }],
-    ['INTERNAL', none, { message: 'Something went wrong.', primary: 'retry', secondary: 'recheck' }],
-    ['SOMETHING_NEW', none, { message: 'Something went wrong.', primary: 'retry', secondary: 'recheck' }],
+    ['INTERNAL', none, { message: 'משהו השתבש.', primary: 'retry', secondary: 'recheck' }],
+    ['SOMETHING_NEW', none, { message: 'משהו השתבש.', primary: 'retry', secondary: 'recheck' }],
   ];
 
   for (const [code, ctx, expected] of rows) {

@@ -133,7 +133,7 @@ export const notices = {
       const d = Number(duplicate);
       const f = Number(failed);
       if (a === 0 && d === 0) return `לא ניתן היה להוסיף ${f} ${f === 1 ? 'קובץ' : 'קבצים'}.`;
-      return [a > 0 ? `Added ${a}.` : '', d > 0 ? `${d} already in Transfers.` : '', f > 0 ? `${f} failed.` : ''].filter(Boolean).join(' ');
+      return [a > 0 ? `נוספו ${a}.` : '', d > 0 ? `${d} כבר בהעברות.` : '', f > 0 ? `${f} נכשלו.` : ''].filter(Boolean).join(' ');
     },
     adsAllowed: (site: string | number) => `החסימה כבויה ב-${toName(site)}.`,
     adsBlocked: (site: string | number) => `החסימה פועלת ב-${toName(site)}.`,
@@ -396,9 +396,9 @@ export const spaceCheckCopy = {
   openHolder: "פתח אותו",
   /** The download holding the most space, and the rest when there are others. */
   holder: (name: string, more: string, others: number, othersMore: string) =>
-    `${name} צריך עוד ${more} נוספים${others > 0 ? `, וגם ${others === 1 ? "הורדה נוספת אחת צריכה" : `${others} הורדות נוספות צריכות`} ${othersMore}` : ''}.`,
+    `נדרשים עוד ${more} עבור ${name}${others > 0 ? `, וגם ${others === 1 ? "הורדה נוספת אחת צריכה" : `${others} הורדות נוספות צריכות`} ${othersMore}` : ''}.`,
   /** Pausing it alone makes room: a link download the user paused holds no space. Shown only when it can be paused. */
-  pauseToFit: "השהה אותה כדי להוריד את זה קודם.",
+  pauseToFit: "השהה את ההורדה הזאת כדי להוריד את זה קודם.",
 } as const;
 
 /** Labels for browser history: the screen, the suggestions, the clear sheet and its settings. */
@@ -874,7 +874,7 @@ export const appIconCopy = {
   label: "סמל האפליקציה",
   hint: "משתנה כשאתה יוצא מ-Maglev. מסך הבית עשוי להתעדכן בעוד רגע.",
   /** "Teal app icon, selected" */
-  a11y: (name: string, selected: boolean) => `${name} app icon${selected ? ', נבחר' : ''}`,
+  a11y: (name: string, selected: boolean) => `סמל האפליקציה: ${name}${selected ? ', נבחר' : ''}`,
 } as const;
 
 /** The screen shown when a screen crashes, and the crash log row in Settings > About. */
@@ -2134,7 +2134,7 @@ export const signInCopy = {
 export function videoReadErrorTitle(code: string | null | undefined, post = false): string {
   switch (code) {
     case 'NETWORK':
-      return "You're offline";
+      return 'אין חיבור לאינטרנט';
     case 'READ_TIMEOUT':
       return "האתר לקח יותר מדי זמן";
     case 'SITE_UNAVAILABLE':
@@ -2172,7 +2172,7 @@ export function videoReadErrorTitle(code: string | null | undefined, post = fals
     case 'VIDEO_SITES_UNAVAILABLE':
       return "אתרי וידאו לא זמינים";
     case 'SITE_JS_ENGINE_FAILED':
-      return "Can't read YouTube on this phone";
+      return 'לא ניתן לקרוא את YouTube במכשיר הזה';
     case 'LAN_ADDRESS':
       return empty.addDownload.badLink.title;
     default:
@@ -2550,7 +2550,7 @@ export const messageBarCopy = {
   },
   lowSpace: "נפח אחסון נמוך",
   copiedLink: "הקישור הועתק",
-  label: (n: number, line: string) => `סרגל הודעות, ${n} ${n === 1 ? 'item' : 'items'}. ${line}`,
+  label: (n: number, line: string) => `סרגל הודעות, ${n} ${n === 1 ? 'פריט' : 'פריטים'}. ${line}`,
   openHint: "מציג את הפרטים.",
   foldHint: "מסתיר את הפרטים.",
   /** The screen reader's action on one open message. */
@@ -2611,4 +2611,18 @@ export const folderViewCopy = {
   doneLine: (files: number, skipped: number) => (skipped > 0 ? `${files} קבצים · ${skipped} דולגו` : `${files} files`),
   doneFilesOf: (k: number, n: number, skipped: number) => `${k} of ${n} קבצים${skipped > 0 ? ` · ${skipped} דולגו` : ''}`,
   done: 'Done',
+} as const;
+
+/** Display adapters for transfer telemetry. The canonical ETA string is still parsed by utils/rates.ts. */
+export const transferStatusCopy = {
+  paused: 'מושהה',
+  downloading: 'מוריד',
+  checking: 'בודק',
+  finishing: 'מסיים',
+  etaLeft: (label: string) => {
+    const hebrew = /^(?:<1 min|over a day|\d+ (?:min|h(?: \d+ min)?))$/.test(label)
+      ? label.replace('over a day', 'יותר מיום').replace('<1 min', 'פחות מדקה').replace(/\bmin\b/g, 'דק׳').replace(/\bh\b/g, 'שע׳')
+      : label;
+    return `נותרו ${hebrew}`;
+  },
 } as const;

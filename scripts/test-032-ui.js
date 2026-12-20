@@ -47,9 +47,9 @@ async function main() {
   console.log('Copy: engine -> downloader');
   const copy = read('constants/copy.ts');
   const addErr = read('utils/addErrorNotice.ts');
-  check("engineError title is \"The downloader didn't start\"", /engineError: \{\s*title: "The downloader didn't start"/.test(copy));
-  check("engineStopped title is 'The downloader stopped'", /title: 'The downloader stopped'/.test(copy));
-  check("button is 'Start the downloader'", /START_ENGINE_LABEL = 'Start the downloader'/.test(addErr));
+  check("engineError title is \"The downloader didn't start\"", /engineError: \{\s*title: "מנוע ההורדות לא התחיל"/.test(copy));
+  check("engineStopped title is 'The downloader stopped'", /title: "מנוע ההורדות נעצר"/.test(copy));
+  check("button is 'Start the downloader'", /START_ENGINE_LABEL = 'הפעל את מנוע ההורדות'/.test(addErr));
   const errScreen = read('app/engine-error.tsx');
   check('error screen messages say downloader', /The downloader took too long to start\./.test(errScreen) && /The downloader didn't say why\./.test(errScreen));
   check("assistant NOT_READY says downloader", /The downloader isn't ready yet\./.test(read('utils/assistant/toolRunner.ts')));

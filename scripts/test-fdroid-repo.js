@@ -23,7 +23,7 @@ function check(name, cond, extra) {
 const exists = (p) => fs.existsSync(path.join(root, p));
 
 console.log('[pages.yml]');
-const wf = exists('.github/workflows/pages.yml') ? read('.github/workflows/pages.yml') : '';
+const wf = exists('.github/workflows-disabled/pages.yml') ? read('.github/workflows-disabled/pages.yml') : '';
 check('runs when the release workflow finishes (GITHUB_TOKEN releases do not fire release events)',
   /workflow_run:\s*\n\s*workflows:\s*\[[^\]]*["']Build and Release Android APK["'][^\]]*\]/.test(wf) && /types:\s*\[\s*completed\s*\]/.test(wf));
 check('runs on a daily schedule as a fallback', /schedule:\s*\n\s*-\s*cron:/.test(wf));

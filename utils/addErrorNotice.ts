@@ -1,7 +1,7 @@
 import { empty } from '../constants/copy.ts';
 
 /** Button labels (buttons are not sentences, so they live here and not in the copy voice lint). */
-export const START_ENGINE_LABEL = 'Start the downloader';
+export const START_ENGINE_LABEL = 'הפעל את מנוע ההורדות';
 const PICK_FOLDER_LABEL = 'Pick folder again';
 
 export interface AddNotice {

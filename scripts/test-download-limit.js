@@ -22,8 +22,8 @@ check('download mode says link, torrent copy kept', /Only for this download/.tes
 
 const ds = read('app/download/[id].tsx');
 check('download page imports SpeedLimitSheet', /SpeedLimitSheet/.test(ds));
-check('download page has Speed limit row', /label="Speed limit"/.test(ds));
-check('row shows No limit or formatted limit', /No limit/.test(ds) && /formatLimit\(/.test(ds));
+check('download page has Speed limit row', /label="מגבלת מהירות"/.test(ds));
+check('row shows No limit or formatted limit', /ללא הגבלה/.test(ds) && /formatLimit\(/.test(ds));
 check('row reads downLimitBps', /downLimitBps/.test(ds));
 check('page sets the limit through the shared handler', /actions\.setLimit\(d\.id, l\.downBps\)/.test(ds));
 check('limit sheet opened in download mode', /mode="download"/.test(ds));

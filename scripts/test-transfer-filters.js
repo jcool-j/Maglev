@@ -89,19 +89,19 @@ async function main() {
   check('totals use the chosen files and sum the downloads', total.size === 100 && total.downloaded === 50 && total.downBps === 20 && total.eta === 2.5);
 
   const st = (j, kids = []) => m.debridStatus({ job: j, children: kids }, '3 min', {}, { nowMs: 0 });
-  check('cloud says fetching with a percent and via', st(job('x', 'cloud', { cloudProgress: 0.42 })).text === 'TorBox is fetching it · 42% · via TorBox');
-  check('cloud with no seeds says nobody shares it', st(job('x', 'cloud', { noPeers: true })).lead === "TorBox can't find anyone sharing this yet");
-  check('a copy waiting for its owner to pick files says where to pick', st(job('x', 'cloud', { service: 'realdebrid', error: { code: 'DEBRID_CHOOSE_ON_SERVICE', message: '' } })).lead === 'Choose the files on Real-Debrid first');
-  check('choose says Choose files', st(job('x', 'choose', { files: [file('a', 1), file('b', 1)] })).lead === 'Ready on TorBox · Choose files');
-  check('a waiting job with no link yet says Getting a link', st(job('x', 'downloading')).lead === 'Getting a link from TorBox');
-  check('a file waiting for a fresh link says so', st(job('x', 'downloading', { files: [file('a', 100)] }), [kid('1', 'x', { state: 'needs_link' })]).lead === 'Getting a fresh link from TorBox');
+  check('cloud says fetching with a percent and via', st(job('x', 'cloud', { cloudProgress: 0.42 })).text === 'TorBox מביא את זה · 42% · דרך TorBox');
+  check('cloud with no seeds says nobody shares it', st(job('x', 'cloud', { noPeers: true })).lead === "TorBox עדיין לא מוצא מי משתף את זה");
+  check('a copy waiting for its owner to pick files says where to pick', st(job('x', 'cloud', { service: 'realdebrid', error: { code: 'DEBRID_CHOOSE_ON_SERVICE', message: '' } })).lead === 'בחר קודם את הקבצים ב-Real-Debrid');
+  check('choose says Choose files', st(job('x', 'choose', { files: [file('a', 1), file('b', 1)] })).lead === 'מוכן ב-TorBox · בחר קבצים');
+  check('a waiting job with no link yet says Getting a link', st(job('x', 'downloading')).lead === 'מקבל קישור מ-TorBox');
+  check('a file waiting for a fresh link says so', st(job('x', 'downloading', { files: [file('a', 100)] }), [kid('1', 'x', { state: 'needs_link' })]).lead === 'מקבל קישור חדש מ-TorBox');
   const flowing = st(job('x', 'downloading', { files: [file('a', 100)] }), [kid('1', 'x', { downloaded: 25, downBps: 5e6 })]);
-  check('downloading shows time left, percent and the speed', flowing.lead === '3 min left' && flowing.pct === '25%' && flowing.slot === 'speed' && /via TorBox/.test(flowing.amount));
-  check('sign_in and limit read from the table', st(job('x', 'sign_in')).lead === 'Sign in to TorBox again' && st(job('x', 'limit')).lead === 'Your TorBox account is full');
+  check('downloading shows time left, percent and the speed', flowing.lead === 'נותרו 3 דק׳' && flowing.pct === '25%' && flowing.slot === 'speed' && /דרך TorBox/.test(flowing.amount));
+  check('sign_in and limit read from the table', st(job('x', 'sign_in')).lead === 'היכנס שוב ל-TorBox' && st(job('x', 'limit')).lead === 'החשבון שלך ב-TorBox מלא');
   check('failed reads the error code', st(job('x', 'failed', { error: { code: 'DEBRID_PLAN', message: '' } })).lead === "Your TorBox plan doesn't allow this");
   check('a TorBox plan that apps cannot use has its own title, and the size cap its own', st(job('x', 'failed', { error: { code: 'DEBRID_PLAN_NO_APPS', message: '' } })).lead === "Your TorBox plan can't be used from apps" && st(job('x', 'failed', { error: { code: 'DEBRID_TOO_LARGE', message: '' } })).lead === 'Too big for your TorBox plan');
-  check('a busy service says when it tries again', st(job('x', 'cloud', { error: { code: 'DEBRID_UNAVAILABLE', message: '' }, retryAtMs: 120_000 })).lead === "TorBox isn't answering. Trying again in 2 min.");
-  check('done says Downloaded', st(job('x', 'done')).lead === 'Downloaded');
+  check('a busy service says when it tries again', st(job('x', 'cloud', { error: { code: 'DEBRID_UNAVAILABLE', message: '' }, retryAtMs: 120_000 })).lead === "TorBox לא עונה. מנסה שוב בעוד 2 דק׳.");
+  check('done says Downloaded', st(job('x', 'done')).lead === 'ההורדה הסתיימה');
   check('the line never pulses or trails dots', ['checking', 'adding', 'cloud', 'ready', 'removing'].every((p) => !/…|\.\.\./.test(st(job('x', p)).text)));
 
   const acts = (j, kids = []) => m.debridActions({ job: j, children: kids }).map((a) => a.kind).join();
@@ -117,17 +117,17 @@ async function main() {
   check('done offers open and share for one file, Open folder for several, then remove', acts(job('x', 'done'), [kid('1', 'x', { state: 'finished' })]) === 'open,share,remove' && acts(job('x', 'done'), [kid('1', 'x', { state: 'finished' }), kid('2', 'x', { state: 'finished' })]) === 'openFolder,remove');
   const btn = (j, kids = []) => m.debridRowButton({ job: j, children: kids })?.kind ?? null;
   check('a row button shows while working, when a choice is due, and when done; a stopped row has none', btn(job('x', 'downloading'), [kid('1', 'x')]) === 'pause' && btn(job('x', 'choose')) === 'chooseFiles' && btn(job('x', 'done'), [kid('1', 'x', { state: 'finished' })]) === 'open' && ['ask', 'limit', 'sign_in', 'failed', 'cloud', 'removing'].every((p) => btn(job('x', p)) === null));
-  check('a finished torrent of many files offers Open folder', m.debridActions({ job: job('x', 'done'), children: [kid('1', 'x', { state: 'finished' }), kid('2', 'x', { state: 'finished' })] })[0].label === 'Open folder');
+  check('a finished torrent of many files offers Open folder', m.debridActions({ job: job('x', 'done'), children: [kid('1', 'x', { state: 'finished' }), kid('2', 'x', { state: 'finished' })] })[0].label === 'פתח תיקייה');
   check('every debrid status line starts with the cloud', ['checking', 'cloud', 'ask', 'done', 'failed'].every((p) => st(job('x', p)).cloud === true));
-  check('an offline job reads Waiting for a connection', st(job('x', 'downloading', { files: [file('a', 100)] }), [kid('1', 'x', { state: 'paused', pausedBy: 'offline' })]).lead === 'Waiting for a connection');
+  check('an offline job reads ממתין לחיבור', st(job('x', 'downloading', { files: [file('a', 100)] }), [kid('1', 'x', { state: 'paused', pausedBy: 'offline' })]).lead === 'ממתין לחיבור');
   const dc = await import('../utils/debridCopy.ts');
-  check('the Remove note says whether the service keeps its copy', dc.debridRemoveNote({ service: 'torbox', phase: 'cloud', addedByMaglev: false }) === 'It stays on TorBox, because it was there before you sent it.' && dc.debridRemoveNote({ service: 'torbox', phase: 'cloud', addedByMaglev: true }) === "It's also removed from TorBox." && dc.debridRemoveNote({ service: 'torbox', phase: 'cloud' }) === null);
+  check('the Remove note says whether the service keeps its copy', dc.debridRemoveNote({ service: 'torbox', phase: 'cloud', addedByMaglev: false }) === 'היא נשארת ב-TorBox, כי היא הייתה שם לפני ששלחת אותה.' && dc.debridRemoveNote({ service: 'torbox', phase: 'cloud', addedByMaglev: true }) === "היא תוסר גם מ-TorBox." && dc.debridRemoveNote({ service: 'torbox', phase: 'cloud' }) === null);
   check('no debrid word says Maglev for the phone path', !/Download with Maglev|Use Maglev|This phone/.test(JSON.stringify([dc.debridErrorCopy('DEBRID_PLAN', 'torbox'), dc.debridActionLabel('maglev', 'torbox'), dc.debridDetailCopy.askBody('torbox')])));
   check('the 10 GB cap is named only for a Free plan', /10 GB/.test(dc.debridErrorCopy('DEBRID_TOO_LARGE', 'torbox', { freePlan: true }).body) && !/10 GB/.test(dc.debridErrorCopy('DEBRID_TOO_LARGE', 'torbox').body) && !/10 GB/.test(dc.debridErrorCopy('DEBRID_TOO_LARGE', 'torbox', { freePlan: false }).body));
-  check('the no-apps body says what to do', /directly/.test(dc.debridErrorCopy('DEBRID_PLAN_NO_APPS', 'torbox').body) && /paid/.test(dc.debridErrorCopy('DEBRID_PLAN_NO_APPS', 'torbox').body));
+  check('the no-apps body says what to do', /ישירות/.test(dc.debridErrorCopy('DEBRID_PLAN_NO_APPS', 'torbox').body) && /בתשלום/.test(dc.debridErrorCopy('DEBRID_PLAN_NO_APPS', 'torbox').body));
   check('every debrid service is marked Experimental', ['torbox', 'alldebrid', 'realdebrid', 'offcloud'].every((s) => dc.isExperimentalService(s)));
   check('removing offers nothing', acts(job('x', 'removing')) === '');
-  check('archives are named when a job holds them', m.debridArchiveLine(job('x', 'done', { files: [file('a.rar', 1), file('b.rar', 1), file('c.rar', 1)] })) === 'Saved as they came: 3 .rar files.');
+  check('archives are named when a job holds them', m.debridArchiveLine(job('x', 'done', { files: [file('a.rar', 1), file('b.rar', 1), file('c.rar', 1)] })) === 'נשמרו כפי שהגיעו: 3 קבצים מסוג .rar.');
 
   if (failed) {
     console.error(`\n${failed} failed`);

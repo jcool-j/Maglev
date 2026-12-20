@@ -147,7 +147,7 @@ export default function InterfaceSettings() {
         />
         <ChipGroup
           label="שורות שם ההעברה"
-          caption="How many lines a long name can use on each card in Transfers. Full name shows all of it."
+          caption="מספר השורות לשם ארוך בכרטיס העברה. בחר ״שם מלא״ כדי להציג את כולו."
           options={TRANSFER_LINE_CHOICES}
           value={transferNameLines}
           onChange={setTransferNameLines}
@@ -155,7 +155,7 @@ export default function InterfaceSettings() {
         />
         <ListRow
           title="סך המהירויות"
-          subtitle="Shows total download and upload speed above your transfers, with Pause all."
+          subtitle="מציג את מהירות ההורדה וההעלאה הכוללת מעל ההעברות, עם כפתור להשהיית הכול."
           accessory={
             <Toggle
               value={a.showSpeedTotals}

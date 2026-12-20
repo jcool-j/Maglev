@@ -22,7 +22,8 @@ function find(tree, predicate) {
 }
 
 async function main() {
-  const { fontStyleCopy, pageMenuCopy, folderViewCopy } = await import('../constants/copy.ts');
+  const { fontStyleCopy, pageMenuCopy, folderViewCopy, transferStatusCopy } = await import('../constants/copy.ts');
+  const { formatEta, etaLabelSecs } = await import('../utils/rates.ts');
   const { fontFamilies, FONT_SLOTS } = await import('../constants/fontStyles.ts');
   const { bulkSummary } = await import('../utils/bulkSummary.ts');
   const { debridSheetCopy } = await import('../constants/debridSettingsCopy.ts');
@@ -59,6 +60,16 @@ async function main() {
   assert.doesNotMatch(debridSheetCopy.copied(debridSheetCopy.codeWord.torbox), /\b(?:PIN|code)\b/u);
   const account = parsed('components/settings/DebridAccountSheet.tsx');
   assert.equal(find(account, (n) => ts.isBinaryExpression(n) && ts.isStringLiteral(n.right) && n.left.getText(account) === 'word' && n.right.text === 'PIN').length, 1);
+
+  // Display adaptation must never change the values used by ETA hysteresis.
+  const canonicalEta = formatEta(180, null);
+  assert.equal(canonicalEta, '3 min');
+  assert.equal(etaLabelSecs(canonicalEta), 180);
+  assert.equal(formatEta(185, canonicalEta), canonicalEta);
+  assert.equal(transferStatusCopy.etaLeft(canonicalEta), 'נותרו 3 דק׳');
+  assert.equal(transferStatusCopy.etaLeft('2 h 5 min'), 'נותרו 2 שע׳ 5 דק׳');
+  assert.equal(transferStatusCopy.etaLeft('<1 min'), 'נותרו פחות מדקה');
+  assert.equal(transferStatusCopy.etaLeft('over a day'), 'נותרו יותר מיום');
 
   const topicIds = new Set(TIP_TOPICS.map(({ id }) => id));
   assert.ok(TIPS.every(({ topic }) => topicIds.has(topic)));

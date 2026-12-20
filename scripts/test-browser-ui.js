@@ -369,9 +369,9 @@ async function main() {
   }
   check('perf measure prints null percentiles when no frames', /f\+0 == 0[\s\S]{0,120}\\"p50\\":null[\s\S]{0,200}no frames \(list empty\?\)/.test(read('scripts/perf/measure.sh')));
   // 0.15: the Browser button is a compact labelled button (globe + the word) that hides when the Browser tab is on.
-  check('search tab has a labelled Browser button', />\s*Browser\s*</.test(read('app/(tabs)/search.tsx')) && /accessibilityLabel="Open the browser"/.test(read('app/(tabs)/search.tsx')));
+  check('search tab has a labelled Browser button', />\s*דפדפן\s*</.test(read('app/(tabs)/search.tsx')) && /accessibilityLabel="פתח את הדפדפן"/.test(read('app/(tabs)/search.tsx')));
   check('settings list has Browser row', /route: 'browser'/.test(read('app/(tabs)/settings.tsx')));
-  check('add-download offers Open in browser', /Open in browser/.test(read('app/add-download.tsx')));
+  check('add-download offers Open in browser', /label: "פתח בדפדפן(?: של Maglev)?"/.test(read('app/add-download.tsx')));
 
   if (failed) {
     console.error(`\n${failed} check(s) failed`);

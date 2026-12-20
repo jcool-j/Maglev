@@ -170,7 +170,7 @@ export function debridActionLabel(kind: DebridRowActionKind, service: DebridServ
     case 'openFolder':
       return "פתח תיקייה";
     case 'share':
-      return 'Share';
+      return 'שתף';
   }
 }
 
@@ -184,14 +184,14 @@ export const debridRowCopy = {
   fetching: (service: DebridService) => `${DEBRID_NAMES[service]} מביא את זה`,
   noPeers: (service: DebridService) => `${DEBRID_NAMES[service]} עדיין לא מוצא מי משתף את זה`,
   /** A torrent that was already on the account waits for its owner to pick the files there. Maglev doesn't pick for them. */
-  chooseOnService: (service: DebridService) => `בחר קודם את הקבצים ב-${DEBRID_NAMES[service]} first`,
+  chooseOnService: (service: DebridService) => `בחר קודם את הקבצים ב-${DEBRID_NAMES[service]}`,
   choose: (service: DebridService) => `מוכן ב-${DEBRID_NAMES[service]} · בחר קבצים`,
   ready: (service: DebridService) => `מקבל קישור מ-${DEBRID_NAMES[service]}`,
   freshLink: (service: DebridService | null) => (service ? `מקבל קישור חדש מ-${DEBRID_NAMES[service]}` : "מקבל קישור חדש"),
-  signIn: (service: DebridService) => `היכנס שוב ל-${DEBRID_NAMES[service]} again`,
+  signIn: (service: DebridService) => `היכנס שוב ל-${DEBRID_NAMES[service]}`,
   failed: (service: DebridService) => `${DEBRID_NAMES[service]} לא הצליח להביא את זה`,
   removing: (service: DebridService) => `מסיר מ-${DEBRID_NAMES[service]}`,
-  done: "הורד",
+  done: "ההורדה הסתיימה",
   paused: "מושהה",
   /** The phone is offline: the transfer waits for its link to come back, nothing is wrong. */
   offline: "ממתין לחיבור",
@@ -228,7 +228,7 @@ export const debridDetailCopy = {
   removeDelete: "הסר ומחק קבצים",
   stillOnService: (service: DebridService) => `היא עדיין ב-${DEBRID_NAMES[service]}.`,
   openService: (service: DebridService) => `פתח את ${DEBRID_NAMES[service]}`,
-  archives: (n: number, ext: string) => `נשמרו כפי שהגיעו: ${n} ${ext} ${n === 1 ? 'קובץ' : 'קבצים'}.`,
+  archives: (n: number, ext: string) => `נשמרו כפי שהגיעו: ${n} ${n === 1 ? 'קובץ' : 'קבצים'} מסוג ${ext}.`,
   fileSkipped: "לא מורידים",
   fileWaiting: "ממתין לקישור",
   handedToMaglev: "מוריד ישירות.",

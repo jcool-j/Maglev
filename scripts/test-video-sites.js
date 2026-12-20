@@ -63,7 +63,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   check('youtube: never picks the dynamic-range-compressed audio', !yt.options.some((o) => (o.audio?.url ?? '').includes('140-drc')));
   const aud = yt.options[yt.options.length - 1];
   check('youtube: last option is Audio only (m4a)', aud.id === 'audio-140' && aud.ext === 'm4a' && aud.audio === null && aud.height === null);
-  check('youtube: Audio only (the m4a itself, an exact length) reads plainly', aud.label === 'Audio only · 9.8 MB' && aud.sizeExact === true, aud.label);
+  check('youtube: Audio only (the m4a itself, an exact length) reads plainly', aud.label === 'שמע בלבד · 9.8 MB' && aud.sizeExact === true, aud.label);
   check('youtube: playlists and storyboards are never offered', yt.options.every((o) => /^https:\/\//.test(o.video.url) && !/sb\d|233|234|m3u8/.test(o.id)));
   check('youtube: at most eight qualities plus audio', yt.options.length === 9);
 
@@ -193,8 +193,8 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   check('youllGet: M4A taken out of a video says downloads ~', DO.youllGet({ mode: 'audio', picked: pickOf(exactSingle.options[1]), soundLanguage: null, soundQuality: null, subtitleCount: 0 }) === 'M4A audio · downloads ~4.8 MB');
   check('youllGet: the m4a stream itself is plain', DO.youllGet({ mode: 'audio', picked: pickOf(aud), soundLanguage: null, soundQuality: 'normal', subtitleCount: 0 }) === 'M4A audio, Normal quality · 9.8 MB');
   const mp3Est = DO.mp3EstBytes('small', 600);
-  check('youllGet: MP3 is an estimate with "~", and a dash row when the length is unknown', DO.youllGet({ mode: 'audio', picked: { height: null, estBytes: mp3Est, sizeExact: false }, soundLanguage: null, soundQuality: null, subtitleCount: 0, mp3: 'small' }) === 'MP3 audio, Small quality · ~9.3 MB' && DO.mp3RowLabel(mp3Est) === 'Audio only · ~9.3 MB' && DO.mp3RowLabel(null) === 'Audio only · —');
-  check('mobileDataLine: an estimate has "~", an exact size does not', CP.mobileDataLine(true, false, 5000000, false) === "You're on mobile data. This is ~4.8 MB." && CP.mobileDataLine(true, false, 5000000) === "You're on mobile data. This is 4.8 MB.");
+  check('youllGet: MP3 is an estimate with "~", and a dash row when the length is unknown', DO.youllGet({ mode: 'audio', picked: { height: null, estBytes: mp3Est, sizeExact: false }, soundLanguage: null, soundQuality: null, subtitleCount: 0, mp3: 'small' }) === 'MP3 audio, Small quality · ~9.3 MB' && DO.mp3RowLabel(mp3Est) === 'שמע בלבד · ~9.3 MB' && DO.mp3RowLabel(null) === 'שמע בלבד · —');
+  check('mobileDataLine: an estimate has "~", an exact size does not', CP.mobileDataLine(true, false, 5000000, false) === "אתה בנתונים ניידים. הגודל הוא ~4.8 MB." && CP.mobileDataLine(true, false, 5000000) === "אתה בנתונים ניידים. הגודל הוא 4.8 MB.");
   check('download options: MP3 mode shows the MP3 estimate on the card, and Audio has no Small/Normal sound chips', /mp3Mode \? mp3RowLabel\(mp3Est\)/.test(read('app/download-options.tsx')) && /const showSoundQuality = !audioMode && /.test(read('app/download-options.tsx')));
   check('combined-site audioOptions is empty', x.audioOptions.length === 0 && ig.audioOptions.length === 0);
 
@@ -289,11 +289,11 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
 
   // ---- error copy
   const M = V.VIDEO_SITE_MESSAGES;
-  check('login error says who shows it and answers on Download options (Open), not the browser', /signed in/.test(M.SITE_NEEDS_LOGIN) && !V.errorOffersBrowser('SITE_NEEDS_LOGIN') && V.videoSiteErrorAction('SITE_NEEDS_LOGIN').primary === 'open');
-  check('unsupported site offers the browser', V.errorOffersBrowser('SITE_NOT_SUPPORTED') && /Open it in Maglev's browser/.test(M.SITE_NOT_SUPPORTED));
-  check('a failed read offers Try again, not the browser', !V.errorOffersBrowser('SITE_FAILED') && M.SITE_FAILED === "Couldn't read this video. Try again.");
-  check('the words come from the code, never from a message; an unknown code falls back', V.videoSiteErrorMessage('SITE_FAILED', { message: 'Custom' }) === M.SITE_FAILED && V.videoSiteErrorMessage('SITE_NEEDS_LOGIN', {}) === M.SITE_NEEDS_LOGIN && V.videoSiteErrorMessage('???') === M.SITE_FAILED && V.videoSiteErrorMessage(undefined) === M.SITE_FAILED && V.videoSiteErrorMessage('SIGN_IN_MISSING', { site: 'x.com', source: 'file' }) === 'The cookies file you imported has nothing for x.com.');
-  check('the site is named where the code needs one', V.videoSiteErrorMessage('SITE_NEEDS_LOGIN', { site: 'youtube.com' }) === 'youtube.com only shows this video to people who are signed in.' && V.videoSiteErrorMessage('SITE_SIGN_IN_REFUSED', { site: 'vimeo.com' }) === "Your vimeo.com account can't watch this video. It may be for members only or private.");
+  check('login error says who shows it and answers on Download options (Open), not the browser', /רק למי שמחובר/.test(M.SITE_NEEDS_LOGIN) && !V.errorOffersBrowser('SITE_NEEDS_LOGIN') && V.videoSiteErrorAction('SITE_NEEDS_LOGIN').primary === 'open');
+  check('unsupported site offers the browser', V.errorOffersBrowser('SITE_NOT_SUPPORTED') && /פתח את הדף בדפדפן של Maglev/.test(M.SITE_NOT_SUPPORTED));
+  check('a failed read offers Try again, not the browser', !V.errorOffersBrowser('SITE_FAILED') && M.SITE_FAILED === 'לא ניתן היה לקרוא את הסרטון הזה. נסה שוב.');
+  check('the words come from the code, never from a message; an unknown code falls back', V.videoSiteErrorMessage('SITE_FAILED', { message: 'Custom' }) === M.SITE_FAILED && V.videoSiteErrorMessage('SITE_NEEDS_LOGIN', {}) === M.SITE_NEEDS_LOGIN && V.videoSiteErrorMessage('???') === M.SITE_FAILED && V.videoSiteErrorMessage(undefined) === M.SITE_FAILED && V.videoSiteErrorMessage('SIGN_IN_MISSING', { site: 'x.com', source: 'file' }) === 'בקובץ ה-cookies שייבאת אין כלום עבור x.com.');
+  check('the site is named where the code needs one', V.videoSiteErrorMessage('SITE_NEEDS_LOGIN', { site: 'youtube.com' }) === 'youtube.com מציג את הסרטון הזה רק למי שמחובר.' && V.videoSiteErrorMessage('SITE_SIGN_IN_REFUSED', { site: 'vimeo.com' }) === 'החשבון שלך ב-vimeo.com לא יכול לצפות בסרטון הזה. ייתכן שהוא לחברים בלבד או פרטי.');
   check('every sign-in code has copy and a Close or Open step', V.SIGN_IN_ERROR_CODES.every((c) => typeof M[c] === 'string' && ['open', 'close'].includes(V.videoSiteErrorAction(c).primary)));
   check('no jargon in any message', Object.values(M).every((m) => !/yt-dlp|python|codec|format|extractor|ffmpeg/i.test(m)));
 
@@ -309,12 +309,26 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   }
   // The card's and the notification's body is QuickShareText.errorBody. Every code's TS body is in it (a code that names the
   // site holds the words after the site), and its titles are quickShareCopy.video.errorTitles.
-  for (const code of Object.keys(M).filter((c) => c !== 'SITE_NO_FORMAT' && c !== 'SITE_FAILED')) {
-    // The tail of the sentence is the part Kotlin holds as plain text (it builds the site's name in front of it).
-    const tail = M[code].slice(-40).replace(/"/g, '\\"');
-    // A body that says "post" for a post link holds the noun as `${if (post) "post" else "video"}`; read it as the video wording.
-    const videoText = quickText.split('${if (post) "post" else "video"}').join('video');
-    check(`QuickShareText has the body of ${code}`, quickText.includes(`"${code}"`) && videoText.includes(tail), M[code]);
+  {
+    const body = quickText.slice(quickText.indexOf('fun errorBody('), quickText.indexOf('enum class ErrorStep'));
+    const dynamic = new Set(['SITE_NEEDS_LOGIN', 'SITE_SIGN_IN_REFUSED', 'SIGN_IN_MISSING']);
+    for (const [code, expected] of Object.entries(M)) {
+      if (dynamic.has(code)) continue;
+      if (code === 'SITE_FAILED') {
+        check('QuickShareText generic failure matches the normal video fallback', body.includes(`else ${JSON.stringify(expected)}`));
+        continue;
+      }
+      check(`QuickShareText has exactly the matching body for ${code}`, body.includes(`"${code}" -> ${JSON.stringify(expected)}`), expected);
+    }
+    const video = V.videoSiteErrorMessage('SITE_NEEDS_LOGIN', { site: 'example.net' });
+    const post = V.videoSiteErrorMessage('SITE_NEEDS_LOGIN', { site: 'example.net' }, true);
+    check('QuickShare and the app keep the site and distinguish posts from videos',
+      body.includes('"SITE_NEEDS_LOGIN" -> "${siteOr(site)} מציג את ${if (post) "הפוסט" else "הסרטון"} הזה רק למי שמחובר."') &&
+      video === 'example.net מציג את הסרטון הזה רק למי שמחובר.' && post === 'example.net מציג את הפוסט הזה רק למי שמחובר.');
+    check('the missing cookies-file branch in QuickShare uses the same site-aware copy',
+      body.includes('if (source == "file") "בקובץ ה-cookies שייבאת אין כלום עבור ${siteOr(site)}."') &&
+      V.videoSiteErrorMessage('SIGN_IN_MISSING', { source: 'file', site: 'example.net' }) === 'בקובץ ה-cookies שייבאת אין כלום עבור example.net.');
+    check('an inherited property name is not an error code', V.videoSiteErrorMessage('constructor') === M.SITE_FAILED);
   }
   // A post link says "post" on the card and in the notification too: Kotlin's post hosts are exactly the post sites' hosts in the shared list.
   {
@@ -322,7 +336,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
     const hosts = JSON.parse(read('constants/videoHosts.json')).hosts.map((x) => x.host);
     const postHosts = hosts.filter((h) => V.isPostLink(`https://${h}/x`));
     check('Kotlin names every post site host', postHosts.length > 0 && postHosts.every((h) => hostsKt.includes(`"${h}"`)), postHosts.join(' '));
-    check('QuickShareText says post for a post link', quickText.includes('fun errorTitle(code: String?, source: String? = null, post: Boolean = false)') && quickText.includes('Couldn\'t read this post. Try again.') && quickText.includes('if (post) "Couldn\'t read this post" else "Couldn\'t read this video"'));
+    check('QuickShareText says post for a post link', quickText.includes('fun errorTitle(code: String?, source: String? = null, post: Boolean = false)') && quickText.includes('לא ניתן היה לקרוא את הפוסט הזה. נסה שוב.') && quickText.includes('if (post) "לא ניתן היה לקרוא את הפוסט הזה" else "לא ניתן היה לקרוא את הסרטון הזה"'));
   }
   const Q = await import('../constants/copy.ts');
   const titles = Q.quickShareCopy.video.errorTitles;
@@ -495,7 +509,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
     check('kotlin card: Photo and All go to the queue, All with the videos and each photo marked', /if \(photo \|\| all\) \{ downloadItems\(all\); return \}/.test(flow) && /if \(withVideos\) e \+ \("kind" to \(if \(isPhoto\) "photo" else "video"\)\)/.test(flow) && /PlaylistQueue\.start\(app, granted\)/.test(flow));
     const qt = read(`${KT}share/QuickShareText.kt`);
     const C = (await import('../constants/copy.ts')).photoCopy;
-    check('kotlin card: the All words are the app\'s', qt.includes(`ALL = "${C.allLabel}"`) && qt.includes(`"${C.allOneByOne('best')}"`) && qt.includes(`"${C.allOneByOne('720p').replace('720p', '$quality')}"`) && C.youllGetItems(3, 2) === "You'll get 3 photos and 2 videos" && C.youllGetItems(1, 1) === "You'll get 1 photo and 1 video" && C.youllGetItems(0, 2) === "You'll get 2 videos");
+    check('kotlin card: the All words are the app\'s', qt.includes(`ALL = "${C.allLabel}"`) && qt.includes(`"${C.allOneByOne('best')}"`) && qt.includes(`"${C.allOneByOne('720p').replace('720p', '$quality')}"`) && C.youllGetItems(3, 2) === "תקבל 3 תמונות ו2 סרטונים" && C.youllGetItems(1, 1) === "תקבל תמונה אחת וסרטון אחד" && C.youllGetItems(0, 2) === "תקבל 2 סרטונים");
     check('kotlin card: the photo words are the app\'s', qt.includes(`PHOTO = "${C.label}"`) && qt.includes(`"${C.youllGetOne(1080, 1350).replace('1080 × 1350', '$width × $height')}"`) && qt.includes(`"${C.cardAll(5).replace('5', '$n')}"`) && qt.includes(`"${C.oneByOne}"`));
     check('kotlin info: both builders pick photos the same way', read(`${KT}videosites/VideoSiteInfo.kt`).includes('fun photosOf') && read(`${KT}videosites/VideoSiteInfo.kt`).includes('photosOf(r),'));
     const opts = read('app/download-options.tsx');
@@ -546,7 +560,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
     check('jiosaavn: a queue entry with only sound saves as Audio, and list links lose yt-dlp\'s own fragment', /soundOnly[\s\S]{0,120}if \(soundOnly\) "audio"/.test(read(`modules/maglev-engine/android/src/main/java/com/maglev/engine/videosites/PlaylistQueue.kt`)) && kt.includes('#__youtubedl_smuggle=') && kt.includes('plainEntryUrl(rawUrl)'));
     // Snapchat: Spotlight and short links are read; stories and profiles end on their own message; a broken reader says so.
     check('snapchat: Spotlight, short links, stories and profiles are on the list; the home page is not', ['https://www.snapchat.com/spotlight/W7_abc', 'https://www.snapchat.com/@someone/spotlight/W7_abc', 'https://snapchat.com/t/AbCd1234', 'https://story.snapchat.com/p/x', 'https://www.snapchat.com/add/someone', 'https://www.snapchat.com/@someone'].every((u) => V.isVideoLink(u) && V.videoSiteName(u) === 'Snapchat') && !V.isVideoLink('https://www.snapchat.com/'));
-    check('snapchat: both codes end on Close with their own words', ['SITE_SNAPCHAT_DOWN', 'SITE_SNAPCHAT_STORY'].every((c) => V.videoSiteErrorAction(c).primary === 'close' && V.videoSiteErrorAction(c).secondary === null) && M.SITE_SNAPCHAT_DOWN === "Snapchat isn't working right now. Maglev updates its video reader on its own, so try again later." && M.SITE_SNAPCHAT_STORY === "Snapchat stories and profiles can't be saved.");
+    check('snapchat: both codes end on Close with their own words', ['SITE_SNAPCHAT_DOWN', 'SITE_SNAPCHAT_STORY'].every((c) => V.videoSiteErrorAction(c).primary === 'close' && V.videoSiteErrorAction(c).secondary === null) && M.SITE_SNAPCHAT_DOWN === "Snapchat לא עובד כרגע. Maglev מעדכן את קורא הווידאו שלו בעצמו, ולכן נסה שוב מאוחר יותר." && M.SITE_SNAPCHAT_STORY === "אי אפשר לשמור סטוריז ופרופילים של Snapchat.");
     check('snapchat: kotlin follows a short link, sorts stories out before the read and maps a broken reader', /if \(VideoHosts\.isSnapchat\(read\.url\)\) read\.target = snapchatTarget\(read\)/.test(kt) && kt.includes('read.error = if (VideoHosts.isSnapchat(read.url)) snapchatError(e) else e') && /YoutubeDLRequest\(read\.target \?: read\.url\)/.test(kt) && /instanceFollowRedirects = false[\s\S]{0,400}isLanHost|isLanHost[\s\S]{0,400}instanceFollowRedirects = false/.test(kt));
   }
   check('the plugin copies the host list into the APK for Kotlin', read('plugins/withShareIntents.js').includes("'videoHosts.json'"));
@@ -564,9 +578,9 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   const mock = read('modules/maglev-engine/src/MaglevMockEngine.ts');
   check('mock engine never invents video qualities', /videoSitesResolve[\s\S]{0,200}VIDEO_SITES_UNAVAILABLE/.test(mock));
   const screen = read('app/add-download.tsx');
-  check('screen reads video pages and shows the reading state', screen.includes('videoSitesResolve') && screen.includes('Reading the video…') && screen.includes('isVideoLink'));
-  check('screen exposes Sound chips and forwards extractAudio', screen.includes('label="Sound"') && screen.includes('extractAudio: true') && screen.includes('applySoundQuality'));
-  check('screen: Open in browser for login and unsupported errors', screen.includes('errorOffersBrowser') && screen.includes("label: 'Open in browser'"));
+  check('screen reads video pages and shows the reading state', screen.includes('videoSitesResolve') && screen.includes('קורא את הסרטון…') && screen.includes('isVideoLink'));
+  check('screen exposes Sound chips and forwards extractAudio', screen.includes('label="צליל"') && screen.includes('extractAudio: true') && screen.includes('applySoundQuality'));
+  check('screen: Open in browser for login and unsupported errors', screen.includes('errorOffersBrowser') && screen.includes('label: "פתח בדפדפן של Maglev"') && screen.includes('openBrowser(router'));
   check('screen: never says yt-dlp', !/yt-dlp|ytdlp/i.test(screen));
   const mh = await import('../utils/browser/mediaHit.ts');
   const ytHit = { kind: 'video', url: null, unusable: 'blob', videoClass: 'blob', poster: null, linkHref: null, alt: '', pageUrl: 'https://m.youtube.com/watch?v=jNQXAC9IVRw' };
@@ -642,9 +656,9 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   check('mark: a refresh sends it for the read\'s cookies only; the engine never changes the mark on a new link', /fromRead: true/.test(hookSrc)
     && refreshRs.length > 0 && bindRs.length > 0 && !/from_read/.test(refreshRs) && !/from_read/.test(bindRs));
   const DC = await import('../utils/downloadCopy.ts');
-  check('card: says Video sites need an update for a refused video-site download', DC.downloadStatus(dl({})).lead === 'Video sites need an update');
-  check('card: the button is Update, then Paste new link', DC.downloadActions(dl({})).map((a) => a.label).join() === 'Update,Paste new link');
-  check('card: other sites keep Paste new link', DC.downloadActions(dl({ pageUrl: 'https://example.com/a' })).map((a) => a.label).join() === 'Paste new link');
+  check('card: says Video sites need an update for a refused video-site download', DC.downloadStatus(dl({})).lead === 'אתרי וידאו צריכים עדכון');
+  check('card: the button is Update, then Paste new link', DC.downloadActions(dl({})).map((a) => a.label).join() === 'עדכן,הדבק קישור חדש');
+  check('card: other sites keep Paste new link', DC.downloadActions(dl({ pageUrl: 'https://example.com/a' })).map((a) => a.label).join() === 'הדבק קישור חדש');
 
   // ---- TikTok (issue 689): links signed for the read's cookies, a restart, and a pasted page
   // TikTok signs each video link for the `tt_chain_token` cookie its page set; fetched without it, the link gets 403.
@@ -667,7 +681,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   // A restart loses the signed link and the cookies: the download waits as an expired link the app refreshes, never "Needs sign-in".
   const lost = dl({ pageUrl: 'https://www.tiktok.com/@tiktok/video/7366196093748546821', fromRead: true, error: { code: 'LINK_EXPIRED', message: 'This link expired. It needs a fresh one to continue.' } });
   check('tiktok: a link lost on restart refreshes by itself and the card says Link expired · Update', R.shouldRefresh(lost, undefined, t0)
-    && DC.downloadStatus(lost).lead === 'Link expired · Update' && DC.linkProblem(lost).body === 'This link expired. It needs a fresh one to continue.');
+    && DC.downloadStatus(lost).lead === 'הקישור פג תוקף · עדכן' && DC.linkProblem(lost).body === 'הקישור הזה פג תוקף. דרוש קישור חדש כדי להמשיך.');
   // Paste new link: what the TikTok app shares is the video's page. It is read like the first add, never probed as a file.
   const ttDl = { pageUrl: 'https://www.tiktok.com/@tiktok/video/7366196093748546821', fromRead: true };
   check('paste: a video-site page link on a read download is read as a page', R.pastedLinkUse(ttDl, 'https://www.tiktok.com/@tiktok/video/7366196093748546821?_r=1') === 'read');
@@ -737,7 +751,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   const vset = read('app/settings/video-sites.tsx') + read('components/settings/VideoSiteUpdates.tsx');
   const idx = read('utils/settingsIndex.ts');
   check('settings: the video site update rows live on the Video sites page, not on Updates or Downloads', !dset.includes('Video sites') && !dset.includes('VideoSitesRow')
-    && !uset.includes('Keep video sites working') && !uset.includes('VideoSitesSection') && vset.includes('<VideoSiteUpdates />') && vset.includes('title="Video site helper"') && vset.includes('Keep video sites working') && vset.includes('Update on mobile data') && vset.includes('videoSitesUpdate()'));
+    && !uset.includes('Keep video sites working') && !uset.includes('שמור על אתרי וידאו פעילים') && !uset.includes('VideoSitesSection') && vset.includes('<VideoSiteUpdates />') && vset.includes('title="עוזר אתרי וידאו"') && vset.includes('שמור על אתרי וידאו פעילים') && vset.includes('עדכן בנתונים סלולריים') && vset.includes('videoSitesUpdate()'));
   check('settings: prefs default on / off and reach native', /videoSitesAuto: true, videoSitesMobile: false/.test(read('utils/prefs/update.ts')) && hook.includes('videoSitesConfigure(videoSitesAuto, videoSitesMobile)'));
   check('settings rows are searchable', ['video-sites-keep-working', 'video-sites-update-mobile', 'video-sites-helper'].every((id) => idx.includes(`"${id}"`)));
 
@@ -745,13 +759,13 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   const sc = V.buildVideoSiteInfo(fixture('soundcloud'));
   check('soundcloud: one row, Audio only, from the 160 kbps AAC playlist', sc.options.length === 1 && sc.options[0].id === 'audio-hls_aac_160k' && sc.options[0].audioOnly, sc.options.map((o) => o.id));
   check('soundcloud: the row is a playlist for the stream path, with its Referer and User-Agent', sc.options[0].stream === 'hls' && sc.options[0].video.url.endsWith('aac160.m3u8') && V.engineHeaders(sc.options[0].video).Referer === 'https://soundcloud.com/' && V.engineHeaders(sc.options[0].video)['User-Agent'] === 'Mozilla/5.0');
-  check('soundcloud: size is the bitrate times the length, shown as an estimate', sc.options[0].estBytes === 4_800_000 && sc.options[0].sizeExact === false && sc.options[0].label === 'Audio only · ~4.6 MB', sc.options[0].label);
+  check('soundcloud: size is the bitrate times the length, shown as an estimate', sc.options[0].estBytes === 4_800_000 && sc.options[0].sizeExact === false && sc.options[0].label === 'שמע בלבד · ~4.6 MB', sc.options[0].label);
   check('soundcloud: Opus playlists and the plain mp3 are not the pick', !sc.options.some((o) => /opus|mp3/.test(o.id)));
   const mp3Hls = V.buildVideoSiteInfo({ title: 'x', formats: [{ format_id: 'm', url: 'https://s.test/m.m3u8', ext: 'mp3', vcodec: 'none', acodec: 'mp3', abr: 128, protocol: 'm3u8_native' }] });
   check('stream rows: an MP3 playlist is not a row (only AAC is copied into an .m4a)', mp3Hls.options.length === 0, mp3Hls.options.map((o) => o.id));
   check('soundcloud: no sound tiers or tracks (the stream path takes the one rendition)', sc.audioOptions.length === 0 && sc.audioTracks.length === 0);
   const scNoRate = V.buildVideoSiteInfo({ title: 'x', formats: [{ format_id: 'a', url: 'https://s.test/a.m3u8', ext: 'm4a', vcodec: 'none', acodec: 'mp4a.40.2', protocol: 'm3u8_native' }] });
-  check('stream with no bitrate or length: the size stays unknown', scNoRate.options[0].estBytes === null && scNoRate.options[0].label === 'Audio only · —', scNoRate.options[0].label);
+  check('stream with no bitrate or length: the size stays unknown', scNoRate.options[0].estBytes === null && scNoRate.options[0].label === 'שמע בלבד · —', scNoRate.options[0].label);
   // A locked playlist, a picture-only playlist and a DASH read with no manifest address are never offered.
   const unusable = V.buildVideoSiteInfo({
     title: 'x',
@@ -993,7 +1007,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
         /KEY_SHARE_ACTION = "share_action"/.test(prefsKt) && /rules\["shareAction"\][\s\S]{0,80}SHARE_ACTIONS/.test(prefsKt) && /getString\(KEY_SHARE_ACTION, "card"\) == "download"/.test(prefsKt));
     const page = read('app/settings/video-sites.tsx');
     check('share setting is the first card on Video sites, and asks for notifications when Download right away is picked',
-      page.indexOf('videoSitesCopy.shareAction.label') > 0 && page.indexOf('videoSitesCopy.shareAction.label') < page.indexOf('label="Save as"') && /requestNotifications\(\)/.test(page));
+      page.indexOf('videoSitesCopy.shareAction.label') > 0 && page.indexOf('videoSitesCopy.shareAction.label') < page.indexOf('label="שמור כ"') && /requestNotifications\(\)/.test(page));
     {
       const VS = V;
       const C = (await import('../constants/copy.ts')).videoSitesCopy.shareAction;
@@ -1068,12 +1082,12 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   const DCP = await import('../utils/downloadCopy.ts');
   const mp3Row = (muxProgress) => ({ id: 'a', name: 'S.mp3', state: 'verifying', audioConvert: { format: 'mp3', kbps: 0, title: '', artist: '', coverPath: '' }, muxProgress, size: 4100000, downloaded: 4100000, downBps: 0, eta: -1, folder: '/x' });
   const mp3Lead = (m) => DCP.downloadStatus(mp3Row(m), null, undefined, {}).lead;
-  check('mp3 row: says Making MP3 before the conversion has reported, with no number', mp3Lead(null) === 'Making MP3…' && mp3Lead(-1) === 'Making MP3…' && DCP.audioConvertFraction(mp3Row(null)) === null);
-  check('mp3 row: a percent shows all the way through, including the copy at 900 to 990', DCP.audioConvertFraction(mp3Row(500)) === 0.5 && DCP.audioConvertFraction(mp3Row(950)) === 0.95 && mp3Lead(990) === 'Making MP3…' && DCP.downloadStatus(mp3Row(995), null, undefined, {}).pct === '99%');
-  check('mp3 row: only 1000 (file in place) says Finishing, and a plain join still does', mp3Lead(1000) === 'Finishing' && DCP.downloadStatus({ ...mp3Row(null), audioConvert: null }, null, undefined, {}).lead === 'Finishing');
+  check('mp3 row: says Making MP3 before the conversion has reported, with no number', mp3Lead(null) === 'יוצר MP3…' && mp3Lead(-1) === 'יוצר MP3…' && DCP.audioConvertFraction(mp3Row(null)) === null);
+  check('mp3 row: a percent shows all the way through, including the copy at 900 to 990', DCP.audioConvertFraction(mp3Row(500)) === 0.5 && DCP.audioConvertFraction(mp3Row(950)) === 0.95 && mp3Lead(990) === 'יוצר MP3…' && DCP.downloadStatus(mp3Row(995), null, undefined, {}).pct === '99%');
+  check('mp3 row: only 1000 (file in place) says Finishing, and a plain join still does', mp3Lead(1000) === 'מסיים' && DCP.downloadStatus({ ...mp3Row(null), audioConvert: null }, null, undefined, {}).lead === 'מסיים');
   const opusRow = (muxProgress) => ({ ...mp3Row(muxProgress), name: 'S.opus', audioConvert: { format: 'opus', kbps: 0, title: '', artist: '', coverPath: '' } });
   const opusLead = (p) => DCP.downloadStatus(opusRow(p), null, undefined, {}).lead;
-  check('opus row: says Making the Opus file, never Making MP3, through the copy and until the file is in place', opusLead(null) === 'Making the Opus file…' && opusLead(500) === 'Making the Opus file…' && opusLead(990) === 'Making the Opus file…' && opusLead(1000) === 'Finishing' && DCP.audioConvertFraction(opusRow(950)) === 0.95);
+  check('opus row: says Making the Opus file, never Making MP3, through the copy and until the file is in place', opusLead(null) === 'יוצר את קובץ ה-Opus…' && opusLead(500) === 'יוצר את קובץ ה-Opus…' && opusLead(990) === 'יוצר את קובץ ה-Opus…' && opusLead(1000) === 'מסיים' && DCP.audioConvertFraction(opusRow(950)) === 0.95);
   check('opus route: the copy out of app storage reports its share (the MP3 route\'s own copy), after a rewrap that stops at the decode cap', /Mp3Route\.copyDurably\(work, tmp, isCancelled, onProgress\)/.test(read('modules/maglev-engine/android/src/main/java/com/maglev/engine/storage/OpusRoute.kt')) && /PERMILLE_CAP = Mp3Converter\.DECODE_PERMILLE_CAP/.test(read('modules/maglev-engine/android/src/main/java/com/maglev/engine/storage/OpusRoute.kt')));
   const convKt = read('modules/maglev-engine/android/src/main/java/com/maglev/engine/storage/Mp3Converter.kt');
   const routeKt = read('modules/maglev-engine/android/src/main/java/com/maglev/engine/storage/Mp3Route.kt');

@@ -114,12 +114,33 @@ async function main() {
   const copy = read('constants/copy.ts');
   const m = /\/\/ region quick share[\s\S]*?\/\/ endregion quick share/.exec(copy);
   check('copy block is marked', !!m);
-  check('copy has the card strings', m && /No link in what you shared/.test(m[0]) && /This is a web page, not a file/.test(m[0]) && /Added to Maglev/.test(m[0]));
+  const { quickShareCopy: Q, snapchatCopy } = await import('../constants/copy.ts');
   const text = read(ENGINE_KT + 'share/QuickShareText.kt');
-  const plain = m ? m[0].slice(m[0].indexOf('gettingDetails')) : '';
-  const strings = [...plain.matchAll(/'([^'\n]{6,})'|"([^"\n]{6,})"/g)].map((x) => x[1] || x[2]).filter((s) => /^[A-Z]/.test(s));
-  const missing = strings.filter((s) => !text.includes(s));
-  check('every plain copy string is mirrored in Kotlin', strings.length > 8 && missing.length === 0, missing.join(' | '));
+  const native = Object.fromEntries([...text.matchAll(/^\s*const val ([A-Z_]+) = ("(?:\\.|[^"\\])*")$/gm)].map(([, key, value]) => [key, JSON.parse(value)]));
+  const names = {
+    gettingDetails: 'GETTING_DETAILS', magnetName: 'MAGNET_NAME', torrentName: 'TORRENT_NAME', adding: 'ADDING',
+    sizeUnknown: 'SIZE_UNKNOWN', savesTo: 'SAVES_TO', download: 'DOWNLOAD', downloadAnyway: 'DOWNLOAD_ANYWAY',
+    openInMaglev: 'OPEN_IN_MAGLEV', freeUpSpace: 'FREE_UP_SPACE', findVideos: 'FIND_VIDEOS', close: 'CLOSE', webPage: 'WEB_PAGE',
+    checking: 'CHECKING', serverBusy: 'SERVER_BUSY', couldNotCheck: 'COULD_NOT_CHECK', tryAgain: 'TRY_AGAIN', pasteAnother: 'PASTE_ANOTHER',
+    noLink: 'NO_LINK', copyDetails: 'COPY_DETAILS', detailsCopied: 'DETAILS_COPIED', alreadyIn: 'ALREADY_IN', added: 'ADDED',
+    addedServiceLater: 'ADDED_SERVICE_LATER', couldNotAdd: 'COULD_NOT_ADD', engineFailed: 'ENGINE_FAILED',
+    'bar.startsLater': 'BAR_STARTS_LATER', 'bar.already': 'BAR_ALREADY', 'bar.cancelled': 'BAR_CANCELLED', 'bar.undo': 'UNDO', 'bar.open': 'OPEN',
+    'video.experimental': 'EXPERIMENTAL', 'video.readingVideo': 'READING_VIDEO', 'video.lookingForVideo': 'LOOKING_FOR_VIDEO',
+    'video.readingPlaylist': 'READING_PLAYLIST', 'video.stillReading': 'STILL_READING', 'video.downloadAfterRead': 'DOWNLOAD_AFTER_READ',
+    'video.gettingReady': 'GETTING_READY', 'video.moreOptions': 'MORE_OPTIONS', 'video.pickQuality': 'PICK_QUALITY',
+    'video.readThisVideo': 'READ_THIS_VIDEO', 'video.pageLinkTitle': 'PAGE_LINK_TITLE', 'video.partOfPlaylist': 'PART_OF_PLAYLIST',
+    'video.getPlaylist': 'GET_PLAYLIST', 'video.chooseVideos': 'CHOOSE_VIDEOS', 'video.openInBrowser': 'OPEN_IN_BROWSER',
+    'video.updateNow': 'UPDATE_NOW', 'video.addingToMaglev': 'ADDING_TO_MAGLEV', 'video.slowTitle': 'SLOW_TITLE', 'video.slowBody': 'SLOW_BODY',
+    'video.playlistTitle': 'PLAYLIST_TITLE', 'video.playlistBody': 'PLAYLIST_BODY', 'video.tooLongBody': 'TOO_LONG_BODY',
+    'video.noSpaceTitle': 'NO_SPACE_TITLE', 'video.alreadyBody': 'ALREADY_BODY', 'video.storageTitle': 'STORAGE_TITLE',
+    'video.storageBody': 'STORAGE_BODY', 'video.openStorage': 'OPEN_STORAGE', 'video.show': 'SHOW',
+    'video.askHint': 'ASK_HINT', 'video.change': 'CHANGE', 'video.needsNotifications': 'NEEDS_NOTIFICATIONS',
+  };
+  check('quick share has readable Hebrew copy', Q.noLink === 'אין קישור במה ששיתפת' && Q.webPage === 'זה דף אינטרנט, לא קובץ' && Q.added === 'נוסף ל-Maglev');
+  for (const [tsKey, ktKey] of Object.entries(names)) {
+    const value = tsKey.split('.').reduce((table, k) => table?.[k], Q);
+    check(`${tsKey} matches the corresponding Kotlin message`, typeof value === 'string' && /\p{Script=Hebrew}/u.test(value) && native[ktKey] === value, `${ktKey}: ${native[ktKey]} <> ${value}`);
+  }
 
   // --- plugin output ---
   console.log('plugin manifest');
@@ -283,7 +304,7 @@ async function main() {
   check('add path starts the engine and the service', /EngineHost\.ensureStarted\(\)/.test(add) && /BackgroundStart\.start\(/.test(add));
   check('EngineHost exposes ensureStarted', /fun ensureStarted\(/.test(read(ENGINE_KT + 'EngineHost.kt')));
   check('routes: browser url and free space', /maglev:\/\/browser\?url=/.test(act) && /maglev:\/\/free-space/.test(act));
-  check('Toast text', /Added to Maglev/.test(text));
+  check('Toast text', native.ADDED === Q.added && /QuickShareText\.ADDED/.test(act + add));
   check('no Compose in the share code', !/androidx\.compose/.test(act + read(ENGINE_KT + 'share/QuickShareCard.kt')));
   // Issue #162: Soul Browser's hand-off reached the card with "No link in what you shared" while the same link pasted worked.
   check('#162 text extras are read as CharSequence (styled text kept the link from getStringExtra)',
@@ -292,7 +313,7 @@ async function main() {
     ['EXTRA_STREAM', 'EXTRA_TEXT', 'clipData', 'EXTRA_SUBJECT', 'EXTRA_ORIGINATING_URI', 'LINK_EXTRAS'].every((k) => act.includes(k)));
   check('#162 the first candidate with a link wins (a shared file no longer hides the URL text)', /ShareClassify\.classifyFirst\(/.test(act));
   check('#162 the No-link card offers Copy details with the hand-off shape, never values',
-    /CardAction\.COPY_DETAILS, QuickShareText\.COPY_DETAILS/.test(act) && /describeHandOff\(/.test(act) && /COPY_DETAILS = "Copy details"/.test(text));
+    /CardAction\.COPY_DETAILS, QuickShareText\.COPY_DETAILS/.test(act) && /describeHandOff\(/.test(act) && native.COPY_DETAILS === Q.copyDetails);
   // Download right away: one video starts at once with a bar; anything needing a choice still gets the card.
   {
     const gate = /if \(!fromBrowser && !VideoHosts\.isPlaylist\(applicationContext, link\) && QuickSharePrefs\.shareDownloads\(applicationContext\)\) \{\s*shareDirect\(link\)/;
@@ -353,7 +374,7 @@ async function main() {
     /isPlaylistLink get\(\) = VideoHosts\.isPlaylist\(app, url\)/.test(flow) && /if \(VideoHosts\.isPlaylist\(c, url\)\) \{ playlist\(c, id\)/.test(jobs));
   const qtext = read(ENGINE_KT + 'share/QuickShareText.kt');
   check('video card: Snapchat errors have their own title and body and end on Close',
-    /"SITE_SNAPCHAT_DOWN" -> "Try Snapchat again later"/.test(qtext) && /"SITE_SNAPCHAT_STORY" -> "Snapchat stories and profiles can't be saved\."/.test(qtext)
+    qtext.includes(`"SITE_SNAPCHAT_DOWN" -> ${JSON.stringify(snapchatCopy.downTitle)}`) && qtext.includes(`"SITE_SNAPCHAT_STORY" -> ${JSON.stringify(snapchatCopy.story)}`)
       && /"SITE_SNAPCHAT_DOWN", "SITE_SNAPCHAT_STORY"[^\n]*-> ErrorStep\.CLOSE to null/.test(qtext));
   check('a job joins the live read its holder already has instead of starting a second one',
     /readsByHolder\[holder\]\?\.let \{ !it\.finished && !it\.killing \} == true/.test(sites));

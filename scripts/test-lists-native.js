@@ -33,7 +33,7 @@ const keys = stripKotlinComments(read(`${KT}/lists/ListKeys.kt`));
 const store = stripKotlinComments(read(`${KT}/browser/filters/FilterStore.kt`));
 const fetcher = stripKotlinComments(read(`${KT}/browser/filters/FilterFetch.kt`));
 const mod = stripKotlinComments(read(`${KT}/MaglevEngineModule.kt`));
-const pages = read('.github/workflows/pages.yml');
+const pages = read('.github/workflows-disabled/pages.yml');
 
 check('ListSignature verifies SHA256withECDSA with an EC key from X509EncodedKeySpec', () => {
   must(/Signature\.getInstance\("SHA256withECDSA"\)/.test(sig), 'no SHA256withECDSA');

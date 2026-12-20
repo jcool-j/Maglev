@@ -115,13 +115,13 @@ export function reasonFor(key: string | null | undefined, ctx: BlockContext = {}
     }
     // Not held by a rule: the user's own pause, the seeding limit, and the health tags.
     case 'user':
-      return fixed(key, 'Paused', 'Paused', "אתה השהית את זה.", null, false);
+      return fixed(key, 'מושהה', 'מושהה', "אתה השהית את זה.", null, false);
     case 'seed_limit':
-      return fixed(key, 'Done', 'Done', 'It finished sharing, as you set it to.', null, false);
+      return fixed(key, 'הושלם', 'הושלם', 'השיתוף הסתיים לפי ההגדרות שלך.', null, false);
     // The same stop on a torrent that has files to download again (ticked after it finished): not done, and Resume
     // starts it.
     case 'seed_limit_more':
-      return fixed(key, 'Paused', 'Paused', 'You added files after it finished. Downloads the new files when there is room.', null, false);
+      return fixed(key, 'מושהה', 'מושהה', 'הוספת קבצים אחרי שההורדה הסתיימה. הקבצים החדשים ירדו כשיהיה מקום.', null, false);
     case 'files_missing':
       return fixed(key, "דרושה בחירה שלך", "דרושה בחירה שלך", "חלק מהקבצים נמחקו מחוץ ל-Maglev.", null, false);
     case 'files_foreign':

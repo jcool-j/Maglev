@@ -136,13 +136,17 @@ for (const [k, v] of [['MAGLEV_APP_VARIANT', saved.v], ['MAGLEV_DEBUG_LEVEL', sa
   else process.env[k] = v;
 }
 // CI: the labels reach the plugin, a label change starts a run, and the finished manifest is checked.
-const ci = require('fs').readFileSync(require('path').join(__dirname, '..', '.github/workflows/ci.yml'), 'utf8');
+const ci = require('fs').readFileSync(require('path').join(__dirname, '..', '.github/workflows-disabled/ci.yml'), 'utf8');
 assert(/types: \[opened, synchronize, reopened, labeled, unlabeled\]/.test(ci), 'a label change must start a run');
 const levelLine = ci.split('\n').find((l) => l.includes('MAGLEV_DEBUG_LEVEL: ${{'));
 assert(levelLine, 'CI must set MAGLEV_DEBUG_LEVEL');
 assert(levelLine.indexOf("'apk-debug-trace'") < levelLine.indexOf("'apk-debug-off'"), 'both labels: trace wins');
 assert(levelLine.indexOf("base_ref == 'main'") < levelLine.indexOf("'apk-debug-trace'"), 'a pull request into main is off before any label is read');
 assert(/WANT_RECEIVER/.test(ci) && /DebugDumpReceiver/.test(ci) && /PR_DEBUG_LEVEL/.test(ci), 'CI must check the built manifest');
+
+const forkCi = require('fs').readFileSync(require('path').join(__dirname, '..', '.github/workflows/hebrew-apk.yml'), 'utf8');
+assert(/MAGLEV_APP_VARIANT: release/.test(forkCi) && /MAGLEV_DEBUG_LEVEL: off/.test(forkCi), 'Hebrew APK must install as the non-debug app');
+assert(/WANT_RECEIVER/.test(forkCi) && /DebugDumpReceiver/.test(forkCi) && /PR_DEBUG_LEVEL/.test(forkCi), 'Hebrew CI must check the built manifest');
 
 // Level 2's screen and sheet registry (utils/debug/uiTrace.ts): redaction, sheet stack, and nothing sent below level 2.
 {

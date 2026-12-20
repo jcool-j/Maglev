@@ -1,3 +1,4 @@
+import { transferStatusCopy } from '../../constants/copy.ts';
 import type { DebridJob, DownloadSnapshot, TorrentTelemetry } from 'maglev-engine';
 import type { SortKey, TransferSort } from '../../utils/prefs/transfers';
 import { formatBytes, formatCompactAmount, formatSpeed } from '../../constants/format.ts';
@@ -265,7 +266,7 @@ function wholePercent(t: Pick<TorrentTelemetry, 'includedBytes' | 'totalSizeByte
 
 /** The card line for a hold: the table's short line, or plain "Paused". */
 function pausedReason(pausedBy: string | null | undefined, ctx: BlockContext): string {
-  return reasonFor(pausedBy, ctx)?.short ?? 'Paused';
+  return reasonFor(pausedBy, ctx)?.short ?? transferStatusCopy.paused;
 }
 
 /** Percent once something has downloaded and the size is known. */
@@ -382,7 +383,7 @@ export function torrentStatus(t: StatusRow, etaLabel: string, ctx: BlockContext 
       if (situation === 'waiting') return line(WAITING_TEXT, 'muted', startedPct(t), right.value, right.slot, right.full);
       const hasEta = !t.lastKnown && t.etaSeconds >= 0 && etaLabel !== '—';
       const pct = hasEta || flowing ? wholePercent(t) : startedPct(t);
-      const lead = readyLead(t) ?? (hasEta ? `${etaLabel} left` : 'Downloading');
+      const lead = readyLead(t) ?? (hasEta ? transferStatusCopy.etaLeft(etaLabel) : transferStatusCopy.downloading);
       if (flowing) {
         // Right side: the amount in the telemetry colour, then the speed.
         const speed = t.downloadSpeedBytes > 0 ? formatSpeed(t.downloadSpeedBytes) : '—';
@@ -428,7 +429,7 @@ export function torrentStatus(t: StatusRow, etaLabel: string, ctx: BlockContext 
       return held(reasonFor('queued', ctx)!.short, 'muted');
     case 'CHECKING':
       // "2.6 of 4.2 GB" once the check has read some bytes, the size before that.
-      return line('Checking', 'muted', t.progressPercent > 0 ? Math.min(99, Math.round(t.progressPercent)) : null, right.value, right.slot, right.full);
+      return line(transferStatusCopy.checking, 'muted', t.progressPercent > 0 ? Math.min(99, Math.round(t.progressPercent)) : null, right.value, right.slot, right.full);
     case 'INITIALIZING':
       if (t.resolvingSecs != null) return line(resolvingLine(t.peersTotal, t.resolvingSecs).replace(/…$/, ''), 'muted', null, '—', 'size');
       return line("מקבל מידע", 'muted', null, '—', 'size');
@@ -824,7 +825,7 @@ export function debridStatus(
         return mk(by === 'offline' ? debridRowCopy.offline : reasonFor(displayHold(by, ctx.blocks), ctx)?.short ?? debridRowCopy.paused, 'muted', t.downloaded > 0 ? pct : null, size, size ? 'size' : undefined);
       }
       const hasEta = t.eta >= 0 && etaLabel !== '—';
-      const lead = hasEta ? `${etaLabel} left` : 'Downloading';
+      const lead = hasEta ? transferStatusCopy.etaLeft(etaLabel) : transferStatusCopy.downloading;
       if (t.downBps > 0 || opts.speedHold) {
         const amount = t.downloaded > 0 && t.size > 0 ? `${formatBytes(t.downloaded)} מתוך ${formatBytes(t.size)}` : undefined;
         return { ...mk(lead, 'download', pct, t.downBps > 0 ? formatSpeed(t.downBps) : '—', 'speed'), amount: amount ? `${amount} · ${via}` : via };

@@ -53,7 +53,7 @@ export const PROBABLY_FITS = "כנראה מתאים";
 export const NOT_THIS_RELEASE = "אף אחת מהן לא מיועדת לגרסה המדויקת הזו.";
 export const TIMING_MAY_BE_OFF = "ייתכן שהתזמון לא מדויק.";
 /** The heading when a tab has nothing. */
-export const noSubtitlesFound = (language: string): string => `לא נמצאו כתוביות ב${languageName(language)} subtitles found`;
+export const noSubtitlesFound = (language: string): string => `לא נמצאו כתוביות בשפה ${languageName(language)}`;
 /** The detail line under it: what was searched and how many sources were asked. */
 export const noResultsDetail = (name: string, total: number, noAnswer: number): string => `עבור "${name}" \u00B7 ${sourcesWord(total)}${noAnswerTail(noAnswer)}`;
 /** The action that opens the sources screen, when some sources are off. */
@@ -77,7 +77,7 @@ export const NOTICE_NOT_NOW = "לא עכשיו";
 
 /** Shown instead of "No English subtitles found." when a subtitle in that language already sits next to the video. */
 export function alreadyHasCopy(language: string): string {
-  return `לסרטון הזה כבר יש כתוביות ב${languageName(language)} subtitles.`;
+  return `לסרטון הזה כבר יש כתוביות בשפה ${languageName(language)}.`;
 }
 
 /** One-time notice before the first lookup. `names` are the sources that are on. */

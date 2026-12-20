@@ -102,8 +102,8 @@ async function main() {
 
   // The card text keeps a stranger's name apart from the facts Maglev computed (source check; no RN renderer in Node).
   const src = (await import('node:fs')).readFileSync(new URL('../components/assistant/ProposalCard.tsx', import.meta.url), 'utf8');
-  check('card shows sourceName under the label "Name from the source"', /view\.sourceName/.test(src) && src.includes('Name from the source'));
-  check('card footer separates checked facts from the source name', src.includes('Sizes and space are checked by Maglev. The name comes from the source.') && !src.includes('Facts above come from Maglev.'));
+  check('card shows sourceName under the label "Name from the source"', /view\.sourceName/.test(src) && src.includes('שם מהמקור'));
+  check('card footer separates checked facts from the source name', src.includes('גדלים ומקום נבדקים על ידי Maglev. השם מגיע מהמקור.') && !src.includes('Facts above come from Maglev.'));
 
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);

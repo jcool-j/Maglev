@@ -1,3 +1,4 @@
+import { transferStatusCopy } from '../constants/copy.ts';
 /**
  * What a download card says and offers, per state.
  * Pure: no React, so `scripts/test-url-download.js` runs it directly.
@@ -313,7 +314,7 @@ export function downloadStatus(
       const flowing = situation === 'flowing';
       const eta = etaLabel ?? formatEta(d.eta, null);
       const hasEta = !isSizeUnknown(d) && d.eta >= 0 && eta !== '—';
-      const lead = hasEta ? `${eta} left` : "מוריד";
+      const lead = hasEta ? transferStatusCopy.etaLeft(eta) : transferStatusCopy.downloading;
       const pct = hasEta || flowing ? wholePercent(d) : startedPct(d);
       if (flowing) {
         // Right side: the amount in the telemetry colour, then the speed.
@@ -330,7 +331,7 @@ export function downloadStatus(
       // Same as a torrent: danger, with the card's button ("Free up space") as the way out.
       if (d.pausedBy === 'storage_full') return held(reasonFor('storage_full')!.short, 'danger');
       if (d.pausedBy === 'storage_unavailable') return held(FOLDER_GONE_CARD, 'danger', FOLDER_GONE_TEXT);
-      return held(reasonFor(displayHold(d.pausedBy, ctx.blocks), ctx)?.short ?? 'Paused', 'muted');
+      return held(reasonFor(displayHold(d.pausedBy, ctx.blocks), ctx)?.short ?? transferStatusCopy.paused, 'muted');
     }
     case 'verifying': {
       // A conversion (MP3 or Opus) says so for its whole length. The percent shows once the conversion has reported one; before
@@ -341,12 +342,12 @@ export function downloadStatus(
         const converting = audioConvertFraction(d);
         return mk(makingLead(d), 'muted', converting === null ? null : Math.floor(Math.round(converting * 1000) / 10), size, 'size');
       }
-      return mk('Finishing', 'muted', null, size, 'size');
+      return mk(transferStatusCopy.finishing, 'muted', null, size, 'size');
     }
     case 'finished':
       if (d.copyFailed) return mk(COPY_FAILED_LEAD, 'danger', null, d.size ? formatBytes(d.size) : undefined, d.size ? 'size' : undefined, COPY_FAILED_TEXT);
       // Still in app storage: the move into the folder is running and may yet fail, so it is not Done.
-      if (d.copyPending) return mk('Finishing', 'muted', null, d.size ? formatBytes(d.size) : undefined, d.size ? 'size' : undefined);
+      if (d.copyPending) return mk(transferStatusCopy.finishing, 'muted', null, d.size ? formatBytes(d.size) : undefined, d.size ? 'size' : undefined);
       if (d.fileMissing) return mk(FILE_MISSING_LEAD, 'danger', null, d.size ? formatBytes(d.size) : undefined, d.size ? 'size' : undefined, FILE_MISSING_TEXT);
       if (d.sortFallback) {
         const rootLeaf = opts.rootName || (d.folder.split(/[\\/]/).filter(Boolean).pop() || 'Maglev');
@@ -674,7 +675,11 @@ export const CANT_RESUME_HINT = "השרת הזה לא יכול להמשיך הו
 export function linkProblem(d: DownloadSnapshot): { title: string; body: string } {
   if (d.error?.code === 'AUTH_REQUIRED') return { title: "דרושה התחברות", body: AUTH_BODY };
   if (d.error?.code === 'LINK_REFUSED') return { title: "האתר סירב", body: LINK_REFUSED_TEXT };
-  return { title: "הקישור פג תוקף", body: d.error?.message || "השרת כבר לא מקבל את הקישור הזה." };
+  const message = d.error?.message;
+  const body = message === 'This link expired. It needs a fresh one to continue.'
+    ? 'הקישור הזה פג תוקף. דרוש קישור חדש כדי להמשיך.'
+    : message || 'השרת כבר לא מקבל את הקישור הזה.';
+  return { title: 'הקישור פג תוקף', body };
 }
 
 /**

@@ -101,8 +101,8 @@ const DAY = 24 * 60 * 60 * 1000;
   console.log('[copy]');
   const copy = await import('../constants/copy.ts');
   const c = copy.starCopy;
-  check('title and body', c.title === 'Enjoying Maglev?' && c.body === 'A star on GitHub helps other people find it.');
-  check('buttons', c.star === 'Star on GitHub' && c.notNow === 'Not now' && c.never === "Don't ask again");
+  check('title and body', c.title === 'נהנה מ-Maglev?' && c.body === 'כוכב ב-GitHub עוזר לאנשים אחרים למצוא אותו.');
+  check('buttons', c.star === 'תן כוכב ב-GitHub' && c.notNow === 'לא עכשיו' && c.never === 'אל תשאל שוב');
 
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);

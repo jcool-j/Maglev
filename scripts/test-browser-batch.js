@@ -80,12 +80,12 @@ async function main() {
   console.log('summary copy');
   const copy = await import('../constants/copy.ts');
   const s = copy.notices.browser.batchDone;
-  check('all added', s(7, 0, 0) === 'Added 7.');
-  check('some failed', s(7, 0, 1) === 'Added 7. 1 failed.');
-  check('some already there', s(3, 2, 0) === 'Added 3. 2 already in Transfers.');
-  check('everything failed', s(0, 0, 2) === "Couldn't add 2 files.");
-  check('nothing new, all duplicates', s(0, 2, 0) === '2 already in Transfers.');
-  check('one failed says file, not files', s(0, 0, 1) === "Couldn't add 1 file.");
+  check('all added', s(7, 0, 0) === 'נוספו 7.');
+  check('some failed', s(7, 0, 1) === 'נוספו 7. 1 נכשלו.');
+  check('some already there', s(3, 2, 0) === 'נוספו 3. 2 כבר בהעברות.');
+  check('everything failed', s(0, 0, 2) === "לא ניתן היה להוסיף 2 קבצים.");
+  check('nothing new, all duplicates', s(0, 2, 0) === '2 כבר בהעברות.');
+  check('one failed says file, not files', s(0, 0, 1) === "לא ניתן היה להוסיף 1 קובץ.");
 
   console.log('wiring');
   const tray = read('components/browser/FoundTray.tsx');

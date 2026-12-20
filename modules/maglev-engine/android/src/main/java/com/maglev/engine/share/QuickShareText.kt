@@ -111,7 +111,7 @@ object QuickShareText {
     fun askNextTime(site: String) = "להשתמש בחשבון שלך ב-$site אוטומטית בפעם הבאה?"
 
     /** The site's name in a sentence, or "האתר הזה" when the read didn't name one. */
-    private fun siteOr(site: String?) = site?.takeIf { it.isNotEmpty() } ?: "האתר הזה"
+    private fun siteOr(site: String?) = site?.trim()?.takeIf { it.isNotEmpty() } ?: "האתר הזה"
 
     /** The quality line before the read: the setting, never a claim about the video. */
     fun upTo(quality: String) = "עד $quality"
@@ -124,13 +124,20 @@ object QuickShareText {
     /** On Photo: one photo with its size when the read gave one, or every photo of a carousel. As `photoCopy` in constants/copy.ts. */
     fun youllGetPhoto(width: Int?, height: Int?) = if (width != null && height != null) "תקבל את התמונה · $width × $height" else "תקבל את התמונה"
     fun youllGetAllPhotos(n: Int) = "תקבל את כל $n התמונות"
-    const val PHOTOS_ONE_BY_ONE = "בגודל מלא, נשמרות בזו אחר זו."
+    const val PHOTOS_ONE_BY_ONE = "גודל מלא, נשמרות אחת אחרי השנייה."
     /** All, for a post of photos and videos: every item, photos as photos and videos as video. As `photoCopy` in constants/copy.ts. */
     const val ALL = "הכול"
-    fun youllGetEverything(photos: Int, videos: Int) =
-        "תקבל " + (if (photos == 1) "תמונה אחת" else "$photos תמונות") + " ו" + (if (videos == 1) "סרטון אחד" else "$videos סרטונים")
+    fun youllGetEverything(photos: Int, videos: Int): String {
+        val pictures = if (photos == 1) "תמונה אחת" else "$photos תמונות"
+        val clips = if (videos == 1) "סרטון אחד" else "$videos סרטונים"
+        return when {
+            photos == 0 -> "תקבל $clips"
+            videos == 0 -> "תקבל $pictures"
+            else -> "תקבל $pictures ו$clips"
+        }
+    }
     fun allOneByOne(quality: String) =
-        if (quality == "best") "תמונות בגודל מלא, סרטונים באיכות הטובה ביותר, נשמרים בזה אחר זה." else "תמונות בגודל מלא, סרטונים עד $quality, נשמרים בזה אחר זה."
+        if (quality == "best") "תמונות בגודל מלא, סרטונים באיכות הטובה ביותר, נשמרים אחד אחרי השני." else "תמונות בגודל מלא, סרטונים עד $quality, נשמרים אחד אחרי השני."
 
     /** The quality line before the read, in Audio: the format, never a claim about the video. */
     const val M4A_AUDIO = "שמע M4A"
@@ -149,7 +156,7 @@ object QuickShareText {
 
     /** "You'll get 1080p video · 252 MB", "You'll get 1080p video · ~252 MB", "You'll get M4A audio · size unknown": what the read says the file will be. */
     /** [size] is already a size label from `VideoSiteInfo.sizeLabel`, null when the site gave none. */
-    fun youllGet(what: String, size: String?) = "You'll get $what · ${size ?: "size unknown"}"
+    fun youllGet(what: String, size: String?) = "תקבל $what · ${size ?: SIZE_UNKNOWN}"
     /** [line] is the Audio plan's own line ("Opus audio, 160 kbps · ~4.1 MB"): the kind, the bitrate and the size in one. */
     fun youllGetLine(line: String) = "תקבל $line"
     fun postVideos(n: Int) = "בפוסט הזה יש $n סרטונים. Maglev שומר את הראשון."
@@ -158,8 +165,8 @@ object QuickShareText {
         else if (n == 1) "רשימת השמעה · סרטון אחד" else "רשימת השמעה · $n סרטונים"
     fun firstOf(shown: Int, total: Int) = "מוצגים הראשונים $shown מתוך $total"
     fun unavailableLine(n: Int, songs: Boolean = false): String {
-        val one = if (songs) "song" else "video"
-        return if (n == 1) "1 $one can't be downloaded. It's private or removed." else "$n ${one}s can't be downloaded. They're private or removed."
+        val noun = if (songs) (if (n == 1) "שיר" else "שירים") else (if (n == 1) "סרטון" else "סרטונים")
+        return if (n == 1) "לא ניתן להוריד $noun אחד, כי הוא פרטי או הוסר." else "לא ניתן להוריד $n $noun, כי הם פרטיים או הוסרו."
     }
     fun tooLong(host: String) = "$host לקח יותר מדי זמן להשיב"
     fun freeUp(size: String) = "פנה $size כדי להוריד אותו."
@@ -204,36 +211,36 @@ object QuickShareText {
      */
     fun errorBody(code: String?, site: String? = null, source: String? = null, post: Boolean = false): String = when (code) {
         // [post] is a link to a post site (`VideoHosts.isPostLink`): its words say "post", as `videoSiteErrorMessage` does.
-        "SITE_NOT_SUPPORTED" -> "פתח אותו בדפדפן של Maglev כדי למצוא את הסרטון."
-        "SITE_STREAM_ONLY" -> "האתר הזה שולח את הסרטון בחתיכות קטנות. פתח אותו בדפדפן של Maglev, נגן אותו, ואז הקש על הסרטון ב\"מצא סרטונים\"."
-        "SITE_NO_FORMAT" -> "האתר מציע אותו בצורה ש-Maglev עדיין לא יכול לשמור. פתח אותו בדפדפן של Maglev כדי לחפש עותק אחר."
+        "SITE_NOT_SUPPORTED" -> "אין כאן סרטון ש-Maglev יכול לקרוא. פתח את הדף בדפדפן של Maglev כדי למצוא את הסרטון."
+        "SITE_STREAM_ONLY" -> "האתר שולח את הסרטון במקטעים. פתח אותו בדפדפן של Maglev, נגן אותו ואז בחר אותו תחת \"מצא סרטונים\"."
+        "SITE_NO_FORMAT" -> "האתר מציע את הסרטון בפורמט ש-Maglev עדיין לא יכול לשמור. פתח אותו בדפדפן של Maglev כדי לחפש עותק אחר."
         "SITE_PROTECTED" -> "האתר נועל את הסרטון הזה, ולכן Maglev לא יכול לשמור אותו."
         "SITE_UNAVAILABLE" -> "ייתכן שהוא פרטי, הוסר או חסום במקום שבו אתה נמצא."
-        "SITE_NEEDS_LOGIN" -> "${siteOr(site)} only shows this ${if (post) "post" else "video"} to people who are signed in."
+        "SITE_NEEDS_LOGIN" -> "${siteOr(site)} מציג את ${if (post) "הפוסט" else "הסרטון"} הזה רק למי שמחובר."
         "SITE_SIGN_IN_REFUSED" ->
-            if (post) "Your ${if (site != null) "$site " else ""}account can't see this post. It may be for members only or private."
-            else "Your ${if (site != null) "$site " else ""}account can't watch this video. It may be for members only or private."
+            if (post) "החשבון${if (site.isNullOrBlank()) " שלך" else " שלך ב-${site.trim()}"} לא יכול לראות את הפוסט הזה. ייתכן שהוא לחברים בלבד או פרטי."
+            else "החשבון${if (site.isNullOrBlank()) " שלך" else " שלך ב-${site.trim()}"} לא יכול לצפות בסרטון הזה. ייתכן שהוא לחברים בלבד או פרטי."
         "SITE_BLOCKED_WITH_SIGN_IN" -> "YouTube חסם את הסרטון הזה גם עם החשבון שלך. התחברות מחדש לא תעזור. נסה שוב מאוחר יותר."
         "SITE_RATE_LIMITED" -> "YouTube מגביל את החשבון או את החיבור שלך לעד שעה. נסה שוב מאוחר יותר."
-        "SIGN_IN_PRIVATE" -> "כבה גלישה פרטית כדי להשתמש בחשבון שלך. בטלפון הזה, כיבוי שלה גם מנתק אותך מכל אתר בדפדפן של Maglev."
-        "SIGN_IN_BROWSER_UNSUPPORTED" -> "הדפדפן של Maglev לא יכול לשתף את ההתחברות שלו בטלפון הזה."
+        "SIGN_IN_PRIVATE" -> "כבה גלישה פרטית כדי להשתמש בחשבון שלך. כיבוי שלה גם מנתק אותך מכל אתר בדפדפן של Maglev."
+        "SIGN_IN_BROWSER_UNSUPPORTED" -> "הדפדפן של Maglev לא יכול לשתף את ההתחברות שלו במכשיר הזה."
         "SIGN_IN_MISSING" ->
-            if (source == "file") "The cookies file you imported has nothing for ${site ?: "this site"}." else "${siteOr(site)} only shows this ${if (post) "post" else "video"} to people who are signed in."
+            if (source == "file") "בקובץ ה-cookies שייבאת אין כלום עבור ${siteOr(site)}." else "${siteOr(site)} מציג את ${if (post) "הפוסט" else "הסרטון"} הזה רק למי שמחובר."
         "SIGN_IN_FILE_UNREADABLE" -> "Maglev כבר לא יכול לפתוח את קובץ ה-cookies שייבאת."
         "SIGN_IN_UNAVAILABLE" -> "Maglev לא הצליח להשתמש בחשבון שלך כרגע. נסה שוב."
         "SITE_NO_VIDEO" -> "אין סרטון בפוסט הזה. פתח אותו בדפדפן של Maglev כדי לראות אותו."
-        "SITE_SNAPCHAT_DOWN" -> "Snapchat לא עובד כרגע. Maglev מעדכן את קורא הווידאו שלו בעצמו, אז נסה שוב מאוחר יותר."
+        "SITE_SNAPCHAT_DOWN" -> "Snapchat לא עובד כרגע. Maglev מעדכן את קורא הווידאו שלו בעצמו, ולכן נסה שוב מאוחר יותר."
         "SITE_SNAPCHAT_STORY" -> "אי אפשר לשמור סטוריז ופרופילים של Snapchat."
         "STREAM_LIVE" -> "Maglev יכול לשמור אותו אחרי שהשידור יסתיים."
-        "SITE_UPCOMING" -> "נסה שוב כשהוא יצא."
+        "SITE_UPCOMING" -> "נסה שוב כשהסרטון יצא."
         "READ_TIMEOUT" -> "האתר לא ענה בזמן. נסה שוב."
         "NETWORK" -> "התחבר לאינטרנט ונסה שוב."
-        "VIDEO_SITES_OUTDATED" -> "תמיכת הווידאו עדיין רצה על הגרסה שהגיעה עם האפליקציה, ואתרים דוחים אותה. Maglev מקבל את החדשה בעצמו ב-Wi-Fi, או שאפשר להקיש \"עדכן עכשיו\"."
+        "VIDEO_SITES_OUTDATED" -> "האתר דחה את גרסת התמיכה בווידאו שבאה עם האפליקציה. Maglev יעדכן אותה ב-Wi-Fi, או שתוכל ללחוץ על \"עדכן עכשיו\"."
         "SITE_JS_ENGINE_FAILED" -> "כדי לקרוא את YouTube דרוש רכיב של Maglev שלא פועל במכשיר הזה. התקנה מחדש של Maglev עשויה לעזור."
         "VIDEO_SITES_UNAVAILABLE" -> "אתרי וידאו אינם זמינים בגרסה הזו."
-        "PLAYLIST_EMPTY" -> "הוא ריק, או שכל הסרטונים בו פרטיים או הוסרו."
+        "PLAYLIST_EMPTY" -> "רשימת ההשמעה ריקה, או שכל הסרטונים בה פרטיים או הוסרו."
         "LAN_ADDRESS" -> "Maglev לא קורא וידאו מכתובות ברשת שלך."
-        else -> if (post) "לא ניתן היה לקרוא את הפוסט הזה. נסה שוב." else "משהו השתבש בצד של האתר. נסה שוב."
+        else -> if (post) "לא ניתן היה לקרוא את הפוסט הזה. נסה שוב." else "לא ניתן היה לקרוא את הסרטון הזה. נסה שוב."
     }
 }
 

@@ -146,7 +146,7 @@ export function bucketReadout(b: Pick<Bucket, 'downloaded' | 'finished' | 'faile
 
 /** A finished row's status lead: "Done in 2 min 41 s" (or "Done in under 1 s") when the engine timed it, else "Done". */
 export const doneLead = (activeSecs?: number, finishedAt?: number): string =>
-  (finishedAt ?? 0) > 0 ? `הושלם תוך ${(activeSecs ?? 0) > 0 ? fmtTook(activeSecs!) : 'פחות משנייה'}` : 'Done';
+  (finishedAt ?? 0) > 0 ? `הושלם תוך ${(activeSecs ?? 0) > 0 ? fmtTook(activeSecs!) : 'פחות משנייה'}` : 'הושלם';
 
 /** "Today 14:05", "Yesterday 22:03", "Nov 14 22:03". `tz` minutes east of UTC; omitted means the phone's zone. */
 export function whenLabel(unixSecs: number, nowMs: number, tz?: number): string {

@@ -270,7 +270,7 @@ check('the APK carries the nine filter lists, eight fetched at build time, one c
     assert(script.includes(`id: '${id}'`), `${id} not fetched`);
   }
   assert(read('.gitignore').includes('modules/maglev-engine/android/src/main/assets/filters/'), 'the fetched lists are not committed');
-  assert(read('.github/workflows/ci.yml').includes('node scripts/build-filter-lists.js'), 'CI fetches them');
+  assert(['.github/workflows-disabled/ci.yml', '.github/workflows/hebrew-apk.yml'].every((wf) => read(wf).includes('node scripts/build-filter-lists.js')), 'CI fetches them');
 });
 
 check('the APK carries pinned scriptlet and redirect resources, and only uBO\'s own lists are trusted', () => {
@@ -279,7 +279,7 @@ check('the APK carries pinned scriptlet and redirect resources, and only uBO\'s 
   const script = read('scripts/build-filter-resources.js');
   assert(script.includes('filter-resources.lock.json'), 'the build reads the lock');
   assert(read('.gitignore').includes('assets/filter-resources.json'), 'the built resources are not committed');
-  for (const wf of ['.github/workflows/ci.yml', '.github/workflows/release-apk.yml']) {
+  for (const wf of ['.github/workflows-disabled/ci.yml', '.github/workflows-disabled/release-apk.yml', '.github/workflows/hebrew-apk.yml']) {
     assert(read(wf).includes('node scripts/build-filter-resources.js'), `${wf} builds them`);
   }
   const catalog = read(`${ENGINE}/android/src/main/java/com/maglev/engine/browser/filters/FilterCatalog.kt`);

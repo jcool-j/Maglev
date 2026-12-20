@@ -1731,7 +1731,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               label={`קבצים · ${found.length}`}
               icon="file"
               variant="secondary"
-              accessibilityLabel={`קבצים, נמצאו ${found.length} found`}
+              accessibilityLabel={`קבצים, נמצאו ${found.length}`}
               onPress={() => {
                 haptic('select');
                 setTrayOpen(true);

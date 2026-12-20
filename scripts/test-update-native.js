@@ -54,7 +54,7 @@ for (const id of ['app.accrescent.client']) check(`${id} is accrescent`, src.inc
 for (const id of ['com.aurora.store', 'com.sec.android.app.samsungapps', 'com.amazon.venezia', 'com.xiaomi.market', 'com.huawei.appmarket', 'com.heytap.market', 'com.oppo.market']) check(`${id} is store`, src.includes(`"${id}"`));
 check('store installers map to "store"', /installer in STORES -> "store"/.test(src));
 check('a sideload installer (system installer, browser, shell, Maglev) stays unmanaged', !/"com\.android\.packageinstaller"|"com\.android\.shell"|"com\.maglev"/.test(src) && /else -> null/.test(src));
-check('the bridge type and the copy know accrescent and store', /'accrescent' \| 'store'/.test(read('modules/maglev-engine/src/MaglevEngine.types.ts')) && /Updates come from Accrescent\./.test(read('constants/copy.ts')) && /the app store you installed Maglev from/.test(read('constants/copy.ts')));
+check('the bridge type and the copy know accrescent and store', /'accrescent' \| 'store'/.test(read('modules/maglev-engine/src/MaglevEngine.types.ts')) && /העדכונים מגיעים מ-Accrescent\./.test(read('constants/copy.ts')) && /מחנות האפליקציות שממנה התקנת את Maglev/.test(read('constants/copy.ts')));
 
 console.log('\n[no updater code when managed]');
 check('download refuses with MANAGED first', /fun download\([^)]*\)[^{]*\{\s*managed\(context\)\?\.let \{ return it \}/.test(upd));
@@ -159,7 +159,7 @@ const idx = read('utils/update/index.ts');
 console.log('\n[wiring: network rules, restore, notices, player, check flag]');
 check('downloadNow checks readNet and networkAllows, and fails with BLOCKED', /async function downloadNow[\s\S]*?networkAllows\(net, rules\(\)\)[\s\S]*?code: 'BLOCKED'/.test(idx));
 check('the download carries the VPN-only rule to Kotlin', /downloadUpdate\(info\.apkUrl, info\.sha256, info\.size, rules\(\)\.vpnOnly\)/.test(idx));
-check('the card names the rule that blocked the download', /Wi-Fi only is on, so this waits for Wi-Fi\./.test(read('constants/copy.ts')) && /VPN only is on, so this waits for a VPN\./.test(read('constants/copy.ts')) && /openNetwork/.test(updates));
+check('the card names the rule that blocked the download', /Wi-Fi בלבד\\" פועל, ולכן זה ממתין ל-Wi-Fi\./.test(read('constants/copy.ts')) && /VPN בלבד\\" פועל, ולכן זה ממתין ל-VPN\./.test(read('constants/copy.ts')) && /openNetwork/.test(updates));
 check('install passes the sha of the file at that path', /pending && pending\.path === path \? pending\.info\.sha256 : stateSha/.test(idx) && /installUpdate\(path, silent, sha256\)/.test(idx));
 check('available is persisted on check, restored and re-routed at startup', /available: state\.kind === 'available' \? state\.info : null/.test(idx) && /async function restoreAvailable/.test(idx) && /await restoreAvailable\(\)/.test(idx));
 check('startup cleanup keeps the pending or available sha', /cleanupUpdates\(keep\.pending\?\.path \?\? null, \(keep\.pending\?\.info \?\? keep\.available\)\?\.sha256 \?\? null\)/.test(idx));

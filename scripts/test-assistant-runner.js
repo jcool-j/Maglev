@@ -910,7 +910,7 @@ async function main() {
 
     const arg = (name, raw) => resolveArgs(runner, name, raw);
     const rp = await runner.prepareCard('p1', 'propose_change', arg('propose_change', { transfer_id: 't1', action: 'pause', reason: 'You asked.' }));
-    check('propose_change pause builds the same card', rp.title === 'Pause this download?' && rp.confirmLabel === 'Pause' && rp.tool === 'propose_change', rp);
+    check('propose_change pause builds the same card', rp.title === 'Pause this download?' && rp.confirmLabel === 'השהה' && rp.tool === 'propose_change', rp);
     check('pause executes', (await runner.execute('p1')).ok && w.calls.some((c) => c[0] === 'pause' && c[1] === 'tor1'));
     const rs = await runner.prepareCard('p2', 'propose_change', arg('propose_change', { transfer_id: 't1', action: 'select_files', file_indices: [1, 2], reason: 'Skip the first.' }));
     check('select_files keeps only the listed files and says what stops', !('error' in rs) && rs.facts.some((f) => /^Keeps 2 files/.test(f)) && rs.facts.some((f) => /Stops downloading 1 file/.test(f)), rs);
@@ -958,7 +958,7 @@ async function main() {
     const arg = (name, raw) => resolveArgs(runner, name, raw);
 
     const pause = await runner.prepareCard('c1', 'propose_pause_resume', arg('propose_pause_resume', { transfer_id: 't1', action: 'pause', reason: 'You asked.' }));
-    check('pause card', pause.title === 'Pause this download?' && pause.confirmLabel === 'Pause' && !pause.danger && pause.sourceName === 'Show.S01.1080p' && !pause.facts.includes('Show.S01.1080p'), pause);
+    check('pause card', pause.title === 'Pause this download?' && pause.confirmLabel === 'השהה' && !pause.danger && pause.sourceName === 'Show.S01.1080p' && !pause.facts.includes('Show.S01.1080p'), pause);
     check('pause cardTarget is the transfer handle', runner.cardTarget('c1') === 't1');
     const pr = await runner.execute('c1');
     check('pause executes', pr.ok && pr.summary === 'Paused.' && w.calls.some((c) => c[0] === 'pause' && c[1] === 'tor1'));
@@ -966,7 +966,7 @@ async function main() {
     const already = await runner.prepareCard('c2', 'propose_pause_resume', arg('propose_pause_resume', { transfer_id: 't2', action: 'pause', reason: 'x' }));
     check('pausing a paused download is refused', 'error' in already && /already paused/.test(already.error), already);
     const resume = await runner.prepareCard('c3', 'propose_pause_resume', arg('propose_pause_resume', { transfer_id: 't2', action: 'resume', reason: 'x' }));
-    check('resume card says why it was stopped', resume.confirmLabel === 'Resume' && resume.facts.some((f) => /Waiting for Wi-Fi/.test(f)), resume);
+    check('resume card says why it was stopped', resume.confirmLabel === 'המשך' && resume.facts.some((f) => /Waiting for Wi-Fi/.test(f)), resume);
     const lnk = await runner.prepareCard('c4', 'propose_pause_resume', arg('propose_pause_resume', { transfer_id: 't5', action: 'resume', reason: 'x' }));
     check('a link download in error cannot be resumed from a card', 'error' in lnk, lnk);
 
@@ -990,7 +990,7 @@ async function main() {
     check('engine INVALID_ARGUMENT on remove is plain English', !('error' in rm2) && rm2r.ok === false && rm2r.message === 'That would leave no files to download.', rm2r);
 
     const del = await runner.prepareCard('c10', 'propose_delete', arg('propose_delete', { transfer_id: 't3', reason: 'Done with it.' }));
-    check('delete card keeps files by default', del.title === 'Remove download?' && del.confirmLabel === 'Remove download' && del.danger === true && del.facts.includes('The files stay on your phone.'), del);
+    check('delete card keeps files by default', del.title === 'Remove download?' && del.confirmLabel === 'הסר הורדה' && del.danger === true && del.facts.includes('The files stay on your phone.'), del);
     const delf = await runner.prepareCard('c11', 'propose_delete', arg('propose_delete', { transfer_id: 't3', delete_files: true, reason: 'Free space.' }));
     check('delete with files adds the size line and a folder line', delf.facts.some((f) => /^This permanently deletes 2\.0 GB from your device\.$/.test(f)) && delf.facts.some((f) => f === 'Folder: x') && !/\/storage\//.test(JSON.stringify(delf)), delf.facts);
     await runner.execute('c11');
