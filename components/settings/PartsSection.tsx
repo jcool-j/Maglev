@@ -16,7 +16,7 @@ export function PartsSection() {
     <Card>
       <SliderSetting
         label="חלקים להורדה"
-        caption="More parts can be faster. Some servers refuse many at once, and Maglev then uses one."
+        caption="יותר חלקים יכולים להאיץ את ההורדה. אם השרת לא מאפשר כמה חלקים במקביל, Maglev משתמש בחלק אחד."
         stops={PART_CHOICES}
         value={prefs.downloadParts}
         format={String}
@@ -24,7 +24,7 @@ export function PartsSection() {
       />
       <SliderSetting
         label="חלקי סטרים של וידאו בבת אחת"
-        caption="More can be faster on a fast connection. It also uses more memory."
+        caption="יותר חלקים יכולים להאיץ את ההורדה בחיבור מהיר, אבל הם צורכים יותר זיכרון."
         stops={STREAM_CHUNK_CHOICES}
         value={prefs.streamChunks}
         format={String}

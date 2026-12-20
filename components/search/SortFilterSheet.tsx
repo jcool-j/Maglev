@@ -9,14 +9,14 @@ import { SIZE_STOPS, hasSizeFilter, sizeLabel, stopLabel, stopsFor, toFilter, ty
 
 export type SortKey = 'best' | 'seeders' | 'newest' | 'size' | 'name';
 
-export const SORT_LABEL: Record<SortKey, string> = { best: "ההתאמה הטובה ביותר", seeders: "הכי משותף", newest: 'Newest', size: 'Largest', name: 'Name' };
+export const SORT_LABEL: Record<SortKey, string> = { best: "ההתאמה הטובה ביותר", seeders: "הכי משותף", newest: "החדשים ביותר", size: "הגדולים ביותר", name: "שם" };
 export const SORT_ORDER: SortKey[] = ['best', 'seeders', 'newest', 'size', 'name'];
 const SORT_CAPTION: Record<SortKey, string> = {
   best: "קודם שמות עם כל המילים שלך, ואז הכי משותפים.",
   seeders: "קודם מי שיש לו הכי הרבה משתפים. בדרך כלל המהיר ביותר.",
   newest: "קודם מה שנוסף לאחרונה.",
   size: "קודם הקבצים הגדולים ביותר.",
-  name: 'A to Z.',
+  name: "לפי סדר האותיות.",
 };
 
 export interface SortFilterSheetProps {

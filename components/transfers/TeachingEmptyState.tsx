@@ -55,7 +55,7 @@ export function TeachingEmptyState({ onAdd, onOpenFile, onSearch, onBrowse, sear
       <Text style={styles.body}>{empty.transfers.none.body}</Text>
       <View style={styles.actions}>
         <Button label="הוסף קישור" icon="link" fullWidth onPress={onAdd} />
-        <Button label="פתח קובץ torrent" icon="file" variant="ghost" fullWidth onPress={onOpenFile} />
+        <Button label="פתח קובץ ‎.torrent" icon="file" variant="ghost" fullWidth onPress={onOpenFile} />
       </View>
       <View style={styles.divider}>
         <View style={styles.rule} />
@@ -63,7 +63,7 @@ export function TeachingEmptyState({ onAdd, onOpenFile, onSearch, onBrowse, sear
         <View style={styles.rule} />
       </View>
       <View style={styles.finders}>
-        <FinderTile icon="search" title="חיפוש" subtitle={`${searchSources} ${searchSources === 1 ? "מקור" : "מקורות"} at once`} onPress={onSearch} />
+        <FinderTile icon="search" title="חיפוש" subtitle={`${searchSources} ${searchSources === 1 ? "מקור" : "מקורות"} במקביל`} onPress={onSearch} />
         <FinderTile icon="network" title="דפדפן" subtitle="מצא סרטונים בדף" onPress={onBrowse} />
       </View>
       <View style={styles.hint} accessible accessibilityLabel={hint}>

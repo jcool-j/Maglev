@@ -17,14 +17,14 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const emptyState = read('components/transfers/TeachingEmptyState.tsx');
 const copy = read('constants/copy.ts');
 const index = read('app/(tabs)/index.tsx');
-check('empty title is "Nothing downloading"', /title: 'Nothing downloading'/.test(copy));
-check('empty body names a link, a .torrent file and finding something', /Paste a link to a video, file, magnet or torrent, or find something\./.test(copy));
-check('empty state has a primary "Add a link" button', /label="Add a link"[^>]*icon="link"|icon="link"[^>]*label="Add a link"/.test(emptyState) && /fullWidth/.test(emptyState));
-check('empty state has "Open a .torrent file"', /label="Open a \.torrent file"/.test(emptyState));
-check('empty state has no "Paste link" or "Copy a link first"', !/Paste link|Copy a link first/.test(emptyState + index.slice(index.indexOf('<TeachingEmptyState'), index.indexOf('<TeachingEmptyState') + 400)));
+check('empty title is "Nothing downloading"', /title: "אין הורדות פעילות"/.test(copy));
+check('empty body names a link, a .torrent file and finding something', /הדבק קישור לסרטון, לקובץ, ל-magnet או ל-torrent, או חפש מה להוריד\./.test(copy));
+check('empty state has a primary "Add a link" button', /label="הוסף קישור"[^>]*icon="link"|icon="link"[^>]*label="הוסף קישור"/.test(emptyState) && /fullWidth/.test(emptyState));
+check('empty state has "Open a .torrent file"', /label="פתח קובץ ‎\.torrent"/.test(emptyState));
+check('empty state has no "Paste link" or "Copy a link first"', !/Paste link|Copy a link first|הדבק קישור|העתק קישור קודם/.test(emptyState + index.slice(index.indexOf('<TeachingEmptyState'), index.indexOf('<TeachingEmptyState') + 400)));
 // A fragment, so it lives in the component: copy.ts strings must be full sentences (test-copy-voice.js).
-check('empty state divider says "or find something"', />or find something</.test(emptyState.replace(/\s+/g, ' ').replace(/> or/, '>or').replace(/something </, 'something<')));
-check('empty state has Search and Browser tiles', /title="Search"/.test(emptyState) && /title="Browser"/.test(emptyState) && /Find videos on a page/.test(emptyState) && /at once/.test(emptyState));
+check('empty state divider says "or find something"', />\s*או מצא משהו\s*</.test(emptyState));
+check('empty state has Search and Browser tiles', /title="חיפוש"/.test(emptyState) && /title="דפדפן"/.test(emptyState) && /מצא סרטונים בדף/.test(emptyState) && /searchSources[^\n]*במקביל/.test(emptyState));
 check('Search tile counts enabled sources', /searchSources=\{searchPrefs\.enabled\.length\}/.test(index));
 check('empty state centres tile content', /finder: \{[^}]*alignItems: 'center'/.test(emptyState) && /textAlign: 'center'/.test(emptyState));
 check('empty state uses no raw hex', !/#[0-9a-fA-F]{3,8}\b/.test(emptyState));
@@ -43,7 +43,7 @@ check('ticket burst respects reduce motion', /useReduceMotion/.test(ticket) && /
 check('ticket has no shadow or hex', !/shadow|elevation/.test(ticket) && !/#[0-9a-fA-F]{3,8}\b/.test(ticket));
 check('About renders the ticket', /<AboutCarousel /.test(about) && /<StarTicket\b/.test(read('components/settings/AboutCarousel.tsx')));
 check('About has no License row', !/License/.test(about));
-check('About row says "Built by Kaos" with source subtitle', /title="Built by Kaos"/.test(about) && /subtitle="Source code on GitHub"/.test(about) && /icon="code"/.test(about) && !/Made with love/.test(about));
+check('About row says "Built by Kaos" with source subtitle', /title="נבנה על ידי Kaos"/.test(about) && /subtitle="קוד המקור ב-GitHub"/.test(about) && /icon="code"/.test(about) && !/Made with love/.test(about));
 
 // 3. Settings "More below"
 const settings = read('app/(tabs)/settings.tsx');
@@ -78,7 +78,7 @@ check('section no longer renders MoveButton arrows', !/MoveButton/.test(section)
 check('section keeps Move up / Move down accessibility actions', /accessibilityActions=/.test(section) && /Move up/.test(section) && /Move down/.test(section) && /onAccessibilityAction/.test(section));
 check('section lifts with scale 1.03, lime border and no shadow', /LIFT_SCALE = 1\.03/.test(section) && /colors\.accent/.test(section) && !/shadow|elevation/.test(section));
 check('section buzzes on lift and on each slot change via the haptic vocabulary', /haptic\('tap'\)/.test(section) && /haptic\('select'\)/.test(section));
-check('section commits through reorderTabs and shows the caption', /reorderTabs\(/.test(section) && /Hold a tab and drag to reorder\./.test(copy) && /tabsCopy\.reorderHint/.test(section));
+check('section commits through reorderTabs and shows the caption', /reorderTabs\(/.test(section) && /החזק לשונית וגרור כדי לסדר מחדש\./.test(copy) && /tabsCopy\.reorderHint/.test(section));
 check('section keeps locked rows and the Assistant filter', /LOCKED_TABS/.test(section) && /assistant\.enabled/.test(section));
 check('app root is wrapped in GestureHandlerRootView', /<GestureHandlerRootView/.test(layout));
 

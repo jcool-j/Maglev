@@ -43,7 +43,7 @@ export const bookmarkCopy = {
   },
   /** One line after an import or export. Plain counts, no jargon. */
   importResult: {
-    notBookmarks: "הקובץ אינו קובץ סימניות. ייצא סימניות מקובץ HTML מהדפדפן השני.",
+    notBookmarks: "הקובץ אינו קובץ סימניות. ייצא סימניות כ-HTML מהדפדפן השני.",
     empty: "אין סימניות בקובץ הזה.",
     unreadable: "Maglev לא הצליח לקרוא את הקובץ.",
     tooBig: "הקובץ גדול מדי לייבוא סימניות.",
@@ -56,8 +56,8 @@ export const bookmarkCopy = {
     allThere: (n: number) => (n === 1 ? "הסימנייה הזאת כבר הייתה שמורה." : `כל ${groupDigits(n)} הסימניות כבר היו שמורות.`),
     fileTooLong: (limit: number) => ` רק ${groupDigits(limit)} הקישורים הראשונים בקובץ נקראו.`,
     added: (added: number, duplicates: number, overCap: number, cap: number, fileLimit: number = 0) => {
-      const head = `נוספו ${groupDigits(added)} ${added === 1 ? "סימנייה" : "סימניות"}.`;
-      const dup = duplicates > 0 ? ` ${duplicates === 1 ? "אחת כבר הייתה שמורה" : `${groupDigits(duplicates)} כבר היו שמורות`} .` : '';
+      const head = added === 1 ? "נוספה סימנייה אחת." : `נוספו ${groupDigits(added)} סימניות.`;
+      const dup = duplicates > 0 ? ` ${duplicates === 1 ? "אחת כבר הייתה שמורה" : `${groupDigits(duplicates)} כבר היו שמורות`}.` : '';
       const rest = overCap > 0 ? ` השאר לא נכנסו: Maglev שומר עד ${groupDigits(cap)}.` : '';
       return head + dup + rest + (fileLimit > 0 ? bookmarkCopy.importResult.fileTooLong(fileLimit) : '');
     },

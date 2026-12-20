@@ -28,11 +28,11 @@ check('about has a version footer with a11y label', /Opens Updates/.test(about))
 check('updates declares checkNow', up.includes('checkNow'));
 check('updates declares useUpdatePrefs', up.includes('useUpdatePrefs'));
 check('updates declares checkListsNow', up.includes('checkListsNow'));
-check("updates has 'When an update is found'", up.includes('When an update is found'));
-check("updates has SectionHeader 'App'", /<SectionHeader title="App"/.test(up));
-check("updates has SectionHeader 'Lists'", /<SectionHeader title="Lists"/.test(up));
+check("updates has 'When an update is found'", up.includes('const WHEN_FOUND = "כשנמצא עדכון"') && up.includes('{WHEN_FOUND}'));
+check("updates has SectionHeader 'App'", /<SectionHeader title="אפליקציה"/.test(up));
+check("updates has SectionHeader 'Lists'", /<SectionHeader title="רשימות"/.test(up));
 check('updates has UpdateCard', up.includes('function UpdateCard'));
-check('updates title is Updates', up.includes('<SettingsPage title="Updates">'));
+check('updates title is Updates', up.includes('<SettingsPage title="עדכונים">'));
 
 check('layout declares settings/updates', layout.includes('<Stack.Screen name="settings/updates" />'));
 process.exit(failed ? 1 : 0);

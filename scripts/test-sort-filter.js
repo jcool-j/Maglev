@@ -14,26 +14,26 @@ const comp = read('components/search/SortFilterSheet.tsx');
 const search = read('app/(tabs)/search.tsx');
 
 for (const [t, c] of [
-  ['Most shared', 'Most people sharing first. Usually the fastest.'],
-  ['Newest', 'Most recently added first.'],
-  ['Largest', 'Biggest files first.'],
-  ['Name', 'A to Z.'],
+  ['הכי משותף', 'קודם מי שיש לו הכי הרבה משתפים. בדרך כלל המהיר ביותר.'],
+  ['החדשים ביותר', 'קודם מה שנוסף לאחרונה.'],
+  ['הגדולים ביותר', 'קודם הקבצים הגדולים ביותר.'],
+  ['שם', 'לפי סדר האותיות.'],
 ]) {
-  check(`sort title "${t}"`, comp.includes(`'${t}'`));
+  check(`sort title "${t}"`, comp.includes(`"${t}"`));
   check(`sort caption "${c}"`, comp.includes(c));
 }
-for (const s of ['Sort by', 'Source', 'Size']) check(`section label "${s}"`, comp.includes(`title="${s}"`) || comp.includes(`'${s}'`));
-check('source caption', comp.includes('Show results from one source.'));
-check('size caption', comp.includes('Files of unknown size always show.'));
+for (const s of ['מיין לפי', 'מקור', 'גודל']) check(`section label "${s}"`, comp.includes(`title="${s}"`) || comp.includes(`'${s}'`));
+check('source caption', comp.includes('הצג תוצאות ממקור אחד.'));
+check('size caption', comp.includes('קבצים בגודל לא ידוע תמיד מוצגים.'));
 check('size section uses the range slider', /<RangeSlider\b/.test(comp) && comp.includes('sizeLabel('));
 check('size chips are gone', !comp.includes('Over 100 MB') && !comp.includes('MIN_SIZES'));
 check('dirty covers the size filter and a changed no-one-sharing switch', /hasSizeFilter\(sizeFilter\)/.test(comp) && /!hideNoShare/.test(comp) && !/\|\| hideNoShare;/.test(comp));
-check('toggle title', comp.includes('Hide torrents no one is sharing'));
-check('toggle subtitle', comp.includes('They rarely finish.'));
+check('toggle title', comp.includes('הסתר torrents שאף אחד לא משתף'));
+check('toggle subtitle', comp.includes('הם כמעט אף פעם לא מסתיימים.'));
 check('Toggle used', /<Toggle\b/.test(comp));
-check('footer count line', comp.includes('Showing ') && comp.includes(' results'));
-check('Done button', comp.includes('label="Done"'));
-check('Reset button', comp.includes('label="Reset"') && comp.includes('ghost'));
+check('footer count line', comp.includes('מוצגות ${shownCount} מתוך ${totalCount} תוצאות'));
+check('Done button', comp.includes('label="סיום"'));
+check('Reset button', comp.includes('label="אפס"') && comp.includes('ghost'));
 check('Reset only when not default', /showReset|isDirty|dirty/.test(comp));
 check('search.tsx resets the size filter to none', /setSizeFilter\(\{\}\)/.test(search));
 check('radiogroup roles', (comp.match(/accessibilityRole="radiogroup"/g) || []).length >= 2);

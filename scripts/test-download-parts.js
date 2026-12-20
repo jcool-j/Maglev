@@ -49,10 +49,10 @@ async function main() {
   const parts = read('components/settings/PartsSection.tsx');
   check('exports PartsSection', /export function PartsSection\(\s*\)/.test(parts));
   check('takes no props', /PartsSection\(\s*\)\s*\{/.test(parts));
-  check('uses the Parts per download label', parts.includes('label="Parts per download"'));
+  check('uses the Parts per download label', parts.includes('label="חלקים להורדה"'));
   check('uses SliderSetting', /SliderSetting/.test(parts) && /from '\.\/SliderSetting'/.test(parts));
   check('offers the PART_CHOICES values (1, 2, 4, 8, 16, 32)', /stops=\{PART_CHOICES\}/.test(parts) && /PART_CHOICES/.test(read('utils/prefs/linkDownloads.ts')));
-  check('caption is the agreed copy', parts.includes('More parts can be faster. Some servers refuse many at once, and Maglev then uses one.'));
+  check('caption is the agreed copy', parts.includes('יותר חלקים יכולים להאיץ את ההורדה. אם השרת לא מאפשר כמה חלקים במקביל, Maglev משתמש בחלק אחד.'));
   check('caption is passed to the slider', /caption=/.test(parts));
   check('writes through the pref hook updater', /useLinkDownloadPrefs\(\)/.test(parts) && /update\(\{ downloadParts: v as DownloadParts \}\)/.test(parts));
   check('no hex colours outside constants', !/#[0-9a-fA-F]{3,8}\b/.test(parts));
@@ -62,7 +62,7 @@ async function main() {
   check('imports the parts pref', /from '\.\.\/utils\/prefs\/linkDownloads'/.test(add));
   check('passes segments to startDownload', /startDownload\([\s\S]*?segments:/.test(add));
   check('segments comes from the effective parts value', /segments:\s*parts\b/.test(add) || /segments:\s*effectiveParts\b/.test(add));
-  check('has a Parts label near the destination', /label="Parts"/.test(add));
+  check('has a Parts label near the destination', /label="חלקים"/.test(add));
   check('override chips come from PART_CHOICES', /\[1, 2, 4, 8\]|value: 1[\s\S]*value: 8/.test(add) || add.includes('PART_CHOICES'));
   check('stream path does not get a parts control', (() => {
     const streamStart = add.indexOf('<StreamSheet');
@@ -76,9 +76,9 @@ async function main() {
   check('no PARTS_ENABLED flag left', !('PARTS_ENABLED' in P) && !/PARTS_ENABLED/.test(add));
   check('default is 8 parts', P.DEFAULT_DOWNLOAD_PARTS === 8);
   check('add-download sends the override or the pref', /const parts: DownloadParts = partsOverride \?\? linkPrefs\.downloadParts;/.test(add) && /segments: parts/.test(add));
-  check('add-download shows the Parts chips', /<ChipGroup label="Parts"/.test(add));
+  check('add-download shows the Parts chips', /<ChipGroup label="חלקים"/.test(add));
   check('Settings > Downloads shows PartsSection', /<PartsSection \/>/.test(read('app/settings/downloads.tsx')));
-  check('main list row shows the parts count', /downloadParts === 1 \? '1 part'/.test(read('app/(tabs)/settings.tsx')));
+  check('main list row shows the parts count', /downloadParts === 1 \? "חלק אחד" : `\$\{linkPrefs\.downloadParts\} חלקים`/.test(read('app/(tabs)/settings.tsx')));
   // Video-site and browser downloads take the same setting as link downloads.
   const opts = read('app/download-options.tsx');
   check('download options pass segments for a single file', /partsSegments\(\)/.test(opts) && /from '\.\.\/utils\/prefs\/linkDownloads'/.test(opts));
@@ -113,7 +113,7 @@ async function main() {
   check('update with a bad chunk count is coerced to 6', (P.updateLinkDownloadPrefs({ streamChunks: 5 }), P.getLinkDownloadPrefs().streamChunks === 6));
   check('changing chunks leaves parts alone', (P.updateLinkDownloadPrefs({ downloadParts: 32, streamChunks: 9 }), P.getLinkDownloadPrefs().downloadParts === 32 && P.getLinkDownloadPrefs().streamChunks === 9));
   P.updateLinkDownloadPrefs({ downloadParts: 8, streamChunks: 6 });
-  check('PartsSection offers the chunk choices with a plain label and caption', /stops=\{STREAM_CHUNK_CHOICES\}/.test(parts) && parts.includes('label="Video stream chunks at once"') && /update\(\{ streamChunks: v as StreamChunks \}\)/.test(parts) && /uses more memory/.test(parts));
+  check('PartsSection offers the chunk choices with a plain label and caption', /stops=\{STREAM_CHUNK_CHOICES\}/.test(parts) && parts.includes('label="חלקי סטרים של וידאו בבת אחת"') && /update\(\{ streamChunks: v as StreamChunks \}\)/.test(parts) && /יותר זיכרון/.test(parts));
   check('both settings are sliders', (parts.match(/<SliderSetting/g) || []).length === 2);
   check('the chunk setting is pushed to Kotlin', /setStreamChunks\(p\.streamChunks\)/.test(read('context/SettingsContext.tsx')));
   check('Kotlin gives streams and joined pairs the chunk setting', /containsKey\("stream"\) \|\| opts\.containsKey\("parts"\)[\s\S]{0,160}QuickSharePrefs\.streamChunks\(c\)/.test(host));

@@ -261,7 +261,7 @@ export const empty = {
   statsStreak: { title: "אין רצף עדיין", body: "סיים הורדה היום כדי להתחיל רצף." },
   statsAll: { title: "שום דבר לא הורד עדיין", body: "הורד משהו והבניין הראשון שלך יופיע כאן." },
   transfers: {
-    none: { title: "שום דבר לא מוריד", body: "הדבק קישור לסרטון, לקובץ, ל-magnet או ל-torrent, או חפש משהו." },
+    none: { title: "אין הורדות פעילות", body: "הדבק קישור לסרטון, לקובץ, ל-magnet או ל-torrent, או חפש מה להוריד." },
     /** Under the finder tiles: the Share route, which the screen's buttons don't cover. */
     shareHint: "באפליקציה אחרת, הקש על \"שתף\" ואז על Maglev.",
     noMatch: { title: "אין העברות שמתאימות", body: "נסה חיפוש אחר." },
@@ -705,7 +705,7 @@ export const addMenu = {
   searchHint: "חפש במקורות שלך",
   browseHint: "מצא קובץ או סרטון בדף אינטרנט",
   multipleTitle: "הוסף כמה קישורים",
-  multipleHint: "הדבק רשימה או ייבא קובץ txt.",
+  multipleHint: "הדבק רשימה או ייבא קובץ ‎.txt",
 } as const;
 
 /** Add multiple links: the Add a link field's count, the review screen, and what Add says. */
@@ -716,7 +716,7 @@ export const linkBatchCopy = {
   foundInFile: (file: string, n: number) => `${file}: נמצאו ${n} ${n === 1 ? 'קישור' : 'קישורים'}`,
   noneFound: "לא נמצאו קישורים בטקסט הזה.",
   review: (n: number) => `סקירת ${n} ${n === 1 ? 'קישור' : 'קישורים'}`,
-  importTxt: "ייבא קובץ txt.",
+  importTxt: "ייבא קובץ ‎.txt",
   fileTooBig: "הקובץ גדול מדי לקריאה. פצל אותו ונסה שוב.",
   fileUnreadable: "לא ניתן היה לקרוא את הקובץ הזה.",
   counts: {
@@ -834,7 +834,7 @@ export function mobileDataCountLine(onMetered: boolean, wifiOnly: boolean, n: nu
   if (!onMetered) return null;
   if (wifiOnly) return "זה ממתין ל-Wi-Fi.";
   if (!(n > 0)) return null;
-  return `אתה בנתונים ניידים. ${n} ${n === 1 ? 'link' : 'links'}. כל גודל יהיה ידוע אחרי הבדיקה.`;
+  return `אתה בנתונים ניידים. ${n} ${n === 1 ? 'קישור' : 'קישורים'}. הגודל של כל הורדה יופיע אחרי הבדיקה.`;
 }
 /**
  * Settings > Interface > Font. Each description is linted by scripts/test-copy-voice.js like a
@@ -2449,16 +2449,16 @@ export const copiedCopy = {
 export const recognisedCopy = {
   line: (what: string) => `זוהה: ${what}`,
   /** A video page: "YouTube video". Posts and songs are named by the site's own word. */
-  video: (site: string) => `${site} video`,
-  post: (site: string) => `${site} post`,
-  song: (site: string) => `${site} song`,
+  video: (site: string) => `סרטון ב-${site}`,
+  post: (site: string) => `פוסט ב-${site}`,
+  song: (site: string) => `שיר ב-${site}`,
   /** A cloud share link Maglev downloads as a file: "Google Drive file", "MediaFire folder". */
-  share: (site: string, folder: boolean) => `${site} ${folder ? 'folder' : 'file'}`,
-  songs: (site: string) => `${site} אלבום או רשימת השמעה`,
+  share: (site: string, folder: boolean) => `${folder ? 'תיקייה' : 'קובץ'} ב-${site}`,
+  songs: (site: string) => `אלבום או רשימת השמעה ב-${site}`,
   /** A music site's artist page, which lists the artist's songs. */
-  artist: (site: string) => `${site} אמן`,
+  artist: (site: string) => `אמן ב-${site}`,
   /** A music site's featured page, a playlist the site curates. */
-  featured: (site: string) => `${site} רשימת השמעה`,
+  featured: (site: string) => `רשימת השמעה ב-${site}`,
   /** Any other address. */
   other: (host: string) => `קישור אל ${host}`,
 };

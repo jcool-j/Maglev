@@ -207,11 +207,11 @@ function check(name, cond, extra) {
 
   console.log('[import copy]');
   const ic = bookmarkCopy.importResult;
-  check('added with duplicates', ic.added(312, 18, 0, 5000) === 'Added 312 bookmarks. 18 were already there.');
-  check('added without duplicates, singular', ic.added(1, 0, 0, 5000) === 'Added 1 bookmark.' && ic.added(2, 1, 0, 5000) === 'Added 2 bookmarks. 1 was already there.');
-  check('all already there', ic.allThere(18) === 'All 18 bookmarks were already there.' && ic.allThere(1) === 'That bookmark was already there.');
-  check('cap reached', ic.added(4982, 0, 30, 5000) === "Added 4,982 bookmarks. The rest didn't fit: Maglev keeps up to 5,000." && ic.full(5000) === 'Bookmarks are full. Maglev keeps up to 5,000.');
-  check('empty and wrong file', ic.empty === 'No bookmarks in this file.' && ic.notBookmarks === "This isn't a bookmarks file. Export bookmarks as HTML from your other browser.");
+  check('added with duplicates', ic.added(312, 18, 0, 5000) === 'נוספו 312 סימניות. 18 כבר היו שמורות.');
+  check('added without duplicates, singular', ic.added(1, 0, 0, 5000) === 'נוספה סימנייה אחת.' && ic.added(2, 1, 0, 5000) === 'נוספו 2 סימניות. אחת כבר הייתה שמורה.');
+  check('all already there', ic.allThere(18) === 'כל 18 הסימניות כבר היו שמורות.' && ic.allThere(1) === 'הסימנייה הזאת כבר הייתה שמורה.');
+  check('cap reached', ic.added(4982, 0, 30, 5000) === "נוספו 4,982 סימניות. השאר לא נכנסו: Maglev שומר עד 5,000." && ic.full(5000) === 'אין מקום לעוד סימניות. Maglev שומר עד 5,000.');
+  check('empty and wrong file', ic.empty === 'אין סימניות בקובץ הזה.' && ic.notBookmarks === "הקובץ אינו קובץ סימניות. ייצא סימניות כ-HTML מהדפדפן השני.");
 
   console.log('[frequent]');
   const rows = [

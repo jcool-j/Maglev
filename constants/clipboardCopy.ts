@@ -5,7 +5,7 @@ export const clipboardCopy = {
   notNow: "לא עכשיו",
   torrentFallback: "Torrent מהלוח שלך",
   settingTitle: "הצע להוריד קישורים שהועתקו",
-  settingSubtitle: "שואל כשאתה פותח את Maglev כשקישור הועתק. Android מציג הודעה כשהוא קורא אותו.",
+  settingSubtitle: "שואל כשפותחים את Maglev עם קישור שהועתק. Android מציג הודעה על קריאת הלוח.",
 } as const;
 
 const MAGNET = /^magnet:/i;

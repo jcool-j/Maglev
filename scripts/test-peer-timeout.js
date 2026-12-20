@@ -65,7 +65,7 @@ async function main() {
 
   console.log('settings row and search');
   const q = read('components/settings/QueueSection.tsx');
-  check('row label', /label="Give up on a stuck torrent after"/.test(q));
+  check('row label', /label="הפסק לנסות torrent תקוע אחרי"/.test(q));
   check('options 10 min, 30 min, 1 hour, 6 hours, Never', ['10 min', '30 min', '1 hour', '6 hours', 'Never'].every((l) => q.includes(`label: '${l}'`)));
   check('row writes peerTimeoutMins', /peerTimeoutMins: v/.test(q));
   const entry = SETTINGS_INDEX.find((x) => x.title === 'Give up on a stuck torrent after');

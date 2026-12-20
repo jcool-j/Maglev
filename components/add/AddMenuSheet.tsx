@@ -46,7 +46,7 @@ export function AddMenuSheet({ visible, onClose, clipboard, onPaste, onType, onA
         <ListRow icon="clipboard" title="הדבק קישור" subtitle={hint ?? addMenu.copyFirst} disabled={!hint} onPress={pick(onPaste)} />
         <ListRow icon="link" title="הקלד קישור" subtitle={addMenu.typeHint} onPress={pick(onType)} />
         <ListRow icon="queue" title={addMenu.multipleTitle} subtitle={addMenu.multipleHint} onPress={pick(onAddMultiple)} />
-        <ListRow icon="file" title="פתח קובץ torrent" subtitle={addMenu.fileHint} onPress={pick(onOpenFile)} />
+        <ListRow icon="file" title="פתח קובץ ‎.torrent" subtitle={addMenu.fileHint} onPress={pick(onOpenFile)} />
         <ListRow icon="search" title="מצא בחיפוש" subtitle={addMenu.searchHint} onPress={pick(onSearch)} />
         <ListRow icon="network" title="פתח את הדפדפן" subtitle={addMenu.browseHint} onPress={pick(onBrowse)} />
       </View>

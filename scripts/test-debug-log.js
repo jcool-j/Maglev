@@ -52,11 +52,11 @@ check('logcat writer is android-only (host tests still build)', /#\[cfg\(target_
 check('nativeInit installs it once', /crate::android_log::init\(\)/.test(rustJni));
 
 console.log('About row and Dialog');
-check('copy: row title and caption', /title: 'Export debug log'/.test(copy) && /subtitle: 'For bug reports'/.test(copy));
-check('copy: dialog title, body and buttons', /dialogTitle: 'Share debug log\?'/.test(copy)
-  && /dialogBody: 'The log can include file names and website addresses\. Send it only to someone you trust\.'/.test(copy)
-  && /share: 'Share'/.test(copy) && /cancel: 'Cancel'/.test(copy));
-check('copy: failure notice', /failed: "Couldn't make the debug log\."/.test(copy));
+check('copy: row title and caption', /title: "ייצא יומן debug"/.test(copy) && /subtitle: "לדיווחי באגים"/.test(copy));
+check('copy: dialog title, body and buttons', /dialogTitle: "לשתף את יומן ה-debug\?"/.test(copy)
+  && /dialogBody: "היומן עשוי לכלול שמות קבצים וכתובות אתרים\. שלח אותו רק למי שאתה סומך עליו\."/.test(copy)
+  && /share: "שתף"/.test(copy) && /cancel: "ביטול"/.test(copy));
+check('copy: failure notice', /failed: "לא ניתן היה ליצור את יומן ה-debug\."/.test(copy));
 check('About has the row, opening the warning first', /aboutExtrasCopy\.debugLog\.title/.test(about) && /setLogWarning\(true\)/.test(about) && /<Dialog/.test(about));
 check('Share exports, then opens the share sheet', /exportDebugLog\(\)[\s\S]{0,200}shareDebugLog\(made\.uri\)/.test(about));
 check('an error shows the notice', /showNotice\(\{ message: aboutExtrasCopy\.debugLog\.failed \}\)/.test(about));
@@ -84,7 +84,9 @@ check('an app action with no app running says so in its answer file', /app_not_r
 check('answers are cleaned like the dump', /DebugLogRedactor\.redact\(o\.toString\(2\), secrets\)/.test(actionsKt));
 check('debug module stays far below the 30-entry method limit', (debugModuleKt.match(/^\s{8}(Function|AsyncFunction|Events|OnCreate|OnDestroy|Name)\b/gm) || []).length < 30);
 check('plugin adds both receivers behind the DUMP permission and removes both at level 0', /DEBUG_RECEIVERS/.test(read('plugins/withPrBuild.js')) && /android\.permission\.DUMP/.test(read('plugins/withPrBuild.js')));
-const ciText = read('.github/workflows/ci.yml');
+// The fork's release APK uses its own workflow. Check the verifier in that workflow.
+const ciText = read('.github/workflows/hebrew-apk.yml');
+check('CI builds the fork APK in release mode with debug off', /MAGLEV_APP_VARIANT: release/.test(ciText) && /MAGLEV_DEBUG_LEVEL: off/.test(ciText));
 check('CI fails a release APK that has the action receiver or its action name', /HAS_ACTIONS" = "\$WANT_RECEIVER"/.test(ciText) && /HAS_ACTION_NAME" = "\$WANT_RECEIVER"/.test(ciText));
 check('JS handler reads no cookies, tokens or history', !/cookie|history|getToken|signIn/i.test(actionsTs.replace(/\/\*[\s\S]*?\*\//g, '').replace(/SECRET_KEY = [^\n]*/, '')));
 check('Button and MorphButton report to the debug registry', /useDebugButton\(label/.test(read('components/ui/Button.tsx')) && /useDebugButton\(label/.test(read('components/ui/MorphButton.tsx')));

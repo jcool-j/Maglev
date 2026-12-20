@@ -1284,14 +1284,14 @@ export default function AddTorrentScreen() {
         minLines={3}
         returnKeyType="go"
         onSubmitEditing={() => canSubmit && !manyLinks && submit(text)}
-        help={params.multiple ? "קישור אחד בכל שורה, או גוש טקסט עם קישורים" : recognised ? recognisedCopy.line(recognised) : "קישור לוידאו, דף אינטרנט, קובץ, magnet או torrent"}
+        help={params.multiple ? "קישור אחד בכל שורה, או גוש טקסט עם קישורים" : recognised ? recognisedCopy.line(recognised) : "קישור לסרטון, לדף אינטרנט, לקובץ, ל-magnet או לקובץ ‎.torrent"}
         error={phase === 'invalid' && message ? message : undefined}
         accessibilityLabel="קישור"
       />
 
       <View style={styles.actions}>
         <Button label="הדבק" icon="clipboard" variant="secondary" onPress={handlePaste} />
-        <Button label="פתח קובץ torrent" icon="file" variant="secondary" onPress={handlePickFile} />
+        <Button label="פתח קובץ ‎.torrent" icon="file" variant="secondary" onPress={handlePickFile} />
         <Button label={linkBatchCopy.importTxt} icon="file" variant="secondary" onPress={() => void handleImportTxt()} />
       </View>
       {manyLinks || fileNote ? (

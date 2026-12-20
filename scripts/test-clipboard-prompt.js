@@ -15,13 +15,13 @@ function check(name, cond) {
   const copy = await import(path.join(root, 'constants/clipboardCopy.ts'));
   const prefs = await import(path.join(root, 'utils/prefs/clipboard.ts'));
 
-  check('title', copy.clipboardCopy.title === 'Download the copied link?');
-  check('buttons', copy.clipboardCopy.download === 'Download' && copy.clipboardCopy.notNow === 'Not now');
-  check('setting title', copy.clipboardCopy.settingTitle === 'Offer to download copied links');
-  check('setting subtitle', /when you open Maglev with a link copied/i.test(copy.clipboardCopy.settingSubtitle) && /Android shows a notice/.test(copy.clipboardCopy.settingSubtitle) && copy.clipboardCopy.settingSubtitle.length <= 90);
+  check('title', copy.clipboardCopy.title === 'להוריד את הקישור שהועתק?');
+  check('buttons', copy.clipboardCopy.download === 'הורד' && copy.clipboardCopy.notNow === 'לא עכשיו');
+  check('setting title', copy.clipboardCopy.settingTitle === 'הצע להוריד קישורים שהועתקו');
+  check('setting subtitle', /כשפותחים את Maglev עם קישור שהועתק/.test(copy.clipboardCopy.settingSubtitle) && /Android מציג הודעה על קריאת הלוח/.test(copy.clipboardCopy.settingSubtitle) && copy.clipboardCopy.settingSubtitle.length <= 90);
 
   const hash = 'magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567';
-  check('magnet without name never shows the hash', copy.clipboardLabel(hash) === 'Torrent from your clipboard');
+  check('magnet without name never shows the hash', copy.clipboardLabel(hash) === 'Torrent מהלוח שלך');
   check('magnet dn name', copy.clipboardLabel(hash + '&dn=Big+Buck%20Bunny&tr=x') === 'Big Buck Bunny');
   check('http file name', copy.clipboardLabel('https://www.example.com/a/movie.mp4?x=1') === 'movie.mp4');
   check('http host when no file', copy.clipboardLabel('https://www.example.com/watch') === 'example.com');

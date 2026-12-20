@@ -47,14 +47,14 @@ check('row label says sharing, not seeds', !/seeds/.test(row.replace(/\/\*[\s\S]
 check('preview sheet exists', exists('components/search/ResultPreviewSheet.tsx'));
 if (exists('components/search/ResultPreviewSheet.tsx')) {
   const p = read('components/search/ResultPreviewSheet.tsx');
-  check('preview has Add and Open page', /Add/.test(p) && /Open page/.test(p));
+  check('preview has Add and Open page', /"הוסף"[\s\S]*?onPress=\{onAdd\}/.test(p) && /label="פתח דף"[\s\S]*?onPress=\{onOpenInBrowser\}/.test(p));
 }
 check('search wires the preview', /ResultPreviewSheet/.test(search));
-check('added feedback names Transfers with a View action', /Added to Transfers/.test(read('utils/addedTray.ts')) && /useAddedTray\(/.test(search) && />View</.test(read('components/search/AddedTray.tsx')));
+check('added feedback names Transfers with a View action', /נוסף להעברות/.test(read('utils/addedTray.ts')) && /useAddedTray\(/.test(search) && />הצג</.test(read('components/search/AddedTray.tsx')));
 const sortSheet = read('components/search/SortFilterSheet.tsx');
-check('sort labels have no "seeders"', !/Most seeders|Seeders'/.test(search + sortSheet) && /Most shared/.test(sortSheet));
-check('header filter is labelled Sources', /accessibilityLabel=\{`Sources,/.test(search));
-check('sort sheet has a result filter', /Hide torrents no one is sharing/.test(sortSheet) && /SortFilterSheet/.test(search));
+check('sort labels have no "seeders"', !/Most seeders|Seeders'/.test(search + sortSheet) && /הכי משותף/.test(sortSheet));
+check('header filter is labelled Sources', /accessibilityLabel=\{`מקורות,/.test(search));
+check('sort sheet has a result filter', /הסתר torrents שאף אחד לא משתף/.test(sortSheet) && /SortFilterSheet/.test(search));
 check('search uses oneTapAddNote', /oneTapAddNote/.test(search) && /MobileDataSheet/.test(search));
 check('mobile data sheet exists', exists('components/search/MobileDataSheet.tsx'));
 
@@ -79,10 +79,10 @@ for (const f of fs.readdirSync(settingsDir)) {
 }
 check('settings page titles are sentence case', caps.length === 0, caps.join('; '));
 const queue = read('components/settings/QueueSection.tsx');
-check('queue: no "Active seeds" / "Seed ratio limit"', !/Active seeds|Seed ratio limit/.test(queue) && /Sharing at once/.test(queue) && /Share until I have uploaded N× the size/.test(queue));
+check('queue: no "Active seeds" / "Seed ratio limit"', !/Active seeds|Seed ratio limit/.test(queue) && /שיתוף בו-זמנית/.test(queue) && /שתף עד שהעליתי N× מהגודל/.test(queue));
 const copy = read('constants/copy.ts');
-check('copy: empty transfers title', /none: \{ title: 'Nothing downloading'/.test(copy));
-check('copy: Wi-Fi wait title', /waitingForNetwork: \{ title: 'Waiting for Wi-Fi' \}/.test(copy));
+check('copy: empty transfers title', /none: \{ title: "אין הורדות פעילות"/.test(copy));
+check('copy: Wi-Fi wait title', /waitingForNetwork: \{ title: "ממתין ל-Wi-Fi" \}/.test(copy));
 
 console.log(failed ? `\nux-014 search/feeds: ${failed} failed` : '\nux-014 search/feeds: all passed');
 process.exit(failed ? 1 : 0);
