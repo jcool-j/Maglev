@@ -352,13 +352,13 @@ export interface Bucket {
   label: string;
 }
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+export const MONTHS_HE = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'] as const;
+const WEEKDAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'שבת'];
 
 /** "Nov 16". */
 export function shortDateOf(n: number): string {
   const p = partsOf(n);
-  return `${MONTHS[p.m]} ${p.d}`;
+  return `${p.d} ב${MONTHS_HE[p.m]}`;
 }
 /** "Mon, Nov 16". */
 export const dayLabelOf = (n: number): string => `${WEEKDAYS[weekdayOf(n)]}, ${shortDateOf(n)}`;
@@ -366,7 +366,7 @@ export const dayLabelOf = (n: number): string => `${WEEKDAYS[weekdayOf(n)]}, ${s
 export function spanLabelOf(a: number, b: number): string {
   const x = partsOf(a);
   const z = partsOf(b);
-  return `${MONTHS[x.m]} ${x.d}–${x.m === z.m ? '' : `${MONTHS[z.m]} `}${z.d}`;
+  return x.m === z.m ? `${x.d}–${z.d} ב${MONTHS_HE[x.m]}` : `${x.d} ב${MONTHS_HE[x.m]} עד ${z.d} ב${MONTHS_HE[z.m]}`;
 }
 
 function dailyIndex(daily: readonly DailyRow[]): Map<number, DailyRow> {
@@ -403,7 +403,7 @@ export function bucketsFor(r: StatsRange, daily: readonly DailyRow[], today: num
     if (b.noun === 'week') {
       const mon = mondayOf(start);
       b.label = mon === thisMon ? 'השבוע' : mon === thisMon - 7 ? 'שבוע שעבר' : spanLabelOf(start, end);
-    } else b.label = b.current ? 'Today' : dayLabelOf(start);
+    } else b.label = b.current ? 'היום' : dayLabelOf(start);
     return b;
   });
 }
@@ -544,7 +544,7 @@ export interface CategorySlice {
 
 /** Search categories with a name of their own. Anything else ('other', 'all', none) is Unsorted. */
 export const CATEGORY_LABELS: Record<string, string> = {
-  movies: 'Movies', tv: 'TV', anime: 'Anime', music: 'Music', apps: 'Apps', games: 'Games', books: 'Books', adult: 'Adult',
+  movies: 'סרטים', tv: 'טלוויזיה', anime: 'אנימה', music: 'מוזיקה', apps: 'אפליקציות', games: 'משחקים', books: 'ספרים', adult: 'למבוגרים',
 };
 const UNSORTED = 'unsorted';
 

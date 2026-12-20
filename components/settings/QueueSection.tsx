@@ -73,7 +73,7 @@ export function QueueSection() {
           typing={countTyping('Sharing at once')}
         />
         <ChipGroup
-          label="Give up on a stuck torrent after"
+          label="הפסק לנסות torrent תקוע אחרי"
           caption="A download that finds no one stops and frees its place. Keep trying brings it back."
           options={PEER_TIMEOUTS}
           value={b.peerTimeoutMins}

@@ -71,8 +71,8 @@ check('notifications.tsx keeps the API 36 gate', /Platform\.Version/.test(notif)
 const speed = read('app/settings/speed.tsx');
 check('speed.tsx renders SpeedSection under a Speed header', /<SectionHeader title="מהירות"/.test(speed) && /<SpeedSection/.test(speed));
 check('speed.tsx renders QueueSection under a Queue header', /<SectionHeader title="תור"/.test(speed) && /<QueueSection/.test(speed));
-check('speed section holds the limits', /Download limit/.test(read('components/settings/SpeedSection.tsx')) && /Connections per torrent/.test(read('components/settings/SpeedSection.tsx')));
-check('queue section holds the queue', /Active downloads/.test(read('components/settings/QueueSection.tsx')) && /Share for at most/.test(read('components/settings/QueueSection.tsx')));
+check('speed section holds the limits', /label="מגבלת הורדה"/.test(read('components/settings/SpeedSection.tsx')) && /title="חיבורים לכל torrent"/.test(read('components/settings/SpeedSection.tsx')));
+check('queue section holds the queue', /label="הורדות פעילות"/.test(read('components/settings/QueueSection.tsx')) && /label="שתף לכל היותר"/.test(read('components/settings/QueueSection.tsx')));
 for (const f of ['bandwidth', 'queue']) {
   check(`${f}.tsx redirect page is gone (0.25)`, !fs.existsSync(path.join(root, `app/settings/${f}.tsx`)));
 }

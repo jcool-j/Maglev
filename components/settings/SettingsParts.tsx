@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View, StyleProp, ViewStyle } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { SETTINGS_INDEX } from '../../utils/settingsIndex';
+import { SETTINGS_INDEX, settingFocusTarget } from '../../utils/settingsIndex';
 import { FocusAnchor, SettingsFocusProvider, rowKey } from './settingsFocus';
 import { useTheme } from '../../context/ThemeContext';
 import { ThemeColors, radius, spacing, type } from '../../constants/theme';
@@ -29,7 +29,7 @@ export function SettingsPage({
   // The search result's index entry says which row title and section to look for on this page.
   const target = useMemo(() => {
     const entry = focus ? SETTINGS_INDEX.find((e) => e.id === focus) : null;
-    return entry ? { title: entry.title, section: entry.section } : null;
+    return entry ? settingFocusTarget(entry) : null;
   }, [focus]);
   const scrollTo = useCallback((y: number, animated: boolean) => scrollRef.current?.scrollTo({ y, animated }), []);
   useEffect(() => {

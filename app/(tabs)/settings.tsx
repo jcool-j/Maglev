@@ -27,7 +27,7 @@ import { debridSettingsCopy } from '../../constants/debridSettingsCopy';
 import { hubValue, useDebridAccounts } from '../../utils/debridAccounts';
 import { debridOn } from '../../utils/debridAdd';
 import { SettingsFocusProvider } from '../../components/settings/settingsFocus';
-import { SETTINGS_INDEX } from '../../utils/settingsIndex';
+import { SETTINGS_INDEX, settingFocusTarget } from '../../utils/settingsIndex';
 import { StopMaglevDialog, StopMaglevRow } from '../../components/settings/StopMaglev';
 import { SettingsSearchField, SettingsSearchResults } from '../../components/settings/SettingsSearch';
 
@@ -189,7 +189,7 @@ export default function SettingsIndex() {
   const { focus } = useLocalSearchParams<{ focus?: string }>();
   const focusTarget = useMemo(() => {
     const entry = focus ? SETTINGS_INDEX.find((e) => e.id === focus) : null;
-    return entry ? { title: entry.title, section: entry.section } : null;
+    return entry ? settingFocusTarget(entry) : null;
   }, [focus]);
   const contentRef = useRef<React.ComponentRef<typeof View>>(null);
   const clearFocus = useCallback(() => {

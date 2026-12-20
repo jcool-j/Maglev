@@ -5,7 +5,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { ThemeColors, spacing, type } from '../../constants/theme';
 import { ListRow, TextField } from '../ui';
 import { Card } from './SettingsParts';
-import { SettingEntry, searchSettings } from '../../utils/settingsIndex';
+import { SettingEntry, searchSettings, settingDisplay } from '../../utils/settingsIndex';
 
 /** Search field for the Settings tab. */
 export function SettingsSearchField({ query, onChangeQuery }: { query: string; onChangeQuery: (q: string) => void }) {
@@ -13,7 +13,7 @@ export function SettingsSearchField({ query, onChangeQuery }: { query: string; o
     <TextField
       leadingIcon="search"
       clearable
-      clearLabel="Clear search"
+      clearLabel="נקה חיפוש"
       size="lg"
       value={query}
       onChangeText={onChangeQuery}
@@ -32,7 +32,7 @@ export function SettingsSearchResults({ query }: { query: string }) {
   const s = useMemo(() => makeStyles(colors), [colors]);
   const results = useMemo(() => searchSettings(query), [query]);
   if (results.length === 0) {
-    return <Text style={s.empty}>{`No settings match "${query.trim()}".`}</Text>;
+    return <Text style={s.empty}>{`אין הגדרות שתואמות לחיפוש ״${query.trim()}״.`}</Text>;
   }
   return (
     <Card>
@@ -48,7 +48,8 @@ function ResultRow({ entry }: { entry: SettingEntry }) {
   // On a cold start a tap can land before the root layout has mounted; pushing then throws. Wait for it.
   const ready = Boolean(useRootNavigationState()?.key);
   const [pending, setPending] = useState(false);
-  const subtitle = entry.section ? `${entry.pageTitle} · ${entry.section}` : entry.pageTitle;
+  const { title, pageTitle, section } = settingDisplay(entry);
+  const subtitle = section ? `${pageTitle} · ${section}` : pageTitle;
   const open = () => {
     // A route may carry its own query (for example /stats?sheet=ticket). Router params replace the pathname's query,
     // so split it out and send both, or the screen never sees the query.
@@ -68,7 +69,7 @@ function ResultRow({ entry }: { entry: SettingEntry }) {
     if (ready) open();
     else setPending(true);
   };
-  return <ListRow title={entry.title} subtitle={subtitle} onPress={onPress} />;
+  return <ListRow title={title} subtitle={subtitle} onPress={onPress} />;
 }
 
 const makeStyles = (c: ThemeColors) =>

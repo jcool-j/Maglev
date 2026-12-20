@@ -2,7 +2,7 @@
  * Words and numbers for the Stats screen. Pure. Sizes are binary (1 GB = 1024 MB),
  * the same as the rest of the app. Unknown stays unknown: callers show "—" for null.
  */
-import { CATEGORY_LABELS, dayLabelOf, rangeHolds, shortDateOf, spanLabelOf, type Bucket, type StatsRange } from './insights.ts';
+import { CATEGORY_LABELS, MONTHS_HE, dayLabelOf, rangeHolds, shortDateOf, spanLabelOf, type Bucket, type StatsRange } from './insights.ts';
 import { mondayOf, partsOf } from './time.ts';
 
 const KB = 1024;
@@ -48,15 +48,15 @@ export const fmtDuration = (secs: number): string => durationParts(secs).map((p)
 /** One download's time: "9 s", "2 min 41 s", "3 h 7 min". */
 export function fmtTook(secs: number): string {
   const s = Math.max(0, Math.round(Number.isFinite(secs) ? secs : 0));
-  if (s < 60) return `${s} s`;
+  if (s < 60) return `${s} שנ׳`;
   if (s < 3600) {
     const m = Math.floor(s / 60);
     const r = s % 60;
-    return r ? `${m} דק׳ ${r} שנ׳` : `${m} min`;
+    return r ? `${m} דק׳ ${r} שנ׳` : `${m} דק׳`;
   }
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
-  return m ? `${h} שע׳ ${m} דק׳` : `${h} h`;
+  return m ? `${h} שע׳ ${m} דק׳` : `${h} שע׳`;
 }
 
 /** "13.9 MB/s"; under 1 MB/s, "412 KB/s". */
@@ -79,7 +79,7 @@ export const fmtHour = (h: number): string => {
     return `${String(hour).padStart(2, '0')}:00`;
   }
 };
-export const fmtDays = (n: number): string => `${n} ${n === 1 ? 'day' : 'days'}`;
+export const fmtDays = (n: number): string => `${n} ${n === 1 ? 'יום' : 'ימים'}`;
 export const fmtCount = (n: number): string => Math.round(n).toLocaleString('en-US');
 export const dayLabel = dayLabelOf;
 export const shortDate = shortDateOf;
@@ -95,8 +95,6 @@ export function gaugeMax(mbps: number): number {
   return [5, 10, 20, 40, 60, 100, 200].find((n) => mbps <= n) ?? 400;
 }
 
-const MONTH_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
 const weekName = (r: StatsRange, today: number): string => {
   const mon = mondayOf(today);
   if (r.start === mon) return "השבוע";
@@ -108,7 +106,7 @@ const weekName = (r: StatsRange, today: number): string => {
 export function rangeTitle(r: StatsRange, today: number): string {
   const p = partsOf(r.start);
   if (r.kind === 'year') return String(p.y);
-  if (r.kind === 'month') return `${MONTH_FULL[p.m]} ${p.y}`;
+  if (r.kind === 'month') return `${MONTHS_HE[p.m]} ${p.y}`;
   return weekName(r, today);
 }
 
@@ -116,31 +114,31 @@ export function rangeTitle(r: StatsRange, today: number): string {
 export function periodPhrase(r: StatsRange, today: number): string {
   const now = rangeHolds(r, today);
   const p = partsOf(r.start);
-  if (r.kind === 'year') return now ? 'this year' : `in ${p.y}`;
-  if (r.kind === 'month') return now ? 'this month' : `in ${MONTH_FULL[p.m]}${p.y === partsOf(today).y ? '' : ` ${p.y}`}`;
-  if (now) return 'this week';
-  return r.start === mondayOf(today) - 7 ? 'last week' : 'that week';
+  if (r.kind === 'year') return now ? 'השנה' : `ב-${p.y}`;
+  if (r.kind === 'month') return now ? 'החודש' : `ב${MONTHS_HE[p.m]}${p.y === partsOf(today).y ? '' : ` ${p.y}`}`;
+  if (now) return 'השבוע';
+  return r.start === mondayOf(today) - 7 ? 'בשבוע שעבר' : 'באותו שבוע';
 }
 
 /** The line under the big total. */
 export function rangeCaption(r: StatsRange, today: number): string {
   const p = periodPhrase(r, today);
-  return r.kind === 'week' && p === 'this week' ? "הורדו עד כה השבוע" : `downloaded ${p}`;
+  return r.kind === 'week' && rangeHolds(r, today) ? "הורדו עד כה השבוע" : `הורדו ${p}`;
 }
 
-export const categoryLabel = (key: string): string => CATEGORY_LABELS[key] ?? (key === 'other' ? 'Other' : 'Unsorted');
+export const categoryLabel = (key: string): string => CATEGORY_LABELS[key] ?? (key === 'other' ? 'אחר' : 'לא ממוין');
 
-const SOURCE_WORDS: Record<string, string> = { link: 'links', share: "שותפו אל Maglev", torrent: 'torrents', video: 'video sites', browser: 'browser', debrid: 'debrid', feed: 'feeds', watch: 'watched pages', search: 'search' };
+const SOURCE_WORDS: Record<string, string> = { link: 'קישורים', share: "שותפו אל Maglev", torrent: 'torrents', video: 'אתרי וידאו', browser: 'דפדפן', debrid: 'debrid', feed: 'פידים', watch: 'דפים במעקב', search: 'חיפוש' };
 /** Where an item came from, in plain words. Every search provider reads "search". */
-export const sourceLabel = (s: string): string => SOURCE_WORDS[s] ?? 'search';
+export const sourceLabel = (s: string): string => SOURCE_WORDS[s] ?? 'חיפוש';
 
 /** The second line of the city readout. */
 export function bucketReadout(b: Pick<Bucket, 'downloaded' | 'finished' | 'failed' | 'cancelled' | 'future'>): string {
   if (b.future) return "עוד לא כאן";
   if (!(b.downloaded > 0) && !(b.finished > 0)) return "לא הורדת כלום";
-  const parts = [fmtSize(b.downloaded), `${b.finished} finished`];
-  if (b.failed) parts.push(`${b.failed} failed`);
-  if (b.cancelled) parts.push(`${b.cancelled} canceled`);
+  const parts = [fmtSize(b.downloaded), `${b.finished} הסתיימו`];
+  if (b.failed) parts.push(`${b.failed} נכשלו`);
+  if (b.cancelled) parts.push(`${b.cancelled} בוטלו`);
   return parts.join(' · ');
 }
 
@@ -156,8 +154,8 @@ export function whenLabel(unixSecs: number, nowMs: number, tz?: number): string 
   const day = Math.floor((ms + off(ms)) / 86_400_000);
   const today = Math.floor((nowMs + off(nowMs)) / 86_400_000);
   const hm = `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
-  if (day === today) return `Today ${hm}`;
-  if (day === today - 1) return `Yesterday ${hm}`;
+  if (day === today) return `היום ${hm}`;
+  if (day === today - 1) return `אתמול ${hm}`;
   return `${shortDateOf(day)} ${hm}`;
 }
 
@@ -185,12 +183,12 @@ export function timingView(t: TimingInput, nowMs: number, tz?: number) {
   const span = wall != null ? Math.max(active, wall) : null;
   const avgSecs = active > 0 ? active : wall != null && wall > 0 ? wall : 0;
   const avg = avgSecs > 0 && (t.sessionBytes ?? 0) > 0 ? (t.sessionBytes ?? 0) / avgSecs : null;
-  const took = active > 0 ? fmtTook(active) : done ? 'under 1 s' : null;
+  const took = active > 0 ? fmtTook(active) : done ? 'פחות משנייה' : null;
   const wifi = t.bytesWifi ?? 0;
   const mobile = t.bytesMobile ?? 0;
   return {
     known,
-    tookLabel: done ? 'Took' : "מוריד כבר",
+    tookLabel: done ? 'נמשך' : "מוריד כבר",
     took,
     avg: avg != null ? fmtSpeed(avg) : null,
     added: (t.addedAt ?? 0) > 0 ? whenLabel(t.addedAt!, nowMs, tz) : null,
@@ -201,8 +199,8 @@ export function timingView(t: TimingInput, nowMs: number, tz?: number) {
             total: span,
             downloading: active,
             waiting: Math.max(0, span - active),
-            totalLabel: span > 0 ? fmtTook(span) : 'under 1 s',
-            downloadingLabel: active > 0 ? fmtTook(active) : 'under 1 s',
+            totalLabel: span > 0 ? fmtTook(span) : 'פחות משנייה',
+            downloadingLabel: active > 0 ? fmtTook(active) : 'פחות משנייה',
             waitingLabel: fmtTook(Math.max(0, span - active)),
           }
         : null,

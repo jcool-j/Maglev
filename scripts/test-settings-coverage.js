@@ -16,9 +16,9 @@ const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 // Rows that are not settings. Keyed "page: title". Keep short, one reason each.
 const ALLOW = {
   // Read-only values, not controls.
-  "feeds: Last checked": "feed status, read-only",
-  "feeds: Added so far": "feed status, read-only",
-  "feeds: Waiting to be added": "feed status, read-only",
+  "feeds: נבדק לאחרונה": "feed status, read-only",
+  "feeds: נוספו עד כה": "feed status, read-only",
+  "feeds: ממתינים להוספה": "feed status, read-only",
   "updates: Updates": "info line shown when another app manages updates",
   "about: Release notes": "link to the What's new page, which is indexed there",
   "debrid: DEBRID_NAMES[service]": "one row per service, each indexed by name (debrid-torbox, debrid-alldebrid, debrid-realdebrid, debrid-offcloud)",
@@ -36,12 +36,12 @@ const ALLOW = {
   "network: name": "one row per saved Wi-Fi name",
   "browser-blocklists: c.regions.count(regions.length)": "the Regions row that opens the regional lists, indexed as 'Regions'",
   "scheduling: `${r.start}–${r.end} · ${actionLabel(r)}`": "one row per schedule rule",
-  "feeds: r.name || 'Untitled rule'": "one row per feed rule",
+  "feeds: r.name || \"כלל ללא שם\"": "one row per feed rule",
   "watch: w.paused ? `${w.query} · ${watchCopy.paused}` : w.query": "one row per watched title",
   // Shown only while Download right away is on and notifications are off; search lands on When you share a link.
-  "video-sites: Turn on notifications": "a fix-it row under the share setting's caption, found through When you share a link",
+  "video-sites: הפעל התראות": "a fix-it row under the share setting's caption, found through When you share a link",
   // The imported cookies file: a status line that exists only after an import, found through its parent row.
-  "video-sites-sign-in: Cookies file": "only after an import; search lands on Other ways to sign in",
+  "video-sites-sign-in: קובץ עוגיות": "only after an import; search lands on Other ways to sign in",
   // Fixed choice lists whose options are each indexed (the stale check keeps them honest).
   "backup: copy.parts[part]": "restore parts, indexed as 'What to restore' entries",
   "browser-blocking: c.title": "pop-up choices, indexed as Ask, Block, Allow",
@@ -135,8 +135,14 @@ async function main() {
     }
     return undefined;
   };
-  const { SETTINGS_INDEX } = await import(pathToFileURL(path.join(root, "utils/settingsIndex.ts")).href);
+  const { SETTINGS_INDEX, settingDisplay } = await import(pathToFileURL(path.join(root, "utils/settingsIndex.ts")).href);
 
+  const { settingsHebrew } = await import(pathToFileURL(path.join(root, "constants/settingsHebrew.ts")).href);
+  for (const [key, reason] of Object.entries(ALLOW)) {
+    const [page, ...rest] = key.split(": ");
+    const title = rest.join(": ");
+    if (Object.hasOwn(settingsHebrew, title)) ALLOW[`${page}: ${settingsHebrew[title]}`] = reason;
+  }
   const pages = fs.readdirSync(path.join(root, "app/settings")).filter((f) => f.endsWith(".tsx")).map((f) => f.replace(/\.tsx$/, ""));
   const errors = [];
 
@@ -189,7 +195,8 @@ async function main() {
 
   for (const page of pages) {
     const entries = SETTINGS_INDEX.filter((e) => e.page === page);
-    const have = new Set(entries.map((e) => norm(e.title)));
+    const titleForms = (e) => [...new Set([e.title, settingDisplay(e).title])];
+    const have = new Set(entries.flatMap(titleForms).map(norm));
     const known = new Set(); // every string a row, header or button on this page can show
     const anchored = new Set(); // titles a search result can scroll to: a wrapped row, a section header, or an explicit FocusAnchor
     for (const file of filesFor(page)) {
@@ -230,9 +237,9 @@ async function main() {
     }
     const hay = norm(text + "\n" + copyText.join("\n"));
     for (const e of entries) {
-      if (!hay.includes(norm(e.title))) {
+      if (!titleForms(e).some((t) => hay.includes(norm(t)))) {
         errors.push(`Index entry '${e.id}' (title '${e.title}') on ${page} points at no row: the text is not in app/settings/${page}.tsx or the components it renders. Update or remove the entry in utils/settingsIndex.ts.`);
-      } else if (!anchored.has(norm(e.title))) {
+      } else if (!titleForms(e).some((t) => anchored.has(norm(t)))) {
         // A title kept in a plain constant is drawn by a <Text>, which is no anchor: the result would land on the page
         // with nothing scrolled or highlighted. It needs a FocusAnchor with anchorKey={rowKey(CONSTANT)} around the group.
         const constant = filesFor(page).map(read).find((t) => new RegExp(`const\\s+[A-Z_]+\\s*=\\s*(['"])${e.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\1`).test(t));

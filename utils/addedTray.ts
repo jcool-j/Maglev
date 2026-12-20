@@ -215,7 +215,7 @@ export const askedAsks = (s: TrayState): SubtitleAsk[] => s.items.filter((x) => 
 /** "{A}", "{A}, {B}", "{A}, {B} and {k} more". */
 function nameList(names: readonly string[]): string {
   if (names.length <= 2) return names.join(', ');
-  return `${names[0]}, ${names[1]} ועוד ${names.length - 2} more`;
+  return `${names[0]}, ${names[1]} ועוד ${names.length - 2} נוספים`;
 }
 
 /**
@@ -280,14 +280,14 @@ export function liveLabel(askedKeys: readonly string[], phases: Record<string, R
   const waiting = count((p) => p === undefined || p === 'queued' || p === 'searching' || p === 'offline' || p === 'limited');
   if (waiting > 0) return gettingLabel(n);
   const needYou = count((p) => p === 'needs-pick');
-  if (needYou > 0) return `${needYou} ${needYou === 1 ? 'needs' : 'need'} you`;
+  if (needYou > 0) return `${needYou} ${needYou === 1 ? 'דורש' : 'דורשים'} את תשומת לבך`;
   const saved = count((p) => p === 'saved');
   if (saved === n) return "הכתוביות נשמרו";
-  if (saved > 0) return `${saved} saved`;
+  if (saved > 0) return `${saved} נשמרו`;
   if (count((p) => p === 'failed') > 0) return "המקורות לא ענו";
   if (count((p) => p === 'unavailable') > 0) return "לא ניתן לשמור כאן";
   if (count((p) => p === 'has-already') === n) return "כבר יש כתוביות";
-  if (count((p) => p === 'skipped') === n) return 'Skipped';
+  if (count((p) => p === 'skipped') === n) return 'דולג';
   return "לא נמצאו כתוביות";
 }
 
@@ -304,7 +304,7 @@ export function trayAction(s: TrayState, phases?: Record<string, RequestPhase | 
     main: {
       kind: 'getting',
       label: phases ? liveLabel(askedKeys, phases) : gettingLabel(c.asked),
-      more: c.v > 0 ? { label: `${c.v} more`, a11y: `השג כתוביות עבור ${c.v} נוספים`, count: c.v } : null,
+      more: c.v > 0 ? { label: `${c.v} נוספים`, a11y: `השג כתוביות עבור ${c.v} נוספים`, count: c.v } : null,
       opensStatus: c.asked >= 2,
     },
     see: false,

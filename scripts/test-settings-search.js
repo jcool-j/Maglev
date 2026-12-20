@@ -394,7 +394,7 @@ async function main() {
   );
   check(
     "settings.tsx contains 'Search sources'",
-    settingsTab.includes("Search sources"),
+    settingsTab.includes("מקורות חיפוש"),
   );
   check(
     "settings.tsx routes to 'updates'",
@@ -582,7 +582,7 @@ async function main() {
     /historyCopy\.settings\.private\}[\s\S]{0,400}historyCopy\.settings\.keepSiteChoices\}[\s\S]{0,300}disabled=\{!prefs\.privateBrowsing\}/.test(read("app/settings/browser-privacy.tsx")),
   );
   const home = read("app/(tabs)/settings.tsx");
-  check("Settings home: Browser has its own icon and sits outside Network and power", /icon: 'browser', title: 'Browser'/.test(home) && !/networkRows[\s\S]{0,400}title: 'Browser'/.test(home));
+  check("Settings home: Browser has its own icon and sits outside Network and power", /icon: 'browser', title: "דפדפן"/.test(home) && !/networkRows[\s\S]{0,400}title: "דפדפן"/.test(home));
 
   if (failed > 0) {
     console.error(`\n${failed} check(s) failed`);

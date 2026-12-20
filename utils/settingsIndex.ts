@@ -1,3 +1,5 @@
+import { settingsHebrew } from "../constants/settingsHebrew.ts";
+
 /**
  * Searchable index of the settings rows and controls on every page in app/settings.
  * Used by the search box on the Settings tab. Titles are the visible labels.
@@ -22,6 +24,23 @@ export interface SettingEntry {
   lead?: string[];
   /** A screen outside app/settings that holds the row, for example '/stats'. Replaces the /settings/<page> route. */
   route?: string;
+}
+
+const hebrewLabel = (text: string): string => Object.hasOwn(settingsHebrew, text) ? settingsHebrew[text] : text;
+
+/** The labels shown in search results. IDs, routes, and existing English aliases do not change. */
+export function settingDisplay(entry: SettingEntry) {
+  return {
+    title: hebrewLabel(entry.title),
+    pageTitle: hebrewLabel(entry.pageTitle),
+    section: entry.section ? hebrewLabel(entry.section) : undefined,
+  };
+}
+
+/** Match the localized row first, with its old title as a fallback until all rows use the same copy. */
+export function settingFocusTarget(entry: SettingEntry) {
+  const { title, section } = settingDisplay(entry);
+  return { title, section, alternateTitle: entry.title, alternateSection: entry.section };
 }
 
 const e = (
@@ -3403,17 +3422,21 @@ interface Fields {
 
 const fieldCache = new WeakMap<SettingEntry, Fields>();
 
-function fieldsOf(entry: SettingEntry): Fields {
-  let f = fieldCache.get(entry);
+const hebrewFieldCache = new WeakMap<SettingEntry, Fields>();
+
+function fieldsOf(entry: SettingEntry, hebrew: boolean): Fields {
+  const cache = hebrew ? hebrewFieldCache : fieldCache;
+  let f = cache.get(entry);
   if (!f) {
-    const title = partOf(entry.title);
-    const keywords = entry.keywords.map(partOf);
-    const place = partOf(`${entry.section ?? ""} ${entry.pageTitle}`);
+    const displayed = hebrew ? settingDisplay(entry) : entry;
+    const title = partOf(displayed.title);
+    const keywords = (hebrew ? [...entry.keywords, entry.title] : entry.keywords).map(partOf);
+    const place = partOf(`${displayed.section ?? ""} ${displayed.pageTitle}`);
     const tokens = [title, ...keywords]
       .flatMap((p) => p.words)
       .filter((t) => t.length >= 3);
     f = { title, keywords, place, tokens, titleTokens: title.words.filter((t) => t.length >= 3) };
-    fieldCache.set(entry, f);
+    cache.set(entry, f);
   }
   return f;
 }
@@ -3561,11 +3584,12 @@ export function searchSettings(
     matchable.length === 2 ? (relaxed ? 1 : 2) : Math.max(1, Math.ceil(matchable.length / 2));
   const joined = norm(spaced);
   const queryFlat = partOf(spaced).flat;
+  const hebrew = /\p{Script=Hebrew}/u.test(spaced);
 
   const scored: { entry: SettingEntry; score: Score }[] = [];
   index.forEach((entry, order) => {
-    const f = fieldsOf(entry);
-    const titleLength = norm(entry.title).length;
+    const f = fieldsOf(entry, hebrew);
+    const titleLength = norm(hebrew ? settingDisplay(entry).title : entry.title).length;
     const exact = f.title.flat === queryFlat ? 0 : f.title.flat.startsWith(queryFlat) ? 1 : 2;
     const lead = entry.lead?.some((l) => norm(l) === joined) ? 1 : 0;
     let best: Score | null = null;

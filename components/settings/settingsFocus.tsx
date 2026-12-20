@@ -24,6 +24,8 @@ const FocusContext = createContext<FocusContextValue | null>(null);
 interface FocusTarget {
   title: string;
   section?: string;
+  alternateTitle?: string;
+  alternateSection?: string;
 }
 
 /**
@@ -110,7 +112,7 @@ export function SettingsFocusProvider({
       }
     }, 2000);
     return () => clearTimeout(giveUp);
-  }, [target?.title, target?.section, schedule]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [target?.title, target?.section, target?.alternateTitle, target?.alternateSection, schedule]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(
     () => () => {

@@ -263,7 +263,7 @@ export function noAnswerCount(sources: readonly SubtitleSourceStatus[]): number 
 export function didntRespondLine(sources: readonly SubtitleSourceStatus[]): string {
   const n = failedSources(sources).length;
   if (n === 0) return '';
-  return n === 1 ? "1 source didn't respond" : `${n} sources didn't respond`;
+  return n === 1 ? "מקור אחד לא ענה" : `${n} מקורות לא ענו`;
 }
 
 // ---------------------------------------------------------------- card icon
@@ -286,11 +286,11 @@ export function sameCardIcon(a: CardIconModel | null | undefined, b: CardIconMod
 
 /** What TalkBack says: the state in words. */
 export function cardIconLabel(m: CardIconModel): string {
-  return `${CARD_ICON_WORDS[m.state] ?? CARD_ICON_WORDS['needs-look']}. Opens subtitles.`;
+  return `${CARD_ICON_WORDS[m.state] ?? CARD_ICON_WORDS['needs-look']}. פותח את הכתוביות.`;
 }
 
 /** The saved toast, e.g. "English subtitles saved". */
-export const savedToast = (lang: string): string => `${languageName(lang)} subtitles saved`;
+export const savedToast = (lang: string): string => `כתוביות בשפה ${languageName(lang)} נשמרו`;
 
 // ---------------------------------------------------------------- download and save
 

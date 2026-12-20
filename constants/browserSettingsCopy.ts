@@ -146,7 +146,7 @@ export const browserSettingsCopy = {
     unavailable: "רשימות סינון לא זמינות בגרסה הזו.",
   },
   media: {
-    hideSmall: "הסתר קבצים קטנים ב\"מצא סרטונים\"",
+    hideSmall: "הסתר קבצים קטנים ב״מצא סרטונים״",
     hideSmallSubtitle: "מסתיר וידאו ושמע מתחת ל-1 MB ותמונות מתחת ל-50 KB ברשימת הקבצים שנמצאו.",
   },
   sites: {

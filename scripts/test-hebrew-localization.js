@@ -28,6 +28,9 @@ async function main() {
   const { bulkSummary } = await import('../utils/bulkSummary.ts');
   const { debridSheetCopy } = await import('../constants/debridSettingsCopy.ts');
   const { TIPS, TIP_TOPICS } = await import('../constants/tipsCopy.ts');
+  const { SETTINGS_INDEX, searchSettings, settingDisplay, settingFocusTarget } = await import('../utils/settingsIndex.ts');
+  const { settingsHebrew } = await import('../constants/settingsHebrew.ts');
+  const { pickAnchor, rowKey, sectionKey } = await import('../components/settings/settingsFocusMatch.ts');
   const app = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8')).expo;
 
   assert.deepEqual(fontStyleCopy.options.map(({ value }) => value), ['clean', 'retro', 'mono']);
@@ -78,6 +81,17 @@ async function main() {
     .map((n) => n.arguments[5]).filter(Boolean);
   assert.ok(folderModes.some((n) => ts.isStringLiteral(n) && n.text === 'wanted'));
   assert.match(folderViewCopy.wanted.all, /\p{Script=Hebrew}/u);
+  for (const entry of SETTINGS_INDEX) for (const label of [entry.title, entry.pageTitle, entry.section].filter(Boolean)) {
+    assert.ok(Object.hasOwn(settingsHebrew, label), `Missing Hebrew setting label: ${label}`);
+  }
+  const shown = searchSettings('רטט')[0];
+  assert.equal(shown.id, 'appearance-vibration');
+  assert.equal(searchSettings('vibration')[0].id, shown.id);
+  assert.equal(searchSettings('Wi-Fi בלבד')[0].id, 'network-wifi-only');
+  assert.deepEqual(settingDisplay(shown), { title: 'רטט', pageTitle: 'מראה', section: undefined });
+  const target = settingFocusTarget(shown);
+  assert.equal(pickAnchor(target, [sectionKey('מראה'), rowKey('רטט'), rowKey('Vibration')]), rowKey('רטט'));
+  assert.equal(pickAnchor(target, [rowKey('Vibration')]), rowKey('Vibration'));
   assert.ok(app.plugins.includes('./plugins/withHebrewRtl.js'));
   assert.equal(app.android.package, 'com.maglev');
   console.log('Hebrew display and internal-value checks passed.');

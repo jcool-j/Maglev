@@ -2,6 +2,7 @@
  * The 0.27 delight pass, as pure rules: the one-sentence summary, "vs last week", thin-data mode, today's live figures, the
  * streak card's flag and the fire it draws. No React. Every figure comes from stats rows; unknown stays unknown.
  */
+import { MONTHS_HE } from "./insights.ts";
 import { fmtSize, periodPhrase } from './format.ts';
 import { rangeHolds, stepRange, type RangeStats, type StatsRange } from './insights.ts';
 import { dayNumber, partsOf as partsOfDay } from './time.ts';
@@ -39,7 +40,7 @@ export function summarySentence(stats: RangeStats, range: StatsRange, today: num
   if (stats.empty) return null;
   let rest = ` ${periodPhrase(range, today)}.`;
   if (stats.includesToday && stats.busiestDay?.day === today && stats.knownDays.length >= 2) rest += ' היום הוא היום העמוס ביותר עד כה.';
-  else if (stats.finished > 0) rest += ` ${stats.finished} ${stats.finished === 1 ? 'download' : 'downloads'} finished.`;
+  else if (stats.finished > 0) rest += ` ${stats.finished === 1 ? 'הורדה אחת הסתיימה.' : `${stats.finished} הורדות הסתיימו.`}`;
   return { lead: fmtSize(stats.downloaded), rest };
 }
 
@@ -71,14 +72,12 @@ export function vsLastWeek(daily: readonly DailyRow[], range: StatsRange, today:
   const span = open ? today - range.start : 6;
   const now = sumDays(daily, range.start, range.start + span);
   const before = sumDays(daily, prevStart, prevStart + span);
-  const tail = open ? 'שבוע שעבר עד אותו יום' : 'השבוע שלפני';
+  const tail = open ? 'השבוע שעבר עד אותו יום' : 'השבוע הקודם';
   const diff = now - before;
   if (diff === 0) return { dir: 'same', bytes: 0, text: `זהה ל${tail}` };
   const bytes = Math.abs(diff);
-  return { dir: diff > 0 ? 'up' : 'down', bytes, text: `${fmtSize(bytes)} ${diff > 0 ? 'more' : 'less'} מ${tail}` };
+  return { dir: diff > 0 ? 'up' : 'down', bytes, text: `${fmtSize(bytes)} ${diff > 0 ? 'יותר' : 'פחות'} מ${tail}` };
 }
-
-const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /**
  * Month and year ranges against the one before, the same rule as the week. While the range is open it compares the same number of
@@ -93,11 +92,11 @@ export function vsPrevious(daily: readonly DailyRow[], range: StatsRange, today:
   const now = sumDays(daily, range.start, range.start + span);
   const before = sumDays(daily, prev.start, Math.min(prev.end, prev.start + span));
   const p = partsOfDay(prev.start);
-  const what = range.kind === 'month' ? MONTH_NAMES[p.m] : String(p.y);
+  const what = range.kind === 'month' ? MONTHS_HE[p.m] : String(p.y);
   const diff = now - before;
   if (diff === 0) return { dir: 'same', bytes: 0, text: `זהה ל-${what}${open ? ' עד כה' : ''}` };
   const bytes = Math.abs(diff);
-  return { dir: diff > 0 ? 'up' : 'down', bytes, text: `${fmtSize(bytes)} ${diff > 0 ? 'more' : 'less'} מ-${what}${open ? ' עד כה' : ''}` };
+  return { dir: diff > 0 ? 'up' : 'down', bytes, text: `${fmtSize(bytes)} ${diff > 0 ? 'יותר' : 'פחות'} מ-${what}${open ? ' עד כה' : ''}` };
 }
 
 /** Adds what the recorder has counted but not written yet to the stored rows, so today moves while a download runs. */
