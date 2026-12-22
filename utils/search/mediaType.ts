@@ -36,12 +36,12 @@ export function mediaKind(result: { category?: string; name: string }): MediaKin
 
 /** Plain-English word for the row's accessibility label. */
 export const MEDIA_WORD: Record<MediaKind, string> = {
-  video: 'Video',
-  audio: 'Audio',
-  book: 'Book',
-  app: 'App',
-  game: 'Game',
-  archive: 'Archive',
-  image: 'Image',
-  unknown: 'File',
+  video: 'וידאו',
+  audio: 'שמע',
+  book: 'ספר',
+  app: 'אפליקציה',
+  game: 'משחק',
+  archive: 'ארכיון',
+  image: 'תמונה',
+  unknown: 'קובץ',
 };

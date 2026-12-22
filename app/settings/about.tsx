@@ -211,7 +211,7 @@ export default function AboutSettings() {
         onPress={openUpdates}
         style={s.footer}
         accessibilityRole="button"
-        accessibilityLabel={`Version ${appVersion}. Opens Updates`}
+        accessibilityLabel={`גרסה ${appVersion}. פתיחת מסך העדכונים.`}
       >
         <Text style={s.footerText}>{`Version ${appVersion} · ${engine}`}</Text>
       </PressableScale>

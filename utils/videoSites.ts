@@ -815,7 +815,7 @@ function audioOption(tier: SoundQuality, c: Cand): VideoSiteAudioOption {
   return {
     tier,
     id: String(c.fmt.format_id ?? `audio-${c.index}`),
-    label: audioChipLabel(tier === 'small' ? 'Small' : "רגיל", est, isExactSize(c.fmt)),
+    label: audioChipLabel(tier === 'small' ? 'קטן' : "רגיל", est, isExactSize(c.fmt)),
     abrKbps: num(c.fmt.abr) ?? num(c.fmt.tbr),
     estBytes: est,
     sizeExact: est !== null && isExactSize(c.fmt),
@@ -1108,7 +1108,7 @@ export function buildVideoSiteInfo(raw: unknown, pick: SoundPick = {}, support: 
     const oneFile = best(bestPlaying(singles.filter((c) => shortEdge(c.fmt) === h), support));
     const single = oneFile && !plays(oneFile) && audio && plays(joined) ? null : oneFile;
     const video = single ? null : joined;
-    const prefix = h ? `${h}p` : 'Video';
+    const prefix = h ? `${h}p` : 'סרטון';
     if (single) {
       const est = singleEstimate(single.fmt);
       const exact = est !== null && isExactSize(single.fmt);
@@ -1490,7 +1490,7 @@ export function applySoundQuality(info: VideoSiteInfo, tier: SoundQuality): Vide
       const aBytes = pickedAudio.estBytes;
       const estBytes = vBytes !== null && aBytes !== null ? vBytes + aBytes : null;
       const sizeExact = estBytes !== null && (o.videoSizeExact ?? false) && pickedAudio.sizeExact;
-      const prefix = o.height ? `${o.height}p${o.hdr ? ' HDR' : ''}` : 'Video';
+      const prefix = o.height ? `${o.height}p${o.hdr ? ' HDR' : ''}` : 'סרטון';
       return { ...o, audio: pickedAudio.part, estBytes, sizeExact, label: labelFor(prefix, estBytes, sizeExact), sound: pickedAudio.tier };
     }
     if (o.audioOnly && !o.extractAudio) {
@@ -1593,15 +1593,15 @@ export function soundLanguageName(t: VideoSiteAudioTrack): string {
 /** The Sound language row's value: "English (original)", "English · Audio description". */
 export function soundLanguageLabel(t: VideoSiteAudioTrack): string {
   const name = soundLanguageName(t);
-  if (t.isDescription) return `${name} · Audio description`;
-  return t.isOriginal ? `${name} (original)` : name;
+  if (t.isDescription) return `${name} · תיאור קולי`;
+  return t.isOriginal ? `${name} (מקור)` : name;
 }
 
 /** The tag a row shows in the language sheet: Original only at rank 10, Dubbed for the other ranked tracks. */
-export function soundLanguageTag(t: VideoSiteAudioTrack): 'Original' | 'Dubbed' | 'Audio description' | null {
-  if (t.isDescription) return 'Audio description';
-  if (t.isOriginal) return 'Original';
-  return t.rank !== null && t.rank < 5 ? 'Dubbed' : null;
+export function soundLanguageTag(t: VideoSiteAudioTrack): 'מקור' | 'מדובב' | 'תיאור קולי' | null {
+  if (t.isDescription) return 'תיאור קולי';
+  if (t.isOriginal) return 'מקור';
+  return t.rank !== null && t.rank < 5 ? 'מדובב' : null;
 }
 
 /**
@@ -1731,7 +1731,7 @@ export function cleanTitle(title: string): string {
 /** The file name without its extension: the cleaned title (else the site and id, else "Video"), then the height when there is one ("Title 1080p"). A sound has none: its height only says which video it came from. */
 export function suggestedBaseName(info: VideoSiteInfo, option: VideoSiteOption): string {
   const site = cleanTitle(info.site);
-  const fallback = cleanTitle(site && info.id ? `${site} ${info.id}` : site || info.id) || 'Video';
+  const fallback = cleanTitle(site && info.id ? `${site} ${info.id}` : site || info.id) || 'סרטון';
   const title = cleanTitle(info.title);
   const base = title && baseNameProblem(title) === null ? title : fallback;
   return option.height && !option.audioOnly ? `${base} ${option.height}p${option.hdr ? ' HDR' : ''}` : base;
@@ -1741,7 +1741,7 @@ export function suggestedBaseName(info: VideoSiteInfo, option: VideoSiteOption):
 export function photoBaseName(info: Pick<VideoSiteInfo, 'title' | 'site'>): string {
   const title = cleanTitle(info.title);
   if (title && baseNameProblem(title) === null) return title;
-  return cleanTitle(info.site) || 'Photo';
+  return cleanTitle(info.site) || 'תמונה';
 }
 
 /** The headers the engine understands, taken from a part's own (the engine sends one set for both files). */

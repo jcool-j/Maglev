@@ -33,16 +33,16 @@ function FeedItemRowImpl({ title, feedName, sizeBytes, publishedAt, hasSource, a
         </Text>
         {isNew ? <Text style={styles.newTag}>חדש</Text> : null}
         <Text style={styles.meta} numberOfLines={1}>
-          {hasSource ? meta : `${meta} · No torrent link`}
+          {hasSource ? meta : `${meta} · ללא קישור לtorrent`}
         </Text>
       </View>
       {added ? (
-        <IconButton icon="check" color={colors.success} accessibilityLabel={`${title}, added`} disabled />
+        <IconButton icon="check" color={colors.success} accessibilityLabel={`${title}, נוסף`} disabled />
       ) : (
         <IconButton
           icon="download"
           color={colors.accentText}
-          accessibilityLabel={hasSource ? `Add ${title}` : `${title}, no torrent link`}
+          accessibilityLabel={hasSource ? `הוספת ${title}` : `${title}, ללא קישור לtorrent`}
           onPress={onAdd}
           disabled={!hasSource || busy}
         />

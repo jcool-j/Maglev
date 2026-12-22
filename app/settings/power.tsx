@@ -25,10 +25,10 @@ export default function PowerSettings() {
       <Card>
         <SliderSetting
           label="השהה מתחת ל"
-          caption="Downloads pause when the battery drops under this level."
+          caption="ההורדות מושהות כשהסוללה יורדת מתחת לרמה הזאת."
           stops={CUTOFF_STOPS}
           value={p.batteryCutoffThreshold}
-          format={(v) => (v === 0 ? 'Off' : `${v}%`)}
+          format={(v) => (v === 0 ? 'כבוי' : `${v}%`)}
           onChange={(v) => set({ batteryCutoffThreshold: v })}
           typing={{
             title: "השהה מתחת ל",
@@ -36,7 +36,7 @@ export default function PowerSettings() {
             unit: '%',
             toText: String,
             parse: (raw) => parseIntIn(raw, 0, 100),
-            error: 'Enter a whole number from 0 to 100.',
+            error: 'יש להזין מספר שלם בין 0 ל-100.',
           }}
         />
       </Card>

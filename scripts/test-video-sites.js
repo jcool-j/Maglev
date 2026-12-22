@@ -146,7 +146,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   check('instagram: single-file option plus extracted Audio only', ig.options.length === 2 && ig.options[0].audio === null && ig.options[0].height === null && ig.options[1].audioOnly && ig.options[1].extractAudio === true && ig.options[1].ext === 'm4a', ig.options.map((o) => o.id));
   check('instagram: the best (last) plain file wins', ig.options[0].id === '2', ig.options[0].id);
   check('instagram: dash video-only files are never offered', !ig.options.some((o) => o.id.startsWith('dash')));
-  check('instagram: label shows a dash when the size is unknown', ig.options[0].label === 'Video · —', ig.options[0].label);
+  check('instagram: label shows a dash when the size is unknown', ig.options[0].label === 'סרטון · —', ig.options[0].label);
 
   // ---- sound quality picker (#289)
   const ytSmallAud = yt.audioOptions.find((a) => a.tier === 'small');
@@ -201,8 +201,8 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   const pickOf = (o) => ({ height: o.height, estBytes: o.estBytes, sizeExact: o.sizeExact, extractAudio: o.extractAudio });
   check('youllGet: exact single video is plain', DO.youllGet({ mode: 'video', picked: pickOf(exactSingle.options[0]), soundLanguage: null, soundQuality: null, subtitleCount: 0 }) === '360p video · 4.8 MB');
   check('youllGet: a joined video of two exact parts is plain', DO.youllGet({ mode: 'video', picked: pickOf(top), soundLanguage: null, soundQuality: null, subtitleCount: 0 }).endsWith('· 255 MB'));
-  check('youllGet: M4A taken out of a video says downloads ~', DO.youllGet({ mode: 'audio', picked: pickOf(exactSingle.options[1]), soundLanguage: null, soundQuality: null, subtitleCount: 0 }) === 'M4A audio · downloads ~4.8 MB');
-  check('youllGet: the m4a stream itself is plain', DO.youllGet({ mode: 'audio', picked: pickOf(aud), soundLanguage: null, soundQuality: 'normal', subtitleCount: 0 }) === 'M4A audio, Normal quality · 9.8 MB');
+  check('youllGet: M4A taken out of a video says downloads ~', DO.youllGet({ mode: 'audio', picked: pickOf(exactSingle.options[1]), soundLanguage: null, soundQuality: null, subtitleCount: 0 }) === 'שמע בפורמט M4A · הורדה של ~4.8 MB');
+  check('youllGet: the m4a stream itself is plain', DO.youllGet({ mode: 'audio', picked: pickOf(aud), soundLanguage: null, soundQuality: 'normal', subtitleCount: 0 }) === 'שמע בפורמט M4A, Normal quality · 9.8 MB');
   const mp3Est = DO.mp3EstBytes('small', 600);
   check('youllGet: MP3 is an estimate with "~", and a dash row when the length is unknown', DO.youllGet({ mode: 'audio', picked: { height: null, estBytes: mp3Est, sizeExact: false }, soundLanguage: null, soundQuality: null, subtitleCount: 0, mp3: 'small' }) === 'MP3 audio, Small quality · ~9.3 MB' && DO.mp3RowLabel(mp3Est) === 'שמע בלבד · ~9.3 MB' && DO.mp3RowLabel(null) === 'שמע בלבד · —');
   check('mobileDataLine: an estimate has "~", an exact size does not', CP.mobileDataLine(true, false, 5000000, false) === "אתה בנתונים ניידים. הגודל הוא ~4.8 MB." && CP.mobileDataLine(true, false, 5000000) === "אתה בנתונים ניידים. הגודל הוא 4.8 MB.");
@@ -223,8 +223,8 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   const d0 = V.buildVideoSiteInfo(dubbed);
   check('dubbed: every language is kept', d0.audioTracks.length === 4, d0.audioTracks.map((t) => t.key));
   check('dubbed: the original comes first and is the default', d0.audioTracks[0].isOriginal && d0.trackKey === 'en' && d0.options[0].audio.url.endsWith('140-en.m4a'));
-  check('dubbed: audio description comes last', d0.audioTracks[3].isDescription && V.soundLanguageTag(d0.audioTracks[3]) === 'Audio description');
-  check('dubbed: Original only at rank 10, other ranked tracks are Dubbed', V.soundLanguageLabel(d0.audioTracks[0]) === 'English (original)' && d0.audioTracks.filter((t) => V.soundLanguageTag(t) === 'Dubbed').length === 2);
+  check('dubbed: audio description comes last', d0.audioTracks[3].isDescription && V.soundLanguageTag(d0.audioTracks[3]) === 'תיאור קולי');
+  check('dubbed: Original only at rank 10, other ranked tracks are Dubbed', V.soundLanguageLabel(d0.audioTracks[0]) === 'English (מקור)' && d0.audioTracks.filter((t) => V.soundLanguageTag(t) === 'מדובב').length === 2);
   const dEs = V.buildVideoSiteInfo(dubbed, { track: 'es' });
   check('dubbed: picking Spanish uses its tracks for every row', dEs.options.filter((o) => !o.audioOnly).every((o) => o.audio.url.includes('-es')) && dEs.options.find((o) => o.audioOnly).video.url.endsWith('140-es.m4a'));
   const hi = d0.audioTracks.find((t) => t.key === 'hi');
@@ -306,7 +306,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   // ---- names, headers, `parts` options
   check('base name has the height', V.suggestedBaseName(yt, top) === `${yt.title} 1080p`);
   check('base name without a height is the title', V.suggestedBaseName(yt, aud) === yt.title);
-  check('base name falls back to the site and id, then Video', V.suggestedBaseName({ ...ig, title: '', id: 'abc' }, ig.options[0]) === 'Instagram abc' && V.suggestedBaseName({ ...ig, title: '', id: '', site: '' }, ig.options[0]) === 'Video');
+  check('base name falls back to the site and id, then Video', V.suggestedBaseName({ ...ig, title: '', id: 'abc' }, ig.options[0]) === 'Instagram abc' && V.suggestedBaseName({ ...ig, title: '', id: '', site: '' }, ig.options[0]) === 'סרטון');
   const hdr = V.engineHeaders({ url: 'https://a.test', size: null, headers: { 'user-agent': 'UA', Referer: 'https://r.test', Accept: 'x', 'Sec-Fetch-Mode': 'navigate' } });
   check('only the headers the engine understands are sent', JSON.stringify(hdr) === JSON.stringify({ 'User-Agent': 'UA', Referer: 'https://r.test' }), hdr);
   const parts = V.partsOption(top);
@@ -1108,7 +1108,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
 
   check('formatsOffered: nothing with no sources; Best quality, Original and MP3 always, Opus and M4A when the codec is there', AL.formatsOffered([]).length === 0 && AL.formatsOffered([SRC('o', 'opus', 1)]).join() === 'best,original,opus,mp3' && AL.formatsOffered([SRC('a', 'aac', 1)]).join() === 'best,original,m4a,mp3' && AL.formatsOffered([SRC('o', 'opus', 1), SRC('a', 'aac', 1)]).join() === 'best,original,opus,m4a,mp3');
   check('effectiveFormat: Opus falls to M4A, else Original; M4A falls to MP3; no sources keeps M4A (or MP3)', AL.effectiveFormat('opus', [SRC('a', 'aac', 1)]) === 'm4a' && AL.effectiveFormat('opus', [SRC('m', 'mp3', 1)]) === 'original' && AL.effectiveFormat('m4a', [SRC('o', 'opus', 1)]) === 'mp3' && AL.effectiveFormat('opus', [SRC('o', 'opus', 1)]) === 'opus' && AL.effectiveFormat('opus', []) === 'm4a' && AL.effectiveFormat('mp3', []) === 'mp3' && AL.effectiveFormat('original', []) === 'm4a');
-  check('fallbackNote: names the pair, nothing when the setting is used', AL.fallbackNote('opus', 'm4a') === 'No Opus sound here, so M4A is picked.' && AL.fallbackNote('opus', 'original') === 'No Opus sound here, so Original is picked.' && AL.fallbackNote('m4a', 'mp3') === 'No M4A sound here, so MP3 is picked.' && AL.fallbackNote('opus', 'opus') === null && AL.fallbackNote('mp3', 'mp3') === null);
+  check('fallbackNote: names the pair, nothing when the setting is used', AL.fallbackNote('opus', 'm4a') === 'אין כאן שמע בפורמט Opus, ולכן נבחר M4A.' && AL.fallbackNote('opus', 'original') === 'אין כאן שמע בפורמט Opus, ולכן נבחר מקור.' && AL.fallbackNote('m4a', 'mp3') === 'אין כאן שמע בפורמט M4A, ולכן נבחר MP3.' && AL.fallbackNote('opus', 'opus') === null && AL.fallbackNote('mp3', 'mp3') === null);
 
   const o160 = SRC('o', 'opus', 160);
   const a128 = SRC('a', 'aac', 128);
@@ -1139,7 +1139,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   } catch (e) { xOk = false; }
   check('the X fixture with MP3 Variable gives a number or null without throwing', xOk);
   check('mp3AboveSource: the source kbps when a fixed bitrate is higher, else null', AL.mp3AboveSource(r1(o160), '320') === 160 && AL.mp3AboveSource(r1(o160), '128') === null && AL.mp3AboveSource(r1(o160), 'variable') === null && AL.mp3AboveSource(AL.audioLadder([SRC('f', 'flac', 900)], 'original')[0], '320') === null && AL.mp3AboveSource(r1(SRC('n', 'aac', null)), '320') === null);
-  check('notes: the Opus note is plain English', AL.OPUS_NOTE === "Some car stereos and older players can't play Opus." && AL.mp3AboveSourceNote(160) === 'Higher than the source (160 kbps): bigger, not better');
+  check('notes: the Opus and bitrate notes are in Hebrew', AL.OPUS_NOTE === "חלק ממערכות השמע ברכב ומנגנים ישנים לא תומכים ב-Opus." && AL.mp3AboveSourceNote(160) === 'גבוה מהמקור (160 kbps): הקובץ יהיה גדול יותר, בלי שיפור באיכות');
 
   // A YouTube-like read: Opus and AAC at several rates, a -drc copy, surround, and two languages; nothing else changes.
   const ytLike = fixture('youtube');

@@ -52,7 +52,7 @@ export function HostList({ hosts, empty, removeLabel, onRemove, action, subtitle
       <TextField
         leadingIcon="search"
         clearable
-        clearLabel="Clear search"
+        clearLabel="ניקוי החיפוש"
         size="lg"
         value={query}
         onChangeText={setQuery}

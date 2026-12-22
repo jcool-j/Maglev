@@ -59,14 +59,14 @@ function check(name, cond, extra) {
   // 2. Reasons.
   const st = (state, message) => ({ providerId: state, state, count: 0, ms: 0, message });
   const why = ans.unansweredReason;
-  check('reason: timeout', why(st('timeout', 'No answer in 8s')) === "Didn't answer in time");
-  check('reason: blocked', why(st('blocked', 'Blocked by a bot check')) === 'Blocked by a bot check');
+  check('reason: timeout', why(st('timeout', 'No answer in 8s')) === "לא ענה בזמן");
+  check('reason: blocked', why(st('blocked', 'Blocked by a bot check')) === 'נחסם בבדיקת רובוטים');
   check('reason: refused', why(st('blocked', 'This source refused the search')) === 'This source refused the search');
-  check('reason: challenge', why(st('challenge', 'Needs a quick check')) === 'Needs a quick check');
-  check('reason: maintenance', why(st('error', 'Down for maintenance')) === 'Down for maintenance');
-  check('reason: 502/504', why(st('error', 'Not answering right now')) === 'Not answering right now');
-  check('reason: network', why(st('error', 'Network request failed')) === 'No connection');
-  check('reason: unknown error', why(st('error', 'Unexpected response')) === "Didn't respond");
+  check('reason: challenge', why(st('challenge', 'Needs a quick check')) === 'נדרשת בדיקה');
+  check('reason: maintenance', why(st('error', 'Down for maintenance')) === 'לא זמין עקב עבודות תחזוקה');
+  check('reason: 502/504', why(st('error', 'Not answering right now')) === 'לא עונה כרגע');
+  check('reason: network', why(st('error', 'Network request failed')) === 'אין חיבור');
+  check('reason: unknown error', why(st('error', 'Unexpected response')) === "לא ענה");
 
   // 3. Summary line.
   const tally = (...states) => ans.tallySources(states.map((s, i) => ({ ...st(s), providerId: `p${i}` })));
@@ -79,9 +79,9 @@ function check(name, cond, extra) {
   // Nothing when all answered; a quick check counts as not answered (its own hint offers the check).
   const line = (...states) => ans.sourcesLine(tally(...states));
   check('sources line: all answered, none', line('done', 'empty') === null);
-  check('sources line: some missing', JSON.stringify(line('done', 'empty', 'error')) === JSON.stringify({ text: '2 of 3 sources', bad: false }));
-  check('sources line: a check counts as missing', line('done', 'challenge').text === '1 of 2 sources');
-  check('sources line: none answered is red', JSON.stringify(line('error', 'timeout')) === JSON.stringify({ text: 'No source answered', bad: true }));
+  check('sources line: some missing', JSON.stringify(line('done', 'empty', 'error')) === JSON.stringify({ text: '2 מתוך 3 מקורות', bad: false }));
+  check('sources line: a check counts as missing', line('done', 'challenge').text === '1 מתוך 2 מקורות');
+  check('sources line: none answered is red', JSON.stringify(line('error', 'timeout')) === JSON.stringify({ text: 'אף מקור לא ענה', bad: true }));
   check('sources line: no sources, none', line() === null);
   check('allFailed: only when nobody answered', ans.allFailed(tally('error', 'timeout')) && !ans.allFailed(tally('error', 'done')) && !ans.allFailed(tally()));
 
@@ -95,7 +95,7 @@ function check(name, cond, extra) {
     (id) => ({ gutenberg: 'Project Gutenberg', nyaa: 'Nyaa' })[id] ?? id,
   );
   check('list: only sources that did not answer, with names and reasons',
-    list.length === 2 && list[0].name === 'Project Gutenberg' && list[0].reason === 'Down for maintenance' && list[1].name === 'Nyaa' && list[1].reason === "Didn't answer in time", JSON.stringify(list));
+    list.length === 2 && list[0].name === 'Project Gutenberg' && list[0].reason === 'לא זמין עקב עבודות תחזוקה' && list[1].name === 'Nyaa' && list[1].reason === "לא ענה בזמן", JSON.stringify(list));
 
   // 5. Wiring.
   const screen = read('app/(tabs)/search.tsx');

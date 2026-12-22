@@ -11,7 +11,7 @@ export interface MobileDataSheetProps {
 /** One quiet question before a one-tap add on mobile data. */
 export function MobileDataSheet({ note, onConfirm, onClose }: MobileDataSheetProps) {
   return (
-    <Sheet visible={!!note} onClose={onClose} title="להוסיף בנתונים סלולריים?" subtitle={note ? `${note} Add anyway?` : undefined}>
+    <Sheet visible={!!note} onClose={onClose} title="להוסיף בנתונים סלולריים?" subtitle={note ? `${note} להוסיף בכל זאת?` : undefined}>
       <ButtonPair>
         <Button label="הוסף בכל זאת" fullWidth onPress={onConfirm} />
         <Button label="ביטול" variant="secondary" fullWidth onPress={onClose} />

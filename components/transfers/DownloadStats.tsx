@@ -49,9 +49,9 @@ export function DownloadStats({ download: d }: { download: DownloadStatsInput })
         stats={[
           { label: "מהירות", value: running ? formatSpeed(d.downBps) : '—', tint: colors.download },
           // Finished: "Done" here; the average speed is already on the timing row below, so Speed stays "—".
-          { label: 'Time left', value: d.state === 'finished' ? 'Done' : running && d.eta >= 0 ? formatEta(d.eta) : '—' },
-          { label: 'Downloaded', value: d.size ? `${formatBytes(d.downloaded)} of ${formatBytes(d.size)}` : formatBytes(d.downloaded) },
-          { label: 'Connections', value: connections, note: running && mobile > 0 ? networkCopy.boost.connectionsOnMobile(mobile) : undefined },
+          { label: 'זמן שנותר', value: d.state === 'finished' ? 'הסתיים' : running && d.eta >= 0 ? formatEta(d.eta) : '—' },
+          { label: 'הורד', value: d.size ? `${formatBytes(d.downloaded)} מתוך ${formatBytes(d.size)}` : formatBytes(d.downloaded) },
+          { label: 'חיבורים', value: connections, note: running && mobile > 0 ? networkCopy.boost.connectionsOnMobile(mobile) : undefined },
         ]}
       />
       <OneConnectionNote boostOff={d.boostOff} />

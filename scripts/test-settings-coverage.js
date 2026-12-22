@@ -33,7 +33,7 @@ const ALLOW = {
   "about: upi.title": "option inside the Support Maglev sheet, found through the Support Maglev entry",
   "licenses: l.name": "one row per open-source licence",
   "subtitle-languages: phoneLanguageLabel()": "the phone's own language, a fixed first row of the list",
-  "subtitle-languages: Name": "one row per language in the add list, indexed as 'All languages'",
+  "subtitle-languages: שם": "one row per language in the add list, indexed as 'All languages'",
   "browser-blocklists: c.regions.count(regions.length)": "the Regions row that opens the regional lists, indexed as 'Regions'",
   "scheduling: `${r.start}–${r.end} · ${actionLabel(r)}`": "one row per schedule rule",
   "feeds: r.name || \"כלל ללא שם\"": "one row per feed rule",

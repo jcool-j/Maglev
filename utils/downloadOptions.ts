@@ -120,18 +120,18 @@ export function youllGet(p: {
   } else if (p.mode === 'audio' && p.mp3) {
     parts.push('MP3 audio', `${p.mp3 === 'small' ? 'Small' : 'Normal'} quality`);
   } else if (p.mode === 'audio') {
-    parts.push('M4A audio');
+    parts.push('שמע בפורמט M4A');
     if (p.soundQuality) parts.push(`${p.soundQuality === 'small' ? 'Small' : 'Normal'} quality`);
   } else {
     parts.push(p.picked.height ? `${p.picked.height}p${p.picked.hdr ? ' HDR' : ''} video` : 'Video');
-    if (p.soundLanguage) parts.push(`${p.soundLanguage} sound`);
+    if (p.soundLanguage) parts.push(`שמע: ${p.soundLanguage}`);
     if (p.subtitleCount > 0) parts.push(`${p.subtitleCount} ${p.subtitleCount === 1 ? 'subtitle' : 'subtitles'}`);
   }
   const est = p.picked.estBytes;
   // M4A taken out of a video: the number is what is downloaded, the m4a that comes out is smaller.
   const converted = p.audio ? p.audio.format === 'mp3' || p.audio.format === 'opus' : !!p.mp3;
   const takenOut = p.mode === 'audio' && !converted && p.picked.extractAudio === true;
-  const size = !est ? 'size unknown' : takenOut ? `downloads ${sizeLabel(est, false)}` : sizeLabel(est, p.picked.sizeExact);
+  const size = !est ? 'גודל לא ידוע' : takenOut ? `הורדה של ${sizeLabel(est, false)}` : sizeLabel(est, p.picked.sizeExact);
   return `${parts.join(', ')} · ${size}`;
 }
 
@@ -175,7 +175,7 @@ export const OPTIONS_COPY = {
   audio: 'Audio',
   /** Under a quality row whose picture this phone has no decoder for. */
   wontPlay: "הנגן במכשיר הזה לא תומך בפורמט הזה.",
-  youllGet: "You'll get",
+  youllGet: "מה יישמר",
   saves: "שמור בתור",
   sound: 'Sound',
   soundLanguage: "שפת צליל",

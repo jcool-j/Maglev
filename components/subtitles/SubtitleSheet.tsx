@@ -84,7 +84,7 @@ interface Props {
 }
 
 /** The folder toast's words. The engine's own text is never shown: it can carry a path. */
-const CANT_OPEN_FOLDER = "Maglev can't open this folder.";
+const CANT_OPEN_FOLDER = "Maglev לא יכול לפתוח את התיקייה הזאת.";
 
 const nameOf = (id: string): string => SUBTITLE_PROVIDERS.find((p) => p.id === id)?.name ?? id;
 
@@ -465,7 +465,7 @@ export function SubtitleSheet({ target, onClose, initial = 'results' }: Props) {
             <Button label={NAME_TAKEN_ACTIONS.replace} fullWidth onPress={() => send({ type: 'CHOOSE', choice: 'replace' })} />
             {state.copiesFull ? null : <Button label={NAME_TAKEN_ACTIONS.keepBoth} variant="secondary" fullWidth onPress={() => send({ type: 'CHOOSE', choice: 'keep-both' })} />}
           </ButtonPair>
-          {state.copiesFull ? null : <Text style={styles.hint}>{`Keep both saves a second file. ${KEEP_BOTH_NOTE}`}</Text>}
+          {state.copiesFull ? null : <Text style={styles.hint}>{`בחירה ב„שמור את שניהם” תשמור קובץ נוסף. ${KEEP_BOTH_NOTE}`}</Text>}
           <Button label={NAME_TAKEN_ACTIONS.cancel} variant="ghost" fullWidth onPress={() => send({ type: 'CHOOSE', choice: 'cancel' })} />
         </View>
       );

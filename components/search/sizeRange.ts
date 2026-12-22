@@ -88,8 +88,8 @@ export function sizeLabel(f: SizeFilter): string {
   const min = f.minBytes && f.minBytes > 0 ? f.minBytes : undefined;
   const max = f.maxBytes;
   const part = (b: number) => `${amount(b, unitFor(b))} ${unitFor(b)}`;
-  if (min === undefined && max === undefined) return 'Any size';
-  if (max === undefined) return `Over ${part(min as number)}`;
+  if (min === undefined && max === undefined) return 'כל גודל';
+  if (max === undefined) return `מעל ${part(min as number)}`;
   if (min === undefined) return `Under ${part(max)}`;
   const u = unitFor(min);
   if (u === unitFor(max)) return `${amount(min, u)}–${amount(max, u)} ${u}`;

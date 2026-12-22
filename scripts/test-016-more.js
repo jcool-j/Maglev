@@ -29,7 +29,7 @@ const check = (name, ok) => {
   check('pill is dismissed by reaching the end, not a nudge', /if \(end && m\.y > 0\) dismissHint\(\)/.test(st) && !/y > 4\) dismissHint/.test(st));
 
   const layout = read('app/(tabs)/_layout.tsx');
-  check('Browser tab uses its animated glyph', /tab\('browse', 'Browser', 'tab-browse'/.test(layout));
+  check('Browser tab uses its animated glyph', /tab\('browse', 'דפדפן', 'tab-browse'/.test(layout));
 
   console.log(failed ? `\n${failed} failed` : '\n0.16 more: all passed');
   process.exit(failed ? 1 : 0);

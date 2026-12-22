@@ -9,10 +9,10 @@ const retryCopy = {
   title: "נסה שוב הורדות שנכשלו",
   keepTitle: "נסה שוב ללא הגבלה",
   keepSubtitle: 'Off: stops after 3 tries.',
-  caption: 'Only for downloads that failed on a bad connection or a busy server.',
+  caption: 'חל רק על הורדות שנכשלו בגלל בעיית חיבור או עומס בשרת.',
   custom: 'Custom',
-  typeSubtitle: 'Minutes to wait before trying again: 1 to 1440 (one day). 0 is Off.',
-  typeError: 'Pick 1 to 1440 minutes, or 0 for Off.',
+  typeSubtitle: 'זמן ההמתנה לניסיון נוסף: 1 עד 1440 דקות (יום אחד). 0 מכבה את האפשרות.',
+  typeError: 'יש לבחור 1 עד 1440 דקות, או 0 כדי לכבות.',
 } as const;
 
 /** The slider's stops: 0 is Off, the rest are minutes to wait. A typed wait that is not a stop keeps its exact value. */
@@ -22,7 +22,7 @@ const STOPS: readonly number[] = [0, ...AUTO_RETRY_DELAYS];
 export const retryWaitText = (min: number): string => {
   if (min === 0) return 'Off';
   if (min % 60 === 0) return `${min / 60} h`;
-  return `${min} min`;
+  return `${min} דק׳`;
 };
 
 /**

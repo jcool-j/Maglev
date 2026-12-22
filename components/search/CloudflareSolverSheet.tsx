@@ -171,7 +171,7 @@ export function CloudflareSolverSheet({
       <View style={[styles.root, { paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, spacing.md) }]} accessibilityViewIsModal>
         <View style={styles.head}>
           <Text ref={titleRef} style={styles.title} accessibilityRole="header">
-            {`Check ${providerName}`}
+            {`בדיקת ${providerName}`}
           </Text>
           {hasWebView ? <Text style={styles.caption}>Cloudflare בודק שאתה אדם. אם מופיעה תיבה, סמן אותה.</Text> : null}
         </View>

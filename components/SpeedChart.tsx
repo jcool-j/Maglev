@@ -43,7 +43,7 @@ function SpeedChartBase({ downBps, upBps, sampleId, showUp = true }: SpeedChartP
     <View
       style={styles.card}
       accessible
-      accessibilityLabel={showUp ? `Speed. Download ${formatSpeed(downBps)}, upload ${formatSpeed(upBps)}` : `Speed. Download ${formatSpeed(downBps)}`}
+      accessibilityLabel={showUp ? `מהירות. הורדה: ${formatSpeed(downBps)}, העלאה: ${formatSpeed(upBps)}` : `מהירות הורדה: ${formatSpeed(downBps)}`}
     >
       <View style={styles.header}>
         <Text style={styles.title}>מהירות</Text>

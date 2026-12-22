@@ -44,13 +44,13 @@ export function isAudioOnly(v: StreamVariant): boolean {
 /** "1080p", "Audio only", or Low / Medium / High quality by bandwidth when the stream gives no height. */
 export function qualityName(v: StreamVariant, all: readonly StreamVariant[]): string {
   if (v.height != null) return `${v.height}p`;
-  if (isAudioOnly(v)) return 'Audio only';
+  if (isAudioOnly(v)) return 'שמע בלבד';
   const blind = all.filter((x) => x.height == null && !isAudioOnly(x)).sort((a, b) => a.bandwidth - b.bandwidth);
-  if (blind.length <= 1) return 'Medium quality';
+  if (blind.length <= 1) return 'איכות בינונית';
   const i = blind.findIndex((x) => x.id === v.id);
-  if (i <= 0) return 'Low quality';
-  if (i === blind.length - 1) return 'High quality';
-  return 'Medium quality';
+  if (i <= 0) return 'איכות נמוכה';
+  if (i === blind.length - 1) return 'איכות גבוהה';
+  return 'איכות בינונית';
 }
 
 /** "1080p · ~1.2 GB" (a stream's size is always an estimate). The size is left out when it is unknown. */

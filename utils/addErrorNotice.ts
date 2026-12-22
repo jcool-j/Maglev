@@ -2,7 +2,7 @@ import { empty } from '../constants/copy.ts';
 
 /** Button labels (buttons are not sentences, so they live here and not in the copy voice lint). */
 export const START_ENGINE_LABEL = 'הפעל את מנוע ההורדות';
-const PICK_FOLDER_LABEL = 'Pick folder again';
+const PICK_FOLDER_LABEL = 'בחירת תיקייה מחדש';
 
 export interface AddNotice {
   tone: 'info' | 'danger';
@@ -39,10 +39,10 @@ export function addErrorNotice(
 ): { duplicate: boolean; notice: AddNotice } {
   const code = (e as { code?: string } | null)?.code;
   if (code === 'DUPLICATE') {
-    return { duplicate: true, notice: { tone: 'info', title: 'Already in your list' } };
+    return { duplicate: true, notice: { tone: 'info', title: 'כבר נמצא ברשימה שלך' } };
   }
   if (code === 'INVALID_SOURCE') {
-    return { duplicate: false, notice: { tone: 'danger', title: 'That link is not a valid torrent' } };
+    return { duplicate: false, notice: { tone: 'danger', title: 'הקישור הזה לא מוביל לtorrent תקין' } };
   }
   if (isEngineStopped(e)) {
     return {
@@ -55,8 +55,8 @@ export function addErrorNotice(
       },
     };
   }
-  const message = e instanceof Error && e.message ? e.message : 'Try again in a moment.';
-  return { duplicate: false, notice: { tone: 'danger', title: 'Could not add the torrent', body: message } };
+  const message = e instanceof Error && e.message ? e.message : 'אפשר לנסות שוב בעוד רגע.';
+  return { duplicate: false, notice: { tone: 'danger', title: 'לא ניתן היה להוסיף את הtorrent', body: message } };
 }
 
 export type EngineFailureAction = 'startEngine' | 'pickFolder';

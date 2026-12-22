@@ -52,7 +52,7 @@ check('category chips are radios', /role="radio" label=\{CATEGORY_LABEL/.test(se
 check('recents and fix banner use Reveal', /<Reveal visible=\{showRecents\}>/.test(search) && /<Reveal visible animate=/.test(search));
 
 console.log('Tabs, detail, ticket, chip');
-check('TabsSection announces "moved to position"', /moved to position/.test(tabs));
+check('TabsSection announces "moved to position"', /עברה למקום/.test(tabs));
 check('peer and tracker keys do not use the render index', !/keyExtractor=\{\(item, i\)/.test(detail) && !/\}-\$\{i\}`/.test(detail));
 check('StarTicket burst hidden from a11y', /s\.burst\}[^>]*accessibilityElementsHidden[^>]*no-hide-descendants/.test(ticket));
 check('StarTicket text is full strength on light', /dark \? 0\.7 : 1/.test(shell) && /dark \? 0\.8 : 1/.test(shell));

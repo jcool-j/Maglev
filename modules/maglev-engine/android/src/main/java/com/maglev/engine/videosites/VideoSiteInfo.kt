@@ -866,7 +866,7 @@ object VideoSiteInfo {
     /** "1080p · 240 MB" (exact), "1080p · ~240 MB" (estimate), "1080p · —" when the size is unknown, "Audio only · downloads ~4.8 MB" when taken out of a video: the Quick card's quality line. */
     fun line(o: Option): String {
         val prefix = when {
-            o.audioOnly -> "Audio only"
+            o.audioOnly -> "שמע בלבד"
             o.height != null -> "${o.height}p"
             else -> "Video"
         }

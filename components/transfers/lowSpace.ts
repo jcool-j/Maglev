@@ -44,7 +44,7 @@ export function lowSpaceWarning(
   if (freeBytes - pendingNeed >= reserve) return null;
   const body =
     pendingNeed > freeBytes
-      ? `Unfinished downloads need ${formatBytes(pendingNeed - freeBytes)} more than the ${formatBytes(freeBytes)} free.`
-      : `Unfinished downloads need ${formatBytes(pendingNeed)} of the ${formatBytes(freeBytes)} free. That leaves less than the ${formatBytes(reserve)} kept free for your phone.`;
-  return { title: 'Not enough space for your downloads', body, freeBytes, pendingNeed };
+      ? `נותרו ${formatBytes(freeBytes)} פנויים. להשלמת ההורדות דרושים עוד ${formatBytes(pendingNeed - freeBytes)} מעבר לכך.`
+      : `להשלמת ההורדות דרושים ${formatBytes(pendingNeed)} מתוך ${formatBytes(freeBytes)} פנויים. כך יישארו פחות מ-${formatBytes(reserve)} שהטלפון צריך להשאיר פנויים.`;
+  return { title: 'אין מספיק מקום להורדות שלך', body, freeBytes, pendingNeed };
 }

@@ -43,7 +43,7 @@ export function DoneActions({ id, files, onNotice }: DoneActionsProps) {
       showNotice: (n) => onNotice({ tone: 'danger', text: n.message, actionLabel: n.actionLabel, onAction: n.onAction }),
       showFolder: () => maglevEngine.openFolder(id),
     });
-  const share = (index: number) => report(maglevEngine.shareFile(id, index), 'Sharing failed.');
+  const share = (index: number) => report(maglevEngine.shareFile(id, index), 'השיתוף נכשל.');
   const folder = () => report(maglevEngine.openFolder(id), OPEN_FOLDER_FAILED_TEXT);
 
   const onOpen = () => (askFirst ? setChooser('open') : target && void open(target.index));
@@ -63,7 +63,7 @@ export function DoneActions({ id, files, onNotice }: DoneActionsProps) {
         <Button label="שתף" icon="share" variant="secondary" fullWidth onPress={onShare} />
         <Button label="פתח תיקייה" icon="folder" variant="secondary" fullWidth onPress={() => void folder()} />
       </ButtonPair>
-      <Sheet visible={chooser !== null} onClose={() => setChooser(null)} title={chooser === 'share' ? 'Share which file?' : 'Open which file?'}>
+      <Sheet visible={chooser !== null} onClose={() => setChooser(null)} title={chooser === 'share' ? 'איזה קובץ לשתף?' : 'איזה קובץ לפתוח?'}>
         <Text style={styles.hint}>ב-torrent הזה יש כמה סרטונים.</Text>
         {pick.videos.map((f) => (
           <ListRow key={f.index} title={fileName(f.path)} value={formatBytes(f.length)} icon="file-video" onPress={() => choose(f.index)} />

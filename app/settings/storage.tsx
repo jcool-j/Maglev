@@ -110,9 +110,9 @@ export default function StorageSettings() {
     <SettingsPage title="אחסון">
       <Stack.Screen options={{ headerShown: false }} />
       {storageStatus?.safLost ? (
-        <Banner tone="danger" title={banners.storage.folderAccessLost.title} body={banners.storage.folderAccessLost.body} actionLabel="Pick again" onAction={change} actionBeside />
+        <Banner tone="danger" title={banners.storage.folderAccessLost.title} body={banners.storage.folderAccessLost.body} actionLabel="בחירה מחדש" onAction={change} actionBeside />
       ) : storageStatus?.fallback ? (
-        <Banner tone="info" title={banners.storage.appStorageFallback.title} body={banners.storage.appStorageFallback.body} actionLabel="Choose folder" onAction={change} actionBeside />
+        <Banner tone="info" title={banners.storage.appStorageFallback.title} body={banners.storage.appStorageFallback.body} actionLabel="בחירת תיקייה" onAction={change} actionBeside />
       ) : unwritableFolder ? (
         <Banner
           tone="warning"

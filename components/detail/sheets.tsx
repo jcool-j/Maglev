@@ -196,15 +196,15 @@ export function FileActionsSheet({ id, file, torrentState, pausedBy, onResume, o
   };
 
   const streamSubtitle = skipped
-    ? "Skipped files can't be streamed. Set a priority first."
+    ? "אי אפשר להזרים קובץ שסומן לדילוג. קודם יש להגדיר לו עדיפות."
     : moving
-      ? 'Wait for the move to finish'
+      ? 'יש להמתין לסיום ההעברה'
       : readiness?.ready
-        ? 'Ready to play'
-        : `Starting may pause to buffer (${readiness?.percent ?? 0}% ready)`;
+        ? 'מוכן לניגון'
+        : `הניגון עשוי להיעצר בהתחלה לטעינה (${readiness?.percent ?? 0}% מוכנים)`;
 
   return (
-    <Sheet visible={!!file} onClose={onClose} title={file ? fileName(file.path) : 'File'}>
+    <Sheet visible={!!file} onClose={onClose} title={file ? fileName(file.path) : 'קובץ'}>
       {error ? <Banner tone="danger" title={banners.detail.actionFailed.title} body={error} actionLabel={errorAction?.label} onAction={errorAction?.run} /> : null}
       {file && done ? (
         <>
@@ -216,7 +216,7 @@ export function FileActionsSheet({ id, file, torrentState, pausedBy, onResume, o
                   setErrorAction(n.actionLabel && n.onAction ? { label: n.actionLabel, run: n.onAction } : null);
                 }, showFolder: () => maglevEngine.openFolder(id) }).then((ok) => ok && openIndex.current === file.index && onClose())}
           />
-          <ListRow title="שתף" icon="share" onPress={() => run(maglevEngine.shareFile(id, file.index), 'Sharing failed.')} />
+          <ListRow title="שתף" icon="share" onPress={() => run(maglevEngine.shareFile(id, file.index), 'השיתוף נכשל.')} />
         </>
       ) : null}
       {file && streamable ? (

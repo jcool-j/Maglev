@@ -204,9 +204,9 @@ object AudioLadder {
         val est = estimate(rung, format, mp3Pref, info.durationSec)
         val head = when (resolvedFormat(source, format)) {
             "mp3" -> "MP3 audio"
-            "opus" -> "Opus audio"
+            "opus" -> "שמע בפורמט Opus"
             "m4a" -> "M4A audio"
-            else -> "Original audio (${extLabel(save.ext)})"
+            else -> "שמע מקורי (${extLabel(save.ext)})"
         }
         val rate = when {
             format == "mp3" -> if (mp3Kbps(mp3Pref) > 0) "${mp3Kbps(mp3Pref)} kbps" else "Variable"

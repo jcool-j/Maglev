@@ -33,11 +33,11 @@ export function TorrentStats(p: TorrentStatsProps) {
     <View style={styles.wrap}>
       <StatGrid
         stats={[
-          { label: 'Download', value: formatSpeed(p.downBps), tint: colors.download },
+          { label: 'הורדה', value: formatSpeed(p.downBps), tint: colors.download },
           { label: "העלאה", value: formatSpeed(p.upBps), tint: colors.upload },
           { label: 'ETA', value: p.etaSecs > 0 ? formatEta(p.etaSecs) : '—' },
-          { label: 'Ratio', value: p.ratio >= 0 ? p.ratio.toFixed(2) : '—' },
-          { label: 'Peers', value: peers, note: mobile > 0 ? networkCopy.boost.connectionsOnMobile(mobile) : undefined },
+          { label: 'יחס שיתוף', value: p.ratio >= 0 ? p.ratio.toFixed(2) : '—' },
+          { label: 'עמיתים', value: peers, note: mobile > 0 ? networkCopy.boost.connectionsOnMobile(mobile) : undefined },
           { label: "גודל", value: p.totalBytes > 0 ? formatBytes(p.totalBytes) : '—' },
         ]}
       />

@@ -22,7 +22,7 @@ const LIFT_SCALE = 1.03;
 /** Says where a tab landed after a reorder (drag drop or the Move up / Move down actions). `to` is zero-based. */
 function announceMove(id: TabId | undefined, to: number, count: number) {
   if (!id) return;
-  AccessibilityInfo.announceForAccessibility(`${tabsCopy.names[id]} moved to position ${to + 1} of ${count}`);
+  AccessibilityInfo.announceForAccessibility(`הלשונית ${tabsCopy.names[id]} עברה למקום ${to + 1} מתוך ${count}`);
 }
 
 /** Six small squares in two columns: the grip that says "hold and drag". */
@@ -138,7 +138,7 @@ function DraggableRow({ id, index, count, name, locked, shown, drag, onReorder, 
           style={s.grip}
           accessible
           accessibilityRole="adjustable"
-          accessibilityLabel={`Reorder ${name}, position ${index + 1} of ${count}`}
+          accessibilityLabel={`שינוי מיקום של ${name}, מקום ${index + 1} מתוך ${count}`}
           accessibilityHint="החלק למעלה או למטה כדי להזיז"
           accessibilityActions={[
             { name: 'increment', label: "הזז למטה" },
@@ -157,7 +157,7 @@ function DraggableRow({ id, index, count, name, locked, shown, drag, onReorder, 
           </Text>
           {locked ? <Text style={s.subtitle}>{tabsCopy.alwaysShown}</Text> : null}
         </View>
-        <Toggle value={locked || shown} disabled={locked} onValueChange={onShown} accessibilityLabel={`Show ${name} tab`} />
+        <Toggle value={locked || shown} disabled={locked} onValueChange={onShown} accessibilityLabel={`הצגת הלשונית ${name}`} />
       </Animated.View>
     </GestureDetector>
   );

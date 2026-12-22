@@ -25,8 +25,8 @@ export function SortSheet({ visible, sort, onChange, onClose, returnFocusRef, fi
           value={sort.dir}
           onChange={(dir) => onChange({ ...sort, dir })}
           options={[
-            { value: 'asc', label: 'Ascending' },
-            { value: 'desc', label: 'Descending' },
+            { value: 'asc', label: 'סדר עולה' },
+            { value: 'desc', label: 'סדר יורד' },
           ]}
         />
       </View>
@@ -42,7 +42,7 @@ export function SortSheet({ visible, sort, onChange, onClose, returnFocusRef, fi
         />
       ))}
       {finishedCount > 0 && onClearFinished ? (
-        <ListRow title="נקה שהסתיימו" value={`${finishedCount} done`} icon="trash" onPress={onClearFinished} />
+        <ListRow title="נקה שהסתיימו" value={`${finishedCount} הסתיימו`} icon="trash" onPress={onClearFinished} />
       ) : null}
     </Sheet>
   );

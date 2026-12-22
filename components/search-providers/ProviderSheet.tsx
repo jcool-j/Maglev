@@ -104,7 +104,7 @@ export function ProviderSheet({
         <View style={styles.headRow}>
           <Monogram abbr={provider.abbr} tint={enabled} />
           <Text style={styles.headText}>{enabled ? 'Used when you search' : 'Not used for search'}</Text>
-          <Toggle value={enabled} onValueChange={onToggle} disabled={!!provider.turnedOff} accessibilityLabel={`Use ${provider.name} for search`} />
+          <Toggle value={enabled} onValueChange={onToggle} disabled={!!provider.turnedOff} accessibilityLabel={`שימוש ב-${provider.name} לחיפוש`} />
         </View>
 
         <View style={styles.testRow} accessibilityLiveRegion="polite">
@@ -118,9 +118,9 @@ export function ProviderSheet({
               ? 'Checking…'
               : test
                 ? test.ok
-                  ? `Answered in ${formatSeconds(test.ms)}`
-                  : test.message || "Didn't answer"
-                : 'Not checked yet'}
+                  ? `ענה תוך ${formatSeconds(test.ms)}`
+                  : test.message || "לא ענה"
+                : 'טרם נבדק'}
           </Text>
           <Button label="בדוק עכשיו" variant="secondary" onPress={onTest} loading={testing} />
         </View>
@@ -134,7 +134,7 @@ export function ProviderSheet({
             onBlur={commitAddress}
             mono
             keyboardType="url"
-            accessibilityLabel={`${provider.name} address`}
+            accessibilityLabel={`הכתובת של ${provider.name}`}
           />
           <View style={styles.hintRow}>
             <Text style={styles.hint}>השתמש במראה (mirror) אם הכתובת הזו חסומה ברשת שלך.</Text>

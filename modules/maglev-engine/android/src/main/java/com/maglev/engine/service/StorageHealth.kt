@@ -113,8 +113,8 @@ object StorageHealth {
 
     private fun plural(n: Int) = if (n == 1) "1 download paused" else "$n downloads paused"
 
-    fun fullTitle(n: Int) = "Storage full · ${plural(n)}"
-    fun removedTitle(n: Int) = "SD card removed · ${plural(n)}"
+    fun fullTitle(n: Int) = "האחסון מלא · ${plural(n)}"
+    fun removedTitle(n: Int) = "כרטיס ה-SD הוסר · ${plural(n)}"
 }
 
 /** Background notice for a torrent that fails while the app is closed. */
@@ -125,12 +125,12 @@ object ErrorNotice {
 
     /** Plain-English message for an error code. */
     fun message(code: String?): String = when (code) {
-        "DISK_FULL" -> "Storage full."
-        "PERMISSION" -> "Maglev can't write to this folder."
-        "FILES_MISSING" -> "Some files are missing."
-        "NETWORK" -> "Can't reach anyone right now."
-        else -> "Something went wrong."
+        "DISK_FULL" -> "האחסון מלא."
+        "PERMISSION" -> "Maglev לא יכול לכתוב לתיקייה הזאת."
+        "FILES_MISSING" -> "חלק מהקבצים חסרים."
+        "NETWORK" -> "לא ניתן להתחבר לאף עמית כרגע."
+        else -> "אירעה שגיאה."
     }
 
-    fun title(name: String, code: String?): String = "$name stopped: ${message(code)}"
+    fun title(name: String, code: String?): String = "ההורדה $name נעצרה: ${message(code)}"
 }

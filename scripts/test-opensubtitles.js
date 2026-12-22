@@ -80,7 +80,7 @@ function makeMemoryStores() {
   console.log('\nopensubtitlesPrefs & secrets isolation');
   const mem = makeMemoryStores();
   const store = P.createOpenSubtitlesPrefsStore(mem.kv, mem.secrets);
-  check('unconfigured status reads Add OpenSubtitles', P.openSubtitlesStatus(store.get(), false, now).title === 'Add OpenSubtitles');
+  check('unconfigured status reads Add OpenSubtitles', P.openSubtitlesStatus(store.get(), false, now).title === 'הוספת OpenSubtitles');
 
   await store.saveTestedKey('secret_api_key_123', { limit: 5, remaining: 5 });
   check('API key stays only in SecretStore, never in KV JSON', mem.secretData.get(P.OPENSUBTITLES_API_KEY_SECRET) === 'secret_api_key_123' && !String(mem.kvData.get(P.OPENSUBTITLES_KV_KEY)).includes('secret_api_key_123'));

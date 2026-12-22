@@ -27,8 +27,8 @@ const MODES = [
 ] as const;
 // The row's second line and its spoken label, one pair per layout.
 const DENSITY_ROW: Record<TelemetryDensity, { line: string; spoken: string }> = {
-  COMPACT: { line: "קומפקטי: מהירות וזמן שנותר", spoken: 'Download page look, Compact, speed and time left' },
-  VERBOSE: { line: "מפורט: מוסיף כמויות, חיבורים ותזמון", spoken: 'Download page look, Detailed, adds amounts, connections and timing' },
+  COMPACT: { line: "קומפקטי: מהירות וזמן שנותר", spoken: 'תצוגת פרטי הורדה: קומפקטית. מהירות וזמן שנותר.' },
+  VERBOSE: { line: "מפורט: מוסיף כמויות, חיבורים ותזמון", spoken: 'תצוגת פרטי הורדה: מפורטת. כוללת גם נתוני נפח, חיבורים וזמנים.' },
 };
 const ACCENTS: { name: AccentName; label: string }[] = [
   { name: 'lime', label: "ליים" },

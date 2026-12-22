@@ -23,12 +23,12 @@ check('stops strictly increase', r.SIZE_STOPS.every((v, i) => i === 0 || v > r.S
 check('stops are binary', r.SIZE_STOPS[1] === 50 * MB && r.SIZE_STOPS[3] === 250 * MB && r.SIZE_STOPS[5] === GB && r.SIZE_STOPS[11] === 64 * GB);
 
 const both = (a, b) => r.sizeLabel({ minBytes: a, maxBytes: b });
-check('sizeLabel both open', r.sizeLabel({}) === 'Any size');
-check('sizeLabel min only', r.sizeLabel({ minBytes: GB }) === 'Over 1 GB');
+check('sizeLabel both open', r.sizeLabel({}) === 'כל גודל');
+check('sizeLabel min only', r.sizeLabel({ minBytes: GB }) === 'מעל 1 GB');
 check('sizeLabel max only', r.sizeLabel({ maxBytes: 8 * GB }) === 'Under 8 GB');
 check('sizeLabel both in one unit', both(1.5 * GB, 4 * GB) === '1.5–4 GB', both(1.5 * GB, 4 * GB));
 check('sizeLabel both in two units', both(700 * MB, 1.5 * 1024 * GB) === '700 MB–1.5 TB', both(700 * MB, 1.5 * 1024 * GB));
-check('sizeLabel MB', r.sizeLabel({ minBytes: 50 * MB }) === 'Over 50 MB');
+check('sizeLabel MB', r.sizeLabel({ minBytes: 50 * MB }) === 'מעל 50 MB');
 check('stopLabel ends are Any', r.stopLabel(0) === 'Any' && r.stopLabel(last) === 'Any');
 check('stopLabel sizes', r.stopLabel(1) === '50 MB' && r.stopLabel(5) === '1 GB' && r.stopLabel(11) === '64 GB');
 

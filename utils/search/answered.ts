@@ -45,8 +45,8 @@ export function unansweredNote(t: SourceTally): string {
  */
 export function sourcesLine(t: SourceTally): { text: string; bad: boolean } | null {
   if (t.total === 0 || t.answered >= t.total) return null;
-  if (t.answered === 0) return { text: 'No source answered', bad: true };
-  return { text: `${t.answered} of ${t.total} sources`, bad: false };
+  if (t.answered === 0) return { text: 'אף מקור לא ענה', bad: true };
+  return { text: `${t.answered} מתוך ${t.total} מקורות`, bad: false };
 }
 
 /** True when no source answered at all (and there was at least one). */
@@ -63,16 +63,17 @@ export function resultsSummary(count: number, t: SourceTally, stopped: boolean):
 
 /** A plain reason a source did not answer. Built from the state and the message the search already keeps. */
 export function unansweredReason(s: SourceStatus): string {
-  if (s.state === 'timeout') return "Didn't answer in time";
+  if (s.state === 'timeout') return "לא ענה בזמן";
   if (s.state === 'blocked') {
-    return s.message === REFUSED_MESSAGE || s.message === API_KEY_REFUSED_MESSAGE ? s.message : 'Blocked by a bot check';
+    return s.message === REFUSED_MESSAGE || s.message === API_KEY_REFUSED_MESSAGE ? s.message : 'נחסם בבדיקת רובוטים';
   }
-  if (s.state === 'challenge') return 'Needs a quick check';
+  if (s.state === 'challenge') return 'נדרשת בדיקה';
   const m = s.message ?? '';
-  if (m === 'Down for maintenance' || m === 'Not answering right now') return m;
-  if (/^HTTP 5\d\d$/.test(m)) return 'Not answering right now';
-  if (/network|failed to fetch|offline|connection|dns|resolve|timed? ?out/i.test(m)) return 'No connection';
-  return "Didn't respond";
+  if (m === 'Down for maintenance') return 'לא זמין עקב עבודות תחזוקה';
+  if (m === 'Not answering right now') return 'לא עונה כרגע';
+  if (/^HTTP 5\d\d$/.test(m)) return 'לא עונה כרגע';
+  if (/network|failed to fetch|offline|connection|dns|resolve|timed? ?out/i.test(m)) return 'אין חיבור';
+  return "לא ענה";
 }
 
 export interface UnansweredSource {

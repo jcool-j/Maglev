@@ -101,13 +101,13 @@ export function ResultPreviewSheet({ result, onClose, onAdd, onOpenInBrowser, li
     [linkKind, getLink, flashCopied],
   );
 
-  const noun = linkKind === 'file' ? 'link' : 'magnet link';
+  const noun = linkKind === 'file' ? 'link' : 'קישור magnet';
   const hint = result ? sharingHint(result.seeders) : null;
   const lines: [string, string][] = result
     ? [
         ['Size', result.sizeBytes ? formatBytes(result.sizeBytes) : 'Unknown'],
-        ['People', sharingWords(result.seeders, result.leechers)],
-        ['Source', result.via],
+        ['עמיתים', sharingWords(result.seeders, result.leechers)],
+        ['מקור', result.via],
         ['Added', result.age ? `${result.age} ago` : 'Unknown'],
       ]
     : [];
@@ -121,16 +121,16 @@ export function ResultPreviewSheet({ result, onClose, onAdd, onOpenInBrowser, li
           </View>
         ))}
         {hint ? <Text style={styles.warn}>{hint}</Text> : null}
-        <Button label={result?.added ? 'Already added' : "הוסף"} icon="download" fullWidth disabled={result?.added} onPress={onAdd} />
+        <Button label={result?.added ? 'כבר נוסף' : "הוסף"} icon="download" fullWidth disabled={result?.added} onPress={onAdd} />
         {linkKind || result?.detailUrl ? (
           <View style={styles.row}>
             {linkKind ? (
               <>
                 <View style={styles.cell}>
-                  <Button label="שתף" icon="share" variant="secondary" fullWidth stacked loading={busy === 'share' && slow} disabled={!!busy && busy !== 'share'} accessibilityLabel={`Share ${noun}`} onPress={() => void run('share')} />
+                  <Button label="שתף" icon="share" variant="secondary" fullWidth stacked loading={busy === 'share' && slow} disabled={!!busy && busy !== 'share'} accessibilityLabel={`שיתוף ${noun}`} onPress={() => void run('share')} />
                 </View>
                 <View style={styles.cell}>
-                  <Button label="העתק" icon={copiedNow ? 'check' : 'copy'} variant="secondary" fullWidth stacked loading={busy === 'copy' && slow} disabled={!!busy && busy !== 'copy'} accessibilityLabel={`Copy ${noun}`} onPress={() => void run('copy')} />
+                  <Button label="העתק" icon={copiedNow ? 'check' : 'copy'} variant="secondary" fullWidth stacked loading={busy === 'copy' && slow} disabled={!!busy && busy !== 'copy'} accessibilityLabel={`העתקת ${noun}`} onPress={() => void run('copy')} />
                 </View>
               </>
             ) : null}

@@ -18,7 +18,7 @@ export function downloadTapped(tapAgeMs: number | null, usesSoFar: number, userL
 const DOWNLOAD_VOUCH_MS = 30_000;
 
 /** Shown when a download is held. A download is never held silently, and the view still lists it in Files. */
-export const DOWNLOAD_HELD_NOTICE = 'A download was held. Open Files to save it.';
+export const DOWNLOAD_HELD_NOTICE = 'הורדה עוכבה. פתח את „קבצים” כדי לשמור אותה.';
 export const DOWNLOAD_HELD_ACTION = 'Open';
 
 /** The save sheet opens only for a download the user asked for. An event with no `tapped` (an old build) counts as asked for. */

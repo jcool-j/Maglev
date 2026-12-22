@@ -241,9 +241,9 @@ export default function SearchProvidersSettings() {
           />
           {prefs.adult ? (
             <ListRow
-              title="כלול תוצאות למבוגרים תחת הכול"
-              subtitle="כשהאפשרות כבויה, תוצאות למבוגרים מופיעות רק במסנן \"למבוגרים\"."
-              accessory={<Toggle value={prefs.adultInAll} onValueChange={(adultInAll) => update({ adultInAll })} accessibilityLabel="כלול תוצאות למבוגרים תחת הכול" />}
+              title="כלול תוצאות למבוגרים ב״הכול״"
+              subtitle="כשהאפשרות כבויה, תוצאות למבוגרים מופיעות רק במסנן ״למבוגרים״."
+              accessory={<Toggle value={prefs.adultInAll} onValueChange={(adultInAll) => update({ adultInAll })} accessibilityLabel="כלול תוצאות למבוגרים ב״הכול״" />}
             />
           ) : null}
           <ListRow

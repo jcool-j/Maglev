@@ -62,7 +62,7 @@ export function TorrentMoreSheet({
           { key: 'delete', icon: 'trash', label: "מחק", destructive: true, onPress: onDelete },
         ]}
       />
-      <ListRow title="מגבלת מהירות" value={limitSummary ?? 'No limit'} icon="speed-limit" onPress={onSpeedLimit} />
+      <ListRow title="מגבלת מהירות" value={limitSummary ?? 'ללא הגבלה'} icon="speed-limit" onPress={onSpeedLimit} />
       {follow ? (
         <ListRow
           title={notificationsCopy.followTitle}

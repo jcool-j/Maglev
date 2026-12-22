@@ -68,13 +68,13 @@ export default function NetworkAdvancedSettings() {
 
       <SectionHeader title="פרוקסי" />
       <Card>
-        <ListRow title="פרוקסי SOCKS5" accessory={sw('SOCKS5 proxy', n.proxy.enabled, (v) => setProxy({ enabled: v, type: 'SOCKS5' }))} />
+        <ListRow title="פרוקסי SOCKS5" accessory={sw('פרוקסי SOCKS5', n.proxy.enabled, (v) => setProxy({ enabled: v, type: 'SOCKS5' }))} />
         {n.proxy.enabled ? (
           <>
             <ListRow title="מארח" value={proxyHostValue} onPress={() => setField('proxyHost')} />
             <ListRow title="פורט" value={String(n.proxy.port)} onPress={() => setField('proxyPort')} />
-            <ListRow title="שם משתמש" value={n.proxy.username || 'None'} onPress={() => setField('proxyUser')} />
-            <ListRow title="סיסמה" value={n.proxy.password ? '••••••' : 'None'} onPress={() => setField('proxyPass')} />
+            <ListRow title="שם משתמש" value={n.proxy.username || 'ללא'} onPress={() => setField('proxyUser')} />
+            <ListRow title="סיסמה" value={n.proxy.password ? '••••••' : 'ללא'} onPress={() => setField('proxyPass')} />
           </>
         ) : null}
       </Card>
@@ -95,7 +95,7 @@ export default function NetworkAdvancedSettings() {
           accessory={sw("חסום כתובות רעות", n.ipFilterEnabled && !!n.ipFilterPath, (v) => set({ ipFilterEnabled: v && !!n.ipFilterPath }))}
         />
       </Card>
-      {fileError ? <Banner tone="danger" title={fileError} actionLabel="Retry" onAction={pickBlocklist} /> : null}
+      {fileError ? <Banner tone="danger" title={fileError} actionLabel="ניסיון חוזר" onAction={pickBlocklist} /> : null}
       <Button label={n.ipFilterPath ? "בחר קובץ אחר" : "בחר קובץ רשימת חסימה"} variant="secondary" onPress={pickBlocklist} />
 
       <Sheet visible={encryptionOpen} onClose={() => setEncryptionOpen(false)} title={copy.encryptionTitle} returnFocusRef={encryptionRowRef} testID="encryption-sheet">

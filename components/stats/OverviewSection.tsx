@@ -172,7 +172,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
             icon="shield"
             iconColor={cards.blocker.blocked ? ink.data : ink.lineStrong}
             onPress={() => onGo('blocker')}
-            accessibilityLabel={`Blocked: ${cards.blocker.blocked}, ${C.tiles.blockedSub}`}
+            accessibilityLabel={`נחסמו: ${cards.blocker.blocked} ${C.tiles.blockedSub}`}
           />
       </View>
     </View>

@@ -7,7 +7,7 @@ import { PixelIcon } from '../PixelIcon';
 import { PressableScale } from '../ui';
 import { useReduceMotion } from '../motion';
 
-const MORE_BELOW_LABEL = 'More below';
+const MORE_BELOW_LABEL = 'עוד למטה';
 const FADE_HEIGHT = 72;
 // Eased stops (0 = clear top, 1 = solid bottom) so the fade starts gently instead of showing a hard edge.
 const FADE_STOPS = [0, 0.08, 0.2, 0.36, 0.55, 0.75, 0.9, 1];

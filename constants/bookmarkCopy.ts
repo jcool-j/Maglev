@@ -74,7 +74,7 @@ export const bookmarkCopy = {
     exists: "כבר בסימניות שלך.",
     full: "הסימניות מלאות. הסר אחת קודם.",
     invalid: "אפשר לשמור כסימנייה רק דפי אינטרנט.",
-    removed: (title: string) => `Removed ${title}.`,
+    removed: (title: string) => `הסימנייה ${title} הוסרה.`,
     undo: "בטל",
   },
 } as const;

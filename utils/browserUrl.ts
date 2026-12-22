@@ -31,13 +31,13 @@ const CUSTOM_PREFIX = 'custom:';
 const SAMPLE_QUERY = 'test';
 
 export const engineErrors = {
-  nameEmpty: 'Give the search engine a name.',
-  nameLong: `Use ${MAX_ENGINE_NAME} letters or fewer.`,
-  addressEmpty: 'Enter the search address.',
-  noPlaceholder: 'Add %s where the search words go, like https://example.com/search?q=%s',
-  notHttps: 'The address must start with https://',
-  invalid: 'That is not a web address that works. Check it and try again.',
-  tooLong: 'That address is too long.',
+  nameEmpty: 'יש להזין שם למנוע החיפוש.',
+  nameLong: `אפשר להזין עד ${MAX_ENGINE_NAME} תווים.`,
+  addressEmpty: 'יש להזין כתובת חיפוש.',
+  noPlaceholder: 'יש להוסיף %s במקום מילות החיפוש, למשל https://example.com/search?q=%s',
+  notHttps: 'הכתובת חייבת להתחיל ב-https://',
+  invalid: 'כתובת האינטרנט אינה תקינה. בדוק אותה ונסה שוב.',
+  tooLong: 'הכתובת ארוכה מדי.',
 } as const;
 
 /**

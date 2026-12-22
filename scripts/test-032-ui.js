@@ -54,7 +54,7 @@ async function main() {
   check("engineStopped title is 'The downloader stopped'", /title: "מנוע ההורדות נעצר"/.test(copy));
   check("button is 'Start the downloader'", /START_ENGINE_LABEL = 'הפעל את מנוע ההורדות'/.test(addErr));
   const errScreen = read('app/engine-error.tsx');
-  check('error screen messages say downloader', /The downloader took too long to start\./.test(errScreen) && /The downloader didn't say why\./.test(errScreen));
+  check('error screen messages say downloader', /מנהל ההורדות לא הופעל בזמן\./.test(errScreen) && /מנהל ההורדות לא מסר מה גרם לשגיאה\./.test(errScreen));
   check("assistant NOT_READY says downloader", /The downloader isn't ready yet\./.test(read('utils/assistant/toolRunner.ts')));
   const gone = ['Engine failed to start', 'Start engine', 'The download engine'];
   const shown = ['constants/copy.ts', 'utils/addErrorNotice.ts', 'app/engine-error.tsx', 'utils/assistant/toolRunner.ts', 'modules/maglev-engine/src/MaglevNativeBridge.ts']

@@ -82,8 +82,8 @@ export function RuleEditorSheet({ visible, rule, isNew, feeds, itemsByFeed, onCl
             placeholder="שם הסדרה 1080p"
             mono
             size="lg"
-            help="Every word must appear. Advanced: use /pattern/ for a pattern."
-            error={badInclude ? 'That pattern is not valid, so it matches nothing.' : noInclude && draft.include !== '' ? 'Enter at least one word.' : undefined}
+            help="כל המילים חייבות להופיע. למתקדמים: אפשר לציין תבנית בפורמט /pattern/."
+            error={badInclude ? 'התבנית אינה תקינה, ולכן לא תימצא אף התאמה.' : noInclude && draft.include !== '' ? 'יש להזין לפחות מילה אחת.' : undefined}
             accessibilityLabel="מילים שהכותרת חייבת לכלול"
           />
         </View>
@@ -97,8 +97,8 @@ export function RuleEditorSheet({ visible, rule, isNew, feeds, itemsByFeed, onCl
             placeholder="cam hdts"
             mono
             size="lg"
-            help="Any one word is enough to skip."
-            error={badExclude ? 'That pattern is not valid, so it skips nothing.' : undefined}
+            help="מספיק שאחת מהמילים תופיע כדי לדלג על הפריט."
+            error={badExclude ? 'התבנית אינה תקינה, ולכן לא ידולג אף פריט.' : undefined}
             accessibilityLabel="מילים שגורמות לדלג על כותרת"
           />
         </View>
@@ -143,7 +143,7 @@ export function RuleEditorSheet({ visible, rule, isNew, feeds, itemsByFeed, onCl
                 {m.title}
               </Text>
             ))}
-            {matches.length > PREVIEW_MAX ? <Text style={styles.hint}>{`and ${matches.length - PREVIEW_MAX} more`}</Text> : null}
+            {matches.length > PREVIEW_MAX ? <Text style={styles.hint}>{`ועוד ${matches.length - PREVIEW_MAX}`}</Text> : null}
           </View>
         )}
         <Text style={styles.hint}>פריטים חדשים מתווספים כשהפידים נבדקים. פריטים שכבר בפיד עכשיו לא יורדים.</Text>

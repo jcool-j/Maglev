@@ -56,22 +56,23 @@ export const FILE_HEALTH_INITIAL: FileHealthState = { kind: 'idle', indices: [] 
 
 /** The engine's answer to a folder choice for a torrent that already got one. */
 export const ALREADY_HAS_FOLDER = 'This torrent already has a folder.';
+const ALREADY_HAS_FOLDER_HE = 'כבר יש תיקייה ל-torrent הזה.';
 
 /** Copy for a failed resolve. Known codes get fixed text; anything else shows the native message. */
 export function resolveErrorCopy(code: string, message: string): string {
   switch (code) {
     case 'FILES_MISSING':
-      return message || "Those files aren't in that folder.";
+      return message || "הקבצים האלה לא נמצאים בתיקייה הזאת.";
     case 'PERMISSION':
-      return message || "Maglev can't write to that folder. Pick another one.";
+      return message || "Maglev לא יכול לכתוב לתיקייה הזאת. יש לבחור תיקייה אחרת.";
     case 'INVALID_STATE':
       // A second Pick a folder answer after the first one went through: say so, rather than "wait".
-      if (message === ALREADY_HAS_FOLDER) return message;
-      return 'Wait until the move or check finishes.';
+      if (message === ALREADY_HAS_FOLDER || message === ALREADY_HAS_FOLDER_HE) return ALREADY_HAS_FOLDER_HE;
+      return 'יש להמתין עד שההעברה או הבדיקה תסתיים.';
     case 'NOT_FOUND':
-      return 'This torrent is gone.';
+      return 'ה-torrent הזה כבר לא נמצא ברשימה.';
     default:
-      return message || "Couldn't do that. Try again.";
+      return message || "לא ניתן היה להשלים את הפעולה. אפשר לנסות שוב.";
   }
 }
 
@@ -169,7 +170,7 @@ export function fileHealthStep(state: FileHealthState, event: FileHealthEvent): 
       if (event.type === 'FOLDER_CANCELLED') return { state: { kind: back, indices: state.indices }, effects: [] };
       if (event.type === 'PICK_FAILED') {
         return {
-          state: { kind: back, indices: state.indices, error: "Couldn't open the folder picker. Try again." },
+          state: { kind: back, indices: state.indices, error: "לא ניתן היה לפתוח את בורר התיקיות. אפשר לנסות שוב." },
           effects: [{ type: 'haptic', style: 'warning' }],
         };
       }
@@ -375,10 +376,10 @@ export function formatElapsed(secs: number): string {
 export function resolvingLine(peersSeen: number | null, secs: number): string {
   // These are addresses the network handed back, not peers known to have the torrent: a hash nobody shares
   // can still return a few hundred. So they are called addresses, and no count shows until there is one.
-  const found = peersSeen ? ` · trying ${peersSeen} ${peersSeen === 1 ? 'address' : 'addresses'}` : '';
+  const found = peersSeen ? ` · בודק ${peersSeen} ${peersSeen === 1 ? 'כתובת' : 'כתובות'}` : '';
   // After this long the usual wait is over: say so plainly instead of promising peers.
-  if (secs >= STUCK_MAGNET_SECS) return `No one has sent the file list${found} · ${formatElapsed(secs)}`;
-  return `Looking for people sharing it${found} · ${formatElapsed(secs)}`;
+  if (secs >= STUCK_MAGNET_SECS) return `רשימת הקבצים עדיין לא התקבלה${found} · ${formatElapsed(secs)}`;
+  return `מחפש עמיתים שמשתפים את ה-torrent${found} · ${formatElapsed(secs)}`;
 }
 
 /** A magnet with no file list after this many seconds is called stuck. */

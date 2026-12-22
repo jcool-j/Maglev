@@ -18,8 +18,8 @@ interface Props {
 /** Destination chooser for "Move to…". */
 export function MoveSheet({ visible, onClose, currentFolder, busy, error, pickAgain, onDefault, onPick }: Props) {
   return (
-    <Sheet visible={visible} onClose={onClose} title="העבר ל…" subtitle={`Now in ${currentFolder}`}>
-      {error ? <Banner tone="danger" title={banners.detail.moveFailed.title} body={error} actionLabel={pickAgain ? 'Pick a folder again' : undefined} onAction={pickAgain ? onPick : undefined} /> : null}
+    <Sheet visible={visible} onClose={onClose} title="העבר ל…" subtitle={`מיקום נוכחי: ${currentFolder}`}>
+      {error ? <Banner tone="danger" title={banners.detail.moveFailed.title} body={error} actionLabel={pickAgain ? 'בחירת תיקייה מחדש' : undefined} onAction={pickAgain ? onPick : undefined} /> : null}
       <ListRow title="Download/Maglev (ברירת מחדל)" icon="folder" disabled={busy} onPress={onDefault} />
       <ListRow title="בחר תיקייה" icon="move" disabled={busy} onPress={onPick} />
     </Sheet>

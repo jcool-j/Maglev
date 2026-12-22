@@ -14,8 +14,8 @@ const KINDS = [
 
 // The two names, their icons and their one line each.
 const OPTIONS: { value: TelemetryDensity; name: string; text: string; spoken: string; icon: PixelIconName }[] = [
-  { value: 'COMPACT', name: 'Compact', text: 'Speed and time left', spoken: 'Compact, speed and time left', icon: 'card-text' },
-  { value: 'VERBOSE', name: 'Detailed', text: 'Adds amounts, connections and timing', spoken: 'Detailed, adds amounts, connections and timing', icon: 'grid-3x2' },
+  { value: 'COMPACT', name: 'קומפקטית', text: 'מהירות וזמן שנותר', spoken: 'קומפקטית: מהירות וזמן שנותר', icon: 'card-text' },
+  { value: 'VERBOSE', name: 'מפורטת', text: 'כוללת גם נתוני נפח, חיבורים וזמנים', spoken: 'מפורטת: כוללת גם נתוני נפח, חיבורים וזמנים', icon: 'grid-3x2' },
 ];
 
 export interface DensitySheetProps {
@@ -60,7 +60,7 @@ export function DensitySheet({ visible, onClose, value, onChange }: DensitySheet
                 haptic={selected ? false : 'select'}
                 onPress={() => !selected && onChange(o.value)}
                 accessibilityRole="radio"
-                accessibilityLabel={selected ? `${o.spoken}, selected` : o.spoken}
+                accessibilityLabel={selected ? `${o.spoken}, נבחרה` : o.spoken}
                 accessibilityState={{ selected, checked: selected }}
                 style={[s.card, { borderColor: selected ? colors.accent : colors.border }]}
                 containerStyle={s.cardOuter}

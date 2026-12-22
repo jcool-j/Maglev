@@ -640,7 +640,7 @@ export default function AddDownloadScreen() {
           durationSec: site.durationSec ?? undefined,
           ...(privateOpen ? { noSite: true } : {}),
         }),
-        name: `${sanitizeFileName(baseName.trim()) || 'Video'}.${picked.ext}`,
+        name: `${sanitizeFileName(baseName.trim()) || 'וידאו'}.${picked.ext}`,
         ...saveOptions(save.target),
         ...(queued ? { paused: true, queued: true } : {}),
       };

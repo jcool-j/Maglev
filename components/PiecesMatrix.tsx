@@ -34,13 +34,13 @@ function PiecesMatrixBase({ cells, totalPieces }: PiecesMatrixProps) {
     <View style={styles.card}>
       <View style={styles.headerRow}>
         <Text style={styles.title}>חלקים</Text>
-        <Text style={styles.meta}>{cells === null ? 'Loading…' : totalPieces > 0 ? `${totalPieces} total` : '—'}</Text>
+        <Text style={styles.meta}>{cells === null ? 'Loading…' : totalPieces > 0 ? `סה״כ ${totalPieces}` : '—'}</Text>
       </View>
 
       <View
         style={styles.grid}
         accessible
-        accessibilityLabel={`Pieces: ${counts.have} complete, ${counts.partial} partial, ${counts.missing} missing, shown as a 16 by 16 grid`}
+        accessibilityLabel={`חלקים: ${counts.have} שלמים, ${counts.partial} חלקיים, ${counts.missing} חסרים. התצוגה היא רשת של 16 על 16.`}
       >
         {ROWS.map((r) => (
           <View key={r} style={styles.row}>
@@ -52,9 +52,9 @@ function PiecesMatrixBase({ cells, totalPieces }: PiecesMatrixProps) {
       </View>
 
       <View style={styles.legend}>
-        <LegendItem fill={colors.accent} label={`Have ${counts.have}`} styles={styles} />
-        <LegendItem fill={alpha(colors.accent, 0.5)} label={`Partial ${counts.partial}`} styles={styles} />
-        <LegendItem fill={colors.surfaceRaised} label={`Missing ${counts.missing}`} styles={styles} />
+        <LegendItem fill={colors.accent} label={`שלמים: ${counts.have}`} styles={styles} />
+        <LegendItem fill={alpha(colors.accent, 0.5)} label={`חלקיים: ${counts.partial}`} styles={styles} />
+        <LegendItem fill={colors.surfaceRaised} label={`חסרים: ${counts.missing}`} styles={styles} />
       </View>
     </View>
   );

@@ -33,10 +33,10 @@ check('empty state uses no raw hex', !/#[0-9a-fA-F]{3,8}\b/.test(emptyState));
 const ticket = read('components/settings/StarTicket.tsx') + read('components/settings/TicketShell.tsx');
 const about = read('app/settings/about.tsx');
 check('REPO_URL is the Maglev repo', /export const REPO_URL = 'https:\/\/github\.com\/Kaos599\/Maglev'/.test(ticket));
-for (const t of ['FREE · NO ADS · OPEN SOURCE', 'Like Maglev? Give it a star', 'It takes a second on GitHub and helps others find the app.', 'STAR', 'Opens Maglev on GitHub']) {
+for (const t of ['חינם · בלי פרסומות · קוד פתוח', 'נהנית מ-Maglev? אפשר לתת לו כוכב', 'זה לוקח רגע ב-GitHub ועוזר לאחרים למצוא את האפליקציה.', 'STAR', 'פותח את Maglev ב-GitHub']) {
   check(`ticket copy: ${t}`, ticket.includes(t));
 }
-check('ticket label for screen readers', ticket.includes('Like Maglev? Give it a star on GitHub') && /accessibilityRole="button"/.test(ticket));
+check('ticket label for screen readers', ticket.includes('מתן כוכב ל-Maglev ב-GitHub') && /accessibilityRole="button"/.test(ticket));
 check('ticket opens the repo and is one PressableScale', /Linking\.openURL\(REPO_URL\)/.test(ticket) && /<PressableScale/.test(ticket));
 check('ticket title is at most two lines and shrinks to fit', /<Text style=\{s\.title\} numberOfLines=\{2\} adjustsFontSizeToFit>/.test(ticket));
 check('ticket burst respects reduce motion', /useReduceMotion/.test(ticket) && /if \(!reduceMotion\)/.test(ticket));
@@ -52,7 +52,7 @@ const hint = require(path.join(root, 'utils/prefs/moreHint.ts'));
 check('hint flag key', hint.MORE_HINT_KEY === 'maglev.settings.moreHintSeen.v2');
 check('hint flag starts unseen and sticks once marked', hint.getMoreHintSeen() === false && (hint.markMoreHintSeen(), hint.getMoreHintSeen() === true));
 check('near the end within 24px', hint.nearEnd(976, 600, 1600) && !hint.nearEnd(900, 600, 1600) && hint.nearEnd(0, 800, 700));
-check('pill says "More below" with a chevron-down', /More below/.test(more) && /chevron-down/.test(more));
+check('pill says "More below" with a chevron-down', /עוד למטה/.test(more) && /chevron-down/.test(more));
 check('pill bobs 3 cycles and skips with reduce motion', /BOB_CYCLES = 3/.test(more) && /if \(reduceMotion\) return/.test(more));
 check('fade ignores touches and uses no gradient package', /pointerEvents="none"/.test(more) && !/linear-gradient/.test(more));
 check('settings wires fade, pill and the persisted flag', /<BottomFade/.test(settings) && /<MoreBelowPill/.test(settings) && /markMoreHintSeen/.test(settings));

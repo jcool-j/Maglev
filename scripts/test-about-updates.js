@@ -23,7 +23,7 @@ check('about keeps Report a bug via updateCopy.report', about.includes('updateCo
 check('about keeps REPO_URL', about.includes('REPO_URL'));
 check('about keeps the crash log', about.includes('copyCrashReport') && about.includes('clearCrashLog'));
 check('about links to /settings/updates', about.includes("'/settings/updates'"));
-check('about has a version footer with a11y label', /Opens Updates/.test(about));
+check('about has a version footer with a11y label', /פתיחת מסך העדכונים/.test(about));
 
 check('updates declares checkNow', up.includes('checkNow'));
 check('updates declares useUpdatePrefs', up.includes('useUpdatePrefs'));

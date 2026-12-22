@@ -145,15 +145,15 @@ export function infoHashFromMagnet(magnet: string): string | null {
 export function relativeTime(ts: number | null, now: number = Date.now()): string {
   if (ts === null) return '';
   const s = Math.max(0, Math.round((now - ts) / 1000));
-  if (s < 60) return 'just now';
+  if (s < 60) return 'עכשיו';
   const m = Math.floor(s / 60);
-  if (m < 60) return `${m} min ago`;
+  if (m < 60) return `לפני ${m} דק׳`;
   const h = Math.floor(m / 60);
-  if (h < 24) return `${h} h ago`;
+  if (h < 24) return `לפני ${h} שע׳`;
   const d = Math.floor(h / 24);
-  if (d < 30) return `${d} d ago`;
+  if (d < 30) return `לפני ${d} ימים`;
   const mo = Math.floor(d / 30);
-  if (mo < 12) return `${mo} mo ago`;
+  if (mo < 12) return `לפני ${mo} חודשים`;
   return `${Math.floor(mo / 12)} y ago`;
 }
 
@@ -219,7 +219,7 @@ export interface ParsedFeed {
 
 /** Lightweight RSS 2.0 / Atom parser. Throws when the text is not a feed. */
 export function parseFeed(xml: string): ParsedFeed {
-  if (!/<(rss|feed|rdf:RDF)[\s>]/i.test(xml)) throw new Error('This address is not an RSS or Atom feed.');
+  if (!/<(rss|feed|rdf:RDF)[\s>]/i.test(xml)) throw new Error('הכתובת הזאת אינה כתובת של פיד RSS או Atom.');
   const blocks = xml.split(/<item[\s>]|<entry[\s>]/i).slice(1);
   const head = xml.split(/<item[\s>]|<entry[\s>]/i)[0];
   const feedTitle = tagText(head, 'title') ?? '';
@@ -261,15 +261,15 @@ export async function fetchFeed(url: string, opts: { allowOwnStart?: boolean } =
   try {
     // No cookies, as the background feed check sends none: a feed that needs them would fail there anyway.
     const res = await guardedFetch(url, { signal: controller.signal, credentials: 'omit', allowOwnStart: opts.allowOwnStart === true });
-    if (!res.ok) throw new Error(`The feed server answered ${res.status}.`);
+    if (!res.ok) throw new Error(`שרת הפיד החזיר ${res.status}.`);
     const bytes = await readCapped(res, MAX_FEED_BYTES);
     if (!bytes) throw new Error('The feed is too large to read.');
     return parseFeed(new TextDecoder().decode(bytes));
   } catch (e) {
-    if (controller.signal.aborted) throw new Error('The feed took too long to respond.');
+    if (controller.signal.aborted) throw new Error('הפיד לא ענה בזמן.');
     if (e instanceof LinkRefused) throw new Error(e.message);
     if (e instanceof Error && /answered|not an RSS|too large/.test(e.message)) throw e;
-    throw new Error('Could not reach the feed. Check your connection.');
+    throw new Error('לא ניתן להתחבר לפיד. בדוק את החיבור.');
   } finally {
     clearTimeout(timer);
   }

@@ -82,16 +82,16 @@ function TimingDetails({ timing }: { timing: TimingInput }) {
   const v = timingView(timing, Date.now());
   return (
     <>
-      {v.added ? <Row k="Added" v={v.added} s={s} first /> : null}
-      {v.finished ? <Row k="Finished" v={v.finished} s={s} /> : null}
+      {v.added ? <Row k="נוסף" v={v.added} s={s} first /> : null}
+      {v.finished ? <Row k="הסתיים" v={v.finished} s={s} /> : null}
       {v.span ? (
         <Strip
           s={s}
           title="מההוספה ועד הסיום"
           total={v.span.totalLabel}
           parts={[
-            { label: 'Downloading', value: v.span.downloadingLabel, n: v.span.total === 0 ? 1 : v.span.downloading, color: colors.download },
-            { label: 'Queued, paused or waiting', value: v.span.waitingLabel, n: v.span.waiting, color: colors.borderStrong },
+            { label: 'בזמן ההורדה', value: v.span.downloadingLabel, n: v.span.total === 0 ? 1 : v.span.downloading, color: colors.download },
+            { label: 'בתור, בהשהיה או בהמתנה', value: v.span.waitingLabel, n: v.span.waiting, color: colors.borderStrong },
           ]}
         />
       ) : null}
@@ -106,8 +106,8 @@ function TimingDetails({ timing }: { timing: TimingInput }) {
           ]}
         />
       ) : null}
-      {v.seeding ? <Row k="Seeding for" v={v.seeding} s={s} /> : null}
-      {v.uploaded ? <Row k="Uploaded" v={v.uploaded} s={s} /> : null}
+      {v.seeding ? <Row k="זמן שיתוף" v={v.seeding} s={s} /> : null}
+      {v.uploaded ? <Row k="הועלה" v={v.uploaded} s={s} /> : null}
     </>
   );
 }

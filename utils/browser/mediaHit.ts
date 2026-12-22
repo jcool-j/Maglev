@@ -55,22 +55,22 @@ export interface MediaMenu {
 }
 
 export const mediaMenuCopy = {
-  saveImage: 'Save image',
-  openImageNewTab: 'Open image in new tab',
-  copyImageAddress: 'Copy image address',
-  shareImageLink: 'Share image link',
-  downloadVideo: 'Download video',
-  downloadStream: 'Download stream',
-  savePoster: 'Save preview image',
-  openVideoNewTab: 'Open video in new tab',
-  copyVideoAddress: 'Copy video address',
-  showFound: 'Show files found on this page',
-  linkOptions: 'Link options',
-  imageInline: "This image is part of the page, so Maglev can't save it from here.",
-  downloadPageVideo: 'Download this video',
-  videoBlob: "This video plays in a way Maglev can't save directly. Try the files found on this page.",
-  videoInline: "This video is part of the page, so Maglev can't save it from here.",
-  videoNone: 'This video has no address Maglev can save.',
+  saveImage: 'שמירת תמונה',
+  openImageNewTab: 'פתיחת התמונה בלשונית חדשה',
+  copyImageAddress: 'העתקת כתובת התמונה',
+  shareImageLink: 'שיתוף קישור לתמונה',
+  downloadVideo: 'הורדת וידאו',
+  downloadStream: 'הורדת סטרים',
+  savePoster: 'שמירת תמונת התצוגה המקדימה',
+  openVideoNewTab: 'פתיחת הסרטון בלשונית חדשה',
+  copyVideoAddress: 'העתקת כתובת הסרטון',
+  showFound: 'הצגת הקבצים שנמצאו בדף',
+  linkOptions: 'אפשרויות קישור',
+  imageInline: "התמונה מוטמעת בדף, ולכן אי אפשר לשמור אותה מכאן ב-Maglev.",
+  downloadPageVideo: 'הורדת הסרטון הזה',
+  videoBlob: "Maglev לא יכול לשמור את הסרטון ישירות. אפשר לנסות דרך רשימת הקבצים שנמצאו בדף.",
+  videoInline: "הסרטון מוטמע בדף, ולכן אי אפשר לשמור אותו מכאן ב-Maglev.",
+  videoNone: 'לסרטון הזה אין כתובת ש-Maglev יכול לשמור.',
 } as const;
 
 const MAX_URL = 4096;

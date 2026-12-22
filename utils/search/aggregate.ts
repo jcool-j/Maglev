@@ -68,7 +68,7 @@ export async function resolveResult<T extends SearchResult>(r: T, signal: AbortS
   if (r.directUrl && !r.magnet) return r; // a direct file has nothing to resolve
   if (r.magnet) return r.torrentUrl ? { ...r, magnet: withTorrentSource(r.magnet, r.torrentUrl) } : r;
   const p = lookup(r.providerId, extra);
-  if (!p?.resolveMagnet) throw new ProviderError('parse', 'No magnet link for this result');
+  if (!p?.resolveMagnet) throw new ProviderError('parse', 'אין קישור magnet לתוצאה הזאת');
   const { magnet, infoHash } = await p.resolveMagnet(r, signal, mirrorOverride?.[r.providerId] || undefined);
   return { ...r, magnet, infoHash };
 }
@@ -315,7 +315,7 @@ async function runProvider(a: RunArgs): Promise<RunOutcome> {
       return finish('error', [], e.message);
     }
     recordFailure(p.id);
-    return finish('error', [], e instanceof Error ? e.message : 'Unexpected error');
+    return finish('error', [], e instanceof Error ? e.message : 'שגיאה לא צפויה');
   } finally {
     clearTimeout(timer);
     a.cancel?.removeEventListener('abort', onCancel);
@@ -440,7 +440,7 @@ export async function testProvider(
   opts: TestOptions = {},
 ): Promise<{ ok: boolean; ms: number; count: number; message: string }> {
   const p = lookup(id, opts.extraProviders);
-  if (!p) return { ok: false, ms: 0, count: 0, message: 'Unknown source' };
+  if (!p) return { ok: false, ms: 0, count: 0, message: 'מקור לא ידוע' };
   const category: Category = p.categories.every((c) => c === 'adult') ? 'adult' : 'all';
   const out = await runProvider({
     provider: p,
@@ -456,6 +456,6 @@ export async function testProvider(
   });
   const { state, count, ms, message } = out.status;
   if (state === 'done') return { ok: true, ms, count, message: `Working. ${count} result${count === 1 ? '' : 's'}.` };
-  if (state === 'empty') return { ok: true, ms, count: 0, message: 'Reachable. No results for the test search.' };
+  if (state === 'empty') return { ok: true, ms, count: 0, message: 'המקור זמין. לא נמצאו תוצאות בחיפוש הבדיקה.' };
   return { ok: false, ms, count: 0, message: message ?? "נכשלו" };
 }

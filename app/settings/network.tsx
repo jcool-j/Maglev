@@ -26,7 +26,7 @@ export default function NetworkSettings() {
         <ListRow
           title="Wi-Fi בלבד"
           subtitle="השהה הורדות בנתונים סלולריים."
-          accessory={sw('Wi-Fi only', n.wifiOnly, (v) => set({ wifiOnly: v }))}
+          accessory={sw('Wi-Fi בלבד', n.wifiOnly, (v) => set({ wifiOnly: v }))}
         />
         <ListRow
           title="שתף בנתונים סלולריים"

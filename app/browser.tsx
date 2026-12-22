@@ -351,7 +351,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
     if (!onVideoPage || list.some((f) => f.kind === 'video')) return list;
     const id = `page-video:${scanUrl}`;
     if (dismissed.has(id)) return list;
-    const own: FoundItem = { id, url: scanUrl, kind: 'video', mime: null, ext: null, name: scanTitle || 'Video on this page', size: null, width: null, height: null, source: 'page', stream: null, pageUrl: scanUrl, pageTitle: scanTitle };
+    const own: FoundItem = { id, url: scanUrl, kind: 'video', mime: null, ext: null, name: scanTitle || 'סרטון בדף הזה', size: null, width: null, height: null, source: 'page', stream: null, pageUrl: scanUrl, pageTitle: scanTitle };
     return [own, ...list];
   }, [foundAll, dismissed, scanUrl, scanTitle]);
   // The one count of found files: what the Files list shows by default (Hide small files applied with what the rows
@@ -1684,7 +1684,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
             tone="info"
             title={RELINK.waitingTitle}
             body={RELINK.waitingBody(relink.target.download.name)}
-            actionLabel="Cancel"
+            actionLabel="ביטול"
             onAction={() => relink.end(false)}
             actionBeside
             testID="relink-banner"

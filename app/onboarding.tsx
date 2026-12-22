@@ -152,7 +152,7 @@ export default function OnboardingScreen() {
   const folderLabel = folder
     ? folder.displayName
     : storageStatus?.fallback && !legacyAccessPending
-      ? 'App storage'
+      ? 'אחסון האפליקציה'
       : DEFAULT_FOLDER_LABEL;
 
   let content: React.ReactNode;

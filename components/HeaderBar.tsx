@@ -73,11 +73,11 @@ export function HeaderBar({ actions, selection, cruising = false }: HeaderBarPro
       <View style={styles.bar}>
         <IconButton icon="close" accessibilityLabel="צא מהבחירה" onPress={selection.onClose} />
         <Text style={styles.selectedText} accessibilityLiveRegion="polite">
-          {`${selection.count} selected`}
+          {`נבחרו ${selection.count}`}
         </Text>
         <IconButton
           icon="select"
-          accessibilityLabel={selection.allSelected ? 'All selected' : "בחר הכול"}
+          accessibilityLabel={selection.allSelected ? 'הכול נבחר' : "בחר הכול"}
           selected={selection.allSelected}
           color={selection.allSelected ? colors.accentText : colors.text}
           onPress={selection.onSelectAll}

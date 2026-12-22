@@ -46,13 +46,13 @@ async function main() {
   // adding
   expectStep('adding + TEXT stays adding', adding(), { type: 'TEXT', value: 'http://a.example.com/x' }, 'adding', []);
   expectStep('adding + SUBMIT with nothing valid asks for an address', adding(), { type: 'SUBMIT' }, 'adding', [
-    { type: 'show', message: 'Paste at least one tracker address.' },
+    { type: 'show', message: 'יש להדביק לפחות כתובת tracker אחת.' },
   ]);
   expectStep('adding + SUBMIT with an invalid line names it', withText('ftp://t.example.com/a'), { type: 'SUBMIT' }, 'adding', [
-    { type: 'show', message: 'Not a tracker address: ftp://t.example.com/a' },
+    { type: 'show', message: 'זו לא כתובת של tracker: ftp://t.example.com/a' },
   ]);
   expectStep('adding + SUBMIT with valid and invalid lines blocks', withText('http://a.example.com/x\nnope'), { type: 'SUBMIT' }, 'adding', [
-    { type: 'show', message: 'Not a tracker address: nope' },
+    { type: 'show', message: 'זו לא כתובת של tracker: nope' },
   ]);
   expectStep('adding + SUBMIT with valid lines saves', withText('http://a.example.com/x'), { type: 'SUBMIT' }, 'saving', [
     { type: 'call', fn: 'addTrackers', urls: ['http://a.example.com/x'] },
@@ -82,7 +82,7 @@ async function main() {
   const removing = { ...confirm, kind: 'removing' };
   expectStep('removing + OK notices removal', removing, { type: 'OK' }, 'idle', [
     { type: 'closeSheet' },
-    { type: 'notice', text: 'Tracker removed.', tone: 'info' },
+    { type: 'notice', text: 'הtracker הוסר.', tone: 'info' },
   ]);
   expectStep('removing + ERR shows the danger notice', removing, { type: 'ERR', message: 'Nope' }, 'idle', [
     { type: 'closeSheet' },

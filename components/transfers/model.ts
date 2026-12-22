@@ -23,14 +23,14 @@ export const FILTERS: readonly { id: TransferFilter; label: string }[] = [
 ];
 
 export const SORT_LABELS: Record<SortKey, string> = {
-  name: 'Name',
+  name: 'שם',
   progress: 'Progress',
   downSpeed: "מהירות הורדה",
   upSpeed: "מהירות העלאה",
   eta: 'ETA',
   size: 'Size',
   added: "תאריך הוספה",
-  recent: 'Recent activity',
+  recent: 'פעילות אחרונה',
   ratio: 'Ratio',
 };
 

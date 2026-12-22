@@ -94,7 +94,7 @@ export function BulkBar({ visible, disabled, onPause, onResume, onDelete, name, 
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
-      accessibilityLabel={`${label} selected`}
+      accessibilityLabel={`נבחרו ${label}`}
       accessibilityState={{ disabled }}
       style={(pressed) => [
         styles.cell,

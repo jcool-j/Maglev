@@ -37,7 +37,7 @@ const QUALITIES: readonly { value: StreamQuality; label: string }[] = [
 
 const LANGUAGES: readonly { value: SoundLanguage; label: string }[] = [
   { value: 'original', label: "מקורי" },
-  { value: 'phone', label: "Phone's language" },
+  { value: 'phone', label: "שפת הטלפון" },
 ];
 
 const AUDIO_QUALITY_OPTIONS = AUDIO_QUALITIES.map((value) => ({ value, label: audioCopy.qualities[value] }));

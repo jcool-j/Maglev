@@ -32,7 +32,7 @@ export function DeleteSheet({ visible, count, bytes, onClose, onConfirm, note = 
   // Nothing on disk: there are no files to keep or delete, so the question is only about the list.
   if (noFiles) {
     return (
-      <Sheet visible={visible} onClose={onClose} title={`Remove ${noun}?`} subtitle={note ? `לא ירד דבר, ולכן אין קבצים למחיקה. ${note}` : "לא ירד דבר, ולכן אין קבצים למחיקה."}>
+      <Sheet visible={visible} onClose={onClose} title={`להסיר את ${noun}?`} subtitle={note ? `לא ירד דבר, ולכן אין קבצים למחיקה. ${note}` : "לא ירד דבר, ולכן אין קבצים למחיקה."}>
         <View style={styles.stack}>
           <ButtonPair>
             <Button label="הסר" variant="danger" icon="trash" fullWidth onPress={() => onConfirm(false)} />
@@ -48,12 +48,12 @@ export function DeleteSheet({ visible, count, bytes, onClose, onConfirm, note = 
       <Sheet
         visible={visible}
         onClose={onClose}
-        title={`Delete ${noun} and files?`}
-        subtitle={size ? `This permanently deletes ${size} from your device.` : 'This permanently deletes the downloaded files.'}
+        title={`למחוק את ${noun} ואת הקבצים?`}
+        subtitle={size ? `הפעולה תמחק לצמיתות ${size} מהמכשיר.` : 'הפעולה תמחק לצמיתות את הקבצים שהורדו.'}
       >
         <View style={styles.stack}>
           <ButtonPair>
-            <Button label={size ? `Delete ${size}` : 'Delete files'} variant="danger" icon="trash" fullWidth onPress={() => onConfirm(true)} />
+            <Button label={size ? `מחיקת ${size}` : 'מחיקת קבצים'} variant="danger" icon="trash" fullWidth onPress={() => onConfirm(true)} />
             <Button label="ביטול" variant="ghost" fullWidth onPress={onClose} />
           </ButtonPair>
         </View>
@@ -62,7 +62,7 @@ export function DeleteSheet({ visible, count, bytes, onClose, onConfirm, note = 
   }
 
   return (
-    <Sheet visible={visible} onClose={onClose} title={`Remove ${noun}?`} subtitle={note ? `Downloaded files can stay on your device or be deleted too. ${note}` : 'Downloaded files can stay on your device or be deleted too.'}>
+    <Sheet visible={visible} onClose={onClose} title={`להסיר את ${noun}?`} subtitle={note ? `Downloaded files can stay on your device or be deleted too. ${note}` : 'Downloaded files can stay on your device or be deleted too.'}>
       <View style={styles.stack}>
         <ButtonPair>
           <Button

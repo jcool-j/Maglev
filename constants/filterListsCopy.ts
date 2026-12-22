@@ -4,7 +4,7 @@
  */
 /** Settings › Browser › Blocking › Filter lists. One plain line per list; the names are the lists' own. */
 export const filterListsCopy = {
-  sections: { ads: "פרסומות", privacy: "פרטיות", security: "אבטחה", fixes: "תיקונים", hosts: 'Hosts' },
+  sections: { ads: "פרסומות", privacy: "פרטיות", security: "אבטחה", fixes: "תיקונים", hosts: 'רשימות hosts' },
   lists: {
     easylist: { name: 'EasyList', line: "פרסומות ברוב האתרים." },
     'ubo-filters': { name: 'uBlock Origin filters', line: "עוד פרסומות וחלונות קופצים ש-EasyList מפספס." },
@@ -14,7 +14,7 @@ export const filterListsCopy = {
     'ubo-unbreak': { name: 'uBlock Origin unbreak', line: "מאפשר את מה שאתרים צריכים כדי לעבוד." },
     'ubo-quick-fixes': { name: 'uBlock Origin quick fixes', line: "תיקונים לאתרים שהרשימות האחרות שוברות, לרוב באותו יום." },
     'anti-adblock': { name: "רשימה להסרת אזהרות על חסימת פרסומות", line: 'Hides "turn off your ad blocker" warnings so sites let you read.' },
-    'maglev-fixes': { name: 'Maglev fixes', line: "חלונות התחברות קופצים ובאנרים של \"פתח באפליקציה\" שרשימות אחרות מפספסות." },
+    'maglev-fixes': { name: 'תיקונים של Maglev', line: "חלונות התחברות קופצים ובאנרים של \"פתח באפליקציה\" שרשימות אחרות מפספסות." },
     'hagezi-pro': { name: 'HaGeZi Pro: trackers and telemetry', line: "שרתי מעקב, טלמטריה ופרסומות שחוסמי DNS תופסים." },
     stevenblack: { name: 'StevenBlack hosts', line: "רשימה גדולה של כתובות פרסומות ונוזקות." },
   } as Record<string, { name: string; line: string }>,
@@ -43,15 +43,15 @@ export const filterListsCopy = {
   status: {
     ready: (n: number, auto: boolean) =>
       `${n} ${n === 1 ? 'list' : 'lists'} on.${auto ? ' Updated daily on Wi-Fi.' : ''}`,
-    applying: 'Applying changes',
-    applyingBody: "A page you open now waits until it's done.",
+    applying: 'מחיל שינויים',
+    applyingBody: "דפים חדשים ייטענו אחרי שהשינויים יחולו.",
     updating: (n: number) => `Checking ${n} ${n === 1 ? 'list' : 'lists'} for new versions`,
-    updatingBody: 'Blocking keeps working meanwhile.',
-    starting: 'Getting the lists ready.',
+    updatingBody: 'החסימה נשארת פעילה בינתיים.',
+    starting: 'מכין את הרשימות.',
     /** No engine yet on a 2 GB phone: it comes into memory only with the browser. */
-    loadsWithBrowser: 'The lists load when you first open the browser, to save memory.',
+    loadsWithBrowser: 'כדי לחסוך בזיכרון, הרשימות נטענות בפעם הראשונה שפותחים את הדפדפן.',
     /** A phone with no working WebView: there is no browser to block for. */
-    noBrowser: "The browser can't open on this phone, so the lists aren't in use.",
+    noBrowser: "לא ניתן לפתוח את הדפדפן בטלפון הזה, ולכן הרשימות אינן בשימוש.",
   },
   /** A row's last line. */
   row: {

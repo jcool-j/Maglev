@@ -57,9 +57,9 @@ export function RuleSheet({ visible, rule, isNew, onClose, onSave, onDelete }: R
   const noDays = draft.days.length === 0;
   const noLimit = draft.action === 'limit' && !draft.downBps && !draft.upBps;
   const note = isAllDay(draft)
-    ? 'Start and end are the same, so this runs all day.'
+    ? 'שעת ההתחלה ושעת הסיום זהות, ולכן הכלל חל כל היום.'
     : isOvernight(draft)
-      ? `Runs overnight, from ${draft.start} until ${draft.end} the next morning. Days mean the day it starts.`
+      ? `הכלל חל מ-${draft.start} עד ${draft.end} בבוקר למחרת. הימים שנבחרו הם ימי ההתחלה.`
       : null;
 
   return (
@@ -84,7 +84,7 @@ export function RuleSheet({ visible, rule, isNew, onClose, onSave, onDelete }: R
           accessibilityLabel="פעולת הכלל"
           options={[
             { value: 'pause', label: "השהה" },
-            { value: 'limit', label: 'Limit speed' },
+            { value: 'limit', label: 'הגבלת מהירות' },
           ]}
           value={draft.action}
           onChange={setAction}

@@ -58,23 +58,23 @@ export function methodLine(method: SearchProvider['method']): string {
     case 'json':
       return 'JSON API';
     case 'rss':
-      return 'RSS feed';
+      return 'פיד RSS';
     case 'html':
-      return 'Web page, read directly';
+      return 'קריאה ישירה של דף אינטרנט';
     case 'torznab':
-      return 'Torznab indexer';
+      return 'אינדקס Torznab';
   }
 }
 
 /** Short plain-English summary of what a provider covers. */
 export function coverage(p: ProviderInfo): string {
   const cats = p.categories.filter((c) => c !== 'all');
-  if (cats.length === 0) return 'Everything else';
+  if (cats.length === 0) return 'כל השאר';
   const nonAdult = cats.filter((c) => c !== 'adult');
   if (nonAdult.length >= 8) return 'Everything';
   if (nonAdult.length === 0) return 'Adult';
   const shown = nonAdult.slice(0, 3).map((c) => CATEGORY_LABEL[c]);
-  return nonAdult.length > 3 ? `${shown.join(', ')} and more` : shown.join(', ');
+  return nonAdult.length > 3 ? `${shown.join(', ')} ועוד` : shown.join(', ');
 }
 
 const MIN = 60_000;

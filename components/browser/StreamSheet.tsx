@@ -261,7 +261,7 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', all
                 <RadioCard
                   key={v.id}
                   title={qualityLabel(v, probe.variants)}
-                  description={v.audio === 'none' ? 'No sound' : `${(v.bandwidth / 1_000_000).toFixed(1)} Mbps`}
+                  description={v.audio === 'none' ? 'ללא שמע' : `${(v.bandwidth / 1_000_000).toFixed(1)} Mbps`}
                   icon="file"
                   selected={v.id === variantId}
                   onPress={() => {

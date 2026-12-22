@@ -14,9 +14,9 @@ export interface ErrorActions {
 
 const DISK_FULL: ErrorActions = { message: "האחסון מלא.", primary: 'freeSpace', secondary: 'move' };
 const PERMISSION: ErrorActions = { message: "Maglev לא יכול לכתוב בתיקייה הזו.", primary: 'pickFolder' };
-const FILES_MISSING: ErrorActions = { message: 'Some files are missing.', primary: 'filesMissing' };
+const FILES_MISSING: ErrorActions = { message: 'חלק מהקבצים חסרים.', primary: 'filesMissing' };
 const STORAGE_UNAVAILABLE: ErrorActions = { message: "כרטיס ה-SD לא נמצא.", primary: 'none', secondary: 'move' };
-const NETWORK: ErrorActions = { message: "Can't reach anyone right now.", primary: 'retry' };
+const NETWORK: ErrorActions = { message: "לא ניתן להתחבר לאף עמית כרגע.", primary: 'retry' };
 const INTERNAL: ErrorActions = { message: "משהו השתבש.", primary: 'retry', secondary: 'recheck' };
 
 /**

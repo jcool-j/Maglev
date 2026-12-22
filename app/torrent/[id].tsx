@@ -119,7 +119,7 @@ const RESUME_INVITES_CHOICE_MS = 5000;
 
 const TABS = [
   { value: 'files', label: "קבצים" },
-  { value: 'peers', label: 'Peers' },
+  { value: 'peers', label: 'עמיתים' },
   { value: 'trackers', label: "מעקבים" },
   { value: 'pieces', label: "חלקים" },
 ] as const;
@@ -1013,11 +1013,11 @@ export default function TorrentDetailScreen() {
   if (errorMap) {
     const labels: Record<ErrorAction, string> = {
       freeSpace: "פנה מקום",
-      move: 'Move',
+      move: 'העברה',
       pickFolder: "בחר תיקייה שוב",
-      filesMissing: 'Recheck',
-      retry: 'Retry',
-      recheck: 'Recheck',
+      filesMissing: 'בדיקה מחדש',
+      retry: 'ניסיון חוזר',
+      recheck: 'בדיקה מחדש',
       none: '',
     };
     if (errorMap.primary !== 'none') errorButtons.push({ action: errorMap.primary, label: labels[errorMap.primary], variant: 'primary' });
@@ -1156,7 +1156,7 @@ export default function TorrentDetailScreen() {
       ) : null}
       {error ? (
         <View style={styles.block}>
-          <Banner tone="warning" title={banners.detail.updatesPaused.title} body={error} actionLabel="Retry" onAction={retry} actionBeside />
+          <Banner tone="warning" title={banners.detail.updatesPaused.title} body={error} actionLabel="ניסיון חוזר" onAction={retry} actionBeside />
         </View>
       ) : null}
       {healthBanner ? (
@@ -1193,7 +1193,7 @@ export default function TorrentDetailScreen() {
       <ProgressCard
         badge={<StateBadge state={snap.state} label={snap.allSkipped ? ALL_SKIPPED_TEXT : undefined} pausedBy={snap.pausedBy} moveProgress={snap.moveProgress} resumesAt={resumesAt} resolving={resolving} blocks={blockCtx} finished={snap.finished} />}
         percent={formatProgressPercent(frac)}
-        percentLabel={`${(frac * 100).toFixed(1)} percent`}
+        percentLabel={`${(frac * 100).toFixed(1)} אחוזים`}
         progress={frac}
         tone={tone}
         flow={boosting ? 'boost' : null}
@@ -1202,7 +1202,7 @@ export default function TorrentDetailScreen() {
         {compact && snap.state === 'DOWNLOADING' ? <CompactLine down={snap.downBps} up={snap.upBps} etaSecs={snap.etaSecs > 0 ? snap.etaSecs : undefined} bolt={boosting} /> : null}
         {compact && snap.state === 'SEEDING' ? <CompactLine up={snap.upBps} /> : null}
         {limitSummary ? (
-          <View style={styles.limitRow} accessibilityLabel={`Speed limit: ${limitSummary}`}>
+          <View style={styles.limitRow} accessibilityLabel={`מגבלת מהירות: ${limitSummary}`}>
             <PixelIcon name="speed-limit" size={16} color={colors.textMuted} />
             <Text style={styles.limitText}>{limitSummary}</Text>
           </View>
@@ -1605,7 +1605,7 @@ export default function TorrentDetailScreen() {
           setPrioTarget(null);
           setPrioError(null);
         }}
-        title={prioTarget && prioTarget.length > 1 ? `${prioTarget.length} files` : "עדיפות קובץ"}
+        title={prioTarget && prioTarget.length > 1 ? `${prioTarget.length} קבצים` : "עדיפות קובץ"}
         subtitle={
           prioTarget && prioTarget.length === 1
             ? files.find((f) => f.index === prioTarget[0])?.path.split('/').pop()

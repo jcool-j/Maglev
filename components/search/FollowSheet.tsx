@@ -15,8 +15,8 @@ export interface FollowSheetProps {
 }
 
 const SOURCE_NOTE = {
-  anime: 'Maglev watches Nyaa for new episodes of this show.',
-  tv: "Maglev watches EZTV's latest releases. An episode posted during a very busy hour can be missed.",
+  anime: 'Maglev בודק ב-Nyaa אם יש פרקים חדשים של הסדרה.',
+  tv: "Maglev בודק את הפרסומים האחרונים ב-EZTV. בשעה עמוסה ייתכן שפרק חדש לא יזוהה.",
 } as const;
 
 /** Confirm sheet for "Follow this". Automatic download starts off. */
@@ -46,13 +46,13 @@ export function FollowSheet({ target, onClose, onDone }: FollowSheetProps) {
   };
 
   return (
-    <Sheet visible={!!target} onClose={onClose} title={target ? `Follow ${target.title}?` : 'Follow'} subtitle="פרקים חדשים מופיעים בפידים.">
+    <Sheet visible={!!target} onClose={onClose} title={target ? `לעקוב אחר ${target.title}?` : 'מעקב'} subtitle="פרקים חדשים מופיעים בפידים.">
       {target ? (
         <View style={styles.body}>
           <Text style={styles.note}>{SOURCE_NOTE[target.kind]}</Text>
           <ListRow
             title="הורד פרקים חדשים אוטומטית"
-            subtitle={auto && globalOff ? 'This also turns on automatic downloads for feeds.' : undefined}
+            subtitle={auto && globalOff ? 'הפעולה תפעיל גם הורדות אוטומטיות מפידים.' : undefined}
             accessory={<Toggle value={auto} onValueChange={setAuto} accessibilityLabel="הורד פרקים חדשים אוטומטית" />}
           />
           {error ? (

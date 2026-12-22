@@ -24,11 +24,11 @@ async function main() {
   const rows = [
     ['DISK_FULL', none, { message: "האחסון מלא.", primary: 'freeSpace', secondary: 'move' }],
     ['PERMISSION', none, { message: "Maglev לא יכול לכתוב בתיקייה הזו.", primary: 'pickFolder' }],
-    ['FILES_MISSING', none, { message: 'Some files are missing.', primary: 'filesMissing' }],
+    ['FILES_MISSING', none, { message: 'חלק מהקבצים חסרים.', primary: 'filesMissing' }],
     ['storage_unavailable', { pausedBy: 'storage_unavailable' }, { message: "כרטיס ה-SD לא נמצא.", primary: 'none', secondary: 'move' }],
     ['storage_full', { pausedBy: 'storage_full' }, { message: "האחסון מלא.", primary: 'freeSpace', secondary: 'move' }],
-    ['NETWORK', none, { message: "Can't reach anyone right now.", primary: 'retry' }],
-    ['TRACKER', none, { message: "Can't reach anyone right now.", primary: 'retry' }],
+    ['NETWORK', none, { message: "לא ניתן להתחבר לאף עמית כרגע.", primary: 'retry' }],
+    ['TRACKER', none, { message: "לא ניתן להתחבר לאף עמית כרגע.", primary: 'retry' }],
     ['INTERNAL', none, { message: 'משהו השתבש.', primary: 'retry', secondary: 'recheck' }],
     ['SOMETHING_NEW', none, { message: 'משהו השתבש.', primary: 'retry', secondary: 'recheck' }],
   ];
@@ -42,21 +42,21 @@ async function main() {
 
   // Debrid: every code in the design's error table has a message and a way out, and an unknown code reads as DEBRID_UNKNOWN.
   const debrid = [
-    ['DEBRID_SIGN_IN', { message: 'TorBox signed you out', primary: 'signIn', secondary: 'maglev' }],
-    ['DEBRID_CONFIRM', { message: 'TorBox wants to confirm this sign-in', primary: 'retry', secondary: 'maglev' }],
-    ['DEBRID_ACCOUNT_CLOSED', { message: 'TorBox has closed this account', primary: 'disconnect', secondary: 'maglev' }],
-    ['DEBRID_PLAN', { message: "Your TorBox plan doesn't allow this", primary: 'maglev', secondary: 'remove' }],
-    ['DEBRID_PLAN_NO_APPS', { message: "Your TorBox plan can't be used from apps", primary: 'maglev', secondary: 'remove' }],
-    ['DEBRID_TOO_LARGE', { message: 'Too big for your TorBox plan', primary: 'maglev', secondary: 'remove' }],
-    ['DEBRID_LIMIT', { message: 'Your TorBox account is full', primary: 'retry', secondary: 'maglev' }],
-    ['DEBRID_QUOTA', { message: "You've used today's TorBox download allowance", primary: 'retry', secondary: 'maglev' }],
-    ['DEBRID_UNAVAILABLE', { message: "TorBox isn't answering", primary: 'maglev' }],
-    ['DEBRID_FAILED', { message: "TorBox couldn't fetch this torrent", primary: 'maglev', secondary: 'remove' }],
-    ['DEBRID_REFUSED', { message: 'TorBox refused this torrent', primary: 'maglev', secondary: 'remove' }],
-    ['DEBRID_NETWORK_REFUSED', { message: "TorBox doesn't allow this network", primary: 'retry', secondary: 'maglev' }],
-    ['DEBRID_GONE', { message: 'This torrent is no longer on TorBox', primary: 'resend', secondary: 'maglev' }],
-    ['DEBRID_OTHER_ACCOUNT', { message: 'This was sent with another TorBox account', primary: 'resend', secondary: 'remove' }],
-    ['DEBRID_UNKNOWN', { message: 'TorBox had a problem', primary: 'retry', secondary: 'maglev' }],
+    ['DEBRID_SIGN_IN', { message: 'נותקת מהחשבון ב-TorBox', primary: 'signIn', secondary: 'maglev' }],
+    ['DEBRID_CONFIRM', { message: 'נדרש אישור לכניסה לחשבון ב-TorBox', primary: 'retry', secondary: 'maglev' }],
+    ['DEBRID_ACCOUNT_CLOSED', { message: 'החשבון ב-TorBox נסגר', primary: 'disconnect', secondary: 'maglev' }],
+    ['DEBRID_PLAN', { message: "המינוי שלך ב-TorBox לא מאפשר את הפעולה הזאת", primary: 'maglev', secondary: 'remove' }],
+    ['DEBRID_PLAN_NO_APPS', { message: "המינוי שלך ב-TorBox לא מאפשר שימוש מאפליקציות", primary: 'maglev', secondary: 'remove' }],
+    ['DEBRID_TOO_LARGE', { message: 'הקובץ גדול מדי למינוי שלך ב-TorBox', primary: 'maglev', secondary: 'remove' }],
+    ['DEBRID_LIMIT', { message: 'אין מקום פנוי בחשבון TorBox שלך', primary: 'retry', secondary: 'maglev' }],
+    ['DEBRID_QUOTA', { message: "ניצלת את מכסת ההורדות היומית ב-TorBox", primary: 'retry', secondary: 'maglev' }],
+    ['DEBRID_UNAVAILABLE', { message: "אין תשובה מ-TorBox", primary: 'maglev' }],
+    ['DEBRID_FAILED', { message: "לא ניתן היה לקבל את הtorrent דרך TorBox", primary: 'maglev', secondary: 'remove' }],
+    ['DEBRID_REFUSED', { message: 'הtorrent נדחה על ידי TorBox', primary: 'maglev', secondary: 'remove' }],
+    ['DEBRID_NETWORK_REFUSED', { message: "לא ניתן להשתמש ברשת הזאת עם TorBox", primary: 'retry', secondary: 'maglev' }],
+    ['DEBRID_GONE', { message: 'הtorrent כבר לא נמצא ב-TorBox', primary: 'resend', secondary: 'maglev' }],
+    ['DEBRID_OTHER_ACCOUNT', { message: 'ההעברה נשלחה דרך חשבון אחר ב-TorBox', primary: 'resend', secondary: 'remove' }],
+    ['DEBRID_UNKNOWN', { message: 'אירעה שגיאה ב-TorBox', primary: 'retry', secondary: 'maglev' }],
   ];
   for (const [code, expected] of debrid) {
     const got = debridActionsFor(code, 'torbox');

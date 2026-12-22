@@ -285,7 +285,7 @@ export default function DebridScreen() {
               indeterminate={bar.indeterminate}
               tone={bar.tone}
               flow={job.phase === 'downloading' && totals.downBps > 0 ? 'debrid' : null}
-              barLabel="Transfer progress"
+              barLabel="התקדמות ההעברה"
               accessibilityLabel={`${status.lead}, ${bar.indeterminate ? 'in progress' : `${pct} percent`}`}
             />
 

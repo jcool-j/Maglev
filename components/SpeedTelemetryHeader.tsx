@@ -21,10 +21,10 @@ export function SpeedTelemetryHeader({ downloadBytes, uploadBytes, canPause, can
   return (
     <View style={styles.strip}>
       <View style={styles.speeds}>
-        <Text style={[styles.speed, { color: colors.download }]} accessibilityLabel={`Download ${formatSpeed(downloadBytes)}`}>
+        <Text style={[styles.speed, { color: colors.download }]} accessibilityLabel={`הורדה: ${formatSpeed(downloadBytes)}`}>
           {`↓ ${formatSpeed(downloadBytes)}`}
         </Text>
-        <Text style={[styles.speed, { color: colors.upload }]} accessibilityLabel={`Upload ${formatSpeed(uploadBytes)}`}>
+        <Text style={[styles.speed, { color: colors.upload }]} accessibilityLabel={`העלאה: ${formatSpeed(uploadBytes)}`}>
           {`↑ ${formatSpeed(uploadBytes)}`}
         </Text>
       </View>

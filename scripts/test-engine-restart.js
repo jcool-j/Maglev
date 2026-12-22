@@ -152,7 +152,7 @@ globalThis.__fake = { Platform: { OS: 'android' }, native };
 
   // (g) unavailable-screen action mapping
   {
-    check('g: PERMISSION -> Pick folder again', engineFailureAction('PERMISSION').action === 'pickFolder' && engineFailureAction('PERMISSION').label === 'Pick folder again');
+    check('g: PERMISSION -> Pick folder again', engineFailureAction('PERMISSION').action === 'pickFolder' && engineFailureAction('PERMISSION').label === 'בחירת תיקייה מחדש');
     check('g: DISK_FULL and STORAGE_UNAVAILABLE -> Pick folder again', engineFailureAction('DISK_FULL').action === 'pickFolder' && engineFailureAction('STORAGE_UNAVAILABLE').action === 'pickFolder');
     check('g: other and unknown codes -> Start the downloader', engineFailureAction('INTERNAL').label === 'הפעל את מנוע ההורדות' && engineFailureAction(undefined).action === 'startEngine' && engineFailureAction('ENGINE_UNAVAILABLE').action === 'startEngine');
   }

@@ -34,10 +34,10 @@ export function PrioritySheet({ visible, onClose, title, subtitle, current, onSe
   const hasSize = typeof skipBytes === 'number' && Number.isFinite(skipBytes) && skipBytes > 0;
   const hasFree = typeof freeBytes === 'number' && Number.isFinite(freeBytes) && freeBytes >= 0;
   const skipDesc = !hasSize
-    ? 'Not downloaded.'
+    ? 'לא ייכלל בהורדה.'
     : hasFree
-      ? `Not downloaded. Saves ${formatBytes(skipBytes as number)}, leaves ${formatBytes(freeBytes as number)} free.`
-      : `Not downloaded. Saves ${formatBytes(skipBytes as number)}.`;
+      ? `לא ייכלל בהורדה. יחסוך ${formatBytes(skipBytes as number)} וישאיר ${formatBytes(freeBytes as number)} פנויים.`
+      : `לא ייכלל בהורדה. יחסוך ${formatBytes(skipBytes as number)}.`;
 
   return (
     <Sheet visible={visible} onClose={onClose} title={title} subtitle={subtitle}>

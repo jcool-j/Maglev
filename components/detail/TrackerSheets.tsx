@@ -75,8 +75,8 @@ export function RemoveTrackerSheet({ url, last, busy, onClose, onRemove }: Remov
       <Text style={s.body}>{url ?? ''}</Text>
       <Text style={s.body}>
         {last
-          ? 'This is the last tracker. Peers can still be found without it, but it may take longer.'
-          : 'Maglev stops asking this tracker for peers. The other trackers keep working.'}
+          ? 'זה הtracker האחרון. אפשר למצוא עמיתים גם בלעדיו, אבל זה עשוי להימשך יותר זמן.'
+          : 'Maglev יפסיק לבקש עמיתים מהtracker הזה. שאר הtrackers ימשיכו לפעול.'}
       </Text>
       <View style={s.stack}>
         <ButtonPair>

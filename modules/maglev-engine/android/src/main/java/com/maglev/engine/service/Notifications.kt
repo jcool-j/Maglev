@@ -90,11 +90,11 @@ object Notifications {
     fun ensureChannels(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val transfers = NotificationChannel(CH_TRANSFERS, "Downloading", NotificationManager.IMPORTANCE_LOW).apply {
+        val transfers = NotificationChannel(CH_TRANSFERS, "הורדות פעילות", NotificationManager.IMPORTANCE_LOW).apply {
             description = "התראה שקטה אחת לכל מה שבהורדה או בהוספה"
             setShowBadge(false)
         }
-        val completed = NotificationChannel(CH_COMPLETED, "Finished", NotificationManager.IMPORTANCE_DEFAULT).apply {
+        val completed = NotificationChannel(CH_COMPLETED, "הורדות שהסתיימו", NotificationManager.IMPORTANCE_DEFAULT).apply {
             description = "הורדות שהסתיימו, עם צליל אחד לכל קבוצה"
         }
         val reminders = NotificationChannel(CH_NEEDS_YOU, "נדרשת פעולה", NotificationManager.IMPORTANCE_DEFAULT).apply {

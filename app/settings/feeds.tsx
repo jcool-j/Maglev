@@ -146,7 +146,7 @@ export default function AutoDownloadSettings() {
 
       <ChipGroup
         label="בדוק כל"
-        options={INTERVALS.map((m) => ({ value: m, label: `${m} min` }))}
+        options={INTERVALS.map((m) => ({ value: m, label: `${m} דק׳` }))}
         value={auto.intervalMins}
         onChange={(intervalMins) => updateFeedAutomation({ intervalMins })}
       />
@@ -165,7 +165,7 @@ export default function AutoDownloadSettings() {
                 key={r.id}
                 title={r.name || "כלל ללא שם"}
                 subtitle={ruleSubtitle(r, feeds)}
-                value={r.enabled ? undefined : 'Off'}
+                value={r.enabled ? undefined : 'כבוי'}
                 onPress={() => setEditing({ rule: r, isNew: false })}
               />
             ))}
@@ -181,7 +181,7 @@ export default function AutoDownloadSettings() {
       <View style={styles.section}>
         <SectionHeader title="מצב" />
         <Card>
-          <ListRow title="נבדק לאחרונה" value={status?.lastRunAt ? relativeTime(status.lastRunAt) : 'Not yet'} />
+          <ListRow title="נבדק לאחרונה" value={status?.lastRunAt ? relativeTime(status.lastRunAt) : 'טרם בוצעה בדיקה'} />
           <ListRow title="נוספו עד כה" value={String(status?.addedTotal ?? 0)} />
           <ListRow title="ממתינים להוספה" value={String(status?.pending ?? 0)} />
         </Card>

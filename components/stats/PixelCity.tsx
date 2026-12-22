@@ -207,7 +207,7 @@ export function PixelCity({ kind, buckets, busiest, selected, minIndex, peakHour
         const mid = ux(i) + L.bw / 2;
         const top = BASE - Math.max(heights[i], 3);
         if (i === busiest) {
-          out.push({ x: mid, y: top - 9, text: 'Busiest', fill: ink.hi });
+          out.push({ x: mid, y: top - 9, text: 'שיא הפעילות', fill: ink.hi });
           out.push({ x: mid, y: top - 3, text: fmtSize(b.downloaded), fill: ink.hi });
         } else out.push({ x: mid, y: top - 3, text: b.downloaded > 0 ? fmtSize(b.downloaded) : '0', fill: ink.muted });
       });

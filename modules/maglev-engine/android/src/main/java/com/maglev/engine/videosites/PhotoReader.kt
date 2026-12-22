@@ -132,7 +132,7 @@ object PhotoReader {
         }
         if (images.length() == 0) return null
         val out = JSONObject()
-            .put("title", title.trim().ifEmpty { "Post on $site" })
+            .put("title", title.trim().ifEmpty { "פוסט ב-$site" })
             .put("extractor_key", site)
             .put("webpage_url", page)
             .put("formats", JSONArray())
@@ -443,7 +443,7 @@ object PhotoReader {
         if (isVideoPage(html)) return null
         // A post's pictures are its photos; the blog's avatar never is.
         val photos = ogImages(html).filter { !it.contains("avatar", ignoreCase = true) }.map { biggestTumblr(it) }
-        return answer("Tumblr", ogTitle(html).ifEmpty { "Post by $blog" }, url, photos.map { Item(listOf(Size(it, 0, 0))) })
+        return answer("Tumblr", ogTitle(html).ifEmpty { "פוסט של $blog" }, url, photos.map { Item(listOf(Size(it, 0, 0))) })
     }
 
     /** True when the page says the post is a video (`og:type` of video, or an `og:video` tag). */
@@ -464,7 +464,7 @@ object PhotoReader {
         val o = JSONObject(body)
         if (o.optString("type") != "photo") return null
         val link = o.optString("url")
-        return answer("Flickr", o.optString("title").ifEmpty { "Photo on Flickr" }, url, listOf(Item(listOf(Size(link, o.optInt("width"), o.optInt("height"))))))
+        return answer("Flickr", o.optString("title").ifEmpty { "תמונה ב-Flickr" }, url, listOf(Item(listOf(Size(link, o.optInt("width"), o.optInt("height"))))))
     }
 
     // endregion

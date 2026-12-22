@@ -26,14 +26,14 @@ check('sharing helper exists', exists('components/search/sharing.ts'));
 if (exists('components/search/sharing.ts')) {
   const s = require('../components/search/sharing.ts');
   check('0 seeders reads "0 seeders"', s.sharingBadge(0) === '0 seeders');
-  check('1 seeder reads "Low seeders: 1"', s.sharingBadge(1) === 'Low seeders: 1');
-  check('the hint says the limit is the torrent\'s, not the app\'s', /people sharing them/.test(s.sharingHint(0)) && /people sharing them/.test(s.sharingHint(1)) && s.sharingHint(5) === null);
+  check('1 seeder reads "Low seeders: 1"', s.sharingBadge(1) === 'מעט משתפים: 1');
+  check('the hint says the limit is the torrent\'s, not the app\'s', /מעמיתים שמשתפים אותם/.test(s.sharingHint(0)) && /מעמיתים שמשתפים אותם/.test(s.sharingHint(1)) && s.sharingHint(5) === null);
   check('1 seeder is flagged low', typeof s.sharingBadge(1) === 'string' && s.isLowShare(1));
   check('12 seeders has no badge', s.sharingBadge(12) === null && !s.isLowShare(12));
   check('unknown counts are not flagged', s.sharingBadge(undefined) === null && !s.isLowShare(undefined));
   check('plain words: "12 sharing"', s.sharingWords(12, 3) === '12 sharing, 3 downloading');
   check('plain words, none', s.sharingWords(0, 0) === '0 sharing, 0 downloading');
-  check('plain words, unknown', /unknown/i.test(s.sharingWords(undefined, undefined)));
+  check('plain words, unknown', /לא ידוע/.test(s.sharingWords(undefined, undefined)));
   check('hide-no-one filter drops 0 only', s.passesResultFilter({ seeders: 0 }, { hideDead: true, minBytes: 0 }) === false && s.passesResultFilter({ seeders: 5 }, { hideDead: true, minBytes: 0 }) === true);
   check('hide-no-one keeps unknown counts', s.passesResultFilter({ seeders: undefined }, { hideDead: true, minBytes: 0 }) === true);
   check('min size filter', s.passesResultFilter({ seeders: 5, sizeBytes: 10 }, { hideDead: false, minBytes: 100 }) === false);
@@ -42,7 +42,7 @@ if (exists('components/search/sharing.ts')) {
 check('row shows the zero-seeder badge', /sharingBadge/.test(row));
 check('row is dimmed for low sharing', /isLowShare/.test(row) && /opacity/.test(row));
 check('whole row opens the preview (onOpen)', /onOpen/.test(row) && /Pressable/.test(row));
-check('row keeps the quick add', /Add \$\{name\}/.test(row) && /onAdd/.test(row));
+check('row keeps the quick add', /הוספת \$\{name\}/.test(row) && /onAdd/.test(row));
 check('row label says sharing, not seeds', !/seeds/.test(row.replace(/\/\*[\s\S]*?\*\//g, '')));
 check('preview sheet exists', exists('components/search/ResultPreviewSheet.tsx'));
 if (exists('components/search/ResultPreviewSheet.tsx')) {

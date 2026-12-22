@@ -29,7 +29,7 @@ function Dim({ off, children }: { off: boolean; children: React.ReactNode }) {
 }
 
 /** Subtitle of the Blocked pop-ups row: "None", "1 site" or "N sites". */
-const siteCountText = (n: number) => (n === 0 ? browserSettingsCopy.blockedPopups.none : n === 1 ? '1 site' : `${n} sites`);
+const siteCountText = (n: number) => (n === 0 ? browserSettingsCopy.blockedPopups.none : n === 1 ? '1 site' : `${n} אתרים`);
 
 export default function BrowserBlockingSettings() {
   const router = useRouter();

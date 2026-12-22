@@ -57,7 +57,7 @@ export function ProviderRow({ provider, enabled, position, note, noteTone = 'nor
         containerStyle={styles.main}
         style={styles.mainInner}
         accessibilityRole="button"
-        accessibilityLabel={`${provider.name}${unsafe ? ', unsafe' : ''}${position !== undefined ? `, priority ${position}` : ''}, ${note}`}
+        accessibilityLabel={`${provider.name}${unsafe ? ', מקור לא בטוח' : ''}${position !== undefined ? `, עדיפות ${position}` : ''}, ${note}`}
         accessibilityHint="פותח פרטים"
       >
         <Monogram abbr={provider.abbr} dashed={!enabled} tint={enabled} />
@@ -83,12 +83,12 @@ export function ProviderRow({ provider, enabled, position, note, noteTone = 'nor
           onPress={onCheck}
           style={styles.check}
           accessibilityRole="button"
-          accessibilityLabel={`Open ${provider.name} once to pass its check`}
+          accessibilityLabel={`פתיחת ${provider.name} כדי להשלים את הבדיקה של האתר`}
         >
           <Text style={styles.checkText}>?</Text>
         </PressableScale>
       ) : null}
-      <Toggle value={enabled} onValueChange={onToggle} disabled={locked} accessibilityLabel={toggleLabel ?? `Use ${provider.name} for search`} />
+      <Toggle value={enabled} onValueChange={onToggle} disabled={locked} accessibilityLabel={toggleLabel ?? `שימוש ב-${provider.name} לחיפוש`} />
     </View>
   );
 }

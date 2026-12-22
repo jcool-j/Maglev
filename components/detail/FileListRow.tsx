@@ -60,7 +60,7 @@ function FileListRowBase({ file, label = file.path, selecting, selected, hasActi
     >
       <View style={styles.top}>
         {selecting ? (
-          <Checkbox checked={selected} onChange={() => onPress(file)} accessibilityLabel={`Select ${label}`} />
+          <Checkbox checked={selected} onChange={() => onPress(file)} accessibilityLabel={`בחירת ${label}`} />
         ) : (
           <View style={styles.glyph}>
             <PixelIcon name={done && !skipped ? 'check' : fileGlyph(file.path)} size={20} color={iconColor} />
@@ -103,7 +103,7 @@ function FileListRowBase({ file, label = file.path, selecting, selected, hasActi
           <PressableScale
             onPress={() => onOpenActions(file)}
             accessibilityRole="button"
-            accessibilityLabel={`File options for ${label}`}
+            accessibilityLabel={`אפשרויות לקובץ ${label}`}
             style={styles.kebab}
           >
             <PixelIcon name="more" size={20} color={colors.textMuted} />

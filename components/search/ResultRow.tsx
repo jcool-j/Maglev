@@ -72,7 +72,7 @@ function ResultRowImpl({ name, category, sizeBytes, seeders, leechers, age, via,
         onPressIn={() => setPressed(true)}
         onPressOut={() => setPressed(false)}
         accessibilityRole="button"
-        accessibilityLabel={`${name}. ${label}. Show details`}
+        accessibilityLabel={`${name}. ${label}. הצגת פרטים`}
       >
         <View style={styles.tile} importantForAccessibility="no-hide-descendants">
           <PixelIcon name={KIND_ICON[kind]} size={20} color={colors.text} />
@@ -110,7 +110,7 @@ function ResultRowImpl({ name, category, sizeBytes, seeders, leechers, age, via,
             </View>
           ) : null}
           {risky ? (
-            <View style={styles.risk} accessible accessibilityLabel={`Risky source: ${risky.join(', ')}`}>
+            <View style={styles.risk} accessible accessibilityLabel={`מקור לא בטוח: ${risky.join(', ')}`}>
               <PixelIcon name="warning" size={16} color={colors.warning} />
               <Text style={styles.riskText} numberOfLines={1}>
                 מקור מסוכן: {risky.join(', ')}
@@ -119,16 +119,16 @@ function ResultRowImpl({ name, category, sizeBytes, seeders, leechers, age, via,
           ) : null}
         </View>
       </PressableScale>
-      {onFollow ? <IconButton icon="bell" color={colors.textMuted} accessibilityLabel={`Follow ${name}`} onPress={onFollow} /> : null}
+      {onFollow ? <IconButton icon="bell" color={colors.textMuted} accessibilityLabel={`מעקב אחר ${name}`} onPress={onFollow} /> : null}
       {added ? (
-        <IconButton icon="check" color={colors.accentText} accessibilityLabel={`${name}, added`} disabled />
+        <IconButton icon="check" color={colors.accentText} accessibilityLabel={`${name}, נוסף`} disabled />
       ) : busy ? (
         // The add is in flight. Same 44 dp slot as the button, so the row does not shift.
-        <View style={styles.adding} accessible accessibilityRole="progressbar" accessibilityLabel={`Adding ${name}`} accessibilityState={{ busy: true }}>
+        <View style={styles.adding} accessible accessibilityRole="progressbar" accessibilityLabel={`מוסיף את ${name}`} accessibilityState={{ busy: true }}>
           <LoadingDots color={colors.download} />
         </View>
       ) : (
-        <IconButton icon="download" color={colors.accentText} accessibilityLabel={`Add ${name}`} onPress={onAdd} />
+        <IconButton icon="download" color={colors.accentText} accessibilityLabel={`הוספת ${name}`} onPress={onAdd} />
       )}
     </View>
   );

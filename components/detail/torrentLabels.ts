@@ -18,7 +18,7 @@ export function stateLabel(
     case 'MOVING':
       return extra?.moveProgress != null ? `Moving files… ${Math.round(extra.moveProgress * 100)}%` : 'Moving files…';
     case 'INITIALIZING':
-      return extra?.resolving ? resolvingLine(extra.resolving.peersSeen, extra.resolving.secs) : 'Getting info';
+      return extra?.resolving ? resolvingLine(extra.resolving.peersSeen, extra.resolving.secs) : 'מקבל פרטים';
     case 'QUEUED':
       return reasonFor('queued', extra?.blocks)!.short;
     case 'DOWNLOADING':
@@ -80,15 +80,15 @@ export interface MoveFailure {
 export function moveFailure(code: string, message?: string): MoveFailure {
   switch (code) {
     case 'PERMISSION':
-      return { text: "Maglev can't write to that folder. Pick another one.", pickAgain: true };
+      return { text: "Maglev לא יכול לכתוב לתיקייה הזאת. יש לבחור תיקייה אחרת.", pickAgain: true };
     case 'DISK_FULL':
-      return { text: 'Not enough free storage there. Free some space or pick another folder.', pickAgain: true };
+      return { text: 'אין מספיק מקום פנוי. אפשר לפנות מקום או לבחור תיקייה אחרת.', pickAgain: true };
     case 'NOT_FOUND':
-      return { text: 'This torrent is no longer in your list.', pickAgain: false };
+      return { text: 'ה-torrent כבר לא נמצא ברשימה שלך.', pickAgain: false };
     case 'UNSUPPORTED':
-      return { text: message || "Can't move this torrent right now. Try again in a moment.", pickAgain: true };
+      return { text: message || "לא ניתן להעביר את ה-torrent כרגע. אפשר לנסות שוב בעוד רגע.", pickAgain: true };
     default:
-      return { text: message || "Couldn't move the files. Try again.", pickAgain: false };
+      return { text: message || "לא ניתן היה להעביר את הקבצים. אפשר לנסות שוב.", pickAgain: false };
   }
 }
 

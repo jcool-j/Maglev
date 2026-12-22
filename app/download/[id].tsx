@@ -625,10 +625,10 @@ export default function DownloadScreen() {
               onPress={canChange ? () => void startChangeLink() : () => void copyLink()}
               accessibilityLabel={
                 canChange
-                  ? `Link, ${rowHost}. Change the link.`
+                  ? `קישור, ${rowHost}. החלפת הקישור.`
                   : privateLink
-                    ? `Link, ${rowHost}. The link is private.`
-                    : `Link, ${rowHost}. Copies the link.`
+                    ? `קישור, ${rowHost}. הקישור פרטי.`
+                    : `קישור, ${rowHost}. העתקת הקישור.`
               }
               testID="download-link"
             />

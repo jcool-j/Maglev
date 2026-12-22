@@ -90,8 +90,8 @@ export const browserSettingsCopy = {
     full: (max: number) => `אפשר להוסיף עד ${max} מנועי חיפוש. הסר אחד כדי להוסיף אחר.`,
     editLabel: (name: string) => `ערוך את ${name}`,
     deleteLabel: (name: string) => `מחק את ${name}`,
-    deleted: (name: string) => `Removed ${name}.`,
-    deletedFallback: (name: string) => `Removed ${name} הוסר. מחפש עכשיו עם DuckDuckGo.`,
+    deleted: (name: string) => `המנוע ${name} הוסר.`,
+    deletedFallback: (name: string) => `המנוע ${name} הוסר. החיפוש עבר ל-DuckDuckGo.`,
     undo: "בטל",
   },
   startPage: {

@@ -604,7 +604,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
             durationSec: durationSec ?? undefined,
             ...(privateOpen ? { noSite: true } : {}),
           }),
-          name: `${sanitizeFileName(baseName.trim()) || 'Video'}.${outExt}`,
+          name: `${sanitizeFileName(baseName.trim()) || 'וידאו'}.${outExt}`,
           ...saveOptions(save.target),
           ...(queued ? { paused: true, queued: true } : {}),
           // A video Maglev joins (or rewraps from a stream) carries its title, channel, date, description, chapters and

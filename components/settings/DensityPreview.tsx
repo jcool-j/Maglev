@@ -97,11 +97,11 @@ export function DensityPreview({ kind, density }: { kind: PreviewKind; density: 
           </View>
           <View style={s.body}>
             {link ? (
-              <ProgressCard badge={<ProgressBadge label="מוריד" tint={colors.download} />} percent={`${Math.round(LINK_PROGRESS * 100)}%`} progress={LINK_PROGRESS} tone="download" barLabel="Download progress">
+              <ProgressCard badge={<ProgressBadge label="מוריד" tint={colors.download} />} percent={`${Math.round(LINK_PROGRESS * 100)}%`} progress={LINK_PROGRESS} tone="download" barLabel="התקדמות ההורדה">
                 {compact ? <CompactLine down={LINK_SAMPLE.downBps} etaSecs={LINK_SAMPLE.eta} /> : null}
               </ProgressCard>
             ) : (
-              <ProgressCard badge={<StateBadge state="DOWNLOADING" />} percent={formatProgressPercent(TORRENT_PROGRESS)} progress={TORRENT_PROGRESS} tone="download" barLabel="Download progress">
+              <ProgressCard badge={<StateBadge state="DOWNLOADING" />} percent={formatProgressPercent(TORRENT_PROGRESS)} progress={TORRENT_PROGRESS} tone="download" barLabel="התקדמות ההורדה">
                 {compact ? <CompactLine down={TORRENT_SAMPLE.downBps} up={TORRENT_SAMPLE.upBps} etaSecs={TORRENT_SAMPLE.etaSecs} /> : null}
               </ProgressCard>
             )}

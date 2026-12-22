@@ -10,6 +10,8 @@ import { aboutExtrasCopy } from '../../constants/aboutCopy';
 import { RELEASE_NOTES } from '../../constants/releaseNotes.generated';
 import { parseReleaseNotes } from '../../utils/releaseNotesParse';
 
+const SECTION_HE: Record<string, string> = { "What's new": "מה חדש", "What's changed": "מה השתנה", "What's fixed": "מה תוקן" };
+
 /** The bundled notes for the installed version: one card per heading, one row per change. */
 export default function WhatsNewSettings() {
   const { colors } = useTheme();
@@ -24,7 +26,7 @@ export default function WhatsNewSettings() {
       ) : (
         sections.map((section, si) => (
           <View key={`${si}-${section.title}`}>
-            {section.title ? <SectionHeader title={section.title} /> : null}
+            {section.title ? <SectionHeader title={SECTION_HE[section.title] ?? section.title} /> : null}
             <Card>
               {section.items.map((item, i) => (
                 <View key={i} style={[s.item, i > 0 && s.divider]}>

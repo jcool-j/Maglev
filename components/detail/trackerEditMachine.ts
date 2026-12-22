@@ -113,11 +113,11 @@ export function trackerEditStep(state: TrackerEditState, event: TrackerEditEvent
       if (event.type === 'SUBMIT') {
         const { valid, invalid } = state.parsed;
         if (valid.length === 0) {
-          const message = invalid.length ? `Not a tracker address: ${invalid[0]}` : 'Paste at least one tracker address.';
+          const message = invalid.length ? `זו לא כתובת של tracker: ${invalid[0]}` : 'יש להדביק לפחות כתובת tracker אחת.';
           return { state: { ...state, error: message }, effects: [{ type: 'show', message }] };
         }
         if (invalid.length > 0) {
-          const message = `Not a tracker address: ${invalid[0]}`;
+          const message = `זו לא כתובת של tracker: ${invalid[0]}`;
           return { state: { ...state, error: message }, effects: [{ type: 'show', message }] };
         }
         return {
@@ -165,7 +165,7 @@ export function trackerEditStep(state: TrackerEditState, event: TrackerEditEvent
       if (event.type === 'OK') {
         return {
           state: { ...state, kind: 'idle', url: undefined },
-          effects: [{ type: 'closeSheet' }, { type: 'notice', text: 'Tracker removed.', tone: 'info' }],
+          effects: [{ type: 'closeSheet' }, { type: 'notice', text: 'הtracker הוסר.', tone: 'info' }],
         };
       }
       if (event.type === 'ERR') {

@@ -66,7 +66,7 @@ async function main() {
   console.log('settings row and search');
   const q = read('components/settings/QueueSection.tsx');
   check('row label', /label="הפסק להמתין ל-torrent תקוע אחרי"/.test(q));
-  check('options 10 min, 30 min, 1 hour, 6 hours, Never', ['10 min', '30 min', '1 hour', '6 hours', 'Never'].every((l) => q.includes(`label: '${l}'`)));
+  check('options 10 min, 30 min, 1 hour, 6 hours, Never', ['10 דק׳', '30 דק׳', 'שעה', '6 שעות', 'אף פעם'].every((l) => q.includes(`label: '${l}'`)));
   check('row writes peerTimeoutMins', /peerTimeoutMins: v/.test(q));
   const entry = SETTINGS_INDEX.find((x) => x.title === 'Stop a stuck torrent after');
   check('search entry exists on the speed page', !!entry && entry.page === 'speed');

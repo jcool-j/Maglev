@@ -16,8 +16,8 @@ export default function EngineErrorScreen() {
   const { retryEngine } = useEngineActions();
   const failure = engineFailureAction(engineStatus.kind === 'unavailable' ? engineStatus.code : undefined);
   const message = engineStatus.kind === 'starting'
-    ? 'The downloader took too long to start.'
-    : engineStatus.message || "The downloader didn't say why.";
+    ? 'מנהל ההורדות לא הופעל בזמן.'
+    : engineStatus.message || "מנהל ההורדות לא מסר מה גרם לשגיאה.";
 
   const copyDetails = useCallback(async () => {
     const details = [

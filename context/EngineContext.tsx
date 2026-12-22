@@ -1223,7 +1223,7 @@ export const EngineProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       showNotice(
         {
           message: names.length === 1 ? notices.engine.removed(names[0]) : notices.engine.removedMany(names.length),
-          actionLabel: 'Undo',
+          actionLabel: 'ביטול הפעולה',
           onAction: undoRemove,
         },
         null

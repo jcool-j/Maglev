@@ -40,7 +40,7 @@ function AddFileRowBase({ file, label = file.path, checked, first, onToggle, onL
       <Checkbox
         checked={checked}
         onChange={(next) => onToggle(file.index, next)}
-        accessibilityLabel={`Include ${label}, ${formatBytes(file.length)}`}
+        accessibilityLabel={`כלילת ${label}, ${formatBytes(file.length)}`}
       />
       <PressableScale
         style={styles.press}
@@ -49,7 +49,7 @@ function AddFileRowBase({ file, label = file.path, checked, first, onToggle, onL
         onLongPress={onLongPress ? () => onLongPress(file.index) : undefined}
         accessibilityRole="button"
         accessibilityLabel={`${label}, ${formatBytes(file.length)}`}
-        accessibilityHint={onLongPress ? 'Press and hold to change priority' : undefined}
+        accessibilityHint={onLongPress ? 'לחיצה ארוכה לשינוי העדיפות' : undefined}
       >
         <PixelIcon name={fileGlyph(file.path)} size={20} color={checked ? colors.textMuted : colors.textFaint} />
         <View style={styles.body}>

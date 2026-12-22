@@ -296,14 +296,13 @@ export function previewSentence(p: BackupPreview): string {
   const parts: string[] = [];
   const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
   if (p.torrents) parts.push(n(p.torrents, 'torrent', 'torrents'));
-  if (p.downloads) parts.push(n(p.downloads, 'download', 'downloads'));
-  if (p.hasSettings) parts.push('your settings');
-  if (p.searchSources) parts.push(n(p.searchSources, 'search source', 'search sources'));
-  if (p.feeds) parts.push(n(p.feeds, 'feed', 'feeds'));
-  if (p.bookmarks) parts.push(n(p.bookmarks, 'bookmark', 'bookmarks'));
-  if (parts.length === 0) return 'This backup is empty.';
-  const last = parts.pop() as string;
-  return `This backup has ${parts.length ? `${parts.join(', ')} and ${last}` : last}.`;
+  if (p.downloads) parts.push(n(p.downloads, 'הורדה', 'הורדות'));
+  if (p.hasSettings) parts.push('ההגדרות שלך');
+  if (p.searchSources) parts.push(n(p.searchSources, 'מקור חיפוש', 'מקורות חיפוש'));
+  if (p.feeds) parts.push(n(p.feeds, 'פיד', 'פידים'));
+  if (p.bookmarks) parts.push(n(p.bookmarks, 'סימנייה', 'סימניות'));
+  if (parts.length === 0) return 'הגיבוי הזה ריק.';
+  return `הגיבוי כולל ${new Intl.ListFormat('he', { type: 'conjunction' }).format(parts)}.`;
 }
 
 

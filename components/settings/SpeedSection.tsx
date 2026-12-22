@@ -27,7 +27,7 @@ export function SpeedSection() {
     decimal: true,
     toText: (mb: number) => (mb === Infinity ? '' : String(parseFloat(mb.toFixed(2)))),
     parse: parseMb,
-    error: 'Enter a number from 0.1 to 1000.',
+    error: 'יש להזין מספר בין 0.1 ל-1000.',
   });
 
   return (
@@ -40,7 +40,7 @@ export function SpeedSection() {
           format={formatMb}
           exactPosition
           onChange={save('download')}
-          typing={typing('Download limit')}
+          typing={typing('מגבלת הורדה')}
         />
         <SliderSetting
           label="מגבלת העלאה"
@@ -49,7 +49,7 @@ export function SpeedSection() {
           format={formatMb}
           exactPosition
           onChange={save('upload')}
-          typing={typing('Upload limit')}
+          typing={typing('מגבלת העלאה')}
         />
       </Card>
       <Card>
@@ -62,7 +62,7 @@ export function SpeedSection() {
         subtitle="הזן מספר מ-10 עד 500."
         initial={String(b.maxConnectionsPerTorrent)}
         numeric
-        validate={(raw) => (parseIntIn(raw, 10, 500) === null ? 'Enter a whole number from 10 to 500.' : null)}
+        validate={(raw) => (parseIntIn(raw, 10, 500) === null ? 'יש להזין מספר שלם בין 10 ל-500.' : null)}
         onClose={() => setConns(false)}
         onSubmit={(raw) => {
           const n = parseIntIn(raw, 10, 500);

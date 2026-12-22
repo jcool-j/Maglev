@@ -53,14 +53,14 @@ export interface AudioSave {
 }
 
 /** Cars and old players: shown beside Opus. */
-export const OPUS_NOTE = "Some car stereos and older players can't play Opus.";
+export const OPUS_NOTE = "חלק ממערכות השמע ברכב ומנגנים ישנים לא תומכים ב-Opus.";
 
-const FORMAT_NAME: Record<AudioFormatPref, string> = { best: 'Best quality', original: 'Original', opus: 'Opus', m4a: 'M4A', mp3: 'MP3' };
+const FORMAT_NAME: Record<AudioFormatPref, string> = { best: 'האיכות הטובה ביותר', original: 'מקור', opus: 'Opus', m4a: 'M4A', mp3: 'MP3' };
 
 /** Why the format picked in Settings isn't the one used: "No Opus sound here, so M4A is picked." Null when it is used. */
 export function fallbackNote(pref: AudioFormatPref, used: AudioFormatPref): string | null {
   if (pref === used || (pref !== 'opus' && pref !== 'm4a')) return null;
-  return `No ${FORMAT_NAME[pref]} sound here, so ${FORMAT_NAME[used]} is picked.`;
+  return `אין כאן שמע בפורמט ${FORMAT_NAME[pref]}, ולכן נבחר ${FORMAT_NAME[used]}.`;
 }
 
 const CODEC_ORDER: readonly AudioCodec[] = ['flac', 'wav', 'opus', 'aac', 'mp3'];
@@ -215,7 +215,7 @@ export function mp3AboveSource(rung: AudioRung, mp3: Mp3BitratePref): number | n
 
 /** The note under the MP3 bitrate chips. */
 export function mp3AboveSourceNote(kbps: number): string {
-  return `Higher than the source (${kbps} kbps): bigger, not better`;
+  return `גבוה מהמקור (${kbps} kbps): הקובץ יהיה גדול יותר, בלי שיפור באיכות`;
 }
 
 /** The Audio only row for a picked source: the sound's own part, extension, size and playlist kind, and `extractAudio` when a playlist is copied out. */

@@ -76,7 +76,7 @@ export default function SubtitleLanguagesSettings() {
         ) : (
           <Card>
             {pickable.map((l) => (
-              <ListRow key={l.code} title={l.name} subtitle={l.native !== l.name ? l.native : undefined} icon="plus" onPress={() => set(toggleLanguage(chosen, l.code))} accessibilityLabel={`Add ${l.name}`} />
+              <ListRow key={l.code} title={l.name} subtitle={l.native !== l.name ? l.native : undefined} icon="plus" onPress={() => set(toggleLanguage(chosen, l.code))} accessibilityLabel={`הוספת ${l.name}`} />
             ))}
           </Card>
         )}

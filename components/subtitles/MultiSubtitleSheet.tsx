@@ -141,7 +141,7 @@ export function MultiSubtitleSheet({ visible, asks, mode, onConfirm, onClose, no
               router.push('/settings/subtitles' as never);
             }}
             accessibilityRole="button"
-            accessibilityLabel={`${CHANGE_LANGUAGES} subtitle languages`}
+            accessibilityLabel={`${CHANGE_LANGUAGES} של הכתוביות`}
             style={styles.change}
           >
             <Text style={styles.changeText}>{CHANGE_LANGUAGES}</Text>
@@ -290,7 +290,7 @@ export function MultiSubtitleSheet({ visible, asks, mode, onConfirm, onClose, no
                         {titles[i]}
                       </Text>
                       <Text style={styles.detail} numberOfLines={1}>
-                        {typed ? `Searching for ${typed}` : a.detail}
+                        {typed ? `מחפש כתוביות עבור ${typed}` : a.detail}
                       </Text>
                       {mode === 'status' && word ? <Text style={styles.phase}>{word}</Text> : null}
                     </>

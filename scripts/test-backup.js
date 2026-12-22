@@ -115,10 +115,10 @@ async function main() {
 
   // ---- Version and shape --------------------------------------------------------------------
   const future = M.parseBackup(JSON.stringify({ format: 'maglev-backup', v: 3 }));
-  check('future version is refused with a plain message', !future.ok && future.reason === 'too_new' && /newer Maglev/.test(future.message));
+  check('future version is refused with a plain message', !future.ok && future.reason === 'too_new' && /בגרסה חדשה יותר של Maglev/.test(future.message));
   for (const [name, input] of [['not JSON', 'nope{'], ['wrong format', '{"format":"x","v":1}'], ['no version', '{"format":"maglev-backup"}'], ['v0', '{"format":"maglev-backup","v":0}'], ['an array', '[]'], ['null', 'null']]) {
     const r = M.parseBackup(input);
-    check(`refuses ${name}`, !r.ok && r.reason === 'not_backup' && r.message === "That isn't a Maglev backup.");
+    check(`refuses ${name}`, !r.ok && r.reason === 'not_backup' && r.message === "זה לא קובץ גיבוי של Maglev.");
   }
   const sparse = M.parseBackup(JSON.stringify({ format: 'maglev-backup', v: 1, torrents: [{ infoHash: 'zz' }, null, 5, { infoHash: H1.toUpperCase(), name: 'N', onlyFiles: [2, 'x', -1, 2, 0] }], downloads: [{ url: 'file:///x' }, { url: 'https://a.example/f' }] }));
   check('bad entries are dropped, good ones normalised', sparse.ok && sparse.backup.torrents.length === 1 && sparse.backup.torrents[0].infoHash === H1 && JSON.stringify(sparse.backup.torrents[0].onlyFiles) === '[0,2]' && sparse.backup.downloads.length === 1);
@@ -149,16 +149,16 @@ async function main() {
   check('bookmarks are exported and survive the round trip', Array.isArray(bms) && bms.length === 2 && bms[0].url === 'https://a.example/x');
   check('bookmarks belong to the settings part', F.PART_PREFS.settings.includes('maglev.browser.bookmarks.v1'));
   check('browsing history is never exported', !text.includes('secret.example') && !('maglev.browser.history.v1' in b.prefs));
-  check('preview counts bookmarks', F.previewCounts(b).bookmarks === 2 && /2 bookmarks/.test(F.previewSentence(F.previewCounts(b))));
+  check('preview counts bookmarks', F.previewCounts(b).bookmarks === 2 && /2 סימניות/.test(F.previewSentence(F.previewCounts(b))));
   const noBm = M.parseBackup(JSON.stringify({ format: 'maglev-backup', v: 1, prefs: { 'maglev.tabs.prefs.v1': { order: [] } } }));
   check('an older backup without bookmarks parses and previews fine', noBm.ok && noBm.backup.prefs['maglev.browser.bookmarks.v1'] === undefined && F.previewCounts(noBm.backup).bookmarks === 0);
 
   // ---- Preview ------------------------------------------------------------------------------
   const p = F.previewCounts(b);
   check('preview counts', p.torrents === 3 && p.downloads === 1 && p.hasSettings && p.searchSources === 2 && p.feeds === 1 && p.hasSchedule && p.hasAssistant);
-  check('preview sentence', F.previewSentence(p) === 'This backup has 3 torrents, 1 download, your settings, 2 search sources, 1 feed and 2 bookmarks.', F.previewSentence(p));
-  check('preview sentence for the spec example', F.previewSentence({ torrents: 12, downloads: 3, hasSettings: true, searchSources: 28, feeds: 0 }) === 'This backup has 12 torrents, 3 downloads, your settings and 28 search sources.');
-  check('empty backup says so', F.previewSentence({ torrents: 0, downloads: 0, hasSettings: false, searchSources: 0, feeds: 0 }) === 'This backup is empty.');
+  check('preview sentence', F.previewSentence(p) === 'הגיבוי כולל 3 torrents, 1 הורדה, ההגדרות שלך, 2 מקורות חיפוש, 1 פיד ו-2 סימניות.', F.previewSentence(p));
+  check('preview sentence for the spec example', F.previewSentence({ torrents: 12, downloads: 3, hasSettings: true, searchSources: 28, feeds: 0 }) === 'הגיבוי כולל 12 torrents, 3 הורדות, ההגדרות שלך ו-28 מקורות חיפוש.');
+  check('empty backup says so', F.previewSentence({ torrents: 0, downloads: 0, hasSettings: false, searchSources: 0, feeds: 0 }) === 'הגיבוי הזה ריק.');
 
   // ---- Restore: duplicates, folders, paused, parts -------------------------------------------
   const calls = [];

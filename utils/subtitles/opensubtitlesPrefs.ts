@@ -96,7 +96,7 @@ export function openSubtitlesStatus(
   if (!prefs.hasKey || prefs.keyState === 'none') {
     return {
       configured: false,
-      title: 'Add OpenSubtitles',
+      title: 'הוספת OpenSubtitles',
       line: 'Needs a free API key',
       tone: 'normal',
     };

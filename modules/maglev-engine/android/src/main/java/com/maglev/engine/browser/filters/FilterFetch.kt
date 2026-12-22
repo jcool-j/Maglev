@@ -206,7 +206,7 @@ object FilterFetch {
             val conn = try {
                 URL(url).openConnection() as HttpURLConnection
             } catch (_: Exception) {
-                throw FetchException("NETWORK", "That list address isn't valid.", host)
+                throw FetchException("NETWORK", "כתובת הרשימה לא תקינה.", host)
             }
             try {
                 conn.connectTimeout = TIMEOUT_MS

@@ -98,8 +98,8 @@ async function main() {
   const flowing = st(job('x', 'downloading', { files: [file('a', 100)] }), [kid('1', 'x', { downloaded: 25, downBps: 5e6 })]);
   check('downloading shows time left, percent and the speed', flowing.lead === 'נותרו 3 דק׳' && flowing.pct === '25%' && flowing.slot === 'speed' && /דרך TorBox/.test(flowing.amount));
   check('sign_in and limit read from the table', st(job('x', 'sign_in')).lead === 'היכנס שוב ל-TorBox' && st(job('x', 'limit')).lead === 'החשבון שלך ב-TorBox מלא');
-  check('failed reads the error code', st(job('x', 'failed', { error: { code: 'DEBRID_PLAN', message: '' } })).lead === "Your TorBox plan doesn't allow this");
-  check('a TorBox plan that apps cannot use has its own title, and the size cap its own', st(job('x', 'failed', { error: { code: 'DEBRID_PLAN_NO_APPS', message: '' } })).lead === "Your TorBox plan can't be used from apps" && st(job('x', 'failed', { error: { code: 'DEBRID_TOO_LARGE', message: '' } })).lead === 'Too big for your TorBox plan');
+  check('failed reads the error code', st(job('x', 'failed', { error: { code: 'DEBRID_PLAN', message: '' } })).lead === "המינוי שלך ב-TorBox לא מאפשר את הפעולה הזאת");
+  check('a TorBox plan that apps cannot use has its own title, and the size cap its own', st(job('x', 'failed', { error: { code: 'DEBRID_PLAN_NO_APPS', message: '' } })).lead === "המינוי שלך ב-TorBox לא מאפשר שימוש מאפליקציות" && st(job('x', 'failed', { error: { code: 'DEBRID_TOO_LARGE', message: '' } })).lead === 'הקובץ גדול מדי למינוי שלך ב-TorBox');
   check('a busy service says when it tries again', st(job('x', 'cloud', { error: { code: 'DEBRID_UNAVAILABLE', message: '' }, retryAtMs: 120_000 })).lead === "TorBox לא עונה. מנסה שוב בעוד 2 דק׳.");
   check('done says Downloaded', st(job('x', 'done')).lead === 'ההורדה הסתיימה');
   check('the line never pulses or trails dots', ['checking', 'adding', 'cloud', 'ready', 'removing'].every((p) => !/…|\.\.\./.test(st(job('x', p)).text)));

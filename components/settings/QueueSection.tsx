@@ -13,35 +13,35 @@ const countTyping = (title: string) => ({
   subtitle: `הזן מספר מ-1 עד ${COUNT_MAX}.`,
   toText: String,
   parse: (raw: string) => parseIntIn(raw, 1, COUNT_MAX),
-  error: `Enter a whole number from 1 to ${COUNT_MAX}.`,
+  error: `יש להזין מספר שלם בין 1 ל-${COUNT_MAX}.`,
 });
 
 const RATIOS: { value: SeedingRatioLimit; label: string }[] = [
-  { value: 0, label: 'Unlimited' },
+  { value: 0, label: 'ללא הגבלה' },
   { value: 1.0, label: '×1' },
   { value: 1.5, label: '×1.5' },
   { value: 2.0, label: '×2' },
   { value: 3.0, label: '×3' },
 ];
 const DURATIONS: { value: SeedingDurationLimit; label: string }[] = [
-  { value: 0, label: 'Unlimited' },
-  { value: 3600, label: '1 hour' },
-  { value: 21600, label: '6 hours' },
-  { value: 86400, label: '24 hours' },
+  { value: 0, label: 'ללא הגבלה' },
+  { value: 3600, label: 'שעה' },
+  { value: 21600, label: '6 שעות' },
+  { value: 86400, label: '24 שעות' },
 ];
 
 const stopCopy = {
   title: "הפסק שיתוף בסיום",
   subtitle: "אחרי סיום ההורדה, ה-torrents יפסיקו לשתף.",
-  limitsWhileOn: 'Only for torrents set to keep sharing in their own options.',
+  limitsWhileOn: 'חל רק על torrents שבהגדרות שלהם נבחר להמשיך לשתף.',
 } as const;
 
 const PEER_TIMEOUTS: { value: PeerTimeoutMins; label: string }[] = [
-  { value: 10, label: '10 min' },
-  { value: 30, label: '30 min' },
-  { value: 60, label: '1 hour' },
-  { value: 360, label: '6 hours' },
-  { value: 0, label: 'Never' },
+  { value: 10, label: '10 דק׳' },
+  { value: 30, label: '30 דק׳' },
+  { value: 60, label: 'שעה' },
+  { value: 360, label: '6 שעות' },
+  { value: 0, label: 'אף פעם' },
 ];
 
 /** Active downloads, sharing at once and seeding limits. Rendered on Settings > Speed and sharing. */
@@ -62,7 +62,7 @@ export function QueueSection() {
           value={b.maxActiveDownloads}
           format={String}
           onChange={set('maxActiveDownloads')}
-          typing={countTyping('Active downloads')}
+          typing={countTyping('הורדות פעילות')}
         />
         <SliderSetting
           label="שיתוף בו-זמנית"
@@ -70,7 +70,7 @@ export function QueueSection() {
           value={b.maxActiveUploads}
           format={String}
           onChange={set('maxActiveUploads')}
-          typing={countTyping('Sharing at once')}
+          typing={countTyping('שיתופים במקביל')}
         />
         <ChipGroup
           label="הפסק להמתין ל-torrent תקוע אחרי"

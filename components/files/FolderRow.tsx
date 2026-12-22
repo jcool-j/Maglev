@@ -113,18 +113,18 @@ export const FolderRow = memo(FolderRowBase);
 export function folderLine(totalBytes: number, ticked: { count: number; bytes: number }, fileCount: number, sizesKnown = true, noun?: string): { line: string; skipped: boolean } {
   const total = formatBytes(totalBytes);
   const files = (n: number) => (noun ? `${n} ${noun}` : copy.files(n));
-  const filesOf = (k: number, n: number) => (noun ? `${k} of ${n} ${noun}` : copy.filesOf(k, n));
+  const filesOf = (k: number, n: number) => (noun ? `${k} מתוך ${n} ${noun}` : copy.filesOf(k, n));
   const size = (s: string) => (sizesKnown ? [s] : []);
   if (ticked.count === 0) return { line: [copy.skipped, ...size(total), files(fileCount)].join(' · '), skipped: true };
   if (ticked.count === fileCount) return { line: [...size(total), files(fileCount)].join(' · '), skipped: false };
-  const part = sizesKnown ? [`${formatBytes(ticked.bytes)} of ${total}`] : [];
+  const part = sizesKnown ? [`${formatBytes(ticked.bytes)} מתוך ${total}`] : [];
   return { line: [...part, filesOf(ticked.count, fileCount)].join(' · '), skipped: false };
 }
 
 /** The torrent page's line: what is wanted of the folder ("37.8 GB · 17 of 18 files"), or "Skipped · 27.4 GB · 3 files". */
 export function folderDoneLine(totalBytes: number, ticked: { count: number; bytes: number }, fileCount: number, noun?: string): { line: string; skipped: boolean } {
   const files = (n: number) => (noun ? `${n} ${noun}` : copy.files(n));
-  const filesOf = (k: number, n: number) => (noun ? `${k} of ${n} ${noun}` : copy.filesOf(k, n));
+  const filesOf = (k: number, n: number) => (noun ? `${k} מתוך ${n} ${noun}` : copy.filesOf(k, n));
   if (ticked.count === 0) return { line: [copy.skipped, formatBytes(totalBytes), files(fileCount)].join(' · '), skipped: true };
   return { line: [formatBytes(ticked.bytes), ticked.count === fileCount ? files(fileCount) : filesOf(ticked.count, fileCount)].join(' · '), skipped: false };
 }

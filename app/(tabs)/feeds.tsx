@@ -346,7 +346,7 @@ export default function FeedsScreen() {
             tone="danger"
             title={banners.feeds.loadFailed(f.name).title}
             body={states[f.id]?.error}
-            actionLabel="Retry"
+            actionLabel="ניסיון חוזר"
             onAction={() => void loadOne(f)}
             actionBeside
           />

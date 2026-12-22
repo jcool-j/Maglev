@@ -63,7 +63,7 @@ async function main() {
   ]);
   row('picking + FOLDER_CANCELLED returns to missing', picking, { type: 'FOLDER_CANCELLED' }, 'missing', []);
   row('picking + PICK_FAILED returns to missing with a message', picking, { type: 'PICK_FAILED' }, 'missing', [{ type: 'haptic', style: 'warning' }]);
-  check('picking + PICK_FAILED stores the copy', step(picking, { type: 'PICK_FAILED' }).state.error === "Couldn't open the folder picker. Try again.");
+  check('picking + PICK_FAILED stores the copy', step(picking, { type: 'PICK_FAILED' }).state.error === "לא ניתן היה לפתוח את בורר התיקיות. אפשר לנסות שוב.");
 
   // Changed
   row('changed + RECHECK calls resolve recheck', changed, { type: 'RECHECK' }, 'working', [
@@ -85,7 +85,7 @@ async function main() {
   row('working on changed + RESULT_ERR returns to changed', workingChanged, { type: 'RESULT_ERR', code: 'INVALID_STATE', message: '' }, 'changed', [
     { type: 'haptic', style: 'warning' },
   ]);
-  check('INVALID_STATE copy', m.resolveErrorCopy('INVALID_STATE', '') === 'Wait until the move or check finishes.');
+  check('INVALID_STATE copy', m.resolveErrorCopy('INVALID_STATE', '') === 'יש להמתין עד שההעברה או הבדיקה תסתיים.');
   row('working + STOP is ignored', working, { type: 'STOP' }, 'working', []);
   row('a failed missing state can retry', { kind: 'missing', indices: [2], error: 'x' }, { type: 'AGAIN' }, 'working', [
     { type: 'call', action: 'again', indices: [2], dir: '' },
@@ -126,14 +126,14 @@ async function main() {
     { type: 'call', action: 'folder', indices: [], dir: 'content://x' },
   ]);
   const fRefused = step({ kind: 'working', indices: [], back: 'foreign', action: 'folder' }, { type: 'RESULT_ERR', code: 'PERMISSION', message: '' });
-  check('a refused folder brings the foreign choice back with a reason', fRefused.kind === 'foreign' && /Pick another one/.test(fRefused.state.error), JSON.stringify(fRefused.state));
+  check('a refused folder brings the foreign choice back with a reason', fRefused.kind === 'foreign' && /לבחור תיקייה אחרת/.test(fRefused.state.error), JSON.stringify(fRefused.state));
   const fb = m.fileHealthBanner(foreign);
   check('foreign banner: title and Pick a folder only', fb.title === 'בתיקייה הזו יש קבצים מהתקנה קודמת.' && fb.buttons.map((b) => b.label).join('|') === 'בחר תיקייה', JSON.stringify(fb));
   const fd = m.folderChoiceDialog(foreign);
   check('foreign dialog: Pick a folder only, never השתמש באותה תיקייה', fd.buttons.map((b) => b.label).join('|') === 'בחר תיקייה', JSON.stringify(fd.buttons));
   check('foreign dialog says why in plain words', fd.body.startsWith(m.FOREIGN_REASON) && /Android לא מאפשר להתקנה הזו/.test(m.FOREIGN_REASON), fd.body);
   check('foreign dialog says not to pick the folder with the old files', /בחר תיקייה אחרת, לא את התיקייה שבה נמצאים הקבצים הישנים/.test(fd.body), fd.body);
-  check('a second folder answer says the torrent already has one', m.resolveErrorCopy('INVALID_STATE', m.ALREADY_HAS_FOLDER) === 'This torrent already has a folder.' && m.resolveErrorCopy('INVALID_STATE', 'busy') === 'Wait until the move or check finishes.');
+  check('a second folder answer says the torrent already has one', m.resolveErrorCopy('INVALID_STATE', m.ALREADY_HAS_FOLDER) === 'כבר יש תיקייה ל-torrent הזה.' && m.resolveErrorCopy('INVALID_STATE', 'busy') === 'יש להמתין עד שההעברה או הבדיקה תסתיים.');
   const md = m.folderChoiceDialog(missing);
   check('missing dialog keeps השתמש באותה תיקייה and Pick a folder', md.buttons.map((b) => b.label).join('|') === 'השתמש באותה תיקייה|בחר תיקייה', JSON.stringify(md.buttons));
   const lb = m.fileHealthBanner(foreign, 'longer');
@@ -245,9 +245,9 @@ async function main() {
   check('elapsed seconds', m.formatElapsed(45) === '45s');
   check('elapsed minutes', m.formatElapsed(185) === '3m 05s', m.formatElapsed(185));
   check('elapsed hours', m.formatElapsed(3720) === '1h 02m', m.formatElapsed(3720));
-  check('resolving line', m.resolvingLine(7, 12) === 'Looking for people sharing it · trying 7 addresses · 12s');
+  check('resolving line', m.resolvingLine(7, 12) === 'מחפש עמיתים שמשתפים את ה-torrent · בודק 7 כתובות · 12s');
 
-  check('stuck magnet: line and banner after two minutes', m.resolvingLine(null, 130).startsWith('No one has sent the file list') && m.stuckMagnetBanner({ secs: 119 }) === null && m.stuckMagnetBanner({ secs: 120, pageUrl: 'https://a.test/p', torrentUrl: 'https://a.test/t.torrent' }).buttons.map((b) => b.id).join() === 'tryTorrent,openPage' && m.stuckMagnetBanner({ secs: 200 }).buttons.length === 0);
+  check('stuck magnet: line and banner after two minutes', m.resolvingLine(null, 130).startsWith('רשימת הקבצים עדיין לא התקבלה') && m.stuckMagnetBanner({ secs: 119 }) === null && m.stuckMagnetBanner({ secs: 120, pageUrl: 'https://a.test/p', torrentUrl: 'https://a.test/t.torrent' }).buttons.map((b) => b.id).join() === 'tryTorrent,openPage' && m.stuckMagnetBanner({ secs: 200 }).buttons.length === 0);
 
   // Magnet
   const mag = buildMagnet('abc', 'My File', ['udp://t1.example:80/announce', 'http://t2.example/a?x=1&y=2', 'udp://t1.example:80/announce']);

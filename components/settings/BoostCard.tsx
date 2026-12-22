@@ -56,7 +56,7 @@ export function BoostCard() {
   const capped = b.limitMb > 0;
   const limitBytes = b.limitMb * 1_000_000;
   const pct = capped ? Math.min(100, Math.max(0, (usedBytes / limitBytes) * 100)) : 0;
-  const usedLine = capped ? `${formatDecimalBytes(usedBytes)} of ${formatDecimalBytes(limitBytes)}` : formatDecimalBytes(usedBytes);
+  const usedLine = capped ? `${formatDecimalBytes(usedBytes)} מתוך ${formatDecimalBytes(limitBytes)}` : formatDecimalBytes(usedBytes);
 
   const onToggle = (next: boolean) => {
     if (next && !getBoostIntroSeen()) setIntro(true);

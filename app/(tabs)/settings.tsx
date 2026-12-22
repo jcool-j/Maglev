@@ -32,16 +32,16 @@ import { StopMaglevDialog, StopMaglevRow } from '../../components/settings/StopM
 import { SettingsSearchField, SettingsSearchResults } from '../../components/settings/SettingsSearch';
 
 const ACCENT_LABEL = {
-  lime: 'Lime',
-  cyan: 'Cyan',
-  pink: 'Pink',
-  orange: 'Orange',
-  violet: 'Violet',
-  blue: 'Blue',
-  amber: 'Amber',
-  mint: 'Mint',
+  lime: 'ירוק ליים',
+  cyan: 'טורקיז',
+  pink: 'ורוד',
+  orange: 'כתום',
+  violet: 'סגול',
+  blue: 'כחול',
+  amber: 'ענבר',
+  mint: 'ירוק מנטה',
 } as const;
-const MODE_LABEL = { oled: 'OLED', dim: 'Dim', light: 'Light', system: 'System' } as const;
+const MODE_LABEL = { oled: 'OLED', dim: 'כהה', light: 'בהיר', system: 'לפי המערכת' } as const;
 
 interface RowSpec {
   icon: PixelIconName;
@@ -114,7 +114,7 @@ function NeedsAttention() {
           key="battery"
           tone="warning"
           title={banners.settings.batteryRestricted.title}
-          actionLabel="Allow"
+          actionLabel="לאפשר"
           onAction={() => void maglevEngine.openBatterySettings().then(refreshPermissions)}
         />,
       );
@@ -233,7 +233,7 @@ export default function SettingsIndex() {
   const auto = feedAutomationSummary(feedAuto);
 
   const downloadsValue = linkPrefs.downloadParts === 1 ? "חלק אחד" : `${linkPrefs.downloadParts} חלקים`;
-  const alerts = permissionStatus?.notifications === 'granted' ? 'On' : 'Off';
+  const alerts = permissionStatus?.notifications === 'granted' ? 'פעיל' : 'כבוי';
 
   const generalRows: RowSpec[] = [
     { icon: 'interface', title: "מראה", value: interfaceValue, route: 'interface' },
@@ -245,7 +245,7 @@ export default function SettingsIndex() {
   const findRows: RowSpec[] = [
     { icon: 'search', title: "מקורות חיפוש", value: providers, route: 'search-providers' },
     { icon: 'feeds', title: "הורדה אוטומטית", value: auto, route: 'feeds' },
-    { icon: 'subtitles', title: "כתוביות", value: subtitles.enabled ? 'On' : 'Off', route: 'subtitles' },
+    { icon: 'subtitles', title: "כתוביות", value: subtitles.enabled ? 'פעיל' : 'כבוי', route: 'subtitles' },
   ];
   const downloadsRow: RowSpec = { icon: 'arrow-down', title: "הוספה וסיום", value: downloadsValue, route: 'downloads' };
   const speedRow: RowSpec = { icon: 'bandwidth', title: "מהירות ושיתוף", value: `${limits} · ${queue}`, route: 'speed' };
@@ -254,8 +254,8 @@ export default function SettingsIndex() {
     title: "אתרי וידאו",
     value:
       browserPrefs.videoType === 'audio'
-        ? `Audio · ${audioCopy.qualities[browserPrefs.audioQuality]} · ${audioCopy.formats[browserPrefs.audioFormat]}`
-        : `Video · ${browserPrefs.streamQuality === 'ask' ? 'Ask for quality' : `${browserPrefs.streamQuality}p`}`,
+        ? `שמע · ${audioCopy.qualities[browserPrefs.audioQuality]} · ${audioCopy.formats[browserPrefs.audioFormat]}`
+        : `Video · ${browserPrefs.streamQuality === 'ask' ? 'לשאול באיזו איכות' : `${browserPrefs.streamQuality}p`}`,
     route: 'video-sites',
   };
   const scheduleRow: RowSpec = { icon: 'schedule', title: "תזמון", value: scheduling, route: 'scheduling' };

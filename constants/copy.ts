@@ -91,7 +91,7 @@ export const notices = {
   },
   /** context/EngineContext.tsx */
   engine: {
-    removed: (name: string | number) => `Removed ${toName(name)}.`,
+    removed: (name: string | number) => `הפריט ${toName(name)} הוסר.`,
     removedMany: (count: string | number) => `Removed ${toName(count)} העברות הוסרו.`,
     removeFailed: (name: string | number) => `לא ניתן היה להסיר את ${toName(name)}. נסה שוב.`,
     removeFailedMany: (count: string | number) => `לא ניתן היה להסיר ${toName(count)} העברות. נסה שוב.`,
@@ -117,7 +117,7 @@ export const notices = {
   },
   browser: {
     popup: "חלון קופץ נחסם.",
-    scheme: 'Blocked a link that opens another app.',
+    scheme: 'נחסם קישור שפותח אפליקציה אחרת.',
     permission: "בקשה לגישה למצלמה, למיקרופון או למיקום נחסמה.",
     drm: "הסרטון הזה מוגן. Maglev לא יכול לשמור אותו.",
     blob: "הנגן הזה משדר בצורה ש-Maglev לא יכול לשמור.",
@@ -585,7 +585,7 @@ export const browserTabs = {
     namePlaceholder: "לא חובה",
     colourLabel: "צבע",
     create: "צור קבוצה",
-    done: 'Done',
+    done: 'סיום',
     count: (n: number) => (n === 1 ? "כרטיסייה אחת" : `${n} כרטיסיות`),
     unnamed: "קבוצה ללא שם",
     addToGroup: "הוסף כרטיסייה לקבוצה",
@@ -673,7 +673,7 @@ export const foundTray = {
   scanAgain: "סרוק שוב",
   scanAgainLabel: "שכח את הרשימה הזו וסרוק את הדף שוב",
   undo: "בטל",
-  removed: (name: string | number) => `Removed ${name}.`,
+  removed: (name: string | number) => `הפריט ${name} הוסר.`,
   cleared: (n: string | number) => `נוקו ${n} קבצים.`,
 } as const;
 
@@ -754,7 +754,7 @@ export const streamSheet = {
   reading: "קורא את הסטרים",
   quality: "איכות",
   audio: "שמע",
-  name: 'Name',
+  name: 'שם',
 } as const;
 
 // ---------------------------------------------------------------------------------------------
@@ -830,7 +830,7 @@ export const linkBatchCopy = {
     torrentFile: (host: string) => `קובץ torrent · ${host}`,
     video: (host: string) => `דף וידאו · ${host}`,
     stream: (host: string) => `סטרים · ${host}`,
-    file: (host: string) => `File · ${host}`,
+    file: (host: string) => `קובץ · ${host}`,
     link: (host: string) => `קישור · ${host}`,
     playlist: "רשימת השמעה. הוסף אותה בנפרד כדי לבחור סרטונים.",
     ownNetwork: "ברשת שלך. הוסף את זה בנפרד.",
@@ -847,7 +847,7 @@ export const linkBatchCopy = {
   /** The options row above Add: folder, video quality (only when a video page is ticked) and when it starts. */
   options: {
     row: (folder: string, videos: string | null, paused: boolean) =>
-      ['Options', folder, videos, paused ? 'Add paused' : "התחל עכשיו"].filter(Boolean).join(' · '),
+      ['אפשרויות', folder, videos, paused ? 'הוספה במצב מושהה' : "התחל עכשיו"].filter(Boolean).join(' · '),
     title: "אפשרויות לקישורים האלה",
     videoPages: "דפי וידאו",
     videoNote: (q: string) => `כל סרטון מקבל את התמונה הגבוהה ביותר עד ${q}. השמע לפי הגדרות השמע שלך.`,
@@ -889,7 +889,7 @@ export const linkBatchCopy = {
   notAFile: "זה לא קובץ, ואין וידאו בדף.",
   /** A link that isn't a video page and couldn't be added, by its kind, on the details screen. */
   failedByKind: {
-    file: "Couldn't download this file. Try again.",
+    file: "לא ניתן היה להוריד את הקובץ. אפשר לנסות שוב.",
     stream: "לא ניתן היה להוריד את הקובץ. נסה שוב.",
     torrent: "לא ניתן היה להוסיף את ה-torrent הזה. נסה שוב.",
     link: "לא ניתן היה להשתמש בקישור. נסה שוב.",
@@ -1069,10 +1069,10 @@ export const sortByTypeCopy = {
     other: "נכנסים לכאן: bin, cue וכל דבר אחר.",
   },
   unwritableBanner: {
-    title: (folderName: string) => `${folderName} folder can't be used`,
+    title: (folderName: string) => `לא ניתן להשתמש בתיקייה ${folderName}.`,
     body: (rootName: string) =>
       `הורדות חדשות מהסוג הזה ייכנסו ישירות ל-${rootName} במקום. שנה את שם התיקייה או בדוק אותה באפליקציית הקבצים.`,
-    action: 'Rename',
+    action: 'שינוי שם',
   },
   renameSheet: {
     title: (folderName: string) => `שנה את שם התיקייה ${folderName} folder`,
@@ -1137,7 +1137,7 @@ export const backupCopy = {
   settingsConfirm: {
     title: "להחליף את ההגדרות שלך?",
     body: "ההגדרות בגיבוי הזה מחליפות את אלה שבטלפון הזה. סימניות מתווספות לשלך.",
-    action: 'Replace and restore',
+    action: 'החלפה ושחזור',
   },
   restoreAction: "שחזר",
   restoring: "משחזר",
@@ -1284,7 +1284,7 @@ export const statsCopy = {
     firstTry: "הסתיימו בניסיון הראשון", retried: "נוסו שוב", failed: "נכשלו", cancelled: "בוטל",
     downloading: "בהורדה", avgWait: "המתנה ממוצעת עד הסיום", kept: "רשומות שנשמרו",
   },
-  tabsLabel: "טווח", prev: (k: string) => `Previous ${k}`, next: (k: string) => `Next ${k}`,
+  tabsLabel: "טווח", prev: (k: string) => `${k} קודם`, next: (k: string) => `${k} הבא`,
   footer: "הסטטיסטיקות נשארות בטלפון הזה.",
   menu: { title: "אפשרויות הסטטיסטיקה", label: "עוד אפשרויות", shareCard: "שתף כרטיס סיכום שנתי", keepsLabel: "מה הסטטיסטיקות שומרות" },
   privacy: {
@@ -2004,7 +2004,7 @@ export const loadErrorCopy = {
   refused: { title: "לא ניתן להתחבר לאתר הזה", body: "האתר לא קיבל את החיבור. ייתכן שהוא לא זמין." },
   other: { title: "לא ניתן היה לפתוח את הדף", body: "משהו מנע את טעינת הדף. נסה שוב." },
   tryAgain: "נסה שוב",
-  goBack: 'Go back',
+  goBack: 'חזרה',
 } as const;
 
 /** Detail screens: when a download was added and when it finished. Unknown times hide their row. */
@@ -2189,12 +2189,12 @@ export const signInCopy = {
     'Used only when a video needs it, for that site only. The downloader gets a copy of your sign-in, deleted after.',
   /** The status word of a site's row (`SignInStatusWord`). */
   status: {
-    signedIn: 'Signed in',
-    notSignedIn: 'Not signed in',
-    signedInHere: 'Signed in here',
-    notSignedInYet: 'Not signed in yet',
-    file: 'Uses your cookies file',
-    private: 'Turn off private browsing to use it',
+    signedIn: 'מחובר לחשבון',
+    notSignedIn: 'לא מחובר לחשבון',
+    signedInHere: 'מחובר כאן',
+    notSignedInYet: 'עדיין לא מחובר',
+    file: 'משתמש בקובץ ה-cookies שלך',
+    private: 'צריך לכבות את הגלישה הפרטית כדי להשתמש בחיבור הזה',
   },
   addSite: "הוסף אתר",
   siteField: "אתר",
@@ -2459,7 +2459,7 @@ export const audioCopy = {
   mp3Rates: { variable: "משתנה", '320': '320 kbps', '256': '256 kbps', '192': '192 kbps', '128': '128 kbps', '96': '96 kbps' },
   /** Download options: the section titles above the ladder, the format chips and the MP3 chips. */
   soundQuality: "איכות צליל",
-  format: 'Format',
+  format: 'פורמט',
   mp3Bitrate: "קצב סיביות של MP3",
   /** The lead of a Transfers row while the sound is being converted. */
   makingMp3: "יוצר MP3…",
@@ -2499,7 +2499,7 @@ export const notificationPreviewCopy = {
   summaryTitle: "4 בהורדה · 12.4 MB/s · נותרו כ-4 דק׳",
   bigSummaryTitle: "2 בהורדה · 9.1 MB/s · נותרו כ-3 דק׳",
   files: [
-    { file: 'Holiday video.mp4', pct: 72, text: '72% · 5.2 MB/s' },
+    { file: 'סרטון מהחופשה.mp4', pct: 72, text: '72% · 5.2 MB/s' },
     { file: 'Album.zip', pct: 41, text: '41% · 3.9 MB/s' },
     { file: 'Linux.iso', pct: 18, text: '18% · 3.3 MB/s' },
     { file: 'Podcast.mp3', pct: 9, text: '9% · 1.2 MB/s' },
@@ -2594,7 +2594,7 @@ export const filesMissingCopy = {
 /** Said to screen readers when a copy button turns into a check (nothing is shown as a toast). */
 export const copiedCopy = {
   link: "הקישור הועתק",
-  code: (word: string) => `${word} copied`,
+  code: (word: string) => `${word} הועתק`,
 };
 
 /** The line under the Add a link field: what Maglev recognised, before the person taps anything. */
@@ -2693,7 +2693,7 @@ export const messageBarCopy = {
   addingAnnounce: (total: number, noun: 'links' | 'videos') =>
     total === 1 ? (noun === 'videos' ? 'מוסיף סרטון אחד' : 'מוסיף קישור אחד') : `מוסיף ${total} ${noun === 'videos' ? 'סרטונים' : 'קישורים'}`,
   /** What a screen reader hears when Boost leads the bar, the same for every Boost state: its details are in the open bar. */
-  boostAnnounce: 'Boost',
+  boostAnnounce: 'האצה',
   /** The muted count after the lead's words: how many more items the bar holds. */
   more: (n: number) => `+${n}`,
   /** The bar's line while the train docks. */
@@ -2729,18 +2729,18 @@ export const workRowCopy = {
 /** Folders in a torrent's file list: rows, the bar over them and the sort sheet. See handbook/designs/folder-view.md. */
 export const folderViewCopy = {
   files: (n: number) => `${n} ${n === 1 ? 'file' : 'files'}`,
-  filesOf: (k: number, n: number) => `${k} of ${n} files`,
+  filesOf: (k: number, n: number) => `${k} מתוך ${n} קבצים`,
   skipped: "דולג",
   upTitle: '..',
   backToAll: "חזור לכל הקבצים",
   backTo: (name: string) => `חזור אל ${name}`,
   upLabel: (to: string) => `עלה תיקייה אחת, חזרה אל ${to}`,
   openFolder: "פותח את התיקייה",
-  folderWord: 'folder',
-  ticked: { all: "הכול מסומן", some: (k: number, n: number) => `${k} of ${n} ticked`, none: "שום דבר לא מסומן" },
+  folderWord: 'תיקייה',
+  ticked: { all: "הכול מסומן", some: (k: number, n: number) => `${k} מתוך ${n} מסומנים`, none: "שום דבר לא מסומן" },
   /** The torrent page says what is wanted, not what is ticked: a box there only means "selected" in selection mode. */
   wanted: { all: "כולם להורדה", some: (k: number, n: number) => `${k} מתוך ${n} להורדה`, none: "דילוג על הכול" },
-  selection: { all: "נבחר", some: (k: number, n: number) => `${k} of ${n} selected`, none: "לא נבחר" },
+  selection: { all: "נבחר", some: (k: number, n: number) => `${k} מתוך ${n} נבחרו`, none: "לא נבחר" },
   missing: (n: number) => `${n} חסרים`,
   selectAllIn: (name: string) => `בחר את כל הקבצים בתוך ${name}`,
   deselectAllIn: (name: string) => `בטל את הבחירה בכל הקבצים בתוך ${name}`,
@@ -2752,7 +2752,7 @@ export const folderViewCopy = {
   sortTitle: "מיין לפי",
   ascending: "סדר עולה",
   descending: "סדר יורד",
-  sortKeys: { name: 'Name', size: "גודל", type: 'Type' },
+  sortKeys: { name: 'שם', size: "גודל", type: 'סוג' },
   show: "הצג",
   all: "הכול",
   kinds: { video: "סרטונים", audio: "שמע", subtitles: "כתוביות", image: "תמונות", other: "אחר" },
@@ -2762,11 +2762,11 @@ export const folderViewCopy = {
   only: (kind: string) => `${kind} בלבד`,
   clear: "נקה",
   clearLabel: "נקה את החיפוש והסינון",
-  selectedOf: (a: string, b: string) => `${a} of ${b} selected`,
-  doneOf: (a: string, b: string) => `${a} of ${b} הושלמו`,
+  selectedOf: (a: string, b: string) => `${a} מתוך ${b} נבחרו`,
+  doneOf: (a: string, b: string) => `${a} מתוך ${b} הושלמו`,
   doneLine: (files: number, skipped: number) => (skipped > 0 ? `${files} קבצים · ${skipped} דולגו` : `${files} files`),
   doneFilesOf: (k: number, n: number, skipped: number) => `${k} of ${n} קבצים${skipped > 0 ? ` · ${skipped} דולגו` : ''}`,
-  done: 'Done',
+  done: 'סיום',
 } as const;
 
 /**
