@@ -35,9 +35,9 @@ object QuickShareText {
     const val COPY_DETAILS = "העתק פרטים"
     const val DETAILS_COPIED = "הועתק. הדבק אותו בדוח הבאג שלך."
     const val ALREADY_IN = "כבר ב-Maglev"
-    const val ADD_TO_QUEUE = "Add to queue"
-    const val ADDED_TO_QUEUE = "Added to queue"
-    const val ADDING_TO_QUEUE = "Adding to queue"
+    const val ADD_TO_QUEUE = "הוסף לתור"
+    const val ADDED_TO_QUEUE = "נוסף לתור"
+    const val ADDING_TO_QUEUE = "מוסיף לתור"
     const val ADDED = "נוסף ל-Maglev"
     const val ADDED_SERVICE_LATER = "נוסף ל-Maglev. יתחיל כשתפתח את האפליקציה."
     const val COULD_NOT_ADD = "לא ניתן היה להוסיף את זה. נסה שוב."
@@ -157,9 +157,9 @@ object QuickShareText {
     const val NO_AUDIO = "בסרטון הזה אין צליל ש-Maglev יכול לשמור."
     const val TALLEST = "הגבוה ביותר שיש בסרטון הזה"
     /** The picked height has no decoder on this phone (every other height is the same, or it was picked by hand). */
-    const val WONT_PLAY = "This phone's player can't play this format."
+    const val WONT_PLAY = "הנגן במכשיר הזה לא תומך בפורמט הזה."
     /** The Video quality setting reaches a taller height, but this phone can't play it, so a shorter one is picked. */
-    const val TALLER_WONT_PLAY = "Taller sizes won't play on this phone"
+    const val TALLER_WONT_PLAY = "רזולוציות גבוהות יותר לא נתמכות במכשיר הזה"
 
     /** "You'll get 1080p video · 252 MB", "You'll get 1080p video · ~252 MB", "You'll get M4A audio · size unknown": what the read says the file will be. */
     /** [size] is already a size label from `VideoSiteInfo.sizeLabel`, null when the site gave none. */
@@ -205,7 +205,7 @@ object QuickShareText {
         "NETWORK" -> "אתה לא מחובר לאינטרנט"
         "VIDEO_SITES_OUTDATED" -> "תמיכת הווידאו צריכה עדכון"
         "SITE_JS_ENGINE_FAILED" -> "לא ניתן לקרוא את YouTube במכשיר הזה"
-        "SITE_BLOCKS_READER" -> "This site is blocking Maglev"
+        "SITE_BLOCKS_READER" -> "האתר הזה חוסם את Maglev"
         "VIDEO_SITES_UNAVAILABLE" -> "אתרי וידאו אינם זמינים"
         "PLAYLIST_EMPTY" -> "אין מה להוריד ברשימת ההשמעה הזו"
         "LAN_ADDRESS" -> "הכתובת הזו נמצאת ברשת שלך"
@@ -249,7 +249,7 @@ object QuickShareText {
         "NETWORK" -> "התחבר לאינטרנט ונסה שוב."
         "VIDEO_SITES_OUTDATED" -> "האתר דחה את גרסת התמיכה בווידאו שבאה עם האפליקציה. Maglev יעדכן אותה ב-Wi-Fi, או שתוכל ללחוץ על \"עדכן עכשיו\"."
         "SITE_JS_ENGINE_FAILED" -> "כדי לקרוא את YouTube דרוש רכיב של Maglev שלא פועל במכשיר הזה. התקנה מחדש של Maglev עשויה לעזור."
-        "SITE_BLOCKS_READER" -> "This site isn't letting Maglev read this page right now. Open it in Maglev's browser instead."
+        "SITE_BLOCKS_READER" -> "האתר לא מאפשר ל-Maglev לקרוא את הדף כרגע. פתח אותו בדפדפן של Maglev."
         "VIDEO_SITES_UNAVAILABLE" -> "אתרי וידאו אינם זמינים בגרסה הזו."
         "PLAYLIST_EMPTY" -> "רשימת ההשמעה ריקה, או שכל הסרטונים בה פרטיים או הוסרו."
         "LAN_ADDRESS" -> "Maglev לא קורא וידאו מכתובות ברשת שלך."

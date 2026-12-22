@@ -1057,20 +1057,20 @@ object FilterStore {
         val c = context.applicationContext
         // No working WebView: there is no browser to block for, so nothing is loaded or fetched.
         if (!com.maglev.engine.browser.WebViewSupport.available(c)) {
-            return mapOf("ok" to false, "code" to "NO_WEBVIEW", "message" to "The browser can't open on this phone.")
+            return mapOf("ok" to false, "code" to "NO_WEBVIEW", "message" to "לא ניתן לפתוח את הדפדפן במכשיר הזה.")
         }
         // The daily job on a phone with little memory: the engine comes into memory only when the browser opens, and a
         // daily run must not load it. It runs only when the browser already did; Update now always runs.
         if (background && com.maglev.engine.browser.WebViewSupport.lowMemory(c) && !synchronized(lock) { loadStarted }) {
-            return mapOf("ok" to false, "code" to "WAITS_FOR_BROWSER", "message" to "The lists load when the browser opens.")
+            return mapOf("ok" to false, "code" to "WAITS_FOR_BROWSER", "message" to "הרשימות נטענות כשהדפדפן נפתח.")
         }
         // Below Android 8 the WebView can't be checked without loading it: a run nobody asked for waits for an answer.
         if (background && com.maglev.engine.browser.WebViewSupport.unprobedLegacy()) {
-            return mapOf("ok" to false, "code" to "WAITS_FOR_BROWSER", "message" to "The lists load when the browser opens.")
+            return mapOf("ok" to false, "code" to "WAITS_FOR_BROWSER", "message" to "הרשימות נטענות כשהדפדפן נפתח.")
         }
         prepare(context, load = true, deferred = false)
         BrowserGovernance.blockedReason(context)?.let { return mapOf("ok" to false, "code" to "BLOCKED", "message" to it) }
-        if (!NativeCore.loaded) return mapOf("ok" to false, "code" to "ENGINE_UNAVAILABLE", "message" to "The filter engine isn't available.")
+        if (!NativeCore.loaded) return mapOf("ok" to false, "code" to "ENGINE_UNAVAILABLE", "message" to "מנוע הסינון לא זמין.")
         val (e, todo) = synchronized(lock) {
             // StartUpdate needs an engine in use and nothing else running; wait a little for a rebuild to end. A list's
             // first download or an update can wait up to BACKGROUND_BUDGET_MS for a given-up compile and then compile
@@ -1081,7 +1081,7 @@ object FilterStore {
             while (active == null || job != "idle") {
                 if (jobKind == "download" || jobKind == "update") budget = 2 * BACKGROUND_BUDGET_MS + 3 * BUDGET_MS
                 val left = since + budget - System.currentTimeMillis()
-                if (left <= 0) return mapOf("ok" to false, "code" to "INVALID_STATE", "message" to "Blocking is busy. Try again in a moment.")
+                if (left <= 0) return mapOf("ok" to false, "code" to "INVALID_STATE", "message" to "מנוע הסינון עסוק. נסה שוב בעוד רגע.")
                 lock.wait(left)
             }
             job = "fetch"
@@ -1094,7 +1094,7 @@ object FilterStore {
         } catch (t: Throwable) {
             abortFetch(e, t)
             emit()
-            return mapOf("ok" to false, "code" to "OTHER", "message" to "The update stopped unexpectedly. Try again.")
+            return mapOf("ok" to false, "code" to "OTHER", "message" to "העדכון נעצר באופן לא צפוי. נסה שוב.")
         }
         val result = resultOf(outcome)
         synchronized(lock) { if (!outcome.stale) lastUpdate = result }

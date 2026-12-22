@@ -2,7 +2,7 @@
 export const clipboardCopy = {
   title: "להוריד את הקישור שהועתק?",
   download: "הורד",
-  downloadSpoken: 'Download the copied link',
+  downloadSpoken: "הורד את הקישור שהועתק",
   notNow: "לא עכשיו",
   torrentFallback: "Torrent מהלוח שלך",
   settingTitle: "שאל על קישורים שהועתקו",

@@ -28,10 +28,10 @@ object BrowserGovernance {
         if (wifiOnly) {
             val unmetered = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED) &&
                 (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET))
-            if (!unmetered) return "Wi-Fi only is on, and this isn't Wi-Fi. Connect to Wi-Fi to update the list."
+            if (!unmetered) return "העדכון מוגדר ל-Wi-Fi בלבד. התחבר ל-Wi-Fi כדי לעדכן את הרשימה."
         }
         if (vpnOnly && !caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) {
-            return "VPN only is on, and no VPN is connected. Turn on your VPN to update the list."
+            return "העדכון מוגדר ל-VPN בלבד. התחבר ל-VPN כדי לעדכן את הרשימה."
         }
         return null
     }

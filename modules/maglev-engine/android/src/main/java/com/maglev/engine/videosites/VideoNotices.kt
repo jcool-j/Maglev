@@ -235,30 +235,34 @@ object QueueText {
      * new downloads ("Added 0 of 11. 11 already in Maglev."). A batch keeps its own words, where both count as added.
      */
     fun result(state: String, n: Counts, batch: Boolean = false, songs: Boolean = false): String {
-        val alreadyLine = if (!batch && n.already > 0) " ${n.already} already in Maglev." else ""
+        val alreadyLine = if (!batch && n.already > 0) " ${n.already} כבר נמצאים ב-Maglev." else ""
         return when {
-            state == "full" -> "Storage full. Added ${n.added} of ${n.total}.$alreadyLine"
-            state == "stopped" -> "Stopped. Added ${n.added} of ${n.total}.$alreadyLine"
+            state == "full" -> "האחסון מלא. נוספו ${n.added} מתוך ${n.total}.$alreadyLine"
+            state == "stopped" -> "נעצר. נוספו ${n.added} מתוך ${n.total}.$alreadyLine"
             batch -> if (n.notAdded == 0) {
                 if (n.total == 1) "נוסף קישור אחד." else "נוספו כל ${n.total} הקישורים."
             } else {
                 val couldnt = if (n.notAdded == 1) "אחד לא נוסף." else "${n.notAdded} לא נוספו."
-                "Added ${n.added + n.already} of ${n.total}. $couldnt"
+                "נוספו ${n.added + n.already} מתוך ${n.total}. $couldnt"
             }
             n.already > 0 -> {
-                val couldnt = if (n.notAdded == 0) "" else " ${n.notAdded} couldn't be downloaded."
-                "Added ${n.added} of ${n.total}.$alreadyLine$couldnt"
+                val couldnt = if (n.notAdded == 0) "" else " לא ניתן היה להוריד ${n.notAdded}."
+                "נוספו ${n.added} מתוך ${n.total}.$alreadyLine$couldnt"
             }
             else -> plainResult(n, songs)
         }
     }
 
     private fun plainResult(n: Counts, songs: Boolean): String = if (n.notAdded == 0) {
-        val what = if (songs) "song" else "video"
-        if (n.total == 1) "Added 1 $what." else "Added all ${n.total} ${what}s."
+        if (n.total == 1) {
+            if (songs) "נוסף שיר אחד." else "נוסף סרטון אחד."
+        } else {
+            val items = if (songs) "השירים" else "הסרטונים"
+            "נוספו כל ${n.total} $items."
+        }
     } else {
-        val couldnt = if (n.notAdded == 1) "1 couldn't be downloaded." else "${n.notAdded} couldn't be downloaded."
-        "Added ${n.added} of ${n.total}. $couldnt"
+        val couldnt = "לא ניתן היה להוריד ${n.notAdded}."
+        "נוספו ${n.added} מתוך ${n.total}. $couldnt"
     }
 
     /**

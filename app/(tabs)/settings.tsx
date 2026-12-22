@@ -102,7 +102,7 @@ function NeedsAttention() {
           tone="warning"
           title={banners.settings.notificationsOff.title}
           body={banners.settings.notificationsOff.body}
-          actionLabel="Open settings"
+          actionLabel="פתח הגדרות"
           onAction={() => void Linking.openSettings()}
           actionBeside
         />,
@@ -126,7 +126,7 @@ function NeedsAttention() {
           tone="warning"
           title={banners.settings.legacyStorageDenied.title}
           body={banners.settings.legacyStorageDenied.body}
-          actionLabel="Grant access"
+          actionLabel="אפשר גישה"
           actionBeside
           onAction={() => void maglevEngine.requestLegacyStorage().then(refreshPermissions)}
         />,
@@ -139,7 +139,7 @@ function NeedsAttention() {
           tone="danger"
           title={banners.storage.folderAccessLost.title}
           body={banners.storage.folderAccessLost.body}
-          actionLabel="Pick again"
+          actionLabel="בחר שוב"
           actionBeside
           onAction={() => router.push('/settings/storage')}
         />,
@@ -151,7 +151,7 @@ function NeedsAttention() {
           tone="info"
           title={banners.storage.appStorageFallback.title}
           body={banners.storage.appStorageFallback.body}
-          actionLabel="Choose folder"
+          actionLabel="בחר תיקייה"
           actionBeside
           onAction={() => router.push('/settings/storage')}
         />,

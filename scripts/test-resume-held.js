@@ -45,7 +45,7 @@ const row = (o = {}) => ({
   for (const [state, pausedBy] of [['COMPLETED', 'seed_limit'], ['PAUSED', 'seed_limit'], ['SEEDING', null], ['COMPLETED', null]]) {
     const gone = row({ state, pausedBy, health: 'files_missing', missingFiles: 2 });
     check(`${state}/${pausedBy} with files gone: "2 files missing", Fix files, not Done, not cleared`,
-      model.torrentStatus(gone, '—').lead === '2 קבצים חסרים' && model.torrentCardAction(gone)?.label === 'Fix files'
+      model.torrentStatus(gone, '—').lead === '2 קבצים חסרים' && model.torrentCardAction(gone)?.label === 'תקן קבצים'
         && !model.matchesFilter(gone, 'done') && !model.matchesFilter(gone, 'seeding') && model.matchesFilter(gone, 'paused')
         && model.finishedTransfers([gone]).torrents.length === 0);
   }
@@ -67,7 +67,7 @@ const row = (o = {}) => ({
 
   console.log('[no Resume for a held torrent]');
   check('card: files_changed has no button', model.torrentCardAction(row()) === null);
-  for (const [tag, label] of [['files_missing', 'Fix files'], ['files_foreign', 'בחר תיקייה']]) {
+  for (const [tag, label] of [['files_missing', 'תקן קבצים'], ['files_foreign', 'בחר תיקייה']]) {
     const a = model.torrentCardAction(row({ pausedBy: tag, health: tag }));
     check(`card: ${tag} offers ${label}`, !!a && a.kind === 'choose' && a.label === label && a.icon === 'folder', JSON.stringify(a));
     const u = model.torrentCardAction(row({ pausedBy: 'user', health: tag }));

@@ -45,7 +45,7 @@ async function readReport(): Promise<VideoSitesReport> {
   return { version: r.version, lastCheckAt: r.lastCheckAt, result: null, error: null, errorKind: null, builtIn: false };
 }
 
-const VIDEO_SITES_CAPTION = 'Sites change often, so Maglev gets the newest video reader from GitHub.';
+const VIDEO_SITES_CAPTION = "אתרים משתנים לעיתים קרובות, ולכן Maglev מקבל מ-GitHub את הגרסה האחרונה של קורא הווידאו.";
 
 /** "תמיכה בווידאו": the reader behind video page links changes often, so the app keeps it current. */
 export function VideoSiteUpdates() {
@@ -82,12 +82,12 @@ export function VideoSiteUpdates() {
       <Card>
         <ListRow
           title="עדכן אוטומטית"
-          subtitle={prefs.videoSitesMobile ? 'Once a day.' : 'Once a day on Wi-Fi.'}
+          subtitle={prefs.videoSitesMobile ? "פעם ביום." : "פעם ביום בחיבור Wi-Fi."}
           accessory={
             <Toggle
               value={prefs.videoSitesAuto}
               onValueChange={(videoSitesAuto) => setPrefs({ videoSitesAuto })}
-              accessibilityLabel="Update the video reader automatically"
+              accessibilityLabel="עדכן את קורא הווידאו אוטומטית"
             />
           }
         />
@@ -110,7 +110,7 @@ export function VideoSiteUpdates() {
               variant="secondary"
               loading={checking}
               onPress={() => void check()}
-              accessibilityLabel="Check now: Video reader"
+              accessibilityLabel="בדוק עכשיו אם יש עדכון לקורא הווידאו"
             />
           }
         />

@@ -174,7 +174,7 @@ export const OPTIONS_COPY = {
   video: 'Video',
   audio: 'Audio',
   /** Under a quality row whose picture this phone has no decoder for. */
-  wontPlay: "This phone's player can't play this format.",
+  wontPlay: "הנגן במכשיר הזה לא תומך בפורמט הזה.",
   youllGet: "You'll get",
   saves: "שמור בתור",
   sound: 'Sound',

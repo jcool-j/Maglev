@@ -97,7 +97,7 @@ export default function FeedsScreen() {
     } catch (e) {
       setStates((p) => ({
         ...p,
-        [feed.id]: { status: 'error', items: p[feed.id]?.items ?? [], error: e instanceof Error ? e.message : 'Could not load this feed.' },
+        [feed.id]: { status: 'error', items: p[feed.id]?.items ?? [], error: e instanceof Error ? e.message : 'לא ניתן היה לטעון את הפיד הזה.' },
       }));
     }
   }, []);
@@ -153,8 +153,8 @@ export default function FeedsScreen() {
   const addFeed = useCallback(
     async (rawUrl: string): Promise<string | null> => {
       const url = normalizeFeedUrl(rawUrl);
-      if (!url) return 'Enter a web address that starts with http:// or https://.';
-      if (feeds.some((f) => f.url === url)) return 'You already follow this feed.';
+      if (!url) return 'הזן כתובת שמתחילה ב-http:// או ב-https://.';
+      if (feeds.some((f) => f.url === url)) return 'הפיד הזה כבר ברשימת המעקב שלך.';
       try {
         const parsed = await fetchFeed(url, { allowOwnStart: true });
         const feed: Feed = {
@@ -175,7 +175,7 @@ export default function FeedsScreen() {
         setSheetOpen(false);
         return null;
       } catch (e) {
-        return e instanceof Error ? e.message : 'Could not load this feed.';
+        return e instanceof Error ? e.message : 'לא ניתן היה לטעון את הפיד הזה.';
       }
     },
     [feeds],
@@ -264,7 +264,7 @@ export default function FeedsScreen() {
         await startTorrent(item.source);
         setSessionAdded((p) => new Set(p).add(key));
         markSeen([item]);
-        show({ tone: 'success', title: 'Added to Transfers', body: note ?? undefined, actionLabel: 'View', onAction: () => router.push('/' as never) });
+        show({ tone: 'success', title: 'נוסף להעברות', body: note ?? undefined, actionLabel: 'View', onAction: () => router.push('/' as never) });
       } catch (e) {
         const { duplicate, notice: n } = addErrorNotice(e, () => {
           void restartEngine().then((ok) => {
@@ -300,7 +300,7 @@ export default function FeedsScreen() {
   const sheet = (
     <>
       <NewFeedSheet visible={sheetOpen} onClose={() => setSheetOpen(false)} onSubmit={addFeed} />
-      <Sheet visible={!!removing} onClose={() => setRemoving(null)} title={`Remove ${removing?.name ?? 'feed'}?`} subtitle="torrents שכבר הוספת נשארים ברשימה שלך.">
+      <Sheet visible={!!removing} onClose={() => setRemoving(null)} title={`להסיר את ${removing?.name ?? 'הפיד'}?`} subtitle="torrents שכבר הוספת נשארים ברשימה שלך.">
         <View style={styles.stack}>
           <ButtonPair>
             <Button label="הסר פיד" variant="danger" fullWidth onPress={() => removing && removeFeed(removing)} />
@@ -373,7 +373,7 @@ export default function FeedsScreen() {
         ) : null}
         <Button label="כללי הורדה אוטומטית" icon="rule" variant="ghost" onPress={() => router.push('/settings/feeds' as never)} />
       </View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll} contentContainerStyle={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="Feed">
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll} contentContainerStyle={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="פיד">
         <Chip label="הכול" role="radio" selected={selected === ALL} onPress={() => setSelected(ALL)} />
         {feeds.map((f) => (
           <Chip key={f.id} label={f.name} role="radio" selected={selected === f.id} onPress={() => setSelected(f.id)} />

@@ -389,8 +389,8 @@ export default function SearchScreen() {
       setFollowing(null);
       show({
         tone: 'success',
-        title: status === 'already' ? `כבר עוקב אחרי ${target.title}` : `Following ${target.title}`,
-        actionLabel: 'Open Feeds',
+        title: status === 'already' ? `כבר עוקב אחרי ${target.title}` : `עוקב אחרי ${target.title}`,
+        actionLabel: 'פתח פידים',
         onAction: openFeeds,
       });
     },

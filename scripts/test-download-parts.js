@@ -62,7 +62,7 @@ async function main() {
   check('imports the parts pref', /from '\.\.\/utils\/prefs\/linkDownloads'/.test(add));
   check('passes segments to startDownload', /startDownload\([\s\S]*?segments:/.test(add));
   check('segments comes from the effective parts value', /segments:\s*parts\b/.test(add) || /segments:\s*effectiveParts\b/.test(add));
-  check('has a Parts row near the destination', /<PartsRow /.test(add) && read('constants/copy.ts').includes("title: 'Parts'"));
+  check('has a Parts row near the destination', /<PartsRow /.test(add) && read('constants/copy.ts').includes('title: "חלקים"'));
   check('override chips come from PART_CHOICES', read('components/add/PartsRow.tsx').includes('PART_CHOICES'));
   check('stream path does not get a parts control', (() => {
     const streamStart = add.indexOf('<StreamSheet');

@@ -124,7 +124,7 @@ export default function SearchProvidersSettings() {
         const r = await testProvider(id, { extraProviders, mirrorOverride: prefs.mirrorOverride, waitSeconds: prefs.waitSeconds });
         setTests((t) => ({ ...t, [id]: { ok: r.ok, ms: r.ms, message: r.message } }));
       } catch {
-        setTests((t) => ({ ...t, [id]: { ok: false, ms: 0, message: "Didn't answer" } }));
+        setTests((t) => ({ ...t, [id]: { ok: false, ms: 0, message: "לא התקבלה תשובה" } }));
       } finally {
         setTesting(null);
       }
@@ -207,7 +207,7 @@ export default function SearchProvidersSettings() {
   return (
     <SettingsPage title="מקורות חיפוש">
       <Stack.Screen options={{ headerShown: false }} />
-      <Caption>Maglev asks every source you turn on at the same time. Open a source to set which one wins when two return the same torrent.</Caption>
+      <Caption>Maglev מחפש בכל המקורות שהפעלת במקביל. פתח מקור כדי לקבוע איזה מקור יקבל עדיפות אם שניים מחזירים את אותו torrent.</Caption>
 
       {checkList.length > 0 ? (
         <View style={styles.section}>
@@ -236,14 +236,14 @@ export default function SearchProvidersSettings() {
         <Card>
           <ListRow
             title="הצג מקורות למבוגרים"
-            subtitle={prefs.adult ? "מקורות למבוגרים מופיעים תחת \"כבוי\"" : "מוסתר עד שתפעיל את זה"}
+            subtitle={prefs.adult ? "מקורות למבוגרים מופיעים תחת \"למבוגרים\"" : "מוסתר עד שתפעיל את זה"}
             accessory={<Toggle value={prefs.adult} onValueChange={(adult) => update({ adult })} accessibilityLabel="הצג מקורות למבוגרים" />}
           />
           {prefs.adult ? (
             <ListRow
-              title="Include adult results in All"
-              subtitle="Off keeps adult results under the Adult chip only."
-              accessory={<Toggle value={prefs.adultInAll} onValueChange={(adultInAll) => update({ adultInAll })} accessibilityLabel="Include adult results in All" />}
+              title="כלול תוצאות למבוגרים תחת הכול"
+              subtitle="כשהאפשרות כבויה, תוצאות למבוגרים מופיעות רק במסנן \"למבוגרים\"."
+              accessory={<Toggle value={prefs.adultInAll} onValueChange={(adultInAll) => update({ adultInAll })} accessibilityLabel="כלול תוצאות למבוגרים תחת הכול" />}
             />
           ) : null}
           <ListRow
@@ -311,7 +311,7 @@ export default function SearchProvidersSettings() {
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title={`On · ${onList.length + checkList.length}`} />
+        <SectionHeader title={`פעילים · ${onList.length + checkList.length}`} />
         <Card>
           {onList.length === 0 ? (
             <EmptyBlock icon="search" title={empty.settingsSourcesNoneOn.title} body={empty.settingsSourcesNoneOn.body} />
@@ -374,7 +374,7 @@ export default function SearchProvidersSettings() {
         </Card>
       </View>
 
-      <Caption>Maglev doesn't host or index anything. Sources are third-party websites; you're responsible for what you download.</Caption>
+      <Caption>Maglev לא מארח או מקטלג תוכן. המקורות הם אתרים של צד שלישי. האחריות על מה שאתה מוריד היא שלך.</Caption>
 
       <ProviderSheet
         provider={open}

@@ -16,8 +16,8 @@ export const aboutExtrasCopy = {
   sections: { help: "עזרה", community: "קהילה", legal: "מידע משפטי" },
   help: {
     title: "עזרה ומדריכים",
-    subtitle: 'The user guide, every setting and error messages',
-    hint: 'Opens the Maglev docs in your browser',
+    subtitle: "מדריך למשתמש והסברים על כל ההגדרות והודעות השגיאה",
+    hint: "פותח את מדריכי Maglev בדפדפן",
   },
   releaseNotes: "הערות מהדורה",
   openFailed: "לא ניתן היה לפתוח את הקישור. נסה שוב בדפדפן.",
@@ -41,7 +41,7 @@ export const aboutExtrasCopy = {
   },
   notes: {
     title: "מה חדש",
-    noneTitle: 'No release notes',
+    noneTitle: "אין הערות מהדורה",
     none: "אין הערות לגרסה הזו.",
   },
   support: {

@@ -674,26 +674,26 @@ export const foundTray = {
   scanAgainLabel: "שכח את הרשימה הזו וסרוק את הדף שוב",
   undo: "בטל",
   removed: (name: string | number) => `Removed ${name}.`,
-  cleared: (n: string | number) => `Cleared ${n} קבצים נוקו.`,
+  cleared: (n: string | number) => `נוקו ${n} קבצים.`,
 } as const;
 
 /** The Parts row on Add a link: your Settings value, Change for this file, or the reason the file decides. */
 export const partsRow = {
-  title: 'Parts',
-  change: 'Change',
-  close: 'Close',
-  defaultTag: 'default',
-  thisFile: 'this file',
-  chipDefault: (n: number) => `${n} default`,
+  title: "חלקים",
+  change: "שנה",
+  close: "סגור",
+  defaultTag: "ברירת מחדל",
+  thisFile: "רק לקובץ הזה",
+  chipDefault: (n: number) => `${n} · ברירת מחדל`,
   decided: {
-    sizeUnknown: 'size unknown',
-    oneServer: "this server can't be split safely",
-    small: 'small file',
+    sizeUnknown: "הגודל לא ידוע",
+    oneServer: "אי אפשר לפצל בבטחה הורדה מהשרת הזה",
+    small: "קובץ קטן",
   },
   /** Screen reader text: the row reads as one sentence, and Change stays its own button. */
-  readDefault: (n: number) => `Parts, ${n}, your default`,
-  readPicked: (n: number) => `Parts, ${n}, this download only`,
-  readDecided: (n: number, why: string) => `Parts, ${n}, ${why}`,
+  readDefault: (n: number) => `חלקים: ${n}, ברירת המחדל שלך`,
+  readPicked: (n: number) => `חלקים: ${n}, להורדה הזו בלבד`,
+  readDecided: (n: number, why: string) => `חלקים: ${n}, ${why}`,
 } as const;
 
 /**
@@ -702,50 +702,50 @@ export const partsRow = {
  */
 export const saveToCard = {
   title: "שמור אל",
-  chipDefault: 'Default',
+  chipDefault: "ברירת מחדל",
   /** The type chip while Maglev can't tell the type yet, and for a batch, where each file has its own. */
-  chipByType: 'By type',
-  chipMore: 'More',
-  noteDefault: 'Straight into your download folder',
-  noteOnlyThis: 'Only for this download',
-  noteBatchByType: 'Each file goes in its type folder',
-  sheetSubtitle: 'Only for this download.',
+  chipByType: "לפי סוג",
+  chipMore: "עוד",
+  noteDefault: "ישירות לתיקיית ההורדות שלך",
+  noteOnlyThis: "רק להורדה הזו",
+  noteBatchByType: "כל קובץ נשמר בתיקייה של הסוג שלו",
+  sheetSubtitle: "להורדה הזו בלבד.",
   defaultFolder: "תיקיית ברירת מחדל",
-  typeFolders: 'Type folders',
-  yourFolders: 'Your folders',
-  newFolder: 'New folder',
-  newFolderHint: (root: string) => `Made inside ${root}`,
-  choosePhone: 'Choose from phone',
-  choosePhoneHint: "Opens Android's folder picker",
-  nameTitle: 'New folder',
-  nameHint: 'Maglev remembers it under Your folders.',
+  typeFolders: "תיקיות לפי סוג",
+  yourFolders: "התיקיות שלך",
+  newFolder: "תיקייה חדשה",
+  newFolderHint: (root: string) => `נוצרת בתוך ${root}`,
+  choosePhone: "בחר מהמכשיר",
+  choosePhoneHint: "פותח את בוחר התיקיות של Android",
+  nameTitle: "תיקייה חדשה",
+  nameHint: "Maglev שומר את התיקייה תחת \"התיקיות שלך\".",
   nameLabel: "שם התיקייה",
-  useFolder: 'Use folder',
-  cancel: 'Cancel',
-  missingTitle: (name: string) => `Maglev can't save to ${name}`,
-  missingBody: 'The folder was moved or deleted, or access was removed.',
+  useFolder: "השתמש בתיקייה",
+  cancel: "ביטול",
+  missingTitle: (name: string) => `Maglev לא יכול לשמור אל ${name}`,
+  missingBody: "התיקייה הועברה או נמחקה, או שהגישה אליה בוטלה.",
   /** A folder picked just now that was never saved: it did not stop working, it never worked. */
-  neverWorkedBody: 'Pick another one.',
-  pickAgain: 'Pick again',
+  neverWorkedBody: "בחר תיקייה אחרת.",
+  pickAgain: "בחר שוב",
   /** Spoken for the radio group of chips. */
-  groupLabel: 'Choose where to save',
+  groupLabel: "בחר איפה לשמור",
 } as const;
 
 /** Settings, Storage, Saved folders: the list of folders Maglev remembers from the Save to card. */
 export const savedFoldersCopy = {
   title: "תיקיות שמורות",
-  subtitle: 'Folders you picked for one download',
-  caption: 'Removing a folder only takes it off this list. Your files stay where they are.',
+  subtitle: "תיקיות שבחרת להורדות בודדות",
+  caption: "הסרת תיקייה רק מוציאה אותה מהרשימה. הקבצים נשארים במקומם.",
   clearAll: "נקה הכול",
-  clearTitle: 'Clear all saved folders?',
-  clearBody: 'Maglev forgets these folders. Your files stay where they are.',
-  keep: 'Keep them',
-  remove: (name: string) => `Remove ${name}`,
-  removed: (name: string) => `Removed ${name}.`,
-  cleared: (n: number) => (n === 1 ? 'Cleared 1 saved folder.' : `Cleared ${n} saved folders.`),
-  undo: 'Undo',
-  emptyTitle: 'No saved folders yet',
-  emptyBody: 'Pick a folder from More when you add a download. Maglev keeps your last ones here.',
+  clearTitle: "להסיר את כל התיקיות השמורות?",
+  clearBody: "Maglev יסיר את התיקיות מהרשימה. הקבצים נשארים במקומם.",
+  keep: "השאר אותן",
+  remove: (name: string) => `הסר את ${name}`,
+  removed: (name: string) => `הוסרה ${name}.`,
+  cleared: (n: number) => (n === 1 ? "תיקייה שמורה אחת הוסרה." : `הוסרו ${n} תיקיות שמורות.`),
+  undo: "בטל",
+  emptyTitle: "אין עדיין תיקיות שמורות",
+  emptyBody: "בחר תיקייה דרך \"עוד\" כשאתה מוסיף הורדה. התיקיות האחרונות שבחרת יופיעו כאן.",
 } as const;
 
 /** Labels on the browser's stream sheet. Not linted as notices; they are short field names. */
@@ -934,9 +934,9 @@ export function mobileDataCountLine(onMetered: boolean, wifiOnly: boolean, n: nu
  * closed before it saved it), the download waits with its bytes for the link again.
  */
 export const keptLinkCopy = {
-  lead: 'Paste the link again to continue',
-  title: 'Paste the link again',
-  body: "Maglev couldn't bring this link back after it closed. Paste it again, or a fresh one, to carry on from where it stopped.",
+  lead: "הדבק שוב את הקישור כדי להמשיך",
+  title: "הדבק שוב את הקישור",
+  body: "Maglev לא הצליח לשחזר את הקישור לאחר שנסגר. הדבק אותו שוב, או הדבק קישור חדש כדי להמשיך מהמקום שבו ההורדה נעצרה.",
 } as const;
 
 /**
@@ -948,22 +948,22 @@ export const fontStyleCopy = {
   sampleName: 'Big Buck Bunny 1080p',
   sampleSize: '691 MB',
   options: [
-    { value: 'clean', title: "נקי", description: 'Smooth and easy to read.' },
-    { value: 'retro', title: "רטרו", description: 'Pixel titles, like an old terminal.' },
-    { value: 'mono', title: "מונו", description: 'Fixed-width titles, names and numbers.' },
+    { value: 'clean', title: "נקי", description: "חלק וקל לקריאה." },
+    { value: 'retro', title: "רטרו", description: "כותרות מפוקסלות, כמו במסוף ישן." },
+    { value: 'mono', title: "מונו", description: "כותרות, שמות ומספרים בתווים ברוחב אחיד." },
   ],
 } as const;
 
 /** Settings > Interface > Tabs. */
 export const tabsCopy = {
   label: "לשוניות",
-  hint: 'Choose which tabs show and their order.',
+  hint: "בחר אילו לשוניות יוצגו ובאיזה סדר.",
   reorderHint: "החזק לשונית וגרור כדי לסדר מחדש.",
   reorder: {
     title: "שנה סדר לשוניות",
-    position: (n: number, total: number) => `Position ${n} of ${total}`,
-    moveUp: (name: string) => `Move ${name} up`,
-    moveDown: (name: string) => `Move ${name} down`,
+    position: (n: number, total: number) => `מקום ${n} מתוך ${total}`,
+    moveUp: (name: string) => `העבר את ${name} למעלה`,
+    moveDown: (name: string) => `העבר את ${name} למטה`,
   },
   alwaysShown: "מוצגת תמיד",
   assistantNote: "הפעל את העוזר בהגדרות כדי להוסיף את הלשונית שלו כאן.",
@@ -1392,9 +1392,9 @@ export const quickShareCopy = {
   detailsCopied: "הועתק. הדבק אותו בדוח הבאג שלך.",
   alreadyIn: "כבר ב-Maglev",
   /** Add to queue: the same add, paused. Mirrored in share/QuickShareText.kt. */
-  addToQueue: 'Add to queue',
-  addedToQueue: 'Added to queue',
-  addingToQueue: 'Adding to queue',
+  addToQueue: 'הוסף לתור',
+  addedToQueue: 'נוסף לתור',
+  addingToQueue: 'מוסיף לתור',
   added: "נוסף ל-Maglev",
   addedServiceLater: "נוסף ל-Maglev. יתחיל כשתפתח את האפליקציה.",
   couldNotAdd: "לא ניתן היה להוסיף את זה. נסה שוב.",
@@ -1484,7 +1484,7 @@ export const quickShareCopy = {
       NETWORK: "אתה לא מחובר לאינטרנט",
       VIDEO_SITES_OUTDATED: "תמיכת הווידאו צריכה עדכון",
       SITE_JS_ENGINE_FAILED: "לא ניתן לקרוא את YouTube במכשיר הזה",
-      SITE_BLOCKS_READER: 'This site is blocking Maglev',
+      SITE_BLOCKS_READER: 'האתר הזה חוסם את Maglev',
       PLAYLIST_EMPTY: "אין מה להוריד ברשימת ההשמעה הזו",
       LAN_ADDRESS: "הכתובת הזו נמצאת ברשת שלך",
       SITE_FAILED: "לא ניתן היה לקרוא את הסרטון הזה",
@@ -2044,7 +2044,7 @@ export const PLAYLIST_COPY = {
   readFailedTitle: "לא ניתן היה לקרוא את רשימת ההשמעה הזו",
   tryAgain: "נסה שוב",
   /** On a finished playlist: runs only the videos that failed again, in the same list. */
-  tryAgainFailed: (n: number) => `נסה שוב עבור ${n} failed`,
+  tryAgainFailed: (n: number) => `נסה שוב עבור ${n} שלא הורדו`,
   back: "חזרה",
   picked: (n: number, total: number) => `${n} מתוך ${total} נבחרו`,
   showingFirst: (shown: number, total: number) => `מציג את ה-${shown} הראשונים מתוך ${total}`,
@@ -2096,11 +2096,11 @@ export const PLAYLIST_COPY = {
    */
   summary: {
     done: (added: number, total: number, notAdded: number, already = 0) =>
-      `Added ${added} of ${total}.${already > 0 ? ` ${already} already in Maglev.` : ''}${notAdded > 0 ? ` ${notAdded} couldn't be downloaded.` : ''}`,
+      `נוספו ${added} מתוך ${total}.${already > 0 ? ` ${already} כבר נמצאים ב-Maglev.` : ''}${notAdded > 0 ? ` לא ניתן היה להוריד ${notAdded}.` : ''}`,
     full: (added: number, total: number, already = 0) =>
-      `Storage full. Added ${added} of ${total}.${already > 0 ? ` ${already} already in Maglev.` : ''}`,
+      `האחסון מלא. נוספו ${added} מתוך ${total}.${already > 0 ? ` ${already} כבר נמצאים ב-Maglev.` : ''}`,
     stopped: (added: number, total: number, already = 0) =>
-      `Stopped. Added ${added} of ${total}.${already > 0 ? ` ${already} already in Maglev.` : ''}`,
+      `נעצר. נוספו ${added} מתוך ${total}.${already > 0 ? ` ${already} כבר נמצאים ב-Maglev.` : ''}`,
   },
   showDetails: "הצג פרטים",
   dismiss: "סגור",
@@ -2304,7 +2304,7 @@ export function videoReadErrorTitle(code: string | null | undefined, post = fals
     case 'SITE_JS_ENGINE_FAILED':
       return 'לא ניתן לקרוא את YouTube במכשיר הזה';
     case 'SITE_BLOCKS_READER':
-      return 'This site is blocking Maglev';
+      return 'האתר הזה חוסם את Maglev';
     case 'LAN_ADDRESS':
       return empty.addDownload.badLink.title;
     default:
@@ -2472,9 +2472,9 @@ export const audioCopy = {
 export const notificationsCopy = {
   downloadsTitle: "תצוגת הורדות בהתראות",
   summaryTitle: "סיכום אחד",
-  summaryBody: 'One notification and one bar for everything.',
+  summaryBody: "התראה אחת ופס התקדמות אחד לכל ההורדות.",
   eachTitle: "אחת לכל הורדה",
-  eachBody: 'Each with its own bar, Pause and Cancel. Up to 5.',
+  eachBody: "עד חמש התראות, כל אחת עם פס התקדמות וכפתורי השהיה וביטול.",
   bigTitle: "התראה נפרדת להורדות גדולות",
   bigBody: "הורדות מעל 1 GB מקבלות התראה משלהן.",
   followTitle: "הצג בהתראות",
@@ -2505,7 +2505,7 @@ export const notificationPreviewCopy = {
     { file: 'Podcast.mp3', pct: 9, text: '9% · 1.2 MB/s' },
   ],
   pauseAll: "השהה הכול",
-  stopMaglev: 'Stop Maglev',
+  stopMaglev: "עצור את Maglev",
   previewLabel: "כך זה נראה בהתראות שלך",
   pause: "השהה",
   cancel: "ביטול",
@@ -2529,19 +2529,19 @@ export const feedsTabOffCopy = {
  * words in `quickShareCopy`.
  */
 export const queueCopy = {
-  addToQueue: 'Add to queue',
-  added: 'Added to queue',
-  view: 'View',
+  addToQueue: "הוסף לתור",
+  added: "נוסף לתור",
+  view: "הצג",
   /** The row's own status line, the same words as the group header above it. */
-  rowStatus: 'Not started',
-  groupTitle: (n: number) => `Not started · ${n}`,
-  startAll: 'Start all',
-  startAllLabel: (n: number) => (n === 1 ? 'Start the 1 download that has not started' : `Start all ${n} downloads that have not started`),
+  rowStatus: "טרם התחיל",
+  groupTitle: (n: number) => `טרם התחילו · ${n}`,
+  startAll: "התחל את כולן",
+  startAllLabel: (n: number) => (n === 1 ? "התחל את ההורדה שטרם התחילה" : `התחל את כל ${n} ההורדות שטרם התחילו`),
   /** Said when Start all could not start any row. */
-  startAllFailed: "Couldn't start those. Try again.",
+  startAllFailed: "לא ניתן היה להתחיל את ההורדות האלה. נסה שוב.",
   /** Said when Start all left some rows: `held` ones wait for free space and start by themselves once there is room. */
   startAllPartly: (started: number, held: number, failed: number) =>
-    [started > 0 ? `Started ${started}.` : '', held > 0 ? `${held} ${held === 1 ? 'waits' : 'wait'} for free space.` : '', failed > 0 ? `Couldn't start ${failed}.` : ''].filter(Boolean).join(' '),
+    [started > 0 ? `התחילו ${started} הורדות.` : '', held > 0 ? `${held} ממתינות למקום פנוי.` : '', failed > 0 ? `לא ניתן היה להתחיל ${failed} הורדות.` : ''].filter(Boolean).join(' '),
 };
 
 /** The header menu on the Transfers tab. */
@@ -2586,7 +2586,7 @@ export const filesMissingCopy = {
   /** The card's status line. A count of 0 means the engine hasn't counted yet. */
   lead: (n: number): string => (n === 1 ? "חסר קובץ אחד" : n > 1 ? `${n} קבצים חסרים` : "קבצים חסרים"),
   /** The card's button: it opens the torrent's page, where the choice (download them again, or pick a folder) is. */
-  action: 'Fix files',
+  action: "תקן קבצים",
   /** Under Fix problems → Recheck files, while files are missing: a recheck downloads them again. */
   recheckHint: "קבצים חסרים יורדו שוב",
 };

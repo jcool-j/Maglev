@@ -36,7 +36,7 @@ check('Open .torrent file is kept', addTorrent.includes('פתח קובץ ‎.tor
 const saveToCard = read('components', 'add', 'SaveToCard.tsx');
 const useSaveTo = read('components', 'add', 'useSaveTo.ts');
 check('add-download has a Save to card', /<SaveToCard/.test(addDownload) && /title: "שמור אל"/.test(read('constants', 'copy.ts')));
-check('add-download can pick a folder from the phone', /maglevEngine\.pickFolder\(\)/.test(useSaveTo) && /Choose from phone/.test(read('constants', 'copy.ts')));
+check('add-download can pick a folder from the phone', /maglevEngine\.pickFolder\(\)/.test(useSaveTo) && /בחר מהמכשיר/.test(read('constants', 'copy.ts')));
 check('the Save to card keeps 44px chips and rows', /<Chip/.test(saveToCard) && /<ListRow/.test(saveToCard) && !/numberOfLines/.test(saveToCard));
 
 check('empty state copy mentions links and torrents', /אין הורדות פעילות/.test(copy) && /קישור/.test(copy.match(/none:\s*\{[^}]*\}/)[0]) && /torrent/i.test(copy.match(/none:\s*\{[^}]*\}/)[0]));  // 0.15: new title

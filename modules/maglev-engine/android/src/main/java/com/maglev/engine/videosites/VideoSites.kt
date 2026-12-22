@@ -105,7 +105,7 @@ object VideoSites {
      * A second read gets the same page and a newer yt-dlp doesn't change that, so it is never [FAILED] or [OUTDATED].
      */
     const val BLOCKS_READER = "SITE_BLOCKS_READER"
-    private const val BLOCKS_READER_MESSAGE = "This site isn't letting Maglev read this page right now. Open it in Maglev's browser instead."
+    private const val BLOCKS_READER_MESSAGE = "האתר לא מאפשר ל-Maglev לקרוא את הדף כרגע. פתח אותו בדפדפן של Maglev."
     private const val JS_ENGINE_FAILED_MESSAGE = "כדי לקרוא את YouTube דרוש רכיב של Maglev שלא פועל במכשיר הזה. התקנה מחדש של Maglev עשויה לעזור."
 
     @Volatile

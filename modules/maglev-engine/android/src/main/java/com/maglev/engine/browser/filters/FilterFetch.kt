@@ -83,7 +83,7 @@ object FilterFetch {
                     if (haveCopy || !user) throw e
                 }
             } else if (haveCopy || !user) {
-                throw FetchException("NETWORK", "The list's pinned copy couldn't be looked up. The copy on your phone stays.", host)
+                throw FetchException("NETWORK", "לא ניתן היה למצוא את העותק המקובע של הרשימה. העותק במכשיר נשאר.", host)
             }
         }
         return try {
@@ -111,9 +111,9 @@ object FilterFetch {
         val (code, text, v) = get(url, validators, host)
         if (code == 304) return Fetched(null, validators, mirror = false)
         val body = text ?: ""
-        if (body.trimStart().startsWith("<")) throw FetchException("LIST_INVALID", "The list address sent a web page, not a list.", host)
+        if (body.trimStart().startsWith("<")) throw FetchException("LIST_INVALID", "הכתובת החזירה דף אינטרנט במקום רשימה.", host)
         val expanded = if (format == "standard") expandIncludes(body, url.substring(0, url.lastIndexOf('/') + 1), host) else body
-        if (byteCount(expanded) > MAX_BYTES) throw FetchException("LIST_TOO_LARGE", "That list is too big (over 10 MB).", host)
+        if (byteCount(expanded) > MAX_BYTES) throw FetchException("LIST_TOO_LARGE", "הרשימה גדולה מדי (מעל 10 MB).", host)
         return Fetched(expanded, v, mirror = false)
     }
 
@@ -151,10 +151,10 @@ object FilterFetch {
             val name = m.groupValues[1]
             // Same folder only, as uBlock Origin itself allows; one level, which is all its lists use.
             if (!SAME_FOLDER.matches(name)) continue
-            if (++includes > MAX_INCLUDES) throw FetchException("LIST_TOO_LARGE", "That list includes too many files.", host)
+            if (++includes > MAX_INCLUDES) throw FetchException("LIST_TOO_LARGE", "הרשימה כוללת יותר מדי קבצים.", host)
             val (_, sub, _) = get(folder + name, null, host)
             total += byteCount(sub ?: "")
-            if (total > MAX_BYTES) throw FetchException("LIST_TOO_LARGE", "That list is too big (over 10 MB).", host)
+            if (total > MAX_BYTES) throw FetchException("LIST_TOO_LARGE", "הרשימה גדולה מדי (מעל 10 MB).", host)
             out.append(INCLUDE_MARK).append(name).append(" ***\n")
             for (l in (sub ?: "").lineSequence()) if (!INCLUDE.matches(l.trim())) out.append(l).append('\n')
         }
@@ -202,7 +202,7 @@ object FilterFetch {
         var url = start
         var hops = 0
         while (true) {
-            if (!url.startsWith("https://", ignoreCase = true)) throw FetchException("NETWORK", "The list address isn't https.", host)
+            if (!url.startsWith("https://", ignoreCase = true)) throw FetchException("NETWORK", "כתובת הרשימה לא משתמשת ב-HTTPS.", host)
             val conn = try {
                 URL(url).openConnection() as HttpURLConnection
             } catch (_: Exception) {
@@ -219,21 +219,21 @@ object FilterFetch {
                 val code = conn.responseCode
                 if (code in 300..399 && code != 304) {
                     val next = conn.getHeaderField("Location")
-                    if (next == null || ++hops > MAX_REDIRECTS) throw FetchException("NETWORK", "The list address redirected too many times.", host)
+                    if (next == null || ++hops > MAX_REDIRECTS) throw FetchException("NETWORK", "כתובת הרשימה הועברה לכתובת אחרת יותר מדי פעמים.", host)
                     url = URL(URL(url), next).toString()
                     // Each hop is checked like the first address: a host can't send the phone to its own network.
-                    if (!FilterCatalog.isPublicHttpsAddress(url)) throw FetchException("NETWORK", "The list address redirected somewhere that isn't allowed.", host)
+                    if (!FilterCatalog.isPublicHttpsAddress(url)) throw FetchException("NETWORK", "כתובת הרשימה הופנתה ליעד שאינו מורשה.", host)
                     continue
                 }
                 if (code == 304 && validators != null) return Triple(304, null, validators)
-                if (code != 200) throw FetchException("HTTP_STATUS", "The list server answered $code.", host)
-                if (conn.contentLengthLong > MAX_BYTES) throw FetchException("LIST_TOO_LARGE", "That list is too big (over 10 MB).", host)
+                if (code != 200) throw FetchException("HTTP_STATUS", "שרת הרשימה החזיר קוד $code.", host)
+                if (conn.contentLengthLong > MAX_BYTES) throw FetchException("LIST_TOO_LARGE", "הרשימה גדולה מדי (מעל 10 MB).", host)
                 val text = conn.inputStream.use { readCapped(it, host) }
                 return Triple(200, text, Validators(conn.getHeaderField("ETag"), conn.getHeaderField("Last-Modified")))
             } catch (e: FetchException) {
                 throw e
             } catch (_: IOException) {
-                throw FetchException("NETWORK", "Couldn't reach the list. Check your connection and try again.", host)
+                throw FetchException("NETWORK", "לא ניתן היה להגיע לרשימה. בדוק את החיבור ונסה שוב.", host)
             } finally {
                 conn.disconnect()
             }
@@ -248,7 +248,7 @@ object FilterFetch {
             val n = input.read(buf)
             if (n < 0) break
             total += n
-            if (total > MAX_BYTES) throw FetchException("LIST_TOO_LARGE", "That list is too big (over 10 MB).", host)
+            if (total > MAX_BYTES) throw FetchException("LIST_TOO_LARGE", "הרשימה גדולה מדי (מעל 10 MB).", host)
             out.write(buf, 0, n)
         }
         return out.toString(Charsets.UTF_8.name())
