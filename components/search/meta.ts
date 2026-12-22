@@ -3,17 +3,18 @@ import type { Category, SearchProvider } from '../../utils/search/types';
 import type { SearchPrefs } from '../../utils/prefs/search';
 import { applyListOverrides, listDisabled } from '../../utils/lists/store';
 
+/** Display only. The category IDs in prefs and provider queries are unchanged. */
 export const CATEGORY_LABEL: Record<Category, string> = {
-  all: 'All',
-  movies: 'Movies',
-  tv: 'TV',
-  anime: 'Anime',
-  music: 'Music',
-  apps: 'Apps',
-  games: 'Games',
-  books: 'Books',
-  other: 'Other',
-  adult: 'Adult',
+  all: 'הכול',
+  movies: 'סרטים',
+  tv: 'סדרות',
+  anime: 'אנימה',
+  music: 'מוזיקה',
+  apps: 'אפליקציות',
+  games: 'משחקים',
+  books: 'ספרים',
+  other: 'אחר',
+  adult: 'למבוגרים',
 };
 
 /** The part of a provider the UI needs. Built-ins and user Torznab entries both fit. */
@@ -66,7 +67,7 @@ export function methodLine(method: SearchProvider['method']): string {
   }
 }
 
-/** Short plain-English summary of what a provider covers. */
+/** Short display summary of what a provider covers. */
 export function coverage(p: ProviderInfo): string {
   const cats = p.categories.filter((c) => c !== 'all');
   if (cats.length === 0) return 'כל השאר';
