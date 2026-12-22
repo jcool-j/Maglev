@@ -74,7 +74,7 @@ export default function InterfaceSettings() {
             onChange={(mode) => set({ mode })}
             accessibilityLabel="מצב"
           />
-          <Caption>System follows your phone.</Caption>
+          <Caption>העיצוב של המערכת תואם להגדרת המכשיר.</Caption>
         </View>
         <View style={s.block}>
           <Text style={s.label}>הדגשה</Text>
@@ -163,7 +163,7 @@ export default function InterfaceSettings() {
         />
         <ListRow
           title="סך המהירויות"
-          subtitle="Total speed and Pause all, above Transfers."
+          subtitle="המהירות הכוללת והכפתור ״השהה הכול״ מופיעים מעל ההעברות."
           accessory={
             <Toggle
               value={a.showSpeedTotals}

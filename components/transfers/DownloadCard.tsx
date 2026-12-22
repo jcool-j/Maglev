@@ -119,7 +119,7 @@ function DownloadCardImpl({ download: d, onPress, onAction: onActionProp, select
         accessibilityRole="button"
         accessibilityLabel={`${d.name}, ${status.text}, ${downloadProgressLabel(d)}${selectionMode && selected ? ", נבחר" : ''}`}
         accessibilityActions={[
-          { name: 'activate', label: selectionMode ? (selected ? 'Deselect' : 'Select') : "פתח" },
+          { name: 'activate', label: selectionMode ? (selected ? 'בטל בחירה' : 'בחר') : "פתח" },
           ...(action && !selectionMode ? [{ name: action.kind, label: action.label }] : []),
           ...(onRemove && !selectionMode ? [{ name: 'remove', label: "הסר" }] : []),
         ]}

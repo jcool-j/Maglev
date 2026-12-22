@@ -93,7 +93,7 @@ function makeMemoryStores() {
     remaining: 17,
     userLevel: 'Free',
   });
-  check('token stays only in SecretStore and status shows 17 of 20', mem.secretData.get(P.OPENSUBTITLES_TOKEN_SECRET) === 'jwt_token_xyz' && !String(mem.kvData.get(P.OPENSUBTITLES_KV_KEY)).includes('jwt_token_xyz') && P.openSubtitlesStatus(store.get(), true, now).line === 'Connected · 17 of 20 left today');
+  check('token stays only in SecretStore and status shows 17 of 20', mem.secretData.get(P.OPENSUBTITLES_TOKEN_SECRET) === 'jwt_token_xyz' && !String(mem.kvData.get(P.OPENSUBTITLES_KV_KEY)).includes('jwt_token_xyz') && P.openSubtitlesStatus(store.get(), true, now).line === 'מחובר · נותרו היום 17 מתוך 20');
 
   console.log('\nREST query mapping across media types');
   const movieQ = Search.buildQuery({ fileName: 'Dune.Part.Two.2024.1080p.WEB-DL.H264-FLUX.mkv', videoBytes: 5_000_000, hash: '8e245d9679d31e12' }, ['en', 'pt-BR']);

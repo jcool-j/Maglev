@@ -37,15 +37,15 @@ function check(name, cond) {
   m = row({ phase: 'searching' });
   check('searching: "משיג כתוביות…" + Pick now, Cancel beside it', m.line === 'משיג כתוביות…' && btn(m) === 'בחר עכשיו/pick' && cancelExtra(m));
   m = row({ phase: 'saved', language: 'en' });
-  check('saved: "English · saved" + Change, saved badge', m.line === 'English · saved' && btn(m) === 'שנה/find' && m.glyph === 'saved' && m.start === 'results');
+  check('saved: "אנגלית · נשמרו" + Change, saved badge', m.line === 'אנגלית · נשמרו' && btn(m) === 'שנה/find' && m.glyph === 'saved' && m.start === 'results');
   m = row({ phase: 'needs-pick' });
   check('needs-pick: "נמצאה התאמה קרובה" + Pick one, on results, ? badge', m.line === 'נמצאה התאמה קרובה' && btn(m) === 'בחר אחת/pick' && m.start === 'results' && m.glyph === 'needs-look');
   m = row({ phase: 'needs-pick', otherLang: 'fr' });
-  check('needs-pick in another language: "נמצאו רק בשפה French"', m.line === 'נמצאו רק בשפה French' && btn(m) === 'בחר אחת/pick');
+  check('needs-pick in another language: "נמצאו רק בשפה צרפתית"', m.line === 'נמצאו רק בשפה צרפתית' && btn(m) === 'בחר אחת/pick');
   m = row({ phase: 'none' });
   check('none: "אין התאמה עדיין" + Edit name, opens the name field', m.line === 'אין התאמה עדיין' && btn(m) === 'ערוך שם/edit-name' && m.start === 'edit-name');
   m = row({ phase: 'has-already', language: 'de' });
-  check('has-already: "כבר יש כתוביות בשפה German" + Find more', m.line === 'כבר יש כתוביות בשפה German' && btn(m) === 'מצא עוד/find');
+  check('has-already: "כבר יש כתוביות בשפה גרמנית" + Find more', m.line === 'כבר יש כתוביות בשפה גרמנית' && btn(m) === 'מצא עוד/find');
   m = row({ phase: 'offline' });
   check('offline: "ממתין לאינטרנט", no button', m.line === 'ממתין לאינטרנט' && m.button === null);
   m = row({ phase: 'limited' });
@@ -55,7 +55,7 @@ function check(name, cond) {
 
   console.log('[no request: the stored state stands in]');
   m = row({ stored: { state: 'saved', lang: 'es' } });
-  check('stored saved reads as saved, in Spanish', m.line === 'Spanish · saved' && btn(m) === 'שנה/find');
+  check('stored saved reads as saved, in Spanish', m.line === 'ספרדית · נשמרו' && btn(m) === 'שנה/find');
   m = row({ stored: { state: 'needs-look', lang: 'en' } });
   check('stored needs-look reads as needs-pick', btn(m) === 'בחר אחת/pick');
   m = row({ stored: { state: 'getting', lang: 'en' } });

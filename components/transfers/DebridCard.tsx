@@ -66,9 +66,9 @@ function DebridCardImpl({ row, onPress, onAction, selectionMode = false, selecte
         delayLongPress={SELECT_HOLD_MS}
         scaleTo={0.99}
         accessibilityRole="button"
-        accessibilityLabel={`${job.name}, ${status.text}, ${pct} percent${selectionMode && selected ? ", נבחר" : ''}`}
+        accessibilityLabel={`${job.name}, ${status.text}, ${pct} אחוזים${selectionMode && selected ? ", נבחר" : ''}`}
         accessibilityActions={[
-          { name: 'activate', label: selectionMode ? (selected ? 'Deselect' : 'Select') : "פתח" },
+          { name: 'activate', label: selectionMode ? (selected ? 'בטל בחירה' : 'בחר') : "פתח" },
           ...(action && !selectionMode ? [{ name: action.kind, label: action.label }] : []),
           ...(onRemove && !selectionMode ? [{ name: 'remove', label: debridActionLabel('remove', job.service) }] : []),
         ]}

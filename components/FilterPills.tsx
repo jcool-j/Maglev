@@ -27,7 +27,7 @@ export function FilterPills({ value, counts, onChange }: FilterPillsProps) {
       <ScrollView
         horizontal
         accessibilityRole="radiogroup"
-        accessibilityLabel="Filter"
+        accessibilityLabel="מסנן"
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.row}
         style={styles.scroll}

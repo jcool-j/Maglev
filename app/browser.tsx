@@ -1659,7 +1659,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               numberOfLines={1}
               accessible
               accessibilityRole="button"
-              accessibilityLabel={idleText ? `Address, ${idleText}` : 'Address, search or type an address'}
+              accessibilityLabel={idleText ? `כתובת: ${idleText}` : 'שורת הכתובת: חפש או הקלד כתובת'}
               accessibilityHint="הקש פעמיים כדי להקליד כתובת"
               accessibilityActions={[{ name: 'activate' }]}
               onAccessibilityAction={(e) => {
@@ -1806,8 +1806,8 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
         {hasPage ? (
           <View style={styles.overlay} pointerEvents="box-none">
             <FilesButton
-              label={`Files · ${foundCount}`}
-              accessibilityLabel={`Files, ${foundCount} found`}
+              label={`קבצים · ${foundCount}`}
+              accessibilityLabel={`קבצים: נמצאו ${foundCount}`}
               showButton={prefs.showFilesButton}
               spot={prefs.filesButtonSpot}
               onMove={(filesButtonSpot) => updateBrowserPrefs({ filesButtonSpot })}

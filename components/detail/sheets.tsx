@@ -57,10 +57,10 @@ export function RemoveFilesSheet({ visible, count, bytes, busy, error, onClose, 
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
-    <Sheet visible={visible} onClose={onClose} title={`Remove ${count} ${count === 1 ? 'file' : 'files'}?`}>
+    <Sheet visible={visible} onClose={onClose} title={count === 1 ? "להסיר קובץ אחד?" : `להסיר ${count} קבצים?`}>
       {error ? <Banner tone="danger" title={banners.detail.removeFailed.title} body={error} /> : null}
       <Text style={styles.hint}>
-        {`Deletes ${formatBytes(bytes)} from your phone and stops downloading ${count === 1 ? 'it' : 'them'}. Other files keep going.`}
+        {`הפעולה מוחקת ${formatBytes(bytes)} מהמכשיר ומפסיקה את הורדת ${count === 1 ? 'הקובץ הזה' : 'הקבצים האלה'}. שאר הקבצים ימשיכו לרדת.`}
       </Text>
       <View style={styles.stack}>
         <ButtonPair>
@@ -235,7 +235,7 @@ export function FileActionsSheet({ id, file, torrentState, pausedBy, onResume, o
       {file && !missing && !done && !streamable ? <Text style={styles.hint}>זמין אחרי שהקובץ מסיים לרדת.</Text> : null}
       {file && done && onRemove ? (
         <View style={styles.remove}>
-          <Button label="Remove file" icon="trash" variant="danger" fullWidth onPress={onRemove} />
+          <Button label="הסר קובץ" icon="trash" variant="danger" fullWidth onPress={onRemove} />
         </View>
       ) : null}
     </Sheet>

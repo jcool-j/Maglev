@@ -2,7 +2,8 @@
  * Pure helpers behind Settings > Subtitles. No React Native imports, so
  * scripts/test-subtitles-settings.js runs them in Node. The subtitle core itself lives in utils/subtitles/*.
  */
-import { LANGUAGES, defaultLanguages, languageName, phoneLocale, type LanguageInfo } from './subtitles/languages.ts';
+import { hebrewLanguageName } from './subtitles/languageDisplay.ts';
+import { LANGUAGES, defaultLanguages, phoneLocale, type LanguageInfo } from './subtitles/languages.ts';
 import { effectiveLanguages, withLanguageAt } from './subtitles/prefs.ts';
 import { listTurnedOff, providerEnabled, type ListOverrides } from './subtitles/providers/index.ts';
 import { getRegisteredOpenSubtitlesStore } from './subtitles/providers/opensubtitles.ts';
@@ -20,13 +21,13 @@ export function hasOpenSubtitlesKey(): boolean {
 
 /** "Phone language (English)": what the empty list follows. */
 export function phoneLanguageLabel(locale: string | null | undefined = phoneLocale()): string {
-  return `Phone language (${languageName(defaultLanguages(locale)[0])})`;
+  return `שפת המכשיר (${hebrewLanguageName(defaultLanguages(locale)[0])})`;
 }
 
 /** The value shown on the Languages row. */
 export function languagesValue(languages: readonly string[], locale?: string | null): string {
   if (languages.length === 0) return phoneLanguageLabel(locale);
-  const names = languages.map(languageName);
+  const names = languages.map((code) => hebrewLanguageName(code));
   return names.length <= 2 ? names.join(', ') : `${names.slice(0, 2).join(', ')} +${names.length - 2}`;
 }
 
@@ -47,7 +48,7 @@ export function toggleLanguage(list: readonly string[], code: string): string[] 
 export function pickableLanguages(chosen: readonly string[], query: string): LanguageInfo[] {
   const q = query.trim().toLowerCase();
   return LANGUAGES.filter((l) => !chosen.includes(l.code)).filter(
-    (l) => !q || l.name.toLowerCase().includes(q) || l.native.toLowerCase().includes(q) || l.code.toLowerCase() === q,
+    (l) => !q || l.name.toLowerCase().includes(q) || l.native.toLowerCase().includes(q) || hebrewLanguageName(l.code).includes(q) || l.code.toLowerCase() === q,
   );
 }
 
@@ -58,22 +59,22 @@ export function languageOrder(s: Pick<SubtitleSettings, 'languages'>, locale?: s
 
 // ---------------------------------------------------------------- sources
 
-const MATCH_LABEL = { hash: 'fingerprint', name: 'name', imdb: 'IMDb' } as const;
+const MATCH_LABEL = { hash: 'טביעת אצבע', name: 'שם', imdb: 'IMDb' } as const;
 
 /** "By fingerprint and name". */
 function matchesLine(matches: SubtitleProvider['matches']): string {
   const parts = matches.map((m) => MATCH_LABEL[m]);
-  if (parts.length === 0) return 'By name';
-  if (parts.length === 1) return `By ${parts[0]}`;
-  return `By ${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
+  if (parts.length === 0) return 'לפי שם';
+  if (parts.length === 1) return `לפי ${parts[0]}`;
+  return `לפי ${parts.slice(0, -1).join(', ')} ו-${parts[parts.length - 1]}`;
 }
 
 /** "Many languages", or up to three names and a count. */
 function languagesLine(languages: SubtitleProvider['languages']): string {
-  if (languages === 'many') return 'Many languages';
-  if (languages.length === 0) return 'Few languages';
-  const names = languages.map(languageName);
-  return names.length <= 3 ? names.join(', ') : `${names.slice(0, 3).join(', ')} and ${names.length - 3} more`;
+  if (languages === 'many') return 'שפות רבות';
+  if (languages.length === 0) return 'מעט שפות';
+  const names = languages.map((code) => hebrewLanguageName(code));
+  return names.length <= 3 ? names.join(', ') : `${names.slice(0, 3).join(', ')} ועוד ${names.length - 3}`;
 }
 
 export interface SourceRow {
@@ -119,6 +120,6 @@ export function sourceRows(
 
 /** The row value on the Settings > Subtitles page: "3 on", or "None yet" with an empty registry. */
 export function sourcesValue(rows: readonly SourceRow[]): string {
-  if (rows.length === 0) return 'None yet';
-  return `${rows.filter((r) => r.on).length} on`;
+  if (rows.length === 0) return 'אין מקורות עדיין';
+  return `${rows.filter((r) => r.on).length} במצב פעיל`;
 }

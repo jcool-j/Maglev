@@ -147,7 +147,7 @@ const nativeErr = (code) => Object.assign(new Error(code), { code });
   const off = F.toFlowError('offline');
   check('offline: "You\'re offline." / Retry', off.message === "אתה לא מחובר לאינטרנט." && off.action === 'נסה שוב' && off.actionKind === 'retry');
   const nf = F.toFlowError('nothing', { language: 'pt-BR' });
-  check('nothing found names the language / Other language', /^לא נמצאו כתוביות בשפה Portuguese \(Brazil\)\.$/.test(nf.message) && nf.action === 'שפה אחרת' && nf.actionKind === 'other-language');
+  check('nothing found names the language / Other language', /^לא נמצאו כתוביות בשפה פורטוגזית \(ברזיל\)\.$/.test(nf.message) && nf.action === 'שפה אחרת' && nf.actionKind === 'other-language');
   check('missing video: Close', F.toFlowError('missing').message === "הסרטון כבר לא שם." && F.toFlowError('missing').actionKind === 'close');
 
   console.log('[search status line]');
@@ -200,7 +200,7 @@ const nativeErr = (code) => Object.assign(new Error(code), { code });
   check('a failed save returns to the results with the error, selection kept', failedDl.phase === 'results' && failedDl.error.code === 'CANT_WRITE' && failedDl.selectedKey === 'p:1');
   const savedS = M.sheetReducer(dlS, { type: 'SAVED', fileName: 'x.en.srt', language: 'en' });
   check('saved', savedS.phase === 'saved' && savedS.savedName === 'x.en.srt');
-  check('toast text: "כתוביות בשפה English נשמרו"', F.savedToast('en') === 'כתוביות בשפה English נשמרו');
+  check('toast text: "כתוביות בשפה אנגלית נשמרו"', F.savedToast('en') === 'כתוביות בשפה אנגלית נשמרו');
   const failedSearch = M.sheetReducer(s, { type: 'SEARCH_FAILED', error: F.toFlowError('offline') });
   check('search that cannot run: failed with Retry', failedSearch.phase === 'failed' && M.sheetReducer(failedSearch, { type: 'RETRY_SEARCH' }).phase === 'searching');
   check('selecting a row clears the old error', M.sheetReducer(failedDl, { type: 'SELECT', key: 'p:1' }).error === null);

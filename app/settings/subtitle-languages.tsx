@@ -6,7 +6,8 @@ import { ThemeColors, spacing, type } from '../../constants/theme';
 import { EmptyBlock, IconButton, ListRow, SectionHeader, TextField } from '../../components/ui';
 import { Caption, Card, SettingsPage } from '../../components/settings/SettingsParts';
 import { useSubtitleSettings } from '../../components/subtitles-settings/useSubtitleSettings';
-import { languageInfo, languageName } from '../../utils/subtitles/languages';
+import { languageInfo } from '../../utils/subtitles/languages';
+import { hebrewLanguageName } from '../../utils/subtitles/languageDisplay';
 import { moveLanguage, phoneLanguageLabel, pickableLanguages, toggleLanguage } from '../../utils/subtitleSettings';
 import { subtitleSettingsCopy } from '../../constants/copy';
 
@@ -33,7 +34,7 @@ export default function SubtitleLanguagesSettings() {
             <ListRow icon="peers" title={phoneLanguageLabel()} subtitle={copy.followsPhone} />
           ) : (
             chosen.map((code, i) => {
-              const name = languageName(code);
+              const name = hebrewLanguageName(code);
               return (
                 <View key={code} style={[s.row, i > 0 && s.divider]}>
                   <Text style={s.position} accessibilityElementsHidden importantForAccessibility="no">
@@ -76,7 +77,7 @@ export default function SubtitleLanguagesSettings() {
         ) : (
           <Card>
             {pickable.map((l) => (
-              <ListRow key={l.code} title={l.name} subtitle={l.native !== l.name ? l.native : undefined} icon="plus" onPress={() => set(toggleLanguage(chosen, l.code))} accessibilityLabel={`הוספת ${l.name}`} />
+              <ListRow key={l.code} title={hebrewLanguageName(l.code)} subtitle={l.native !== hebrewLanguageName(l.code) ? l.native : undefined} icon="plus" onPress={() => set(toggleLanguage(chosen, l.code))} accessibilityLabel={`הוספת ${hebrewLanguageName(l.code)}`} />
             ))}
           </Card>
         )}

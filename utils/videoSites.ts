@@ -1,6 +1,7 @@
 // Video sites. Pure helpers: which links are video pages, and the quality list built from the format list the
 // native side reads from the page. Plain node can import this file.
 import { sizeLabel } from '../constants/format.ts';
+import { hebrewLanguageName } from './subtitles/languageDisplay.ts';
 import { videoSitesCopy } from '../constants/copy.ts';
 import type { AudioCodec, AudioSource } from './audioLadder.ts';
 import type { CodecSupport, PlaybackSupport, VideoTags } from '../modules/maglev-engine/src/MaglevEngine.types.ts';
@@ -1557,13 +1558,13 @@ export function languageName(code: string | null | undefined): string {
   try {
     const DN = (Intl as unknown as { DisplayNames?: new (l: string[], o: { type: string }) => { of(x: string): string | undefined } }).DisplayNames;
     if (DN) {
-      const name = new DN(['en'], { type: 'language' }).of(c);
+      const name = new DN(['he'], { type: 'language' }).of(c);
       if (name && name.toLowerCase() !== c.toLowerCase()) return name;
     }
   } catch {
     // Fall through to the table.
   }
-  return LANGUAGE_NAMES[c.toLowerCase().split('-')[0]] ?? c;
+  return hebrewLanguageName(c, LANGUAGE_NAMES[c.toLowerCase().split('-')[0]] ?? c);
 }
 
 /**
@@ -1575,13 +1576,13 @@ function regionalName(code: string): string | null {
   const parts = code.toLowerCase().replace(/_/g, '-').split('-');
   const rest = parts.slice(1);
   if (parts[0] === 'zh') {
-    if (rest.includes('hant') || rest.some((p) => p === 'tw' || p === 'hk' || p === 'mo')) return 'Chinese (Traditional)';
-    if (rest.includes('hans') || rest.some((p) => p === 'cn' || p === 'sg')) return 'Chinese (Simplified)';
+    if (rest.includes('hant') || rest.some((p) => p === 'tw' || p === 'hk' || p === 'mo')) return 'סינית (מסורתית)';
+    if (rest.includes('hans') || rest.some((p) => p === 'cn' || p === 'sg')) return 'סינית (מפושטת)';
   }
-  if (parts[0] === 'pt' && rest.includes('br')) return 'Portuguese (Brazil)';
-  if (parts[0] === 'pt' && rest.includes('pt')) return 'Portuguese (Portugal)';
-  if (parts[0] === 'es' && rest.includes('419')) return 'Spanish (Latin America)';
-  if (parts[0] === 'es' && rest.includes('es')) return 'Spanish (Spain)';
+  if (parts[0] === 'pt' && rest.includes('br')) return 'פורטוגזית (ברזיל)';
+  if (parts[0] === 'pt' && rest.includes('pt')) return 'פורטוגזית (פורטוגל)';
+  if (parts[0] === 'es' && rest.includes('419')) return 'ספרדית (אמריקה הלטינית)';
+  if (parts[0] === 'es' && rest.includes('es')) return 'ספרדית (ספרד)';
   return null;
 }
 

@@ -4,7 +4,7 @@
  */
 import { fileKind } from '../../utils/fileKind.ts';
 import { pickMainFile, type MainFileCandidate } from '../../utils/mainFile.ts';
-import { languageName } from '../../utils/subtitles/languages.ts';
+import { hebrewLanguageName as languageName } from '../../utils/subtitles/languageDisplay.ts';
 import { CARD_ICON_WORDS, errorCopy, FILE_NOT_STARTED, SAF_UNAVAILABLE, type ErrorCopy } from '../../utils/subtitles/copy.ts';
 import { SubtitleError, type SubtitleErrorCode } from '../../utils/subtitles/payload.ts';
 import { downloadAndPrepare, failureCode, type PreparedSubtitle, type SubtitleSourceStatus } from '../../utils/subtitles/search.ts';

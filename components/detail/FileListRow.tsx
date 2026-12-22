@@ -45,15 +45,15 @@ function FileListRowBase({ file, label = file.path, selecting, selected, hasActi
   const pct = Math.floor(frac * 100);
   const size = formatBytes(file.length);
   const iconColor = skipped ? colors.textFaint : done ? colors.success : paused ? colors.paused : colors.download;
-  const priorityWord = file.priority === 'first' ? 'download first' : skipped ? 'skipped' : 'normal priority';
+  const priorityWord = file.priority === 'first' ? 'הורדה בעדיפות ראשונה' : skipped ? 'דילוג' : 'עדיפות רגילה';
 
   return (
     <PressableScale
       onPress={() => onPress(file)}
       onLongPress={() => onLongPress(file)}
       accessibilityRole={selecting ? 'checkbox' : 'button'}
-      accessibilityLabel={`${label}, ${formatBytes(file.length)}, ${skipped ? 'skipped' : missing ? 'missing' : `${pct} percent`}, ${priorityWord}`}
-      accessibilityHint={selecting ? undefined : done && !skipped && !missing ? 'Show file options' : 'Change priority'}
+      accessibilityLabel={`${label}, ${formatBytes(file.length)}, ${skipped ? 'דילוג' : missing ? 'חסר' : `${pct} אחוזים`}, ${priorityWord}`}
+      accessibilityHint={selecting ? undefined : done && !skipped && !missing ? 'הצג אפשרויות לקובץ' : 'שנה עדיפות'}
       accessibilityState={selecting ? { checked: selected } : undefined}
       scaleTo={0.99}
       style={[styles.card, skipped && styles.cardSkipped, selected && styles.cardSelected]}
@@ -79,18 +79,18 @@ function FileListRowBase({ file, label = file.path, selecting, selected, hasActi
             ) : null}
             <Text style={styles.meta} numberOfLines={largeText ? undefined : 1}>
               {skipped ? (
-                `Skipped · ${size}`
+                `דילוג · ${size}`
               ) : missing ? (
-                `Missing · ${size}`
+                `חסר · ${size}`
               ) : done ? (
                 <>
-                  <Text style={styles.metaDone}>Done</Text>
+                  <Text style={styles.metaDone}>הושלם</Text>
                   {` · ${size}`}
                 </>
               ) : paused ? (
                 <>
                   {`${pct}% · `}
-                  <Text style={styles.metaPaused}>Paused</Text>
+                  <Text style={styles.metaPaused}>מושהה</Text>
                   {` · ${size}`}
                 </>
               ) : (
@@ -112,7 +112,7 @@ function FileListRowBase({ file, label = file.path, selecting, selected, hasActi
       </View>
       {!skipped && !done && !missing ? (
         <View style={styles.bar}>
-          <ProgressBar progress={frac} tone={paused ? 'paused' : 'download'} resetKey={`${file.index}:${file.path}`} accessibilityLabel={`${pct} percent`} />
+          <ProgressBar progress={frac} tone={paused ? 'paused' : 'download'} resetKey={`${file.index}:${file.path}`} accessibilityLabel={`${pct} אחוזים`} />
         </View>
       ) : null}
     </PressableScale>

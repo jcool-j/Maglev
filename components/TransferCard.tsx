@@ -179,7 +179,7 @@ function TransferCardImpl({
   const playRight = spacing.sm + (action ? touch.min : 0);
   const a11yActions = [
     // "Open" belongs to the file when the card has that button, so the two actions never read the same.
-    { name: "activate", label: selectionMode ? (selected ? "Deselect" : "Select") : action?.kind === "open" ? "Details" : "פתח" },
+    { name: "activate", label: selectionMode ? (selected ? "בטל בחירה" : "בחר") : action?.kind === "open" ? "פרטים" : "פתח" },
     ...(canAct && action ? [{ name: action.kind, label: action.label }] : []),
     // Remove from the list (files kept, Undo) is always offered to screen readers, whatever the swipe setting says.
     ...(onRemove && !selectionMode && !actionBusy && !moving ? [{ name: "remove", label: "הסר" }] : []),

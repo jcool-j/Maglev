@@ -34,7 +34,7 @@ export function ProviderSection({ onExpireCards }: { onExpireCards?: () => void 
   const custom = preset.local;
 
   const sentLine = (id: string) =>
-    id === 'custom' ? 'Sent to the address you entered.' : `Your questions and the downloads you ask about are sent to ${providerName(id)}.`;
+    id === 'custom' ? 'המידע יישלח לכתובת שהזנת.' : `השאלות שלך והפרטים על ההורדות ששאלת עליהן נשלחים אל ${providerName(id)}.`;
 
   if (state.kind === 'awaitingCode' || state.kind === 'exchanging') {
     return (
@@ -51,7 +51,7 @@ export function ProviderSection({ onExpireCards }: { onExpireCards?: () => void 
     return (
       <Card>
         <View style={s.body}>
-          <Text style={s.title}>{saved.local ? 'Your server' : saved.label}</Text>
+          <Text style={s.title}>{saved.local ? 'השרת שלך' : saved.label}</Text>
           <Text style={s.mono} numberOfLines={1}>
             {modelDisplayName({ presetId: p.saved.preset, model: p.saved.model, modelName: p.saved.modelName })}
           </Text>

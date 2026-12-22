@@ -101,7 +101,7 @@ export function SpeedLimitSheet({ visible, onClose, limits, onChange, mode = 'bo
     <>
       <Sheet visible={visible && custom === null} onClose={onClose} title="מגבלת מהירות" subtitle={mode === 'download' ? 'להורדה הזאת בלבד' : 'לtorrent הזה בלבד'}>
         <SliderSetting
-          label="Download limit"
+          label="מגבלת הורדה"
           stops={SPEED_STOPS}
           value={bpsToMb(shown.downBps)}
           format={formatLimitMb}
@@ -112,7 +112,7 @@ export function SpeedLimitSheet({ visible, onClose, limits, onChange, mode = 'bo
         />
         {mode !== 'download' ? (
           <SliderSetting
-            label="Upload limit"
+            label="מגבלת העלאה"
             stops={SPEED_STOPS}
             value={bpsToMb(shown.upBps)}
             format={formatLimitMb}
@@ -129,7 +129,7 @@ export function SpeedLimitSheet({ visible, onClose, limits, onChange, mode = 'bo
       <InputSheet
         visible={visible && custom !== null}
         title={custom === 'up' ? 'מגבלת העלאה מותאמת אישית' : 'מגבלת הורדה מותאמת אישית'}
-        subtitle="Enter a speed from 0.1 to 1000 MB/s. Drag the slider to the right end for No limit."
+        subtitle="הזן מהירות בין 0.1 ל-1000 MB/s. כדי לבטל את המגבלה, גרור את המחוון עד הקצה."
         initial={custom && bps(custom) > 0 ? String(parseFloat(bpsToMb(bps(custom)).toFixed(2))) : ''}
         unit="MB/s"
         numeric

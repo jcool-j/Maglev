@@ -95,7 +95,7 @@ export function stepsSummary(steps: ProgressStep[]): string {
     }
   }
   const failed = steps.filter((s) => s.state === 'failed').length;
-  if (parts.length > 3) parts.splice(3, parts.length - 3, `${parts.length - 3} more`);
+  if (parts.length > 3) parts.splice(3, parts.length - 3, `ועוד ${parts.length - 3}`);
   if (failed > 0) parts.push(failed === 1 ? '1 step failed' : `${failed} steps failed`);
   return parts.join(' · ');
 }
@@ -246,12 +246,12 @@ export function parseLight(text: string): Block[] {
 
 /** One-tap prompts on the empty chat. */
 export const SUGGESTIONS: readonly string[] = [
-  "What's new in movies this week?",
-  'Popular shows right now',
-  'Why is my download stuck?',
-  'What does WEB-DL mean?',
-  'Suggest a good book to read',
-  'How do I download a game?',
+  "אילו סרטים חדשים יצאו השבוע?",
+  'אילו סדרות פופולריות עכשיו?',
+  'למה ההורדה שלי תקועה?',
+  'מה פירוש WEB-DL?',
+  'תציע לי ספר טוב לקרוא',
+  'איך מורידים משחק?',
 ];
 
 /** 950 -> "950", 12400 -> "12.4k", 2300000 -> "2.3M". */
@@ -321,39 +321,39 @@ export function questionLabel(question: string, answered?: string): string {
 
 // ---------------------------------------------------------------- "What the Assistant can do" sheet
 
-export const CAPABILITIES_TITLE = 'What the Assistant can do';
+export const CAPABILITIES_TITLE = 'מה העוזר יכול לעשות';
 
 export const CAN_DO: readonly string[] = [
-  'Find something to download and compare the copies: quality, size and how many people are sharing.',
-  'Explain the words in file names, like WEB-DL or x265.',
-  'Look inside a download before you add it.',
-  'Check on your downloads and say why one is stuck.',
-  'Get an add, pause, file choice or removal ready for you to confirm.',
-  'Take you to the right screen or setting.',
+  'למצוא תוכן להורדה ולהשוות בין עותקים לפי איכות, גודל ומספר המשתפים.',
+  'להסביר מונחים בשמות קבצים, כמו WEB-DL או x265.',
+  'לבדוק מה כלול בהורדה לפני שמוסיפים אותה.',
+  'לבדוק את ההורדות ולהסביר למה הורדה נתקעה.',
+  'להכין להוספה, להשהיה, לבחירת קבצים או להסרה, כדי שתוכל לאשר.',
+  'לפתוח את המסך או את ההגדרה המתאימים.',
 ];
 
 export const CANT_DO: readonly string[] = [
-  'Change anything without your tap. Every change is a card you confirm.',
-  'Remember earlier chats. Leaving Maglev or tapping Clear ends the chat.',
-  'Know the newest releases from memory. It searches for those.',
-  "Tell you a file is safe, or what's legal where you live.",
+  'לבצע שינוי בלי אישורך. כל שינוי מוצג בכרטיס שמחכה לאישור שלך.',
+  'לזכור שיחות קודמות. יציאה מ-Maglev או בחירה ב„נקה” מסיימת את השיחה.',
+  'לדעת מה יצא לאחרונה בלי לחפש. לשם כך העוזר מבצע חיפוש.',
+  "לקבוע שקובץ בטוח או מה חוקי במקום מגוריך.",
 ];
 
 export const CAPABILITIES_NOTE =
-  'Free models are small. They can misread a question, stop early or pick the wrong result. Check every card before you confirm.';
+  'מודלים חינמיים קטנים עלולים להבין שאלה לא נכון, לעצור באמצע או לבחור תוצאה לא מתאימה. בדוק כל כרטיס לפני האישור.';
 
 /** The collapsed "Technical details" lines. `contextLabel` is optional and skipped when empty. */
 export function capabilitiesFacts(info: { modelName?: string; providerName: string; contextLabel?: string }): string[] {
-  const model = info.modelName?.trim() || (/openrouter/i.test(info.providerName) ? 'Auto (any free model)' : "the provider's default model");
-  const context = info.contextLabel?.trim() ? ` Context ${info.contextLabel.trim()}.` : '';
+  const model = info.modelName?.trim() || (/openrouter/i.test(info.providerName) ? 'אוטומטי (כל מודל חינמי)' : "ברירת המחדל של הספק");
+  const context = info.contextLabel?.trim() ? ` אורך הקשר: ${info.contextLabel.trim()}.` : '';
   return [
-    `Model: ${model} on ${info.providerName}.${context}`,
-    'Each message can use up to 6 model requests, 8 tool calls and 2 cards, only 1 of which can delete.',
-    'Tools: search by title, list what is new or popular, look inside a result, list downloads, ask you a question, open a screen, propose an add, propose a change.',
-    'The model only sees names, sizes, sharing counts and file lists from the search sources you turned on, and the names of your downloads. It never sees your files.',
-    'Every fact on a card is worked out by Maglev, not the model, and every tool call is checked before it runs.',
-    'Smaller models sometimes answer without searching, make up details in their text, or send a broken tool call. Maglev rejects broken calls; the text can still be wrong.',
-    "OpenRouter's free models are rate limited (about 20 requests a minute, and 50 a day on accounts with less than $10 of credit), and one message can use several requests.",
+    `מודל: ${model} דרך ${info.providerName}.${context}`,
+    'לכל הודעה אפשר להשתמש בעד 6 בקשות למודל, 8 הפעלות כלים ו-2 כרטיסים. רק אחד מהכרטיסים יכול למחוק.',
+    'כלים: חיפוש לפי כותרת, הצגת חדש או פופולרי, בדיקת תוכן של תוצאה, הצגת הורדות, שאלת שאלה, פתיחת מסך והצעה להוספה או לשינוי.',
+    'המודל רואה רק שמות, גדלים, מספרי משתפים ורשימות קבצים ממקורות החיפוש שהפעלת, ואת שמות ההורדות שלך. אין לו גישה לקבצים עצמם.',
+    'הנתונים בכרטיסים נקבעים על ידי Maglev ולא על ידי המודל. כל הפעלה של כלי נבדקת לפני שהיא מתבצעת.',
+    'מודלים קטנים לפעמים עונים בלי לחפש, ממציאים פרטים או שולחים בקשה לא תקינה לכלי. Maglev דוחה בקשות לא תקינות, אבל הטקסט עדיין עלול להיות שגוי.',
+    "למודלים החינמיים של OpenRouter יש מגבלת קצב (כ-20 בקשות בדקה ו-50 ביום בחשבונות עם פחות מ-10 דולר בזיכוי). הודעה אחת יכולה לצרוך כמה בקשות.",
   ];
 }
 

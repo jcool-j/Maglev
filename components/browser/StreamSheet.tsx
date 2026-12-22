@@ -329,7 +329,7 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', all
           )}
           <View style={styles.actions}>
             <Button
-              label="Copy link"
+              label="העתק קישור"
               icon={copiedNow ? 'check' : 'copy'}
               variant="ghost"
               onPress={() => {
@@ -338,10 +338,10 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', all
               disabled={adding}
             />
             {phase === 'error' ? (
-              canRetry ? <Button label="Try again" onPress={() => setTries((n) => n + 1)} /> : <Button label="Close" onPress={onClose} />
+              canRetry ? <Button label="נסה שוב" onPress={() => setTries((n) => n + 1)} /> : <Button label="סגור" onPress={onClose} />
             ) : (
               <View style={styles.startCell}>
-                <MorphButton label="Start" morphed={adding && !queuedAdd} disabled={phase !== 'ready' || !variant || doesntFit || save.blocked} onPress={() => void start()} />
+                <MorphButton label="התחל" morphed={adding && !queuedAdd} disabled={phase !== 'ready' || !variant || doesntFit || save.blocked} onPress={() => void start()} />
               </View>
             )}
           </View>

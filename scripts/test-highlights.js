@@ -146,7 +146,7 @@ function check(name, cond, extra) {
   const d = TL.dustAt(TM.IMPACT_MS + 220, -7, -2);
   check('dust pixels (4, two each side) kick outward along the edge and are gone after 220 ms', HM.dust.length === 4 && near(d.x, -7, 1e-6) && near(d.y, -2, 1e-6) && d.opacity === 0 && TL.dustAt(TM.IMPACT_MS - 1, -7, -2).opacity === 0 && TL.dustAt(TM.IMPACT_MS + 10, -7, -2).opacity === 1 && HM.dust.slice(0, 2).every((q) => q[0] < 0 && q[1] < 0) && HM.dust.slice(2).every((q) => q[0] > 0 && q[1] > 0));
   check('sparks start at 700, 730 and 760 ms, popping in three steps to 1.25x and settling at 1x', TL.sparkAt(699, 0).opacity === 0 && TL.sparkAt(770, 1).opacity > 0 && TL.sparkAt(729, 1).opacity === 0 && TL.sparkAt(760 + 180, 2).scale === 1 && near(TL.sparkAt(700 + 108, 0).scale, 1.25, 1e-6) && TL.sparkAt(700 + 30, 0).scale < 0.7);
-  check('the badge words come from the version key: NEW and 0.28', B.badgeParts('0.28').label === 'NEW' && B.badgeParts('0.28').version === '0.28' && /badgeParts\(version\)/.test(read('components/highlight/Station.tsx')));
+  check('the badge words come from the version key: NEW and 0.28', B.badgeParts('0.28').label === 'חדש' && B.badgeParts('0.28').version === '0.28' && /badgeParts\(version\)/.test(read('components/highlight/Station.tsx')));
 
   console.log('[timeline: the words]');
   const r = [0, 1, 2, 3, 4, 5].map((i) => HM.riseStart + HM.riseGap * i);

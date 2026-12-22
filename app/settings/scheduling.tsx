@@ -148,7 +148,7 @@ export default function SchedulingSettings() {
               <ListRow
                 key={r.id}
                 title={`${r.start}–${r.end} · ${actionLabel(r)}`}
-                subtitle={`${daysLabel(r.days)}${isAllDay(r) ? ' · All day' : isOvernight(r) ? ' · Overnight' : ''}`}
+                subtitle={`${daysLabel(r.days)}${isAllDay(r) ? ' · כל היום' : isOvernight(r) ? ' · לאורך הלילה' : ''}`}
                 onPress={() => setEditing({ rule: r, isNew: false })}
               />
             ))}

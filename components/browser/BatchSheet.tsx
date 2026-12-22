@@ -67,7 +67,7 @@ export function BatchSheet({ items, onClose, onStart }: { items: FoundItem[] | n
           <Button label={queueCopy.addToQueue} variant="secondary" fullWidth disabled={list.length === 0} onPress={() => start(true)} />
           <ButtonPair>
             <Button label="התחל" fullWidth disabled={doesntFit || list.length === 0} onPress={() => start(false)} />
-            <Button label="Cancel" variant="ghost" fullWidth onPress={onClose} />
+            <Button label="ביטול" variant="ghost" fullWidth onPress={onClose} />
           </ButtonPair>
         </View>
       </View>

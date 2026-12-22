@@ -133,7 +133,7 @@ export function actionLabel(r: ScheduleRule): string {
   const parts: string[] = [];
   if (r.downBps) parts.push(`הורדה: ${speedLabel(r.downBps)}`);
   if (r.upBps) parts.push(`העלאה: ${speedLabel(r.upBps)}`);
-  return `Limit ${parts.join(', ') || 'none'}`;
+  return parts.length ? `מגבלות מהירות: ${parts.join(', ')}` : 'ללא מגבלה';
 }
 
 export function daysLabel(days: number[]): string {
@@ -150,7 +150,7 @@ export function scheduleSummary(s: ScheduleConfig): string {
   if (s.rules.length === 0) return "אין כללים";
   if (s.rules.length === 1) {
     const r = s.rules[0];
-    return `${r.action === 'pause' ? 'Pause' : 'Limit'} ${r.start}–${r.end}`;
+    return `${r.action === 'pause' ? 'השהיה' : 'מגבלת מהירות'} ${r.start}–${r.end}`;
   }
   return `${s.rules.length} כללים`;
 }

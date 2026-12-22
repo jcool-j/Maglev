@@ -56,7 +56,7 @@ export const PRESETS: readonly ProviderPreset[] = [
     // for openrouter/free (router, 200k context) and google/gemma-4-31b-it:free. openai/gpt-5-nano is paid and has tools.
     defaultModel: 'openrouter/free',
     models: [
-      { id: 'openrouter/free', label: 'Auto (any free model)', free: true },
+      { id: 'openrouter/free', label: 'אוטומטי (כל מודל חינמי)', free: true },
       { id: 'google/gemma-4-31b-it:free', label: 'Gemma 4 31B', free: true },
       { id: 'openai/gpt-5-nano', label: 'GPT-5 Nano', free: false },
     ],
@@ -82,7 +82,7 @@ export const PRESETS: readonly ProviderPreset[] = [
   },
   {
     id: 'anthropic',
-    label: 'Anthropic (compatible)',
+    label: 'Anthropic (תואם)',
     baseUrl: 'https://api.anthropic.com/v1/',
     defaultModel: 'claude-haiku-5-5',
     // Claude models support tool use: https://platform.claude.com/docs/en/about-claude/models/overview (no free tier).
@@ -113,7 +113,7 @@ export const PRESETS: readonly ProviderPreset[] = [
   },
   {
     id: 'gemini',
-    label: 'Gemini (OpenAI-compatible)',
+    label: 'Gemini (תואם ל-OpenAI)',
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/',
     defaultModel: 'gemini-2.5-flash-lite',
     // Both are on https://ai.google.dev/gemini-api/docs/pricing with a free tier (checked 2026-11-12); function calling is supported.
@@ -128,7 +128,7 @@ export const PRESETS: readonly ProviderPreset[] = [
   },
   {
     id: 'custom',
-    label: 'Custom (Ollama on your network)',
+    label: 'מותאם אישית (Ollama ברשת שלך)',
     // No default. On a phone, localhost is the phone; the user types the computer's address.
     baseUrl: '',
     defaultModel: 'llama3.1',

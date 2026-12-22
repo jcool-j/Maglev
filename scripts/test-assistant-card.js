@@ -66,7 +66,7 @@ async function main() {
   // Extra tests from the spec.
   // A card for a removed torrent expires (the caller sends EXPIRE when the torrent is gone).
   const gone = m.cardStep(at('proposed'), { type: 'EXPIRE' }).state;
-  check('card for a removed torrent expires and shows the fixed caption', gone.kind === 'expired' && gone.caption === 'Expired. Ask again for a fresh plan.', JSON.stringify(gone));
+  check('card for a removed torrent expires and shows the fixed caption', gone.kind === 'expired' && gone.caption === 'תוקף ההצעה פג. אפשר לבקש הצעה חדשה.', JSON.stringify(gone));
 
   // Admission failure keeps the card proposed with the reason.
   const refused = m.cardStep(at('confirming'), { type: 'REVALIDATED', ok: false, reason: 'needs 4.1 GB, 2.2 GB free' }).state;

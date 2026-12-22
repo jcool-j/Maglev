@@ -62,16 +62,16 @@ export function ModelPicker({
     const toRow = (m: ModelEntry): Row => ({
       id: m.id,
       name: shortModelName(m.name),
-      detail: [contextLabel(m.contextLength), 'Uses tools'].filter(Boolean).join(' · '),
+      detail: [contextLabel(m.contextLength), 'תומך בכלים'].filter(Boolean).join(' · '),
     });
     const source = list ? (tab === 'free' ? list.free : list.paid) : [];
     const out: Row[] = [];
-    if (tab === 'free') out.push({ id: AUTO_MODEL.id, name: AUTO_MODEL.name, detail: 'Maglev lets OpenRouter pick a free model · Uses tools' });
+    if (tab === 'free') out.push({ id: AUTO_MODEL.id, name: AUTO_MODEL.name, detail: 'OpenRouter בוחר מודל חינמי עבור Maglev · תומך בכלים' });
     for (const m of source) out.push(toRow(m));
     const found = q ? out.filter((r) => r.name.toLowerCase().includes(q) || r.id.toLowerCase().includes(q)) : out;
     // A typed model id that is not on the list can still be used.
     if (q && /^[^\s/]+\/[^\s]+$/.test(query.trim()) && !out.some((r) => r.id.toLowerCase() === q)) {
-      found.push({ id: query.trim(), name: query.trim(), detail: 'Use this model name' });
+      found.push({ id: query.trim(), name: query.trim(), detail: 'שימוש בשם המודל הזה' });
     }
     return found;
   }, [list, tab, query]);
@@ -93,7 +93,7 @@ export function ModelPicker({
         value={displayName}
         onPress={() => setOpen(true)}
         disabled={!editable}
-        accessibilityLabel={`Model, ${displayName}`}
+        accessibilityLabel={`מודל: ${displayName}`}
         accessibilityHint="פותח את רשימת המודלים"
         testID="assistant-model-picker"
       />
@@ -102,8 +102,8 @@ export function ModelPicker({
           <Field label="חיפוש" value={query} onChangeText={setQuery} placeholder="שם או ספק/שם" testID="assistant-model-search" />
           <SegmentedControl
             options={[
-              { value: 'free', label: 'Free' },
-              { value: 'paid', label: 'Paid' },
+              { value: 'free', label: 'חינם' },
+              { value: 'paid', label: 'בתשלום' },
             ]}
             value={tab}
             onChange={setTab}

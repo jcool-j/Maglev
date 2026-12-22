@@ -52,7 +52,7 @@ function check(name, cond) {
   check('an unreadable name shows the file name without its extension', rows.some((r) => r.main === 'extras behind the scenes'));
   check('the title is dropped when the name has none, and release tags are not a title', S.episodeLabel('The.Mentalist.S02E02.720p.HDTV.x264-CTU.mkv') === 'S02E02' && S.episodeLabel('Show.S01E05-GRP.mkv') === 'S01E05' && S.episodeLabel('Show S01E05 Pilot.mkv') === 'S01E05 · Pilot');
   check('second line: size, then the result in words', rows[0].detail === '1.0 GB · התאמה קרובה · בחר');
-  check('saved names its language', rows.find((r) => r.phase === 'saved').detail.endsWith('נשמר · English'));
+  check('saved names its language', rows.find((r) => r.phase === 'saved').detail.endsWith('נשמר · אנגלית'));
   check('result words: none, getting, waiting, failed', S.episodeWord('none', null) === 'לא נמצא · ערוך שם' && S.episodeWord('searching', null) === 'משיג כתוביות…' && S.episodeWord('queued', null) === 'ממתין לקובץ' && S.episodeWord('failed', null) === 'המקורות לא ענו');
   check('saved with no known language says "Saved"', S.episodeWord('saved', null) === 'נשמר');
   check('a row without a known size shows only the words', rows.find((r) => r.phase === 'queued').detail === 'ממתין לקובץ');

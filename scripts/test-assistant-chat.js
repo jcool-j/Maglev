@@ -784,7 +784,7 @@ async function main() {
     finish({ ok: false, code: 'DISK_FULL', message: 'Storage full.' });
     await settle();
     const old = cards().find((c) => c.id === c1.id).state;
-    check('the superseded card that fails ends as expired with the plain caption', old.kind === 'expired' && old.caption === 'A newer card replaced this one.', old);
+    check('the superseded card that fails ends as expired with the plain caption', old.kind === 'expired' && old.caption === 'כרטיס חדש החליף את הכרטיס הזה.', old);
     s.chat().dismiss(c2.id);
     await settle();
     check('the newer card still works', cards().find((c) => c.id === c2.id).state.kind === 'dismissed');

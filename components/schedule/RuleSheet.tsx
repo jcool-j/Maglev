@@ -25,7 +25,7 @@ function TimeButton({ label, value, onPress }: { label: string; value: string; o
     <PressableScale
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${label} time ${value}`}
+      accessibilityLabel={`${label}: ${value}`}
       style={() => [styles.time]}
     >
       <Text style={styles.timeLabel}>{label}</Text>
@@ -63,7 +63,7 @@ export function RuleSheet({ visible, rule, isNew, onClose, onSave, onDelete }: R
       : null;
 
   return (
-    <Sheet visible={visible} onClose={onClose} title={isNew ? 'New rule' : 'Edit rule'} scroll={false}>
+    <Sheet visible={visible} onClose={onClose} title={isNew ? 'כלל חדש' : 'עריכת כלל'} scroll={false}>
       <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <Text style={styles.label}>ימים</Text>
         <View style={styles.wrap}>
@@ -93,13 +93,13 @@ export function RuleSheet({ visible, rule, isNew, onClose, onSave, onDelete }: R
         {draft.action === 'limit' ? (
           <>
             <Text style={styles.label}>מגבלת הורדה</Text>
-            <View style={styles.wrap} accessibilityRole="radiogroup" accessibilityLabel="Download limit">
+            <View style={styles.wrap} accessibilityRole="radiogroup" accessibilityLabel="מגבלת הורדה">
               {LIMIT_PRESETS.map((p) => (
                 <Chip key={p.bps} label={p.label} role="radio" selected={(draft.downBps ?? 0) === p.bps} onPress={() => setDraft((r) => ({ ...r, downBps: p.bps }))} />
               ))}
             </View>
             <Text style={styles.label}>מגבלת העלאה</Text>
-            <View style={styles.wrap} accessibilityRole="radiogroup" accessibilityLabel="Upload limit">
+            <View style={styles.wrap} accessibilityRole="radiogroup" accessibilityLabel="מגבלת העלאה">
               {LIMIT_PRESETS.map((p) => (
                 <Chip key={p.bps} label={p.label} role="radio" selected={(draft.upBps ?? 0) === p.bps} onPress={() => setDraft((r) => ({ ...r, upBps: p.bps }))} />
               ))}
@@ -118,7 +118,7 @@ export function RuleSheet({ visible, rule, isNew, onClose, onSave, onDelete }: R
       </ScrollView>
       <TimePickerSheet
         visible={picking !== null}
-        title={picking === 'start' ? 'Start time' : 'End time'}
+        title={picking === 'start' ? 'שעת התחלה' : 'שעת סיום'}
         value={picking === 'end' ? draft.end : draft.start}
         onClose={() => setPicking(null)}
         onSubmit={(v) => {

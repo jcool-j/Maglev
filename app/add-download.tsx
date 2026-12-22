@@ -914,14 +914,14 @@ export default function AddDownloadScreen() {
           />
         ) : null}
         <View style={styles.captionRow}>
-          <Text style={styles.caption}>Some video links can fail. If this one does,</Text>
+          <Text style={styles.caption}>יש קישורי וידאו שלא עובדים. אם זה קורה,</Text>
           <PressableScale
             onPress={openBugReport}
             hitSlop={{ top: 14, bottom: 14, left: 8, right: 8 }}
             accessibilityRole="link"
             accessibilityLabel="דווח על באג"
           >
-            <Text style={styles.captionLink}>report it.</Text>
+            <Text style={styles.captionLink}>דווח על הבעיה.</Text>
           </PressableScale>
         </View>
         <SaveToCard save={save} disabled={adding} />

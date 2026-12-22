@@ -259,11 +259,11 @@ export const SEARCH_ADD_SOURCES = "הוסף מקורות";
 export const offSourcesSentence = (k: number): string => (k === 1 ? "עוד מקור אחד כבוי." : `${k} מקורות נוספים כבויים.`);
 
 export const empty = {
-  settingsFeedRules: { title: 'No rules yet', body: 'A rule picks which new items to download.' },
-  settingsFeedRulesNoFeeds: { title: 'No feeds followed', body: 'Add a feed in Feeds first, then make a rule here.' },
-  settingsScheduleRules: { title: 'No rules yet', body: 'Add one to pause or limit speed at certain times.' },
-  settingsSourcesNoneOn: { title: 'No sources on', body: 'Turn on a source below.' },
-  settingsSourcesNoneCover: (category: string) => ({ title: 'Nothing covers this', body: `No source that's on covers ${category}.` }),
+  settingsFeedRules: { title: 'אין עדיין כללים', body: 'כלל קובע אילו פריטים חדשים להוריד.' },
+  settingsFeedRulesNoFeeds: { title: 'אין פידים במעקב', body: 'הוסף פיד בלשונית פידים, ואז צור כאן כלל.' },
+  settingsScheduleRules: { title: 'אין עדיין כללים', body: 'הוסף כלל כדי להשהות הורדות או להגביל מהירות בשעות מסוימות.' },
+  settingsSourcesNoneOn: { title: 'אין מקורות פעילים', body: 'הפעל מקור מהרשימה שלמטה.' },
+  settingsSourcesNoneCover: (category: string) => ({ title: 'אין מקור מתאים', body: `אין מקור פעיל שמכסה את הקטגוריה ${category}.` }),
   statsCargo: { title: "שום דבר לא הסתיים כאן", body: "הורדות שהסתיימו בטווח הזה יופיעו כאן, לפי המקור שלהן." },
   statsSites: { title: "אין אתרים עדיין", body: "הורדות מאתרי וידאו, מקישורים ומהדפדפן מציגות כאן את האתר שלהן. ל-torrents אין." },
   statsQuality: { title: "אין הורדות מאתרים עדיין", body: "בחר איכות כשאתה מוריד מאתר וידאו והיא תופיע כאן." },
@@ -1075,7 +1075,7 @@ export const sortByTypeCopy = {
     action: 'שינוי שם',
   },
   renameSheet: {
-    title: (folderName: string) => `שנה את שם התיקייה ${folderName} folder`,
+    title: (folderName: string) => `שינוי שם התיקייה ${folderName}`,
     label: "שם התיקייה",
     help: "קבצים שכבר בתיקייה הישנה נשארים שם.",
     rename: "שנה שם",
@@ -1095,10 +1095,10 @@ export const sortByTypeCopy = {
       `אי אפשר להשתמש בתיקייה ${folderName}, ולכן זה הולך ל-${rootName}.`,
   },
   transferRow: {
-    savedToRoot: (rootName: string) => `הסתיים · נשמר בתיקייה ${rootName} folder`,
+    savedToRoot: (rootName: string) => `הסתיים · נשמר בתיקייה ${rootName}`,
   },
   detailBanner: {
-    title: (rootName: string) => `נשמר בתיקייה ${rootName} folder`,
+    title: (rootName: string) => `נשמר בתיקייה ${rootName}`,
     body: (folderName: string) => `Maglev לא הצליח לכתוב ב-${folderName}, ולכן שמר כאן.`,
   },
 } as const;
@@ -1363,7 +1363,7 @@ export const snapchatCopy = {
 export const quickShareCopy = {
   setting: {
     title: "התחל מיד הורדות מקישורים ששותפו",
-    subtitle: 'Magnets, torrent files and file links from other apps start at once, with all their files. With a default debrid service, magnets go there instead. Web pages still ask.',
+    subtitle: 'קישורי magnet, קובצי torrent וקישורים לקבצים מאפליקציות אחרות מתחילים מיד, עם כל הקבצים. אם יש שירות debrid כברירת מחדל, קישורי magnet נשלחים אליו. דפי אינטרנט עדיין דורשים אישור.',
   },
   gettingDetails: "מקבל פרטים…",
   magnetName: "קישור magnet",
@@ -1499,9 +1499,9 @@ export const watchCopy = {
   title: "מעקבים",
   rowTitle: "מעקבים",
   rowValue: (n: number) => (n === 0 ? "אין" : n === 1 ? "כותר אחד" : `${n} כותרים`),
-  intro: 'Get told when a new copy of a title shows up.',
-  emptyTitle: 'Not watching anything',
-  empty: 'Search for a title and tap Watch.',
+  intro: 'קבל התראה כשיתפרסם עותק חדש של כותר.',
+  emptyTitle: 'אין פריטים במעקב',
+  empty: 'חפש כותר והקש על ״עקוב״.',
   watchButton: "עקוב",
   watchHint: "עקוב אחרי החיפוש הזה",
   watching: (q: string) => `עוקב אחרי "${q}"`,
@@ -1756,8 +1756,8 @@ export const subtitleSettingsCopy = {
     emptyBody: "מקורות מגיעים עם עדכוני האפליקציה והרשימות.",
     on: (n: number) => `פועל · ${n}`,
     off: "כבוי",
-    nothingOnTitle: 'No sources on',
-    nothingOn: 'Turn on a source below.',
+    nothingOnTitle: 'אין מקורות פעילים',
+    nothingOn: 'הפעל מקור מהרשימה שלמטה.',
     footer: "Maglev לא מארח כתוביות. המקורות הם אתרי צד שלישי.",
     listLine: (when: string) => `רשימת מקורות: ${when}`,
     toggle: (name: string) => `השתמש ב-${name} לכתוביות`,

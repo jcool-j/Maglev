@@ -12,7 +12,8 @@ import { listSubtitleEntries } from '../../utils/lists';
 import { enabledProviders, providerEnabled } from '../../utils/subtitles/providers';
 import { buildQuery, searchSubtitles, type PreparedSubtitle } from '../../utils/subtitles/search';
 import { acceptPrivacy, effectiveLanguages, needsPrivacyNotice } from '../../utils/subtitles/prefs';
-import { LANGUAGES, languageName } from '../../utils/subtitles/languages';
+import { LANGUAGES } from '../../utils/subtitles/languages';
+import { hebrewLanguageName as languageName } from '../../utils/subtitles/languageDisplay';
 import {
   CANCEL_EDIT_BUTTON,
   CLEAR_NAME_LABEL,
@@ -486,8 +487,8 @@ export function SubtitleSheet({ target, onClose, initial = 'results' }: Props) {
             {LANGUAGES.map((l) => (
               <ListRow
                 key={l.code}
-                title={l.name}
-                subtitle={l.native !== l.name ? l.native : undefined}
+                title={languageName(l.code)}
+                subtitle={l.native !== languageName(l.code) ? l.native : undefined}
                 selected={l.code === state.language}
                 onPress={() => {
                   setPicker(false);

@@ -50,7 +50,7 @@ export const ProposalCard = memo(function ProposalCard({ view, state, onConfirm,
   }
 
   const working = state.kind === 'confirming' || state.kind === 'executing';
-  const confirmLabel = state.kind === 'confirming' ? 'Checking…' : state.kind === 'executing' ? 'Working…' : state.kind === 'failed' ? 'Try again' : view.confirmLabel;
+  const confirmLabel = state.kind === 'confirming' ? 'Checking…' : state.kind === 'executing' ? 'Working…' : state.kind === 'failed' ? 'ניסיון חוזר' : view.confirmLabel;
   const problem = state.kind === 'failed' ? state.error : state.reason;
 
   const onConfirmPress = () => {

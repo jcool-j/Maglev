@@ -97,25 +97,25 @@ export function openSubtitlesStatus(
     return {
       configured: false,
       title: 'הוספת OpenSubtitles',
-      line: 'Needs a free API key',
+      line: 'נדרש מפתח API חינמי',
       tone: 'normal',
     };
   }
   if (prefs.keyState === 'checking') {
-    return { configured: true, title: 'OpenSubtitles', line: 'Checking API key…', tone: 'normal' };
+    return { configured: true, title: 'OpenSubtitles', line: 'בודק את מפתח ה-API…', tone: 'normal' };
   }
   if (prefs.keyState === 'rejected') {
-    return { configured: true, title: 'OpenSubtitles', line: 'Key rejected · Tap to fix', tone: 'danger' };
+    return { configured: true, title: 'OpenSubtitles', line: 'המפתח נדחה · הקש לתיקון', tone: 'danger' };
   }
   if (!sourceEnabled) {
-    return { configured: true, title: 'OpenSubtitles', line: 'Turned off', tone: 'normal' };
+    return { configured: true, title: 'OpenSubtitles', line: 'כבוי', tone: 'normal' };
   }
   const q = effectiveAllowance(prefs, now);
   if (q.state === 'exhausted') {
     return {
       configured: true,
       title: 'OpenSubtitles',
-      line: `Out of downloads until ${formatResetClock(q.resetAt)}`,
+      line: `מכסת ההורדות תתחדש ב-${formatResetClock(q.resetAt)}`,
       tone: 'warning',
     };
   }
@@ -123,11 +123,11 @@ export function openSubtitlesStatus(
     return {
       configured: true,
       title: 'OpenSubtitles',
-      line: `Connected · ${q.remaining} of ${q.limit} left today`,
+      line: `מחובר · נותרו היום ${q.remaining} מתוך ${q.limit}`,
       tone: 'normal',
     };
   }
-  return { configured: true, title: 'OpenSubtitles', line: 'Connected', tone: 'normal' };
+  return { configured: true, title: 'OpenSubtitles', line: 'מחובר', tone: 'normal' };
 }
 
 export function createOpenSubtitlesPrefsStore(kv: KeyValueStore, secrets: SecretStore) {

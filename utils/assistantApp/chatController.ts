@@ -785,12 +785,12 @@ export function createChatController(deps: ChatDeps): ChatController {
       let result: ProposalCardView | { error: string };
       try {
         result = await timed(
-          runner.prepareCard(cardId, tool, args).catch((): { error: string } => ({ error: 'That could not be set up.' })),
+          runner.prepareCard(cardId, tool, args).catch((): { error: string } => ({ error: 'לא ניתן היה להכין את הפעולה.' })),
           PREP_TIMEOUT_MS,
           { error: SLOW_PREP },
         );
       } catch {
-        result = { error: 'That could not be set up.' };
+        result = { error: 'לא ניתן היה להכין את הפעולה.' };
       }
       preparing.delete(cardId);
       // Cleared, expired (target gone, replaced) or the Assistant turned off while preparing: nothing to show.
@@ -897,7 +897,7 @@ export function createChatController(deps: ChatDeps): ChatController {
         const ac = new AbortController();
         void timed(
           runner.revalidate(cardId, ac.signal).catch(
-            (): RevalidateResult => ({ ok: false, reason: 'Could not check this right now. Try again.' }),
+            (): RevalidateResult => ({ ok: false, reason: 'לא ניתן לבדוק את זה כרגע. אפשר לנסות שוב.' }),
           ),
           REVALIDATE_TIMEOUT_MS,
           { ok: false, reason: SLOW_CHECK } as RevalidateResult,
@@ -909,12 +909,12 @@ export function createChatController(deps: ChatDeps): ChatController {
         void (planSizes.has(cardId)
           ? runPlan(cardId, planSizes.get(cardId) as number)
           : timed(
-              runner.execute(cardId).catch((): ExecuteResult => ({ ok: false, code: 'failed', message: 'That did not work. Try again.' })),
+              runner.execute(cardId).catch((): ExecuteResult => ({ ok: false, code: 'failed', message: 'הפעולה לא הצליחה. אפשר לנסות שוב.' })),
               EXECUTE_TIMEOUT_MS,
               { ok: false, code: 'timeout', message: SLOW_RUN } as ExecuteResult,
             )
         )
-          .catch((): ExecuteResult => ({ ok: false, code: 'failed', message: 'That did not work. Try again.' }))
+          .catch((): ExecuteResult => ({ ok: false, code: 'failed', message: 'הפעולה לא הצליחה. אפשר לנסות שוב.' }))
           .then((r) => cardEvent(cardId, r.ok ? { type: 'EXEC_OK', summary: r.summary } : { type: 'EXEC_ERR', code: r.code, message: r.message }));
         break;
       case 'appendToolNote': {
@@ -951,7 +951,7 @@ export function createChatController(deps: ChatDeps): ChatController {
       switch (eff.type) {
         case 'revalidate': {
           const r: RevalidateResult = await timed(
-            runner.revalidate(stepId(cardId, eff.step)).catch((): RevalidateResult => ({ ok: false, reason: 'Could not check this right now. Try again.' })),
+            runner.revalidate(stepId(cardId, eff.step)).catch((): RevalidateResult => ({ ok: false, reason: 'לא ניתן לבדוק את זה כרגע. אפשר לנסות שוב.' })),
             REVALIDATE_TIMEOUT_MS,
             { ok: false, reason: SLOW_CHECK } as RevalidateResult,
           );
@@ -960,7 +960,7 @@ export function createChatController(deps: ChatDeps): ChatController {
         }
         case 'execute': {
           const r: ExecuteResult = await timed(
-            runner.execute(stepId(cardId, eff.step)).catch((): ExecuteResult => ({ ok: false, code: 'failed', message: 'That did not work. Try again.' })),
+            runner.execute(stepId(cardId, eff.step)).catch((): ExecuteResult => ({ ok: false, code: 'failed', message: 'הפעולה לא הצליחה. אפשר לנסות שוב.' })),
             EXECUTE_TIMEOUT_MS,
             { ok: false, code: 'timeout', message: SLOW_RUN } as ExecuteResult,
           );
@@ -978,7 +978,7 @@ export function createChatController(deps: ChatDeps): ChatController {
           break;
       }
     }
-    return { ok: false, code: 'plan_halted', message: 'The plan stopped. Try again.' };
+    return { ok: false, code: 'plan_halted', message: 'התוכנית נעצרה. אפשר לנסות שוב.' };
   }
 
   // ---- public actions -------------------------------------------------------------------------------
@@ -1029,7 +1029,7 @@ export function createChatController(deps: ChatDeps): ChatController {
     const p = getPrefs();
     dispatch({
       type: 'Send',
-      text: `Tell me more about ${handle}. Is it a good pick?`,
+      text: `ספר לי עוד על ${handle}. זאת בחירה טובה?`,
       display: title ? `Tell me about ${title}` : 'Tell me more about this one. Is it a good pick?',
       enabled: p.enabled,
       warningAccepted: p.warningAcceptedAt !== null,

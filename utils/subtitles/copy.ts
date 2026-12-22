@@ -2,7 +2,7 @@
  * Hebrew subtitle copy, in one place. Each error has one sentence and
  * one action. Pure.
  */
-import { languageName } from './languages.ts';
+import { hebrewLanguageName as languageName } from './languageDisplay.ts';
 import type { SubtitleErrorCode } from './payload.ts';
 
 export interface ErrorCopy {
@@ -239,7 +239,7 @@ export const ROW_BUTTONS = {
   review: 'בדוק',
   getSubtitles: "השג כתוביות",
 } as const;
-export const rowSaved = (language: string): string => `${languageName(language)} · saved`;
+export const rowSaved = (language: string): string => `${languageName(language)} · נשמרו`;
 export const rowSavedNoLanguage = 'נשמר';
 export const rowHasAlready = (language: string | null): string => (language ? `כבר יש כתוביות בשפה ${languageName(language)}` : "כבר יש כתוביות");
 /** Season pack: "8 of 10 saved · 2 need you". */

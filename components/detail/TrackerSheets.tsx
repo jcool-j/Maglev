@@ -48,8 +48,8 @@ export function AddTrackerSheet({ visible, onClose, busy, text, onTextChange, er
       />
       <View style={s.actions}>
         <ButtonPair>
-          <Button label={count > 1 ? `Add ${count}` : "הוסף"} fullWidth loading={busy} disabled={busy} onPress={onSubmit} />
-          <Button label="Cancel" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
+          <Button label={count > 1 ? `הוסף ${count}` : "הוסף"} fullWidth loading={busy} disabled={busy} onPress={onSubmit} />
+          <Button label="ביטול" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
         </ButtonPair>
       </View>
     </Sheet>

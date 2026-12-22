@@ -224,7 +224,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   check('dubbed: every language is kept', d0.audioTracks.length === 4, d0.audioTracks.map((t) => t.key));
   check('dubbed: the original comes first and is the default', d0.audioTracks[0].isOriginal && d0.trackKey === 'en' && d0.options[0].audio.url.endsWith('140-en.m4a'));
   check('dubbed: audio description comes last', d0.audioTracks[3].isDescription && V.soundLanguageTag(d0.audioTracks[3]) === 'תיאור קולי');
-  check('dubbed: Original only at rank 10, other ranked tracks are Dubbed', V.soundLanguageLabel(d0.audioTracks[0]) === 'English (מקור)' && d0.audioTracks.filter((t) => V.soundLanguageTag(t) === 'מדובב').length === 2);
+  check('dubbed: Original only at rank 10, other ranked tracks are Dubbed', V.soundLanguageLabel(d0.audioTracks[0]) === 'אנגלית (מקור)' && d0.audioTracks.filter((t) => V.soundLanguageTag(t) === 'מדובב').length === 2);
   const dEs = V.buildVideoSiteInfo(dubbed, { track: 'es' });
   check('dubbed: picking Spanish uses its tracks for every row', dEs.options.filter((o) => !o.audioOnly).every((o) => o.audio.url.includes('-es')) && dEs.options.find((o) => o.audioOnly).video.url.endsWith('140-es.m4a'));
   const hi = d0.audioTracks.find((t) => t.key === 'hi');

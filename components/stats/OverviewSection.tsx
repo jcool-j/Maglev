@@ -36,7 +36,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
   const busiest = useMemo(() => busiestBucket(buckets), [buckets]);
   const minIndex = useMemo(() => firstBucketIndex(buckets, slice.firstDay), [buckets, slice.firstDay]);
   const inert = off || cards.empty;
-  const unit = kind === 'year' ? 'week' : kind === 'all' ? 'month' : 'day';
+  const unit = kind === 'year' ? 'שבוע' : kind === 'all' ? 'חודש' : 'יום';
 
   const [sel, setSel] = useState(-1);
   // Live counts refresh the buckets about twice a second while something downloads, so the pick is only redone when the range
@@ -72,10 +72,10 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
     r1 = range ? C.emptyRange.title(periodPhrase(range, today)) : empty.statsAll.title;
     r2 = range ? C.emptyRange.body : empty.statsAll.body;
   } else if (b) {
-    r1 = `${b.label}${b.current ? ' · so far' : ''}${sel === busiest ? ` · busiest ${b.noun}` : ''}`;
+    r1 = `${b.label}${b.current ? ' · עד עכשיו' : ''}${sel === busiest ? ` · שיא הפעילות` : ''}`;
     r2 = bucketReadout(b);
   }
-  const hint = !inert && b ? `Drag the train to read each ${unit}` : '';
+  const hint = !inert && b ? `גרור את הרכבת כדי לראות נתונים לכל ${unit}` : '';
 
   const vs = useMemo(() => {
     if (off || !range) return null;
@@ -116,14 +116,14 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
           live={live.running && (range ? rangeHolds(range, today) : true)}
           inert={inert}
           onPick={setSel}
-          busiestLabel={`Busiest ${unit}`}
-          accessibilityLabel={`Pixel city for ${title}. Each building is one ${unit}.`}
+          busiestLabel={`שיא הפעילות: ${unit}`}
+          accessibilityLabel={`תחנת הרכבת של ${title}. כל עמודה מייצגת ${unit}.`}
           valueText={[r1, r2].filter(Boolean).join(', ')}
         />
         <View style={h.readRow}>
           {inert ? null : (
             <View style={h.flip}>
-              <IconButton icon="chevron-right" size={24} accessibilityLabel={`Previous ${unit}`} disabled={sel <= minIndex} onPress={() => nudge(-1)} />
+              <IconButton icon="chevron-right" size={24} accessibilityLabel={`${unit}: הקודם`} disabled={sel <= minIndex} onPress={() => nudge(-1)} />
             </View>
           )}
           <View style={h.readout} accessibilityLiveRegion="polite">
@@ -132,7 +132,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
             {hint ? <Text style={h.hint}>{hint}</Text> : null}
           </View>
           {inert ? null : (
-            <IconButton icon="chevron-right" size={24} accessibilityLabel={`Next ${unit}`} disabled={sel >= buckets.length - 1} onPress={() => nudge(1)} />
+            <IconButton icon="chevron-right" size={24} accessibilityLabel={`${unit}: הבא`} disabled={sel >= buckets.length - 1} onPress={() => nudge(1)} />
           )}
         </View>
       </View>
@@ -144,7 +144,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
             sub={cards.finished > 0 ? (cards.failed > 0 ? C.tiles.failed(fmtCount(cards.failed)) : C.tiles.noneFailed) : ''}
             picture={<Crates finished={cards.finished} ink={ink} />}
             onPress={() => onGo('saved')}
-            accessibilityLabel={`Finished: ${cards.finished}${cards.failed ? `, ${cards.failed} failed` : ''}`}
+            accessibilityLabel={`הסתיימו: ${cards.finished}${cards.failed ? `, נכשלו: ${cards.failed}` : ''}`}
           />
           <StatCard
             title={C.tiles.time}
@@ -152,7 +152,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
             sub={C.tiles.timeSub}
             picture={<Hourglass fraction={mostSecs > 0 ? Math.min(1, cards.activeSecs / mostSecs) : 0} ink={ink} />}
             onPress={() => onGo('speed')}
-            accessibilityLabel={`Time spent downloading: ${cards.activeSecs > 0 ? fmtDuration(cards.activeSecs) : '0 min'}`}
+            accessibilityLabel={`זמן הורדה: ${cards.activeSecs > 0 ? fmtDuration(cards.activeSecs) : '0 דק׳'}`}
           />
           <StatCard
             title={C.tiles.topSource}
@@ -162,7 +162,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
             icon="download"
             iconColor={places ? ink.data : ink.lineStrong}
             onPress={() => onGo('cargo')}
-            accessibilityLabel={places ? `Top place: ${C.viaShort[places.via as keyof typeof C.viaShort]}, ${C.tiles.ofBytes(places.pct)}` : `Top place: ${C.tiles.notEnough}`}
+            accessibilityLabel={places ? `המקור המוביל: ${C.viaShort[places.via as keyof typeof C.viaShort]}, ${C.tiles.ofBytes(places.pct)}` : `המקור המוביל: ${C.tiles.notEnough}`}
           />
           <StatCard
             title={C.tiles.blocked}

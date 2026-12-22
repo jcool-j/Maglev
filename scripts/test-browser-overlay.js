@@ -23,7 +23,7 @@ const overlay = styleBlock(scr, 'overlay');
 check('the overlay fills the page area the Files button moves in', /overlay: \{ \.\.\.StyleSheet\.absoluteFill \}/.test(scr));
 check('the overlay lets touches through to the page', /styles\.overlay\} pointerEvents="box-none"/.test(scr));
 check('the overlay sits inside the body, above the web view', scr.indexOf('<TabWebView') < scr.indexOf('styles.overlay}') && scr.indexOf('styles.overlay}') < scr.indexOf('<FoundTray'));
-check('Files label and accessibility label give the one found count', /label=\{`Files · \$\{foundCount\}`\}/.test(scr) && /accessibilityLabel=\{`Files, \$\{foundCount\} found`\}/.test(scr));
+check('Files label and accessibility label give the one found count', /label=\{`קבצים · \$\{foundCount\}`\}/.test(scr) && /accessibilityLabel=\{`קבצים: נמצאו \$\{foundCount\}`\}/.test(scr));
 
 console.log('files button');
 const fb = read('components/browser/FilesButton.tsx');

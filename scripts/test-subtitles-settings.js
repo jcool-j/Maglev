@@ -44,8 +44,8 @@ function check(name, cond, extra) {
   check('search keywords cover captions, srt, cc, sdh, opensubtitles, providers, language', /captions/.test(kw('subtitles-enabled')) && /srt/.test(kw('subtitles-enabled')) && /\bcc\b/.test(kw('subtitles-enabled')) && /sdh/.test(kw('subtitles-hearing')) && /opensubtitles/.test(kw('subtitles-sources')) && /providers/.test(kw('subtitles-sources')) && /language/.test(kw('subtitles-languages')));
 
   console.log('[languages]');
-  check('empty list shows the phone language', S.languagesValue([], 'en-US') === 'Phone language (English)' && S.phoneLanguageLabel('de-DE') === 'Phone language (German)');
-  check('chosen languages are named, long lists are cut', S.languagesValue(['de', 'en'], 'en-US') === 'German, English' && S.languagesValue(['de', 'fr', 'es', 'it'], 'en-US') === 'German, French +2');
+  check('empty list shows the phone language', S.languagesValue([], 'en-US') === 'שפת המכשיר (אנגלית)' && S.phoneLanguageLabel('de-DE') === 'שפת המכשיר (גרמנית)');
+  check('chosen languages are named, long lists are cut', S.languagesValue(['de', 'en'], 'en-US') === 'גרמנית, אנגלית' && S.languagesValue(['de', 'fr', 'es', 'it'], 'en-US') === 'גרמנית, צרפתית +2');
   check('an empty pick follows the phone: the order in force is phone then English', eq(S.languageOrder({ languages: [] }, 'de-DE'), ['de', 'en']) && eq(S.languageOrder({ languages: ['fr'] }, 'de-DE'), ['fr']));
   check('toggle adds at the end and removes', eq(S.toggleLanguage(['de'], 'fr'), ['de', 'fr']) && eq(S.toggleLanguage(['de', 'fr'], 'de'), ['fr']));
   check('move up and down swap one place', eq(S.moveLanguage(['a', 'b', 'c'], 'c', -1), ['a', 'c', 'b']) && eq(S.moveLanguage(['a', 'b', 'c'], 'a', 1), ['b', 'a', 'c']));
@@ -78,8 +78,8 @@ function check(name, cond, extra) {
   const C = fake('gamma', { name: 'Gamma', matches: ['hash', 'name', 'imdb'], languages: ['en', 'de', 'fr', 'es', 'it'] });
   const rows = S.sourceRows([A, B, C], { sourceEnabled: {} }, null);
   check('one row per provider, in registry order, with name and monogram', eq(rows.map((r) => r.id), ['alpha', 'beta', 'gamma']) && rows[0].name === 'Alpha Subs' && rows[0].abbr === 'AL');
-  check('"matches by" reads fingerprint, name, IMDb', rows[0].matches === 'By fingerprint and name' && rows[1].matches === 'By IMDb' && rows[2].matches === 'By fingerprint, name and IMDb');
-  check('languages read "Many languages", the list, or a short list with a count', rows[0].languages === 'Many languages' && rows[1].languages === 'German, French' && rows[2].languages === 'English, German, French and 2 more');
+  check('"matches by" reads fingerprint, name, IMDb', rows[0].matches === 'לפי טביעת אצבע ו-שם' && rows[1].matches === 'לפי IMDb' && rows[2].matches === 'לפי טביעת אצבע, שם ו-IMDb');
+  check('languages read "Many languages", the list, or a short list with a count', rows[0].languages === 'שפות רבות' && rows[1].languages === 'גרמנית, צרפתית' && rows[2].languages === 'אנגלית, גרמנית, צרפתית ועוד 2');
   check('on/off follows enabledByDefault when the user said nothing', eq(rows.map((r) => r.on), [true, false, true]));
   const mine = S.sourceRows([A, B, C], { sourceEnabled: prefs.withSourceEnabled({ sourceEnabled: {} }, 'beta', true) }, null);
   check('a user switch turns a source on', mine[1].on === true && mine[0].on === true);
@@ -90,7 +90,7 @@ function check(name, cond, extra) {
   check('"Turned off by Maglev": the list wins over the user switch and carries its note', off[0].on === false && off[0].turnedOff.note === 'Back next week' && off[1].on === false && off[1].turnedOff.note === null && off[2].turnedOff === null);
   check('turned-off text is the exact text', copy.TURNED_OFF_BY_MAGLEV === 'כובה על ידי Maglev');
   check('the rows agree with enabledProviders (what actually runs)', eq(S.sourceRows([A, B, C], { sourceEnabled: { beta: true } }, ov).filter((r) => r.on).map((r) => r.id), reg.enabledProviders({ enabled: true, sourceEnabled: { beta: true } }, ov, [A, B, C]).map((p) => p.id)));
-  check('the page value counts sources that are on, and says so when there are none', S.sourcesValue(rows) === '2 on' && S.sourcesValue(off) === '1 on' && S.sourcesValue([]) === 'None yet');
+  check('the page value counts sources that are on, and says so when there are none', S.sourcesValue(rows) === '2 במצב פעיל' && S.sourcesValue(off) === '1 במצב פעיל' && S.sourcesValue([]) === 'אין מקורות עדיין');
   check('with the shipped registry the rows build without error', Array.isArray(S.sourceRows(reg.SUBTITLE_PROVIDERS, { sourceEnabled: {} }, null)));
 
   console.log(failed ? `\n${failed} failed` : '\nsubtitle settings: all passed');

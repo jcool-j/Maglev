@@ -27,7 +27,7 @@ export const Trace = memo(function Trace({ steps }: { steps: ProgressStep[] }) {
       <Collapsible
         open={open}
         onToggle={() => setChoice(!open)}
-        accessibilityLabel={`Steps. ${summary}`}
+        accessibilityLabel={`שלבים. ${summary}`}
         header={
           <>
             <Text style={styles.title}>שלבים</Text>

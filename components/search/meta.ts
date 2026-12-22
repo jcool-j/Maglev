@@ -71,8 +71,8 @@ export function coverage(p: ProviderInfo): string {
   const cats = p.categories.filter((c) => c !== 'all');
   if (cats.length === 0) return 'כל השאר';
   const nonAdult = cats.filter((c) => c !== 'adult');
-  if (nonAdult.length >= 8) return 'Everything';
-  if (nonAdult.length === 0) return 'Adult';
+  if (nonAdult.length >= 8) return 'הכול';
+  if (nonAdult.length === 0) return 'למבוגרים';
   const shown = nonAdult.slice(0, 3).map((c) => CATEGORY_LABEL[c]);
   return nonAdult.length > 3 ? `${shown.join(', ')} ועוד` : shown.join(', ');
 }

@@ -39,7 +39,7 @@ export function DensitySheet({ visible, onClose, value, onChange }: DensitySheet
       visible={visible}
       onClose={onClose}
       title="מראה דף ההורדה"
-      subtitle="How much a download's page shows."
+      subtitle="כמה מידע מוצג בדף ההורדה."
       testID="density-sheet"
       scroll={false}
     >

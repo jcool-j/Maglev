@@ -302,7 +302,8 @@ export function previewSentence(p: BackupPreview): string {
   if (p.feeds) parts.push(n(p.feeds, 'פיד', 'פידים'));
   if (p.bookmarks) parts.push(n(p.bookmarks, 'סימנייה', 'סימניות'));
   if (parts.length === 0) return 'הגיבוי הזה ריק.';
-  return `הגיבוי כולל ${new Intl.ListFormat('he', { type: 'conjunction' }).format(parts)}.`;
+  const last = parts.pop() as string;
+  return `הגיבוי כולל ${parts.length ? `${parts.join(', ')} ו-${last}` : last}.`;
 }
 
 

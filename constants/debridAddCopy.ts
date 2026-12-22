@@ -27,14 +27,14 @@ export const debridAddCopy = {
   download: "הורד",
   sent: (service: string) => `נשלח אל ${service}.`,
   useMaglev: (service: string) => `${service} אין את זה. מוריד ישירות.`,
-  sizeUnknown: (service: string) => `הגודל לא ידוע עד שיהיה ל-${service} has it`,
+  sizeUnknown: (service: string) => `הגודל ייוודע אחרי שהקובץ יהיה זמין ב-${service}`,
   fileOnly: (service: string) => `${service} עדיין לא יכול לקבל קובץ torrent. הורד אותו ישירות במקום.`,
   sendFailed: (service: string) => `לא ניתן היה לשלוח את זה אל ${service}.`,
   alreadyThere: "ה-torrent הזה כבר בהעברות.",
   /** The saved default service is signed out: Add torrent waits instead of reading the magnet from peers. */
   signInAgainTitle: (service: string) => `${service} דורש שתיכנס שוב`,
   /** The accounts could not be read, so Maglev can't tell whether the default service works. */
-  unreadableTitle: (service: string) => `לא ניתן היה לטעון את החשבון שלך ב-${service} account`,
+  unreadableTitle: (service: string) => `לא ניתן היה לטעון את החשבון שלך ב-${service}`,
   blockedBody: (service: string) => `Torrents מוגדרים להורדה עם ${service}. היכנס כדי להמשיך להשתמש בו, או הורד את זה ישירות.`,
   signIn: "היכנס",
   downloadDirectly: debridSettingsCopy.downloadDirectly,

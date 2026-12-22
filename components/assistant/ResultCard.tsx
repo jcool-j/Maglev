@@ -46,7 +46,7 @@ export const ResultCard = memo(function ResultCard({ view, canChoose, onChooseFi
                 onPress={() => onChip(chip.key)}
                 hitSlop={{ top: 12, bottom: 12, left: 6, right: 6 }}
                 accessibilityRole="button"
-                accessibilityLabel={`${chip.label}, what is this?`}
+                accessibilityLabel={`${chip.label}, מה זה?`}
               >
                 <Text style={styles.chipText}>{chip.label}</Text>
               </PressableScale>

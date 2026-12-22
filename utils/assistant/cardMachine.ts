@@ -37,10 +37,10 @@ export interface CardStep {
 }
 
 /** Caption of a card a newer card for the same target replaced. */
-export const CARD_REPLACED_CAPTION = 'A newer card replaced this one.';
+export const CARD_REPLACED_CAPTION = 'כרטיס חדש החליף את הכרטיס הזה.';
 
 /** Fixed copy for an expired card. */
-export const CARD_EXPIRED_CAPTION = 'Expired. Ask again for a fresh plan.';
+export const CARD_EXPIRED_CAPTION = 'תוקף ההצעה פג. אפשר לבקש הצעה חדשה.';
 
 /** One step of the card machine. Returns the next state and the effects to run. */
 export function cardStep(state: CardState, event: CardEvent): CardStep {

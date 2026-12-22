@@ -42,7 +42,7 @@ export function Composer({ busy, onSend, onStop, modelText, onOpenModel, context
         onPress={onOpenModel}
         style={(pressed) => [styles.model, pressed && styles.pressed]}
         accessibilityRole="button"
-        accessibilityLabel={`Model: ${modelText}. Open Assistant settings`}
+        accessibilityLabel={`מודל: ${modelText}. פתיחת הגדרות העוזר.`}
       >
         <PixelIcon name="assistant" size={16} color={colors.textMuted} />
         <Text style={styles.modelText} numberOfLines={1}>

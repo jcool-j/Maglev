@@ -34,9 +34,9 @@ export interface AssistantChatViewProps {
 }
 
 const GATE_LINE: Record<Exclude<ChatGate, 'ready'>, string> = {
-  noKey: 'Add an API key in Settings → Assistant.',
-  disabled: 'The Assistant is turned off. Turn it on in Settings → Assistant.',
-  notAccepted: 'Read and accept the Assistant notice in Settings → Assistant to start.',
+  noKey: 'יש להוסיף מפתח API בהגדרות ← עוזר.',
+  disabled: 'העוזר כבוי. אפשר להפעיל אותו בהגדרות ← עוזר.',
+  notAccepted: 'כדי להתחיל, קרא ואשר את הודעת השימוש בהגדרות ← עוזר.',
 };
 
 /** The chat screen. Renders an AssistantChat and calls its methods; never talks to the model, the engine or search. */
