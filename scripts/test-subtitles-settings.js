@@ -33,7 +33,7 @@ function check(name, cond, extra) {
   check('rows in order: switch, Languages, Hearing impaired, Sources, privacy line', (() => { const p = ['patch({ enabled })', 'copy.languages.title', 'copy.hearing.title', 'copy.sources.title', '<Caption>{PRIVACY_LINE}'].map((x) => page.indexOf(x)); return p.every((x, i) => x > 0 && (i === 0 || x > p[i - 1])); })());
   check('hearing options are Show both / Prefer / Avoid', eq(Object.values(copy.HEARING_OPTIONS), ['הצג את שניהם', 'העדף', 'הימנע']) && /hearingImpaired/.test(page));
   check('with the master switch off the other rows stay visible but are disabled', /const off = !sub\.enabled/.test(page) && /pointerEvents=\{off \? 'none' : 'auto'\}/.test(page) && /opacity: 0\.45/.test(page) && (page.match(/disabled=\{off\}/g) || []).length >= 2);
-  check('the privacy line is the exact text', copy.PRIVACY_LINE === "חיפוש כתוביות שולח למקור שבו אתה משתמש את שם הקובץ של הסרטון וטביעת אצבע של הקובץ. שום דבר לא נשלח עד שתקיש \"מצא כתוביות\".");
+  check('the privacy line is the exact text', copy.PRIVACY_LINE === 'חיפוש כתוביות שולח למקור את שם קובץ הווידאו ומזהה קצר של הקובץ המדויק. המקור יכול לדעת במה אתה צופה. שום דבר לא נשלח עד שתקיש "מצא כתוביות".');
   check('the OpenSubtitles row is always visible under Where from and opens /settings/opensubtitles', /openSubtitlesStatus\(/.test(page) && /osStatus\.title/.test(page) && /opensubtitles/.test(page));
   check('settings are UI only: written through updateSettings({subtitles}), never toNativeConfig', /subtitles: \{ \.\.\.prev\.subtitles/.test(read('components/subtitles-settings/useSubtitleSettings.ts')) && !/subtitle/i.test(read('modules/maglev-engine/src/toNativeConfig.ts')));
   const tab = read('app/(tabs)/settings.tsx');

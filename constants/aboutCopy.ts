@@ -14,6 +14,11 @@ export const aboutExtrasCopy = {
   privacy: { title: "מדיניות פרטיות", hint: "פותח את מדיניות הפרטיות בדפדפן" },
   reddit: { title: "קהילת Reddit", subtitle: 'r/MaglevDownloader', hint: "פותח את קהילת Maglev ב-Reddit" },
   sections: { help: "עזרה", community: "קהילה", legal: "מידע משפטי" },
+  help: {
+    title: "עזרה ומדריכים",
+    subtitle: 'The user guide, every setting and error messages',
+    hint: 'Opens the Maglev docs in your browser',
+  },
   releaseNotes: "הערות מהדורה",
   openFailed: "לא ניתן היה לפתוח את הקישור. נסה שוב בדפדפן.",
   releaseNotesFor: (version: string) => `הערות מהדורה עבור ${version}`,
@@ -36,6 +41,7 @@ export const aboutExtrasCopy = {
   },
   notes: {
     title: "מה חדש",
+    noneTitle: 'No release notes',
     none: "אין הערות לגרסה הזו.",
   },
   support: {
@@ -84,8 +90,7 @@ export const aboutExtrasCopy = {
     slide: (n: number, total: number, name: string) => `${n} מתוך ${total}: ${name}`,
     starName: "תן ל-Maglev כוכב ב-GitHub",
     supportName: "תמוך ב-Maglev",
-    indicator: (n: number, total: number) => `מבצעים, כרטיס ${n} מתוך ${total}`,
-    position: (n: number, total: number) => `${n} מתוך ${total}`,
+    show: (n: number, total: number, name: string) => `Ticket ${n} of ${total}: ${name}`,
   },
 } as const;
 

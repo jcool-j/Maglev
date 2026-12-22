@@ -8,7 +8,7 @@ import { ThemeColors, accents, radius, spacing, touch, type } from '../../consta
 import { PixelIcon } from '../../components/PixelIcon';
 import { ListRow, PressableScale, RadioCard, SegmentedControl, Toggle } from '../../components/ui';
 import { Card, Caption, ChipGroup, SettingsPage } from '../../components/settings/SettingsParts';
-import { useTransferNameLines, type NameLines } from '../../utils/prefs/transfers';
+import { useFileNameLines, useTransferNameLines, type NameLines } from '../../utils/prefs/transfers';
 import { FontStyle, TelemetryDensity } from 'maglev-engine';
 import { fontFamilies, resolveFontStyle } from '../../constants/fontStyles';
 import { fontStyleCopy, tabsCopy } from '../../constants/copy';
@@ -59,6 +59,7 @@ export default function InterfaceSettings() {
   const fontStyle = resolveFontStyle(a.fontStyle);
   const [densityOpen, setDensityOpen] = useState(false);
   const [transferNameLines, setTransferNameLines] = useTransferNameLines();
+  const [fileNameLines, setFileNameLines] = useFileNameLines();
   const set = (patch: Partial<typeof a>) => updateSettings((prev) => ({ appearance: { ...prev.appearance, ...patch } }));
 
   return (
@@ -73,7 +74,7 @@ export default function InterfaceSettings() {
             onChange={(mode) => set({ mode })}
             accessibilityLabel="מצב"
           />
-          <Caption>"מערכת" עוקב אחרי הגדרת הכהה או הבהיר של הטלפון שלך.</Caption>
+          <Caption>System follows your phone.</Caption>
         </View>
         <View style={s.block}>
           <Text style={s.label}>הדגשה</Text>
@@ -125,7 +126,6 @@ export default function InterfaceSettings() {
               />
             );
           })}
-          <Caption>{fontStyleCopy.hint}</Caption>
         </View>
         {/* The "Transfers" heading, then the Download page look row (the old Transfer details control is gone). */}
         <Text style={s.sectionLabel} accessibilityRole="header">
@@ -147,15 +147,23 @@ export default function InterfaceSettings() {
         />
         <ChipGroup
           label="שורות שם ההעברה"
-          caption="מספר השורות לשם ארוך בכרטיס העברה. בחר ״שם מלא״ כדי להציג את כולו."
+          caption="For long names in Transfers."
           options={TRANSFER_LINE_CHOICES}
           value={transferNameLines}
           onChange={setTransferNameLines}
           minChipWidth={touch.min}
         />
+        <ChipGroup
+          label="שורות לשם קובץ"
+          caption="For long names in a torrent's file list."
+          options={TRANSFER_LINE_CHOICES}
+          value={fileNameLines}
+          onChange={setFileNameLines}
+          minChipWidth={touch.min}
+        />
         <ListRow
           title="סך המהירויות"
-          subtitle="מציג את מהירות ההורדה וההעלאה הכוללת מעל ההעברות, עם כפתור להשהיית הכול."
+          subtitle="Total speed and Pause all, above Transfers."
           accessory={
             <Toggle
               value={a.showSpeedTotals}
@@ -166,7 +174,7 @@ export default function InterfaceSettings() {
         />
         <ListRow
           title="החלק להשהיה או להסרה"
-          subtitle="החלק הורדה ימינה כדי להשהות או לחדש אותה, או שמאלה כדי להסיר אותה מהרשימה. הקבצים נשמרים."
+          subtitle="במסך ההעברות. הקבצים נשמרים."
           accessory={
             <Toggle
               value={a.swipeActions}
@@ -177,7 +185,6 @@ export default function InterfaceSettings() {
         />
         <ListRow
           title="רטט"
-          subtitle="רטט קצר בלחיצה, בתחילת הורדה ובסיומה. רטט להתראות מוגדר ב-Android."
           accessory={
             <Toggle
               value={a.vibration}
@@ -194,7 +201,6 @@ export default function InterfaceSettings() {
         />
         <ListRow
           title="הצג סמלי סוג קובץ בהעברות"
-          subtitle="הצג סמל לסוג הקובץ בכל הורדה."
           accessory={
             <Toggle
               value={a.showFileIcons}

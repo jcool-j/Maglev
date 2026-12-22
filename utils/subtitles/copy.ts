@@ -14,7 +14,7 @@ export const SETTINGS_TITLE = 'כתוביות';
 export const SETTINGS_SWITCH_SUBTITLE = "הצג \"מצא כתוביות\" בסרטונים";
 export const HEARING_OPTIONS = { both: "הצג את שניהם", prefer: 'העדף', avoid: 'הימנע' } as const;
 export const PRIVACY_LINE =
-  "חיפוש כתוביות שולח למקור שבו אתה משתמש את שם הקובץ של הסרטון וטביעת אצבע של הקובץ. שום דבר לא נשלח עד שתקיש \"מצא כתוביות\".";
+  "חיפוש כתוביות שולח למקור את שם קובץ הווידאו ומזהה קצר של הקובץ המדויק. המקור יכול לדעת במה אתה צופה. שום דבר לא נשלח עד שתקיש \"מצא כתוביות\".";
 export const TURNED_OFF_BY_MAGLEV = "כובה על ידי Maglev";
 
 export const FIND_SUBTITLES = "מצא כתוביות…";
@@ -82,7 +82,7 @@ export function alreadyHasCopy(language: string): string {
 
 /** One-time notice before the first lookup. `names` are the sources that are on. */
 export function privacyNotice(names: readonly string[]): string {
-  return `מציאת כתוביות שולחת את שם הקובץ של הסרטון וטביעת אצבע של הקובץ למקורות שהפעלת (${names.join(', ')}). הם יכולים לראות מה אתה צופה בו.`;
+  return `Finding subtitles sends this video's file name and a short code that identifies the exact file to the sources you have on (${names.join(', ')}). They can see what you're watching.`;
 }
 
 const AMBIGUOUS_PACK = "בקובץ הזה יש כתוביות לכמה פרקים ו-Maglev לא יכול לדעת איזה מהם שלך.";
@@ -239,7 +239,7 @@ export const ROW_BUTTONS = {
   review: 'בדוק',
   getSubtitles: "השג כתוביות",
 } as const;
-export const rowSaved = (language: string): string => `${languageName(language)} · מתאים לגרסה הזו`;
+export const rowSaved = (language: string): string => `${languageName(language)} · saved`;
 export const rowSavedNoLanguage = 'נשמר';
 export const rowHasAlready = (language: string | null): string => (language ? `כבר יש כתוביות בשפה ${languageName(language)}` : "כבר יש כתוביות");
 /** Season pack: "8 of 10 saved · 2 need you". */

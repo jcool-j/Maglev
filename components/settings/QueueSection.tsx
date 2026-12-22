@@ -57,7 +57,7 @@ export function QueueSection() {
       <Card>
         <SliderSetting
           label="הורדות פעילות"
-          caption="Extra torrents wait in the queue."
+          caption="ה-torrents הנוספים ממתינים בתור."
           stops={COUNT_STOPS}
           value={b.maxActiveDownloads}
           format={String}
@@ -73,8 +73,8 @@ export function QueueSection() {
           typing={countTyping('Sharing at once')}
         />
         <ChipGroup
-          label="הפסק לנסות torrent תקוע אחרי"
-          caption="A download that finds no one stops and frees its place. Keep trying brings it back."
+          label="הפסק להמתין ל-torrent תקוע אחרי"
+          caption={'ה-torrent מפנה את מקומו בתור ומנסה שוב בכל שעה. אפשר גם להקיש על "המשך לנסות".'}
           options={PEER_TIMEOUTS}
           value={b.peerTimeoutMins}
           onChange={(v) => updateSettings((prev) => ({ bandwidth: { ...prev.bandwidth, peerTimeoutMins: v } }))}
@@ -95,15 +95,15 @@ export function QueueSection() {
         {/* Kept, and still changeable, while the switch is on: a torrent set to keep sharing in its own options
             still stops at these limits. The captions say so. */}
         <ChipGroup
-          label="שתף עד שהעליתי N× מהגודל"
-          caption={b.stopWhenDone ? stopCopy.limitsWhileOn : 'Stop sharing after you upload this many times the size. 1.0 means one full copy.'}
+          label="שתף עד שאעלה כפולות של גודל הקובץ"
+          caption={b.stopWhenDone ? stopCopy.limitsWhileOn : '×1 means one full copy, ×2 means two.'}
           options={RATIOS}
           value={b.seedingRatioLimit}
           onChange={(v) => updateSettings((prev) => ({ bandwidth: { ...prev.bandwidth, seedingRatioLimit: v } }))}
         />
         <ChipGroup
           label="שתף לכל היותר"
-          caption={b.stopWhenDone ? stopCopy.limitsWhileOn : 'Stop sharing after this long.'}
+          caption={b.stopWhenDone ? stopCopy.limitsWhileOn : 'הפסק לשתף אחרי פרק הזמן הזה.'}
           options={DURATIONS}
           value={b.seedingDurationLimitSeconds}
           onChange={(v) => updateSettings((prev) => ({ bandwidth: { ...prev.bandwidth, seedingDurationLimitSeconds: v } }))}

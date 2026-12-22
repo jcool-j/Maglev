@@ -369,6 +369,18 @@ export function spanLabelOf(a: number, b: number): string {
   return x.m === z.m ? `${x.d}–${z.d} ב${MONTHS_HE[x.m]}` : `${x.d} ב${MONTHS_HE[x.m]} עד ${z.d} ב${MONTHS_HE[z.m]}`;
 }
 
+
+/**
+ * An All-time building, from its first day [a] to its last [b]: one month reads "December" in this year and "December 2025"
+ * before it; a quarter (past 60 months) reads "Oct–Dec 2026", or "Nov 2025–Jan 2026" across a year.
+ */
+export function monthSpanLabelOf(a: number, b: number, today: number): string {
+  const x = partsOf(a);
+  const z = partsOf(b);
+  if (x.y === z.y && x.m === z.m) return x.y === partsOf(today).y ? MONTHS_HE[x.m] : `${MONTHS_HE[x.m]} ${x.y}`;
+  return x.y === z.y ? `${MONTHS_HE[x.m]}–${MONTHS_HE[z.m]} ${z.y}` : `${MONTHS_HE[x.m]} ${x.y}–${MONTHS_HE[z.m]} ${z.y}`;
+}
+
 function dailyIndex(daily: readonly DailyRow[]): Map<number, DailyRow> {
   const m = new Map<number, DailyRow>();
   for (const d of daily) m.set(dayNumber(d.day), d);

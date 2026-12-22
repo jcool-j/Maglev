@@ -20,7 +20,7 @@ export default function AssistantSettings() {
       <Card>
         <ListRow
           title="עוזר"
-          subtitle="מוסיף לשונית עוזר. כשהוא כבוי, הלשונית נעלמת ושום דבר לא נשלח לשום מקום."
+          subtitle="Adds an Assistant tab. Nothing is sent while it's off."
           accessory={
             <Toggle
               value={p.enabled}

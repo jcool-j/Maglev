@@ -4,7 +4,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import Constants from 'expo-constants';
 import { maglevEngine } from 'maglev-engine';
 import { useSettings } from '../../context/SettingsContext';
-import { useMaglevEngine as useEngine } from '../../context/EngineContext';
+import { useEngineActions, useEngineState } from '../../context/EngineContext';
 import { Banner, EDGES_NO_BOTTOM, ListRow, Screen, SectionHeader } from '../../components/ui';
 import { BottomFade, MoreBelowPill } from '../../components/settings/MoreBelow';
 import { getMoreHintSeen, markMoreHintSeen, nearEnd } from '../../utils/prefs/moreHint';
@@ -62,7 +62,7 @@ function StatsRow() {
   const keep = useStatsPrefs().keepStats;
   const router = useRouter();
   const onPress = useCallback(() => router.push('/stats' as never), [router]);
-  return <ListRow icon="grid" title="סטטיסטיקות" value={keep ? 'Your downloads, by day' : 'Off'} onPress={onPress} />;
+  return <ListRow icon="grid" title="סטטיסטיקות" value={keep ? "ההורדות שלך לפי יום" : 'Off'} onPress={onPress} />;
 }
 
 /** Debrid row: what Kotlin saved about the accounts, read again each time Settings comes into view. It makes no call to a service. */
@@ -80,14 +80,15 @@ function DebridRow() {
 /** Storage row: the only row that reads the engine, kept apart so the rest of the list stays still. */
 function StorageRow() {
   const { settings } = useSettings();
-  const { storageStatus, defaultStoragePath } = useEngine();
+  const { storageStatus, defaultStoragePath } = useEngineState();
   const folder = settings.downloadFolder?.displayName ?? friendlyPath(storageStatus?.path || defaultStoragePath);
   return <SettingsRow icon="folder" title="אחסון" value={folder} route="storage" />;
 }
 
 /** Warning banners. Reads engine state itself, so engine ticks re-render only this block. */
 function NeedsAttention() {
-  const { permissionStatus, storageStatus, refreshPermissions, configWarning } = useEngine();
+  const { permissionStatus, storageStatus, configWarning } = useEngineState();
+  const { refreshPermissions } = useEngineActions();
   const router = useRouter();
   const attention = useMemo(() => {
     const items: React.ReactElement[] = [];
@@ -172,7 +173,7 @@ const APP_VERSION = Constants.expoConfig?.version ?? '';
 
 export default function SettingsIndex() {
   const { settings } = useSettings();
-  const { permissionStatus } = useEngine();
+  const { permissionStatus } = useEngineState();
   const [searchPrefs] = useSearchPrefs();
   const [schedule] = useSchedule();
   const [feedAuto] = useFeedAutomation();
@@ -236,10 +237,10 @@ export default function SettingsIndex() {
 
   const generalRows: RowSpec[] = [
     { icon: 'interface', title: "מראה", value: interfaceValue, route: 'interface' },
-    { icon: 'assistant', title: "עוזר", value: assistant.enabled ? 'Experimental · On' : 'Experimental · Off', route: 'assistant' },
-    { icon: 'browser', title: "דפדפן", value: browserPrefs.adBlock ? 'Ad blocking on' : 'Ad blocking off', route: 'browser' },
+    { icon: 'assistant', title: "עוזר", value: assistant.enabled ? "ניסיוני · פועל" : "ניסיוני · כבוי", route: 'assistant' },
+    { icon: 'browser', title: "דפדפן", value: browserPrefs.adBlock ? "חסימת פרסומות פועלת" : "חסימת פרסומות כבויה", route: 'browser' },
     { icon: 'bell', title: "התראות", value: alerts, route: 'notifications' },
-    { icon: 'upload', title: "גיבוי ושחזור", value: 'Settings and downloads', route: 'backup' },
+    { icon: 'upload', title: "גיבוי ושחזור", value: "הגדרות והורדות", route: 'backup' },
   ];
   const findRows: RowSpec[] = [
     { icon: 'search', title: "מקורות חיפוש", value: providers, route: 'search-providers' },
@@ -266,7 +267,7 @@ export default function SettingsIndex() {
   const tipsRow: RowSpec = { icon: 'card-text', title: tipsCopy.title, value: tipsCopy.rowValue, route: 'tips' };
   const appRows: RowSpec[] = [
     { icon: 'about', title: "אודות", value: APP_VERSION, route: 'about' },
-    { icon: 'download', title: "עדכונים", value: updatePrefs.updateAutoCheck ? 'Checks daily' : 'Manual', route: 'updates' },
+    { icon: 'download', title: "עדכונים", value: updatePrefs.updateAutoCheck ? "בודק מדי יום" : "ידני", route: 'updates' },
   ];
 
   // "More below": a fade over the bottom edge until the end is near, and a pill that stays until the end has been reached once (or it is tapped).

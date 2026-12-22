@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { maglevEngine } from 'maglev-engine';
-import { useMaglevEngine } from '../../context/EngineContext';
-import { Button, ExperimentalTag, ListRow, SectionHeader, Toggle } from '../ui';
+import { useEngineActions } from '../../context/EngineContext';
+import { Button, ListRow, SectionHeader, Toggle } from '../ui';
 import { Caption, Card } from './SettingsParts';
 import { listsCopy } from '../../constants/copy';
 import { videoSitesCopy } from '../../constants/selfUpdateCopy';
@@ -9,7 +9,7 @@ import { useUpdatePrefs } from '../../utils/prefs/update';
 import { getVideoSitesReport, type VideoSitesReport } from '../../utils/videoSitesStatus';
 import { relativeTime } from '../../utils/feeds';
 
-/** The library's version name already reads "yt-dlp 2026.11.23"; keep only the number so the copy says yt-dlp once. */
+/** The library's version name already reads "yt-dlp 2026.11.23"; keep only the number, since Settings never names the library. */
 const bareVersion = (v: string | null | undefined): string | null => (v ? v.replace(/^yt-dlp\s+/i, '') : null);
 
 /** Notice text for the video site reader's Check now button. A failure says which kind, from the updater's record. */
@@ -45,11 +45,11 @@ async function readReport(): Promise<VideoSitesReport> {
   return { version: r.version, lastCheckAt: r.lastCheckAt, result: null, error: null, errorKind: null, builtIn: false };
 }
 
-const VIDEO_SITES_CAPTION = "The part that reads video links from YouTube, X, Instagram and more. Experimental: some sites may fail. It downloads yt-dlp's newest release from GitHub in the background.";
+const VIDEO_SITES_CAPTION = 'Sites change often, so Maglev gets the newest video reader from GitHub.';
 
-/** "Keeping video sites working": the reader behind video page links changes often, so the app keeps it current. */
+/** "תמיכה בווידאו": the reader behind video page links changes often, so the app keeps it current. */
 export function VideoSiteUpdates() {
-  const { showNotice } = useMaglevEngine();
+  const { showNotice } = useEngineActions();
   const [prefs, setPrefs] = useUpdatePrefs();
   const [status, setStatus] = useState<VideoSitesReport | null>(null);
   const [checking, setChecking] = useState(false);
@@ -77,23 +77,22 @@ export function VideoSiteUpdates() {
     : ' ';
   return (
     <>
-      <SectionHeader title="שמירה על אתרי וידאו פעילים" trailing={<ExperimentalTag />} />
+      <SectionHeader title="תמיכה בווידאו" />
       <Caption>{VIDEO_SITES_CAPTION}</Caption>
       <Card>
         <ListRow
-          title="שמור על אתרי וידאו פעילים"
-          subtitle="עדכן את הקורא פעם ביום, ברקע, ב-Wi-Fi."
+          title="עדכן אוטומטית"
+          subtitle={prefs.videoSitesMobile ? 'Once a day.' : 'Once a day on Wi-Fi.'}
           accessory={
             <Toggle
               value={prefs.videoSitesAuto}
               onValueChange={(videoSitesAuto) => setPrefs({ videoSitesAuto })}
-              accessibilityLabel="שמור על אתרי וידאו פעילים"
+              accessibilityLabel="Update the video reader automatically"
             />
           }
         />
         <ListRow
           title="עדכן בנתונים סלולריים"
-          subtitle="עדכן גם כשאינך ב-Wi-Fi."
           accessory={
             <Toggle
               value={prefs.videoSitesMobile}
@@ -103,7 +102,7 @@ export function VideoSiteUpdates() {
           }
         />
         <ListRow
-          title="עוזר אתרי וידאו"
+          title="קורא וידאו"
           subtitle={subtitle}
           accessory={
             <Button
@@ -111,7 +110,7 @@ export function VideoSiteUpdates() {
               variant="secondary"
               loading={checking}
               onPress={() => void check()}
-              accessibilityLabel="בדוק עכשיו: עוזר אתרי וידאו"
+              accessibilityLabel="Check now: Video reader"
             />
           }
         />

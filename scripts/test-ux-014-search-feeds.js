@@ -50,13 +50,12 @@ if (exists('components/search/ResultPreviewSheet.tsx')) {
   check('preview has Add and Open page', /"הוסף"[\s\S]*?onPress=\{onAdd\}/.test(p) && /label="פתח דף"[\s\S]*?onPress=\{onOpenInBrowser\}/.test(p));
 }
 check('search wires the preview', /ResultPreviewSheet/.test(search));
-check('added feedback names Transfers with a View action', /נוסף להעברות/.test(read('utils/addedTray.ts')) && /useAddedTray\(/.test(search) && />הצג</.test(read('components/search/AddedTray.tsx')));
+check('search opens Add torrent for every torrent', /pathname: '\/add-torrent'/.test(search) && !/startTorrent|useAddedTray|MobileDataSheet|oneTapAddNote/.test(search));
 const sortSheet = read('components/search/SortFilterSheet.tsx');
 check('sort labels have no "seeders"', !/Most seeders|Seeders'/.test(search + sortSheet) && /הכי משותף/.test(sortSheet));
 check('header filter is labelled Sources', /accessibilityLabel=\{`מקורות,/.test(search));
 check('sort sheet has a result filter', /הסתר torrents שאף אחד לא משתף/.test(sortSheet) && /SortFilterSheet/.test(search));
-check('search uses oneTapAddNote', /oneTapAddNote/.test(search) && /MobileDataSheet/.test(search));
-check('mobile data sheet exists', exists('components/search/MobileDataSheet.tsx'));
+check('mobile data sheet exists (Feeds uses it)', exists('components/search/MobileDataSheet.tsx'));
 
 // --- Feeds ---------------------------------------------------------------------------------
 const feeds = read('app/(tabs)/feeds.tsx');
@@ -79,7 +78,7 @@ for (const f of fs.readdirSync(settingsDir)) {
 }
 check('settings page titles are sentence case', caps.length === 0, caps.join('; '));
 const queue = read('components/settings/QueueSection.tsx');
-check('queue: no "Active seeds" / "Seed ratio limit"', !/Active seeds|Seed ratio limit/.test(queue) && /שיתוף בו-זמנית/.test(queue) && /שתף עד שהעליתי N× מהגודל/.test(queue));
+check('queue: no "Active seeds" / "Seed ratio limit"', !/Active seeds|Seed ratio limit/.test(queue) && /שיתוף בו-זמנית/.test(queue) && /שתף עד שאעלה כפולות של גודל הקובץ/.test(queue));
 const copy = read('constants/copy.ts');
 check('copy: empty transfers title', /none: \{ title: "אין הורדות פעילות"/.test(copy));
 check('copy: Wi-Fi wait title', /waitingForNetwork: \{ title: "ממתין ל-Wi-Fi" \}/.test(copy));

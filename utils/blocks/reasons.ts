@@ -64,9 +64,6 @@ export function reasonFor(key: string | null | undefined, ctx: BlockContext = {}
   const block = ctx.blocks?.find((b) => b.tag === key);
   switch (key) {
     case 'wifi_only': {
-      if (block?.cause === 'ssid') {
-        return fixed(key, "ממתין ל-Wi-Fi מותר", "ממתין ל-Wi-Fi מותר", "ה-Wi-Fi הזה לא ברשימת הרשתות המותרות שלך.", { label: "רשתות Wi-Fi מותרות", route: '/settings/network' }, false);
-      }
       // Metered is not always mobile data (hotspot, metered Wi-Fi). The short form stays short.
       return fixed(key, "ממתין ל-Wi-Fi", "ממתין ל-Wi-Fi", "\"Wi-Fi בלבד\" פועל, והחיבור הזה מוגבל בנפח.", { label: "Wi-Fi בלבד", route: '/settings/network' }, true);
     }

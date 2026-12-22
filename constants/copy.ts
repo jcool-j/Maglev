@@ -74,8 +74,10 @@ export const notices = {
     notTorrentFile: "זה לא קובץ torrent.",
     openFileFailed: "לא ניתן לפתוח את הקובץ.",
     clipboardEmpty: "הלוח ריק.",
+    clipboardNoLink: "What you copied isn't a link.",
     startDownloadFailed: "לא ניתן היה להתחיל את ההורדה.",
     folderPickerFailed: "לא ניתן היה לפתוח את בוחר התיקיות. נסה שוב.",
+    defaultFolderFailed: "Couldn't reset the download folder. Try again.",
     folderNotDirect: "Maglev לא יכול לשמור ישירות בתיקייה הזו. בחר תיקייה אחרת.",
     storageRefused: "הגישה לאחסון נדחתה. הקבצים נשמרים באחסון האפליקציה במקום.",
     readFileFailed: "לא ניתן היה לקרוא את הקובץ. בחר קובץ אחר.",
@@ -127,13 +129,13 @@ export const notices = {
     linkCopied: "הקישור הועתק.",
     linkCopyFailed: "לא ניתן היה להעתיק את הקישור.",
     addedToTransfers: "נוסף להעברות.",
-    /** The summary after a batch. `duplicate` is files already in Transfers. */
-    batchDone: (added: string | number, duplicate: string | number, failed: string | number) => {
+    /** The summary after a batch. `duplicate` is files already in Transfers. `queued`: the batch was added with Add to queue. */
+    batchDone: (added: string | number, duplicate: string | number, failed: string | number, queued = false) => {
       const a = Number(added);
       const d = Number(duplicate);
       const f = Number(failed);
       if (a === 0 && d === 0) return `לא ניתן היה להוסיף ${f} ${f === 1 ? 'קובץ' : 'קבצים'}.`;
-      return [a > 0 ? `נוספו ${a}.` : '', d > 0 ? `${d} כבר בהעברות.` : '', f > 0 ? `${f} נכשלו.` : ''].filter(Boolean).join(' ');
+      return [a > 0 ? (queued ? `Added ${a} to queue.` : `נוספו ${a}.`) : '', d > 0 ? `${d} כבר בהעברות.` : '', f > 0 ? `${f} נכשלו.` : ''].filter(Boolean).join(' ');
     },
     adsAllowed: (site: string | number) => `החסימה כבויה ב-${toName(site)}.`,
     adsBlocked: (site: string | number) => `החסימה פועלת ב-${toName(site)}.`,
@@ -183,6 +185,10 @@ export const notices = {
     openFolderFailed: "לא ניתן היה לפתוח את התיקייה.",
     stateFailed: "לא ניתן היה לשנות את מצב ה-torrent.",
     resumedToStream: "חודש כדי לצפות בסטרים.",
+  },
+  storage: {
+    folderUpdated: 'Download folder updated.',
+    defaultFolderRestored: 'Using the default download folder.',
   },
 } as const;
 
@@ -253,6 +259,11 @@ export const SEARCH_ADD_SOURCES = "הוסף מקורות";
 export const offSourcesSentence = (k: number): string => (k === 1 ? "עוד מקור אחד כבוי." : `${k} מקורות נוספים כבויים.`);
 
 export const empty = {
+  settingsFeedRules: { title: 'No rules yet', body: 'A rule picks which new items to download.' },
+  settingsFeedRulesNoFeeds: { title: 'No feeds followed', body: 'Add a feed in Feeds first, then make a rule here.' },
+  settingsScheduleRules: { title: 'No rules yet', body: 'Add one to pause or limit speed at certain times.' },
+  settingsSourcesNoneOn: { title: 'No sources on', body: 'Turn on a source below.' },
+  settingsSourcesNoneCover: (category: string) => ({ title: 'Nothing covers this', body: `No source that's on covers ${category}.` }),
   statsCargo: { title: "שום דבר לא הסתיים כאן", body: "הורדות שהסתיימו בטווח הזה יופיעו כאן, לפי המקור שלהן." },
   statsSites: { title: "אין אתרים עדיין", body: "הורדות מאתרי וידאו, מקישורים ומהדפדפן מציגות כאן את האתר שלהן. ל-torrents אין." },
   statsQuality: { title: "אין הורדות מאתרים עדיין", body: "בחר איכות כשאתה מוריד מאתר וידאו והיא תופיע כאן." },
@@ -453,7 +464,7 @@ export const historyCopy = {
   settings: {
     section: "היסטוריה",
     private: "גלישה פרטית",
-    privateSubtitle: "לא שומר היסטוריה או לשוניות פתוחות, ומנקה עוגיות ודפים שמורים מאתרים שביקרת בהם כשאתה יוצא מהדפדפן. אחסון אתרים ועוגיות צד שלישי עשויים להישאר.",
+    privateSubtitle: 'היסטוריית הגלישה והלשוניות לא נשמרות. העוגיות נמחקות ביציאה. אחסון אתרים ועוגיות צד שלישי עשויים להישאר.',
     privateIndicator: "גלישה פרטית פועלת",
     keepSiteChoices: "שמור בחירות של חלונות קופצים ופרסומות מלשוניות פרטיות",
     keepSiteChoicesSubtitle:
@@ -465,7 +476,6 @@ export const historyCopy = {
     suggestSubtitle: "מציג דפים תואמים בזמן שאתה מקליד כתובת.",
     suggestPrivateNote: "מוסתר כשהגלישה הפרטית מופעלת.",
     clearOnClose: "נקה היסטוריה כש-Maglev נסגר",
-    clearOnCloseSubtitle: "מנקה את ההיסטוריה כשאתה סוגר את Maglev, ושוב בהפעלה הבאה.",
     open: "היסטוריה",
     clear: "נקה היסטוריה",
   },
@@ -473,7 +483,7 @@ export const historyCopy = {
     rangeTitle: "נקה היסטוריה",
     rangeSubtitle: "מסיר דפים שפתחת בדפדפן.",
     dataTitle: "נקה נתוני גלישה",
-    dataSubtitle: "עוגיות מנתקות אותך מאתרים. ניקוי שלהן מאפס גם את הבדיקות שהחיפוש עבר מול Cloudflare.",
+    dataSubtitle: 'Signs you out of sites and resets site checks passed in Search.',
     ranges: { hour: "השעה האחרונה", today: "היום", week: "7 הימים האחרונים", all: "כל הזמנים" },
     history: "היסטוריה",
     cookies: "עוגיות ונתוני אתרים",
@@ -589,6 +599,7 @@ export const browserTabs = {
     ungroup: "פרק את הקבוצה",
     deleteGroup: "מחק קבוצה",
     menuLabel: "אפשרויות הקבוצה",
+    tabMenuLabel: (title: string, at: number, of: number) => `Options for ${title}, ${at} of ${of}`,
     moveUp: "הזז למעלה",
     moveDown: "הזז למטה",
     deleted: (name: string) => (name ? `נמחקה הקבוצה ${name}.` : "הקבוצה נמחקה."),
@@ -621,6 +632,15 @@ export const browserTabs = {
 /** Labels on the browser's found-files list. Short field names, not notices. */
 export const foundTray = {
   title: "קבצים",
+  /** The floating Files button's screen reader hint and actions (components/browser/FilesButton.tsx). */
+  buttonHint: 'Opens the list of files found on this page.',
+  buttonOpen: 'Open',
+  buttonMoveSide: 'Move to the other side',
+  buttonMoveUp: 'Move up',
+  buttonMoveDown: 'Move down',
+  buttonMovedVertical: (dir: 'up' | 'down') => `Files button moved ${dir}`,
+  /** Read out after "Move to the other side", with the side the button now sits on. */
+  buttonMoved: (side: 'left' | 'right') => `Files button moved to the ${side}`,
   count: (n: string | number) => `${n} נמצאו בדף הזה`,
   clear: "נקה",
   clearLabel: "נקה את רשימת הקבצים שנמצאו",
@@ -629,10 +649,17 @@ export const foundTray = {
   hidden: (n: string | number) => `${n} מוסתרים`,
   showHidden: (n: string | number) => `הצג ${n} קבצים קטנים מוסתרים`,
   hideAgain: "הסתר שוב קבצים קטנים",
+  smallTag: 'Small file',
+  countWithSmall: (n: string | number, small: string | number) => `${n} found on this page · ${small} small shown`,
+  hideNow: (n: string | number) => `Hide ${n} small`,
   inTransfers: "בהעברות",
   view: "הצג",
   downloading: (n: string | number) => `${n} בהורדה`,
   downloadingLabel: (text: string) => `${text}. פתח העברות`,
+  select: 'Select',
+  /** Button on the already-in-Transfers notice. */
+  open: 'Open',
+  selectLabel: 'Select several files',
   selectAll: "בחר הכול",
   selectNone: "אל תבחר כלום",
   cancelSelect: "ביטול",
@@ -650,14 +677,75 @@ export const foundTray = {
   cleared: (n: string | number) => `Cleared ${n} קבצים נוקו.`,
 } as const;
 
-/** Labels for the one-download folder choice in the browser's download sheet. Short field names. */
-export const saveTo = {
+/** The Parts row on Add a link: your Settings value, Change for this file, or the reason the file decides. */
+export const partsRow = {
+  title: 'Parts',
+  change: 'Change',
+  close: 'Close',
+  defaultTag: 'default',
+  thisFile: 'this file',
+  chipDefault: (n: number) => `${n} default`,
+  decided: {
+    sizeUnknown: 'size unknown',
+    oneServer: "this server can't be split safely",
+    small: 'small file',
+  },
+  /** Screen reader text: the row reads as one sentence, and Change stays its own button. */
+  readDefault: (n: number) => `Parts, ${n}, your default`,
+  readPicked: (n: number) => `Parts, ${n}, this download only`,
+  readDecided: (n: number, why: string) => `Parts, ${n}, ${why}`,
+} as const;
+
+/**
+ * The "Save to" card on every add screen and the browser's download card (components/add/SaveToCard.tsx): the chips,
+ * the More sheet and the New folder sheet. A pick is for one download and never changes the default folder.
+ */
+export const saveToCard = {
   title: "שמור אל",
+  chipDefault: 'Default',
+  /** The type chip while Maglev can't tell the type yet, and for a batch, where each file has its own. */
+  chipByType: 'By type',
+  chipMore: 'More',
+  noteDefault: 'Straight into your download folder',
+  noteOnlyThis: 'Only for this download',
+  noteBatchByType: 'Each file goes in its type folder',
+  sheetSubtitle: 'Only for this download.',
   defaultFolder: "תיקיית ברירת מחדל",
-  subfolder: "תיקיית משנה",
-  namePlaceholder: "שם התיקייה",
-  onlyThis: "רק להורדה הזו.",
-  nameNeeded: "הקלד שם תיקייה כדי להמשיך.",
+  typeFolders: 'Type folders',
+  yourFolders: 'Your folders',
+  newFolder: 'New folder',
+  newFolderHint: (root: string) => `Made inside ${root}`,
+  choosePhone: 'Choose from phone',
+  choosePhoneHint: "Opens Android's folder picker",
+  nameTitle: 'New folder',
+  nameHint: 'Maglev remembers it under Your folders.',
+  nameLabel: "שם התיקייה",
+  useFolder: 'Use folder',
+  cancel: 'Cancel',
+  missingTitle: (name: string) => `Maglev can't save to ${name}`,
+  missingBody: 'The folder was moved or deleted, or access was removed.',
+  /** A folder picked just now that was never saved: it did not stop working, it never worked. */
+  neverWorkedBody: 'Pick another one.',
+  pickAgain: 'Pick again',
+  /** Spoken for the radio group of chips. */
+  groupLabel: 'Choose where to save',
+} as const;
+
+/** Settings, Storage, Saved folders: the list of folders Maglev remembers from the Save to card. */
+export const savedFoldersCopy = {
+  title: "תיקיות שמורות",
+  subtitle: 'Folders you picked for one download',
+  caption: 'Removing a folder only takes it off this list. Your files stay where they are.',
+  clearAll: "נקה הכול",
+  clearTitle: 'Clear all saved folders?',
+  clearBody: 'Maglev forgets these folders. Your files stay where they are.',
+  keep: 'Keep them',
+  remove: (name: string) => `Remove ${name}`,
+  removed: (name: string) => `Removed ${name}.`,
+  cleared: (n: number) => (n === 1 ? 'Cleared 1 saved folder.' : `Cleared ${n} saved folders.`),
+  undo: 'Undo',
+  emptyTitle: 'No saved folders yet',
+  emptyBody: 'Pick a folder from More when you add a download. Maglev keeps your last ones here.',
 } as const;
 
 /** Labels on the browser's stream sheet. Not linted as notices; they are short field names. */
@@ -699,7 +787,7 @@ export const onboarding = {
 export const addMenu = {
   title: "הוסף",
   magnet: "קישור magnet",
-  copyFirst: "העתק קישור קודם",
+  pasteHint: 'Use the link you copied',
   typeHint: "הזן כל קישור, כולל קישור magnet",
   fileHint: "בחר אחד מהטלפון",
   searchHint: "חפש במקורות שלך",
@@ -707,6 +795,11 @@ export const addMenu = {
   multipleTitle: "הוסף כמה קישורים",
   multipleHint: "הדבק רשימה או ייבא קובץ ‎.txt",
 } as const;
+
+/** The refusal shown inside the in-app browser, where "open the page in Maglev's browser" would send people in a circle. */
+export const BROWSER_LINK_REFUSED = 'The site refused this video. Play it for a moment, then try again.';
+/** The same refusal for a file in the browser sheet, where playing a video does nothing. */
+export const BROWSER_FILE_REFUSED = 'The site refused this download. Reload the page, then tap the file again.';
 
 /** Add multiple links: the Add a link field's count, the review screen, and what Add says. */
 export const linkBatchCopy = {
@@ -725,7 +818,7 @@ export const linkBatchCopy = {
     inTransfers: (n: number) => `${n} כבר בהעברות`,
     cantAdd: (n: number) => `${n} לא ניתנים להוספה`,
   },
-  filters: { all: "הכול", ticked: "מסומנים", notTicked: "לא מסומנים", selectAll: "בחר הכול", clear: "נקה" },
+  filters: { label: 'Show', all: "הכול", ticked: "מסומנים", notTicked: "לא מסומנים", selectAll: "בחר הכול", clear: "נקה" },
   add: (n: number) => `הוסף ${n} ${n === 1 ? 'קישור' : 'קישורים'}`,
   addNone: "סמן לפחות קישור אחד",
   capNote: (n: number) => `רק ${n} הראשונים יתווספו`,
@@ -756,8 +849,6 @@ export const linkBatchCopy = {
     row: (folder: string, videos: string | null, paused: boolean) =>
       ['Options', folder, videos, paused ? 'Add paused' : "התחל עכשיו"].filter(Boolean).join(' · '),
     title: "אפשרויות לקישורים האלה",
-    saveTo: "שמור אל",
-    change: "שנה",
     videoPages: "דפי וידאו",
     videoNote: (q: string) => `כל סרטון מקבל את התמונה הגבוהה ביותר עד ${q}. השמע לפי הגדרות השמע שלך.`,
     audioNote: "כל סרטון נשמר כשמע בלבד, בפורמט שבהגדרות השמע שלך.",
@@ -836,27 +927,44 @@ export function mobileDataCountLine(onMetered: boolean, wifiOnly: boolean, n: nu
   if (!(n > 0)) return null;
   return `אתה בנתונים ניידים. ${n} ${n === 1 ? 'קישור' : 'קישורים'}. הגודל של כל הורדה יופיע אחרי הבדיקה.`;
 }
+
+/**
+ * A link download whose link had only a private key in it (a TorBox direct link with a token): Maglev keeps such links
+ * on the phone, encrypted, so a restart resumes them. When it couldn't bring one back (the phone was restored, or Maglev
+ * closed before it saved it), the download waits with its bytes for the link again.
+ */
+export const keptLinkCopy = {
+  lead: 'Paste the link again to continue',
+  title: 'Paste the link again',
+  body: "Maglev couldn't bring this link back after it closed. Paste it again, or a fresh one, to carry on from where it stopped.",
+} as const;
+
 /**
  * Settings > Interface > Font. Each description is linted by scripts/test-copy-voice.js like a
  * banner body: at most 16 words, ends with a period. The sample is a made-up file shown in each style.
  */
 export const fontStyleCopy = {
   label: "גופן",
-  hint: "חל מיד כשתבחר.",
   sampleName: 'Big Buck Bunny 1080p',
   sampleSize: '691 MB',
   options: [
-    { value: 'clean', title: "נקי", description: "קל לקריאה. Inter לכותרות, שמות ומספרים." },
-    { value: 'retro', title: "רטרו", description: "כותרות פיקסלים ומספרים ברוחב קבוע, כמו טרמינל ישן." },
-    { value: 'mono', title: "מונו", description: "כותרות, שמות ומספרים ברוחב קבוע. התוויות והטקסט נשארים קלים לקריאה." },
+    { value: 'clean', title: "נקי", description: 'Smooth and easy to read.' },
+    { value: 'retro', title: "רטרו", description: 'Pixel titles, like an old terminal.' },
+    { value: 'mono', title: "מונו", description: 'Fixed-width titles, names and numbers.' },
   ],
 } as const;
 
 /** Settings > Interface > Tabs. */
 export const tabsCopy = {
   label: "לשוניות",
-  hint: "בחר אילו לשוניות יוצגו ובאיזה סדר. חל מיד כשתשנה.",
+  hint: 'Choose which tabs show and their order.',
   reorderHint: "החזק לשונית וגרור כדי לסדר מחדש.",
+  reorder: {
+    title: "שנה סדר לשוניות",
+    position: (n: number, total: number) => `Position ${n} of ${total}`,
+    moveUp: (name: string) => `Move ${name} up`,
+    moveDown: (name: string) => `Move ${name} down`,
+  },
   alwaysShown: "מוצגת תמיד",
   assistantNote: "הפעל את העוזר בהגדרות כדי להוסיף את הלשונית שלו כאן.",
   names: {
@@ -872,7 +980,7 @@ export const tabsCopy = {
 /** Settings > Appearance > App icon. The hint is linted like a banner body: at most 16 words, ends with a period. */
 export const appIconCopy = {
   label: "סמל האפליקציה",
-  hint: "משתנה כשאתה יוצא מ-Maglev. מסך הבית עשוי להתעדכן בעוד רגע.",
+  hint: 'הסמל משתנה כשאתה יוצא מ-Maglev.',
   /** "Teal app icon, selected" */
   a11y: (name: string, selected: boolean) => `סמל האפליקציה: ${name}${selected ? ', נבחר' : ''}`,
 } as const;
@@ -888,7 +996,9 @@ export const errorScreenCopy = {
   about: {
     title: "דוח קריסה",
     subtitle: "נשמר בטלפון הזה בלבד. שום דבר לא נשלח.",
+    copySlowStart: "העתק דוח הפעלה איטית",
     clear: "נקה את יומן הקריסות",
+    clearSlowStart: "נקה הערות על הפעלה איטית",
   },
 } as const;
 
@@ -937,7 +1047,7 @@ export const sortByTypeCopy = {
   },
   section: {
     title: "תיקיות סוגים",
-    caption: "רק הורדות חדשות ממוינות. קבצים שכבר יש לך נשארים במקומם. תיקייה שתבחר להורדה אחת משמשת כמו שהיא.",
+    caption: 'Only new downloads. Files you have stay where they are.',
     captionOff: "הפעל \"מיון לפי סוג\" כדי לשנות את השמות האלה.",
   },
   subtitles: {
@@ -1055,7 +1165,9 @@ export const statsCopy = {
   title: "סטטיסטיקות",
   ranges: { week: "שבוע", month: "חודש", year: "שנה", all: "הכול" },
   allTitle: "כל הזמנים",
-  sections: { overview: "סקירה", cargo: "מטען", saved: "נחסך", speed: "מהירות", blocker: "חוסם", records: "שיאים" },
+  /** The city readout when the week, month or year on screen has nothing: "Nothing downloaded this week", "… in October". */
+  emptyRange: { title: (period: string) => `לא הורד דבר ${period}`, body: 'כשהורדה מסתיימת, הבניין שלה קם' },
+  sections: { overview: "סקירה", cargo: "מאיפה הורדת", saved: "נחסך", speed: "מהירות", blocker: "חוסם", records: "שיאים" },
   sectionBarLabel: "מדורי סטטיסטיקות",
   hero: {
     week: "הורדת השבוע", weekOpen: "הורדת השבוע עד כה",
@@ -1077,13 +1189,13 @@ export const statsCopy = {
   cargo: {
     title: "מאיפה זה הגיע", size: "גודל", count: "כמות", measureLabel: "מדוד לפי",
     biggest: "החלק הגדול ביותר", selected: "נבחר", ofDownloads: "מכל ההורדות",
-    items: (n: string) => `${n} פריטים`,
+    items: (count: number, shown: string) => `${shown} ${count === 1 ? 'item' : 'items'}`,
     olderLeftOut: "חלק מההורדות הישנות לא נספרות כאן",
     ofFinishedBytes: "מהבייטים שהסתיימו",
   },
   sites: {
-    title: "התחנות המובילות", rankLabel: "דרג אתרים לפי", lead: "המקום שבו המטען שלך נטען. ל-torrents אין אתר והם לא נכללים.",
-    debridTag: "שירות debrid", mainTag: "תחנה ראשית",
+    title: "האתרים המובילים", rankLabel: "דרג אתרים לפי", lead: 'The sites your downloads came from. Torrents have no site and are left out.',
+    debridTag: "שירות debrid", mainTag: 'top',
   },
   saved: {
     title: "מה חסכת",
@@ -1096,7 +1208,7 @@ export const statsCopy = {
   },
   quality: {
     title: "איכות ופורמט",
-    mostly: (q: string) => `בעיקר ${q}.`, picked4k: (n: string) => ` בחרת ב-4K ${n} פעמים.`,
+    mostly: (q: string) => `בעיקר ${q}.`, picked4k: (count: number, shown: string) => ` You picked 4K ${shown} ${count === 1 ? 'time' : 'times'}.`,
     video: "וידאו", audio: "שמע בלבד", photo: "תמונות",
     videos: (n: number) => (n === 1 ? "סרטון" : "סרטונים"), tracks: (n: number) => (n === 1 ? "רצועה" : "רצועות"), photosUnit: (n: number) => (n === 1 ? "תמונה" : "תמונות"),
     lowest: "480p או פחות", original: "מקורי",
@@ -1107,7 +1219,7 @@ export const statsCopy = {
     fastest: "ההורדה המהירה ביותר", bySource: "מהירות ממוצעת לפי מקור",
     debridFaster: (x: string) => `Debrid רץ מהר פי ${x} מה-torrents שלך.`,
     boostFaster: (x: string) => `הורדות עם Boost רצו מהר פי ${x} מההורדות האחרות שלך מאותו אתר.`,
-    boost: "מצב Boost", boosted: "הורדות עם Boost", boostOf: "מתוך הבייטים בהורדות עם Boost.",
+    boost: "מצב Boost", boosted: (count: number) => (count === 1 ? 'download boosted' : "הורדות עם Boost"), boostOf: "מתוך הבייטים בהורדות עם Boost.",
     wifi: 'Wi-Fi', mobile: "נייד",
     busiest: "היום והשעה העמוסים ביותר", usually: (h: string) => `הורדות בדרך כלל מסתיימות בסביבות ${h}`,
     heatHint: "הקש או גרור על הריבועים כדי לקרוא אותם.", heatLabel: "הורדות שהסתיימו לפי יום בשבוע ושעה",
@@ -1115,7 +1227,7 @@ export const statsCopy = {
     histTitle: "כמה מהר רצו ההורדות שלך, ב-MB/s",
     histMost: (a: string, b: string) => `רובן רצו ב-${a} עד ${b} MB/s. הקש על עמודה כדי לקרוא אותה.`,
     histTop: (a: string) => `רובן רצו ב-${a} MB/s או יותר. הקש על עמודה כדי לקרוא אותה.`,
-    histRead: (k: string, n: string) => `${k} MB/s · ${n} הורדות`,
+    histRead: (k: string, count: number, shown: string) => `${k} MB/s · ${shown} ${count === 1 ? 'download' : 'downloads'}`,
   },
   blocker: {
     title: "חוסם פרסומות", lead: "נחסמו בדפדפן", sub: "פרסומות, מעקבים והודעות עוגיות",
@@ -1250,8 +1362,8 @@ export const snapchatCopy = {
 /** The card that floats over the app you shared from. Mirrored in share/QuickShareText.kt; scripts/test-quick-share.js keeps them equal. */
 export const quickShareCopy = {
   setting: {
-    title: "הוסף בלי לשאול",
-    subtitle: "קישורי magnet, קובצי torrent וקישורי קבצים ששותפו מתחילים מיד עם כל הקבצים שלהם. קובץ torrent שנפתח ממנהל קבצים עדיין שואל אילו קבצים, ודפי אינטרנט עדיין מציגים את הכרטיס.",
+    title: "התחל מיד הורדות מקישורים ששותפו",
+    subtitle: 'Magnets, torrent files and file links from other apps start at once, with all their files. With a default debrid service, magnets go there instead. Web pages still ask.',
   },
   gettingDetails: "מקבל פרטים…",
   magnetName: "קישור magnet",
@@ -1279,6 +1391,10 @@ export const quickShareCopy = {
   copyDetails: "העתק פרטים",
   detailsCopied: "הועתק. הדבק אותו בדוח הבאג שלך.",
   alreadyIn: "כבר ב-Maglev",
+  /** Add to queue: the same add, paused. Mirrored in share/QuickShareText.kt. */
+  addToQueue: 'Add to queue',
+  addedToQueue: 'Added to queue',
+  addingToQueue: 'Adding to queue',
   added: "נוסף ל-Maglev",
   addedServiceLater: "נוסף ל-Maglev. יתחיל כשתפתח את האפליקציה.",
   couldNotAdd: "לא ניתן היה להוסיף את זה. נסה שוב.",
@@ -1368,6 +1484,7 @@ export const quickShareCopy = {
       NETWORK: "אתה לא מחובר לאינטרנט",
       VIDEO_SITES_OUTDATED: "תמיכת הווידאו צריכה עדכון",
       SITE_JS_ENGINE_FAILED: "לא ניתן לקרוא את YouTube במכשיר הזה",
+      SITE_BLOCKS_READER: 'This site is blocking Maglev',
       PLAYLIST_EMPTY: "אין מה להוריד ברשימת ההשמעה הזו",
       LAN_ADDRESS: "הכתובת הזו נמצאת ברשת שלך",
       SITE_FAILED: "לא ניתן היה לקרוא את הסרטון הזה",
@@ -1382,8 +1499,9 @@ export const watchCopy = {
   title: "מעקבים",
   rowTitle: "מעקבים",
   rowValue: (n: number) => (n === 0 ? "אין" : n === 1 ? "כותר אחד" : `${n} כותרים`),
-  intro: "Maglev בודק ברקע אם יש עותקים חדשים של כותר ומודיע לך כשמופיע אחד.",
-  empty: "אתה עדיין לא עוקב אחרי כלום. חפש כותר והקש על \"עקוב\".",
+  intro: 'Get told when a new copy of a title shows up.',
+  emptyTitle: 'Not watching anything',
+  empty: 'Search for a title and tap Watch.',
   watchButton: "עקוב",
   watchHint: "עקוב אחרי החיפוש הזה",
   watching: (q: string) => `עוקב אחרי "${q}"`,
@@ -1401,9 +1519,9 @@ export const watchCopy = {
   lastNew: (name: string) => `החדש האחרון: ${name}`,
   noneNew: "אין חדש עדיין",
   every: "בדוק כל",
-  backgroundNote: "Android קובע את השעה המדויקת, ולכן בדיקה יכולה להגיע מאוחר ממה שבחרת. היא לא רצה אחרי שעצרת את Maglev בכוח, עד שתפתח אותו שוב.",
+  backgroundNote: 'Checks can run a little late. Force-stopping Maglev pauses them.',
   riskyRow: "הורד ממקורות מסוכנים",
-  riskyHint: "כבוי: עותק חדש ממקור שידוע בזיופים או בנוזקות רק פותח את החיפוש, שם תראה את האזהרה.",
+  riskyHint: 'Off: a copy found only on a risky source opens in Search first, with its warning.',
   riskyHintNoWarnings: "הפעל קודם את \"הזהר ממקורות מסוכנים\" ב\"הגדרות, מקורות חיפוש\".",
   /** The Add screen banner for a copy a watch found only on risky sources. Same words as the Search row. */
   riskyBanner: (names: string) => `מקור מסוכן: ${names}`,
@@ -1615,11 +1733,12 @@ export const starCopy = {
 export const subtitleSettingsCopy = {
   languages: {
     title: "שפות",
-    caption: "Maglev מחפש את השפה הראשונה ברשימה, ואז את הבאה. השאר ריק כדי לעקוב אחרי הטלפון שלך.",
+    caption: 'First on the list wins. Empty follows your phone.',
     yours: "השפות שלך",
     all: "כל השפות",
     search: "חפש שפות",
     followsPhone: "עוקב אחרי הטלפון שלך עד שתבחר שפה.",
+    noMatchTitle: 'No language found',
     noMatch: (query: string) => `אין שפה שמתאימה ל-"${query}".`,
     moveUp: (name: string) => `הזז את ${name} למעלה`,
     moveDown: (name: string) => `הזז את ${name} למטה`,
@@ -1637,7 +1756,8 @@ export const subtitleSettingsCopy = {
     emptyBody: "מקורות מגיעים עם עדכוני האפליקציה והרשימות.",
     on: (n: number) => `פועל · ${n}`,
     off: "כבוי",
-    nothingOn: "שום דבר לא פועל. הפעל מקור למטה.",
+    nothingOnTitle: 'No sources on',
+    nothingOn: 'Turn on a source below.',
     footer: "Maglev לא מארח כתוביות. המקורות הם אתרי צד שלישי.",
     listLine: (when: string) => `רשימת מקורות: ${when}`,
     toggle: (name: string) => `השתמש ב-${name} לכתוביות`,
@@ -1666,7 +1786,7 @@ export const subtitleSettingsCopy = {
     accountSection: "חשבון",
     modeKeyOnly: "מפתח בלבד · 5 ליום",
     modeAccount: "חשבון חינמי · 20 ליום",
-    anonNote: "בלי להיכנס, OpenSubtitles מאפשר 5 הורדות כל 24 שעות לכל IP.",
+    anonNote: 'Without signing in, you get 5 downloads a day.',
     passwordNote: "מוחלף פעם אחת בטוקן ל-24 שעות. הסיסמה שלך אף פעם לא נשמרת.",
     signIn: "היכנס",
     signingIn: "נכנס",
@@ -1706,7 +1826,7 @@ export const highlightCopy = {
   allNotes: "כל הערות המהדורה",
   footer: "אפשר לכבות את אלה ב\"הגדרות ← עדכונים\"",
   settingTitle: "הצג תכונות חדשות אחרי עדכונים",
-  settingSubtitle: "כרטיס קצר אחרי עדכון, כשיש בו תכונה מרכזית.",
+  settingSubtitle: 'A short card after a big update.',
 } as const;
 // endregion new-feature highlight
 
@@ -1714,7 +1834,7 @@ export const highlightCopy = {
 /** app/settings/network.tsx, app/settings/network-advanced.tsx, components/settings/NetworkRestartBanner.tsx, utils/networkStatus.ts */
 export const networkAdvancedCopy = {
   rowTitle: "מתקדם",
-  rowSubtitle: "פורט, הצפנה, איתור peers, proxy ורשימת חסימה.",
+  rowSubtitle: 'Port, encryption, proxy, peer finding and blocked addresses.',
   pageTitle: "רשת מתקדמת",
   restartTitle: "הפעל מחדש את מנוע ההורדות כדי להחיל את השינויים",
   restartAction: "הפעל מחדש",
@@ -1727,13 +1847,13 @@ export const networkAdvancedCopy = {
   // Peer connection encryption. Each choice says what it costs; the note is true for all three.
   encryptionTitle: "הצפן חיבורי peers",
   encryptionPrefer: "כשאפשר",
-  encryptionPreferDetail: "מצפין כשהצד השני יכול, כך שהספק שלך יתקשה יותר לזהות תעבורת torrent. חוזר לחיבור רגיל כשהוא לא יכול, ואותם אפשר לזהות.",
+  encryptionPreferDetail: 'Encrypts when the other side can. Unencrypted connections can still be spotted.',
   encryptionRequire: "תמיד",
-  encryptionRequireDetail: "מדלג על peers שלא תומכים בהצפנה. קשה יותר לספק שלך לזהות, אבל ל-torrents מסוימים עלולים לא להימצא peers. עבור ל\"כשאפשר\" כדי להגיע אליהם.",
+  encryptionRequireDetail: "Skips peers that can't encrypt. Some torrents may find no one.",
   encryptionOff: "כבוי",
-  encryptionOffDetail: "אף פעם לא מצפין. peers שמתעקשים על כך לא יתחברו.",
+  encryptionOffDetail: "Never encrypts. Some peers won't connect.",
   encryptionCaption: "מקשה על הספק שלך לזהות תעבורת torrent.",
-  encryptionNote: "הצפנה לא מסתירה מ-peers אחרים מה אתה מוריד או מהי הכתובת שלך. השתמש ב-VPN בשביל זה.",
+  encryptionNote: "It doesn't hide what you download or your address from peers. Use a VPN for that.",
 } as const;
 // endregion network advanced
 
@@ -1744,7 +1864,7 @@ export const networkCopy = {
     header: "מצב Boost",
     title: "מצב Boost",
     subtitle: "השתמש ב-Wi-Fi ובנתונים ניידים יחד להורדות מהירות יותר.",
-    caption: "חלק מכל הורדה מגיע דרך נתונים ניידים. זה צורך יותר סוללה, ונעצר במגבלה שלך אם קבעת אחת, בזמן נדידה ובזמן שה-VPN פועל.",
+    caption: 'Uses more battery. Stops at your limit, while roaming and on a VPN.',
     limitLabel: "מגבלת נתונים ניידים",
     noLimit: "ללא מגבלה",
     limitRange: "בחר בין 50 MB ל-1 TB.",
@@ -1755,7 +1875,7 @@ export const networkCopy = {
     perMonth: "לחודש",
     monthStartTitle: "החודש מתחיל ב",
     monthStartSheetTitle: "החודש מתחיל ב",
-    monthStartSheetBody: "הזן את היום בחודש שבו החבילה שלך מתחדשת, מ-1 עד 31. יום שאחרי סוף חודש קצר פירושו היום האחרון שלו.",
+    monthStartSheetBody: 'The day your plan renews, from 1 to 31.',
     monthStartInvalid: "הזן מספר שלם מ-1 עד 31.",
     chargingTitle: "רק בזמן טעינה",
     chargingSubtitle: "מצב Boost מושהה כשהטלפון לא נטען.",
@@ -1800,8 +1920,11 @@ export const networkCopy = {
 
 /** The browser's ⋮ page menu: icon-row labels and the Site settings row. */
 export const pageMenuCopy = {
-  back: "חזרה",
   forward: "קדימה",
+  /** The icon row's Files: opens the found-files list, with the count once something is found. */
+  files: (n: number) => (n > 0 ? `Files · ${n}` : 'Files'),
+  /** The icon row's switch for "Blocking on this site", lit while it is on. */
+  blockAds: 'Block ads',
   reload: "טען מחדש",
   stop: "עצור",
   bookmark: "סימנייה",
@@ -1967,14 +2090,17 @@ export const PLAYLIST_COPY = {
     reading: "קורא…",
     adding: "מוסיף…",
   },
-  /** The line on Transfers and the top of the result list once a queue has ended. */
+  /**
+   * The line on Transfers and the top of the result list once a queue has ended. `added` is only what this queue added;
+   * `already` is what was in Maglev before, said apart so adding the same list again never reads as new downloads.
+   */
   summary: {
-    done: (added: number, total: number, notAdded: number) =>
-      notAdded > 0
-        ? `נוספו ${added} מתוך ${total}. ${notAdded} לא ניתנים להורדה.`
-        : `נוספו ${added} מתוך ${total}.`,
-    full: (added: number, total: number) => `האחסון מלא. נוספו ${added} מתוך ${total}.`,
-    stopped: (added: number, total: number) => `נעצר. נוספו ${added} מתוך ${total}.`,
+    done: (added: number, total: number, notAdded: number, already = 0) =>
+      `Added ${added} of ${total}.${already > 0 ? ` ${already} already in Maglev.` : ''}${notAdded > 0 ? ` ${notAdded} couldn't be downloaded.` : ''}`,
+    full: (added: number, total: number, already = 0) =>
+      `Storage full. Added ${added} of ${total}.${already > 0 ? ` ${already} already in Maglev.` : ''}`,
+    stopped: (added: number, total: number, already = 0) =>
+      `Stopped. Added ${added} of ${total}.${already > 0 ? ` ${already} already in Maglev.` : ''}`,
   },
   showDetails: "הצג פרטים",
   dismiss: "סגור",
@@ -2051,12 +2177,16 @@ export const signInCopy = {
     SIGN_IN_FILE_UNREADABLE: "ייבא שוב את קובץ העוגיות.",
     SIGN_IN_BROWSER_UNSUPPORTED: "הדפדפן של Maglev לא יכול לשתף את ההתחברות שלו בטלפון הזה.",
   },
+  listStoppedRateLimited: (site?: string | null) =>
+    site && site !== 'youtube.com'
+      ? `${site} מגביל כרגע את החשבון או את החיבור שלך.`
+      : 'YouTube מגביל את החשבון שלך לעד שעה.',
   listStoppedNotSignedIn: (site: string) => `Maglev לא מחובר ל-${site}.`,
   settingsRow: "אתרים שמשתמשים בחשבון שלך",
   settingsRowNone: "אין עדיין",
   settingsRowMore: (site: string, n: number) => `${site} ועוד ${n} more`,
   pageIntro:
-    "כשסרטון דורש את זה, Maglev משתמש בחשבון שלך באותו אתר בלבד. הוא נותן למוריד עותק של ההתחברות לאתר להורדה אחת, ואז מוחק את העותק.",
+    'Used only when a video needs it, for that site only. The downloader gets a copy of your sign-in, deleted after.',
   /** The status word of a site's row (`SignInStatusWord`). */
   status: {
     signedIn: 'Signed in',
@@ -2173,6 +2303,8 @@ export function videoReadErrorTitle(code: string | null | undefined, post = fals
       return "אתרי וידאו לא זמינים";
     case 'SITE_JS_ENGINE_FAILED':
       return 'לא ניתן לקרוא את YouTube במכשיר הזה';
+    case 'SITE_BLOCKS_READER':
+      return 'This site is blocking Maglev';
     case 'LAN_ADDRESS':
       return empty.addDownload.badLink.title;
     default:
@@ -2226,22 +2358,21 @@ export const videoSitesCopy = {
     label: "כשאתה משתף קישור",
     card: "הצג את הכרטיס",
     download: "הורד מיד",
-    captionCard: "הכרטיס מציג את מה ששיתפת. בחר איכות או הקש על \"הורד\".",
-    captionDownload: "קישורי וידאו מתחילים להוריד עם ההגדרות שלמטה. רשימת השמעה עדיין פותחת את הכרטיס.",
-    captionAsk: "איכות הווידאו מוגדרת ל\"שאל בכל פעם\", ולכן קישורי וידאו עדיין פותחים את הכרטיס. בחר איכות למטה כדי לדלג עליו.",
-    captionNoNotifications: "Maglev צריך התראות כדי לומר לך שהורדה לא יכולה להתחיל, ולכן הכרטיס עדיין נפתח.",
+    captionCard: 'Pick a quality or tap Download.',
+    captionDownload: 'Uses the settings below. Playlists still open the card.',
+    captionAsk: 'Video quality is Ask each time, so the card still opens.',
+    captionNoNotifications: 'The card still opens until notifications are on.',
     turnOnNotifications: "הפעל התראות",
   },
   embedInVideo: {
-    title: "שמור כתוביות, תמונת עטיפה ופרקים בתוך הווידאו",
-    caption:
-      "סרטונים שמאגדים קטעים יכללו בקובץ את הכותרת, הערוץ, התאריך, תמונת העטיפה, הפרקים והכתוביות שבחרת. הכתוביות יישמרו גם בקובץ נפרד.",
+    title: "שמור מידע נוסף בווידאו",
+    caption: 'Cover, chapters and subtitles.',
   },
   playlist: {
     folders: "שמור רשימות השמעה בתיקייה נפרדת",
-    foldersSubtitle: "רשימת השמעה או אלבום נשמרים בתיקייה שנושאת את שמם.",
+    foldersSubtitle: 'Albums too.',
     numbering: "מספר קבצים לפי הסדר ברשימה",
-    numberingSubtitle: "שמות הקבצים מתחילים במיקום ברשימה, למשל 01 - כותרת.",
+    numberingSubtitle: 'Example: 01 - Title',
   },
 } as const;
 
@@ -2307,7 +2438,7 @@ export const existingFilesCopy = {
 /** Audio defaults (Settings › Video sites) and the Audio section of Download options. Codec names stay; nothing else is jargon. */
 export const audioCopy = {
   qualityLabel: "איכות שמע",
-  qualityCaption: "Maglev לוקח את קצב הסיביות הזה, או את הקרוב אליו מלמטה.",
+  qualityCaption: 'Or the closest one below it.',
   qualities: {
     best: "הטובה ביותר",
     '160': "עד 160 kbps",
@@ -2317,14 +2448,14 @@ export const audioCopy = {
     smallest: "הקטנה ביותר",
   },
   formatLabel: "פורמט שמע",
-  formatCaption: "\"איכות הטובה ביותר\" לוקחת את השמע הטוב ביותר שיש לאתר ושומרת אותו כמו שהוא. \"מקורי\" שומר את הקובץ של האתר. Opus הוא השמע הטוב ביותר לפי הגודל. M4A ו-MP3 מתנגנים בכל מקום.",
+  formatCaption: "Original keeps the site's file. M4A and MP3 play everywhere.",
   formats: { best: "איכות הטובה ביותר", original: "מקורי", opus: 'Opus', m4a: 'M4A', mp3: 'MP3' },
   mp3Label: "קצב סיביות של MP3",
-  mp3Caption: "\"משתנה\" מסתגל לשמע. קצב סיביות קבוע מעל המקור יוצר קובץ גדול יותר, לא טוב יותר.",
+  mp3Caption: 'Above the source, a file gets bigger, not better.',
   lyricsLabel: "מילות שירים",
-  lyricsCaption: "כשיש מילות שיר, שמור אותן בתוך קובץ האודיו וגם לצידו.",
+  lyricsCaption: 'Saves lyrics with the song.',
   /** The second line under the Lyrics toggle: exactly what leaves the phone (see LyricsStaging.kt). */
-  lyricsSent: "אם אין מילים באתר או שהאתר איטי, LRCLIB מקבל את שם השיר, האמן, האלבום והאורך. זה לא קורה בסרטונים פרטיים.",
+  lyricsSent: 'If the site has none or is slow, looks them up online by title, artist, album and length. Not for private videos.',
   mp3Rates: { variable: "משתנה", '320': '320 kbps', '256': '256 kbps', '192': '192 kbps', '128': '128 kbps', '96': '96 kbps' },
   /** Download options: the section titles above the ladder, the format chips and the MP3 chips. */
   soundQuality: "איכות צליל",
@@ -2341,9 +2472,9 @@ export const audioCopy = {
 export const notificationsCopy = {
   downloadsTitle: "תצוגת הורדות בהתראות",
   summaryTitle: "סיכום אחד",
-  summaryBody: "התראה אחת מציגה את כל ההורדות הפעילות עם פס התקדמות משותף.",
+  summaryBody: 'One notification and one bar for everything.',
   eachTitle: "אחת לכל הורדה",
-  eachBody: "לכל הורדה התראה משלה, עם פס התקדמות ואפשרויות השהיה וביטול. מוצגות עד 5 התראות.",
+  eachBody: 'Each with its own bar, Pause and Cancel. Up to 5.',
   bigTitle: "התראה נפרדת להורדות גדולות",
   bigBody: "הורדות מעל 1 GB מקבלות התראה משלהן.",
   followTitle: "הצג בהתראות",
@@ -2360,7 +2491,7 @@ export const notificationsCopy = {
 /**
  * Sample words for the drawn notification previews in Settings → Notifications. They copy the real lines built in
  * modules/maglev-engine/android/src/main/java/com/maglev/engine/service/DownloadNoticeText.kt (severalTitle,
- * everyOwnTitle, oneText, EACH_HAS_OWN, and the PAUSE, CANCEL, PAUSE_ALL and OPEN_MAGLEV labels). Names and numbers
+ * everyOwnTitle, oneText, EACH_HAS_OWN, and the PAUSE, CANCEL, PAUSE_ALL and STOP_MAGLEV labels). Names and numbers
  * are made up, never live data. With several downloads the real summary has no text line: its expanded view lists
  * one "name · percent" row per file, so the preview does the same.
  */
@@ -2374,7 +2505,7 @@ export const notificationPreviewCopy = {
     { file: 'Podcast.mp3', pct: 9, text: '9% · 1.2 MB/s' },
   ],
   pauseAll: "השהה הכול",
-  openMaglev: "פתח את Maglev",
+  stopMaglev: 'Stop Maglev',
   previewLabel: "כך זה נראה בהתראות שלך",
   pause: "השהה",
   cancel: "ביטול",
@@ -2391,6 +2522,27 @@ export const feedsTabOffCopy = {
   show: "הצג את כרטיסיית הפידים",
   notNow: "לא עכשיו",
 } as const;
+
+/**
+ * The queue: links added with "Add to queue" wait on Transfers, under "Not started", until Start all or their own
+ * Start. "Queued" already means waiting for a free slot, so it is never used for this. The share popup has its own
+ * words in `quickShareCopy`.
+ */
+export const queueCopy = {
+  addToQueue: 'Add to queue',
+  added: 'Added to queue',
+  view: 'View',
+  /** The row's own status line, the same words as the group header above it. */
+  rowStatus: 'Not started',
+  groupTitle: (n: number) => `Not started · ${n}`,
+  startAll: 'Start all',
+  startAllLabel: (n: number) => (n === 1 ? 'Start the 1 download that has not started' : `Start all ${n} downloads that have not started`),
+  /** Said when Start all could not start any row. */
+  startAllFailed: "Couldn't start those. Try again.",
+  /** Said when Start all left some rows: `held` ones wait for free space and start by themselves once there is room. */
+  startAllPartly: (started: number, held: number, failed: number) =>
+    [started > 0 ? `Started ${started}.` : '', held > 0 ? `${held} ${held === 1 ? 'waits' : 'wait'} for free space.` : '', failed > 0 ? `Couldn't start ${failed}.` : ''].filter(Boolean).join(' '),
+};
 
 /** The header menu on the Transfers tab. */
 export const transfersMenuCopy = {
@@ -2553,8 +2705,10 @@ export const messageBarCopy = {
   label: (n: number, line: string) => `סרגל הודעות, ${n} ${n === 1 ? 'פריט' : 'פריטים'}. ${line}`,
   openHint: "מציג את הפרטים.",
   foldHint: "מסתיר את הפרטים.",
-  /** The screen reader's action on one open message. */
+  /** The screen reader's action on one open message, and the spoken name of its Hide button. */
   hideOne: "הסתר את ההודעה הזאת",
+  /** The button on an open message that hides it without a swipe. */
+  hide: 'Hide',
   /** The screen reader's action on the folded bar: it hides the message its line names. */
   hideLead: "הסתר את ההודעה בסרגל",
   /** The same action while the train plays: it ends the arrival's line ("All 8 links added"). */
@@ -2565,6 +2719,8 @@ export const messageBarCopy = {
 export const workRowCopy = {
   links: "קישורים",
   remove: "הסר",
+  paused: 'Paused',
+  resume: 'Resume',
   freeSpace: "פנה מקום",
   update: "עדכן",
   openHint: "פותח את הפרטים.",
@@ -2613,6 +2769,39 @@ export const folderViewCopy = {
   done: 'Done',
 } as const;
 
+/**
+ * "Test this download's connection" on a file the browser found. Pull request builds only: it shows whether a site that
+ * refuses Maglev's downloader serves Android's own network stacks.
+ */
+export const connectionTest = {
+  title: "Test this download's connection",
+  action: (name: string) => `Test this download's connection: ${name}`,
+  running: 'Sending the same request four ways. This can take a minute.',
+  host: (host: string) => `Host: ${host}`,
+  phone: (api: number, proxy: boolean) => `Android API ${api} · ${proxy ? 'proxy on' : 'no proxy'}`,
+  sent: (s: { cookie: boolean; referer: boolean; origin: boolean; userAgent: boolean }) =>
+    `Sent: cookie ${s.cookie ? 'yes' : 'no'}, referer ${s.referer ? 'yes' : 'no'}, origin ${s.origin ? 'yes' : 'no'}, user agent ${s.userAgent ? 'yes' : 'no'}`,
+  clients: {
+    maglev_h1: "Maglev's downloader, HTTP/1.1",
+    maglev_h2: "Maglev's downloader, HTTP/2",
+    okhttp: 'OkHttp, HTTP/1.1',
+    platform: "Android's HttpEngine",
+  },
+  blockPage: 'Cloudflare block page',
+  refused: 'refused',
+  redirect: (host: string) => `redirects to ${host}`,
+  unsent: (names: string) => `not sent: ${names}`,
+  skipped: (why: string) => `Skipped: ${why}`,
+  noAnswer: (why: string) => (why ? `No answer: ${why}` : 'No answer'),
+  failed: (why: string) => `The test didn't run: ${why}`,
+  unavailable: "This build can't run the test",
+  copy: 'Copy',
+  copied: 'Copied the results',
+  copyFailed: "Couldn't copy the results",
+  again: 'Test again',
+  back: 'Back to files',
+  reportTitle: 'Maglev connection test',
+} as const;
 /** Display adapters for transfer telemetry. The canonical ETA string is still parsed by utils/rates.ts. */
 export const transferStatusCopy = {
   paused: 'מושהה',

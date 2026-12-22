@@ -93,15 +93,15 @@ export function RuleSheet({ visible, rule, isNew, onClose, onSave, onDelete }: R
         {draft.action === 'limit' ? (
           <>
             <Text style={styles.label}>מגבלת הורדה</Text>
-            <View style={styles.wrap}>
+            <View style={styles.wrap} accessibilityRole="radiogroup" accessibilityLabel="Download limit">
               {LIMIT_PRESETS.map((p) => (
-                <Chip key={p.bps} label={p.label} selected={(draft.downBps ?? 0) === p.bps} onPress={() => setDraft((r) => ({ ...r, downBps: p.bps }))} />
+                <Chip key={p.bps} label={p.label} role="radio" selected={(draft.downBps ?? 0) === p.bps} onPress={() => setDraft((r) => ({ ...r, downBps: p.bps }))} />
               ))}
             </View>
             <Text style={styles.label}>מגבלת העלאה</Text>
-            <View style={styles.wrap}>
+            <View style={styles.wrap} accessibilityRole="radiogroup" accessibilityLabel="Upload limit">
               {LIMIT_PRESETS.map((p) => (
-                <Chip key={p.bps} label={p.label} selected={(draft.upBps ?? 0) === p.bps} onPress={() => setDraft((r) => ({ ...r, upBps: p.bps }))} />
+                <Chip key={p.bps} label={p.label} role="radio" selected={(draft.upBps ?? 0) === p.bps} onPress={() => setDraft((r) => ({ ...r, upBps: p.bps }))} />
               ))}
             </View>
             {noLimit ? <Text style={styles.error}>בחר מגבלת הורדה או העלאה.</Text> : null}

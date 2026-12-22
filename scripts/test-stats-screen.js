@@ -100,6 +100,17 @@ async function main() {
   check('year: this week labelled This week, last week Last week', by[cur].label === 'השבוע' && by[cur - 1].label === 'שבוע שעבר');
   check('year: an older week is a span', by[cur - 2].label === '2–8 בנובמבר', by[cur - 2].label);
   check('span across months', F.spanLabel(N('2026-10-26'), N('2026-11-01')) === '26 באוקטובר עד 1 בנובמבר');
+  // The All-time readout once showed the raw month key ("2026-12 · so far · busiest month").
+  check('all time: a month building is named, with its year only before this one',
+    I.monthSpanLabelOf(N('2026-11-01'), N('2026-11-30'), today) === 'נובמבר' && I.monthSpanLabelOf(N('2025-12-01'), N('2025-12-31'), today) === 'דצמבר 2025' &&
+    I.monthSpanLabelOf(N('2026-10-01'), N('2026-12-31'), today) === 'אוקטובר–דצמבר 2026' && I.monthSpanLabelOf(N('2025-11-01'), N('2026-01-31'), today) === 'נובמבר 2025–ינואר 2026' &&
+    /label: monthSpanLabelOf\(a, b, today\)/.test(read('utils/stats/slice.ts')));
+  // The empty readout once read "Nothing downloaded in This week", built from the capitalised title.
+  const SC = (await import('../constants/copy.ts')).statsCopy;
+  check('an empty range reads "Nothing downloaded this week" and "… in October", never the capitalised title',
+    SC.emptyRange.title(F.periodPhrase(wk, today)) === 'לא הורד דבר השבוע' &&
+    SC.emptyRange.title(F.periodPhrase(I.rangeOf('month', N('2026-10-10')), today)) === 'לא הורד דבר באוקטובר' &&
+    /C\.emptyRange\.title\(periodPhrase\(range, today\)\)/.test(read('components/stats/OverviewSection.tsx')) && !/Nothing downloaded in \$\{title\}/.test(read('components/stats/OverviewSection.tsx')));
   check('year: week buckets sum their days', by[cur - 1].downloaded === 14 * GB && by[cur - 1].finished === 4);
 
   console.log('busiest and bounds');
@@ -329,6 +340,10 @@ async function main() {
     const CP = await import('../constants/copy.ts');
     const dir = fs.readdirSync(path.join(root, 'components/stats'));
     for (const f of ['Overview', 'Cargo', 'Saved', 'Speed', 'Blocker', 'Records']) check(`${f}Section is its own file`, dir.includes(`${f}Section.tsx`));
+    // The words stay plain (no train words for where downloads came from), and the section pills sit on no line.
+    const copyTxt = fs.readFileSync(path.join(__dirname, '../constants/copy.ts'), 'utf8');
+    check('stats words are plain: Where from and Top sites, no cargo or stations', /cargo: "מאיפה הורדת"/.test(copyTxt) && /title: "האתרים המובילים"/.test(copyTxt) && !/Top stations|main station|your cargo/.test(copyTxt));
+    check('the section pills have no line under them', !/bar: \{[^}]*borderBottom/.test(fs.readFileSync(path.join(__dirname, '../app/stats.tsx'), 'utf8')));
     check('the dropped StatsKit is gone and nothing imports it', !dir.includes('StatsKit.tsx') && !all.includes('StatsKit'));
     const scr2 = read('app/stats.tsx');
     check('the range control has All and the screen opens on Week and Overview', /value: 'all'/.test(scr2) && /kind: 'week'/.test(scr2) && /'overview'/.test(scr2));

@@ -1,19 +1,16 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Stack, useRouter } from 'expo-router';
 import { useSettings } from '../../context/SettingsContext';
-import { IconButton, ListRow, Toggle } from '../../components/ui';
-import { Caption, Card, InputSheet, SettingsPage } from '../../components/settings/SettingsParts';
+import { ListRow, Toggle } from '../../components/ui';
+import { Card, SettingsPage } from '../../components/settings/SettingsParts';
 import { NetworkRestartBanner, useNetworkStatus } from '../../components/settings/NetworkRestartBanner';
 import { networkAdvancedCopy as advanced } from '../../constants/copy';
-
-type Field = 'ssid';
 
 export default function NetworkSettings() {
   const { settings, updateSettings } = useSettings();
   const router = useRouter();
   const { restartPending, busy, restart } = useNetworkStatus();
   const n = settings.network;
-  const [field, setField] = useState<Field | null>(null);
 
   const set = (patch: Partial<typeof n>) => updateSettings((prev) => ({ network: { ...prev.network, ...patch } }));
   const sw = (label: string, value: boolean, onValueChange: (v: boolean) => void) => (
@@ -41,32 +38,7 @@ export default function NetworkSettings() {
           subtitle="משהה כשלא מחובר VPN."
           accessory={sw("הורד רק דרך VPN", n.vpnOnly, (v) => set({ vpnOnly: v }))}
         />
-        <ListRow
-          title="רק ברשתות האלה"
-          subtitle="הגבל הורדות לשמות Wi-Fi שתרשום."
-          accessory={sw("רק ברשתות האלה", n.ssidWhitelistEnabled, (v) => set({ ssidWhitelistEnabled: v }))}
-        />
-        {n.ssidWhitelistEnabled ? (
-          <>
-            {n.allowedSsids.map((name) => (
-              <ListRow
-                key={name}
-                title={name}
-                accessory={
-                  <IconButton
-                    icon="close"
-                    size={16}
-                    accessibilityLabel={`Remove ${name}`}
-                    onPress={() => set({ allowedSsids: n.allowedSsids.filter((x) => x !== name) })}
-                  />
-                }
-              />
-            ))}
-            <ListRow icon="plus" title="הוסף שם רשת" onPress={() => setField('ssid')} />
-          </>
-        ) : null}
       </Card>
-      {n.ssidWhitelistEnabled ? <Caption tone="warning">דורש הרשאת מיקום כדי לעבוד</Caption> : null}
 
       <Card>
         <ListRow
@@ -75,21 +47,6 @@ export default function NetworkSettings() {
           onPress={() => router.push('/settings/network-advanced' as never)}
         />
       </Card>
-      <InputSheet
-        visible={field === 'ssid'}
-        title="הוסף שם רשת"
-        subtitle="הקלד את שם ה-Wi-Fi בדיוק כפי שהוא מופיע."
-        initial=""
-        validate={(r) =>
-          !r ? "הזן שם רשת." : n.allowedSsids.includes(r) ? "הרשת הזו כבר ברשימה." : null
-        }
-        submitLabel="Add"
-        onClose={() => setField(null)}
-        onSubmit={(r) => {
-          set({ allowedSsids: [...n.allowedSsids, r] });
-          setField(null);
-        }}
-      />
     </SettingsPage>
   );
 }

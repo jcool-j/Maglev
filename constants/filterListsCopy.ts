@@ -13,6 +13,7 @@ export const filterListsCopy = {
     'ubo-badware': { name: 'uBlock Origin badware', line: "אתרים הידועים בהונאות ובנוזקות." },
     'ubo-unbreak': { name: 'uBlock Origin unbreak', line: "מאפשר את מה שאתרים צריכים כדי לעבוד." },
     'ubo-quick-fixes': { name: 'uBlock Origin quick fixes', line: "תיקונים לאתרים שהרשימות האחרות שוברות, לרוב באותו יום." },
+    'anti-adblock': { name: "רשימה להסרת אזהרות על חסימת פרסומות", line: 'Hides "turn off your ad blocker" warnings so sites let you read.' },
     'maglev-fixes': { name: 'Maglev fixes', line: "חלונות התחברות קופצים ובאנרים של \"פתח באפליקציה\" שרשימות אחרות מפספסות." },
     'hagezi-pro': { name: 'HaGeZi Pro: trackers and telemetry', line: "שרתי מעקב, טלמטריה ופרסומות שחוסמי DNS תופסים." },
     stevenblack: { name: 'StevenBlack hosts', line: "רשימה גדולה של כתובות פרסומות ונוזקות." },
@@ -41,7 +42,7 @@ export const filterListsCopy = {
   /** The line under the title. */
   status: {
     ready: (n: number, auto: boolean) =>
-      `${n} ${n === 1 ? 'list' : 'lists'} on.${auto ? " Maglev checks for new versions once a day on Wi-Fi, even when it's closed." : ''}`,
+      `${n} ${n === 1 ? 'list' : 'lists'} on.${auto ? ' Updated daily on Wi-Fi.' : ''}`,
     applying: 'Applying changes',
     applyingBody: "A page you open now waits until it's done.",
     updating: (n: number) => `Checking ${n} ${n === 1 ? 'list' : 'lists'} for new versions`,
@@ -58,12 +59,14 @@ export const filterListsCopy = {
     downloading: "מוריד…",
     rules: (n: number) => `${String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} ${Math.round(n) === 1 ? 'כלל' : 'כללים'}`,
     couldntUpdate: "לא ניתן היה לעדכן",
-    waiting: "עדיין לא בטלפון שלך. Maglev מוריד אותה עם העדכון הבא, או כשתקיש \"עדכן עכשיו\".",
+    waiting: 'Not on your phone yet. Tap Update now to get it.',
     /** A first download that didn't work: the switch went back off (you tapped it) or stays on and tries again. */
     couldntDownload: "לא ניתן היה להוריד את הרשימה הזו. בדוק את החיבור ונסה שוב.",
     couldntDownloadRetry: "לא ניתן היה להוריד את הרשימה הזו עדיין. Maglev ינסה שוב עם העדכון הבא.",
     unusable: "לא ניתן היה להשתמש בקובץ שנשלח. הפעל אותה כדי לנסות שוב.",
     unusableRetry: "לא ניתן היה להשתמש בקובץ שנשלח. Maglev ינסה שוב עם העדכון הבא.",
+    /** Downloaded, but your phone couldn't load it with the other lists on; the switch went back off. */
+    couldntLoad: "Your phone couldn't load this list. Turn it on to try again.",
   },
   updateNow: "עדכן עכשיו",
   /** Under the button while a list that is on is waiting for its first download. */

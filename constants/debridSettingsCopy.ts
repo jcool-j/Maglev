@@ -8,7 +8,7 @@ export const debridSettingsCopy = {
   hubOff: "כבוי",
   hubSignIn: "היכנס שוב",
   intro:
-    "שירות debrid מוריד torrents בשרתים שלו, ואז שולח לך את הקבצים בקישור ישיר ומהיר. זה שירות בתשלום שאתה נרשם אליו בעצמך. Maglev עובד אותו דבר גם בלעדיו.",
+    'A paid service that downloads torrents for you, then sends the files over a fast link. Optional.',
   servicesHeader: "שירותים",
   notConnected: "לא מחובר",
   signedOut: "מנותק · היכנס שוב",
@@ -42,9 +42,9 @@ export const debridSettingsCopy = {
   bannerBody: "היכנס שוב כדי להמשיך את ההעברות שלך.",
   bannerAction: "היכנס שוב",
   /** Under the Services card. Every service is Experimental. */
-  experimentalNote: "כל שירות debrid כאן הוא ניסיוני. כל אחד דורש תוכנית בתשלום באותו שירות, ועלול לא לעבוד בכל חשבון.",
+  experimentalNote: 'Experimental. Each needs a paid plan and may not work for every account.',
   /** Under a TorBox row on its Free plan. The account stays connected. */
-  torboxFreeNote: "חשבונות TorBox Free לא יכולים לשמש מאפליקציות. האתר של TorBox עדיין עובד. תוכנית TorBox בתשלום מאפשרת ל-Maglev להשתמש בו.",
+  torboxFreeNote: "TorBox Free doesn't work in apps. A paid plan does.",
 } as const;
 
 /** One account sheet. `code` is "code" for TorBox and Real-Debrid, "PIN" for AllDebrid; Offcloud has only a pasted key. */

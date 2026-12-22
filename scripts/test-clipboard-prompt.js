@@ -17,8 +17,8 @@ function check(name, cond) {
 
   check('title', copy.clipboardCopy.title === 'להוריד את הקישור שהועתק?');
   check('buttons', copy.clipboardCopy.download === 'הורד' && copy.clipboardCopy.notNow === 'לא עכשיו');
-  check('setting title', copy.clipboardCopy.settingTitle === 'הצע להוריד קישורים שהועתקו');
-  check('setting subtitle', /כשפותחים את Maglev עם קישור שהועתק/.test(copy.clipboardCopy.settingSubtitle) && /Android מציג הודעה על קריאת הלוח/.test(copy.clipboardCopy.settingSubtitle) && copy.clipboardCopy.settingSubtitle.length <= 90);
+  check('setting title', copy.clipboardCopy.settingTitle === 'שאל על קישורים שהועתקו');
+  check('setting subtitle', /Maglev קורא את הלוח בפתיחה/.test(copy.clipboardCopy.settingSubtitle) && /Android 12 ומעלה מציג הודעה על כך/.test(copy.clipboardCopy.settingSubtitle) && copy.clipboardCopy.settingSubtitle.length <= 90);
 
   const hash = 'magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567';
   check('magnet without name never shows the hash', copy.clipboardLabel(hash) === 'Torrent מהלוח שלך');
@@ -47,7 +47,7 @@ function check(name, cond) {
   check('checkClipboard returns before reading when off', /checkClipboard = useCallback\(async \(\) => \{\s*\/\/ Off.*\n\s*if \(!getCatchCopiedLinks\(\)\) \{\s*setClipboardMagnet\(null\);\s*return;\s*\}\s*try \{\s*const content = await Clipboard/.test(ctx));
 
   const idx = read('app/(tabs)/index.tsx');
-  check('index routes through clipboardRoute', /router\.push\(clipboardRoute\(clipboardMagnet\)\)/.test(idx));
+  check('index routes through clipboardRoute', /openCopied\(clipboardMagnet\)/.test(idx) && /router\.push\(clipboardRoute\(link\)\)/.test(idx));
   check('Not now saves the text', /dismissClip\(clipboardMagnet\)/.test(idx));
   check('dismissed clip is not new', /isDismissedClip\(clipboardMagnet\)/.test(idx));
 

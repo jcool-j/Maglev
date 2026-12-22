@@ -53,8 +53,8 @@ async function main() {
   console.log('UI');
   const ui = read('app/settings/storage.tsx');
   check('row title', /הסתר מהגלריה/.test(ui));
-  check('subtitle', /אפליקציות תמונות וסרטונים לא יציגו את ההורדות של Maglev\. הקבצים שלך נשארים בתיקייה\./.test(ui));
-  check('caption says only new files change', /רק קבצים חדשים/.test(ui));
+  check('subtitle', /אפליקציות גלריה לא יציגו את ההורדות של Maglev\./.test(ui));
+  check('caption says only new files change', /קבצים חדשים יופיעו מיד/.test(ui) && /קבצים ישנים עשויים להופיע מאוחר יותר/.test(ui));
   check('toggle writes settings.storage.hideFromGallery', /hideFromGallery: v/.test(ui));
   {
     const dl = read('app/settings/downloads.tsx');

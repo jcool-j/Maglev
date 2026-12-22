@@ -2,10 +2,11 @@
 export const clipboardCopy = {
   title: "להוריד את הקישור שהועתק?",
   download: "הורד",
+  downloadSpoken: 'Download the copied link',
   notNow: "לא עכשיו",
   torrentFallback: "Torrent מהלוח שלך",
-  settingTitle: "הצע להוריד קישורים שהועתקו",
-  settingSubtitle: "שואל כשפותחים את Maglev עם קישור שהועתק. Android מציג הודעה על קריאת הלוח.",
+  settingTitle: "שאל על קישורים שהועתקו",
+  settingSubtitle: 'Maglev קורא את הלוח בפתיחה. Android 12 ומעלה מציג הודעה על כך.',
 } as const;
 
 const MAGNET = /^magnet:/i;

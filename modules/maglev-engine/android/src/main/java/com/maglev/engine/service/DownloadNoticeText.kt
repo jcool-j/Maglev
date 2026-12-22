@@ -14,7 +14,7 @@ object DownloadNoticeText {
     /** Longest name shown in a row before it is cut in the middle. */
     const val NAME_MAX = 40
 
-    const val OPEN_MAGLEV = "פתח את Maglev"
+    const val STOP_MAGLEV = "Stop Maglev"
     const val OPEN = "פתח"
     const val PAUSE_ALL = "השהה הכול"
     const val RESUME_ALL = "המשך הכול"

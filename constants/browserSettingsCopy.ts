@@ -55,7 +55,7 @@ export const browserSettingsCopy = {
   /** One line under each pop-up choice. */
   popupLines: {
     ask: "כרטיס שואל לפני שחלון קופץ נפתח.",
-    block: "חלונות קופצים אף פעם לא נפתחים. הגדרות אתר ו\"חלונות קופצים שנחסמו\" סופרים אותם.",
+    block: 'Pop-ups never open.',
     allow: "חלונות קופצים נפתחים בלשונית חדשה.",
   },
   textPreview: "דג סקרן שט בים מאוכזב ולפתע מצא חברה.",
@@ -63,11 +63,11 @@ export const browserSettingsCopy = {
     blockCookies: "חסום עוגיות מאתרים אחרים",
     blockCookiesSubtitle: "מונע מאתרים אחרים לעקוב אחריך בין דפים.",
     gpc: "בקש מאתרים לא למכור או לשתף את הנתונים שלי",
-    gpcSubtitle: "מודיע לכל אתר שאתה מבקר בו, דרך Global Privacy Control. אתרים שקוראים את זה בשרת שלהם רואים את זה רק כשאתה פותח כתובת בעצמך.",
+    gpcSubtitle: 'Tells every site you visit. Some only see it on pages you open yourself.',
   },
   advanced: {
-    httpsFirst: "נסה קודם https",
-    httpsFirstSubtitle: "פותח את הגרסה המאובטחת של אתר כשיש כזו.",
+    httpsFirst: "השתמש ב-HTTPS כשאפשר",
+    httpsFirstSubtitle: 'Opens the secure version of a site first, and falls back to http if it fails.',
   },
   general: {
     desktopSite: "אתר שולחני כברירת מחדל",
@@ -75,8 +75,8 @@ export const browserSettingsCopy = {
     engineCaption: "משמש כשאתה מקליד מילים במקום כתובת.",
     openLinks: "פתח קישורים מאפליקציות אחרות",
     openLinksSubtitle: "מציג את Maglev כשאתה מקיש \"פתח באמצעות\" על קישור.",
-    openLinksCaption: "דפים נפתחים בדפדפן של Maglev. קישורי קבצים וסרטונים פותחים כרטיס שבו אפשר להוריד אותם.",
-    openLinksDefaultNote: "Maglev הוא דפדפן ברירת המחדל שלך. אם תכבה את זה, Android ישתמש בדפדפן אחר או ישאל באיזה להשתמש.",
+    openLinksCaption: "Web pages open in Maglev's browser. File and video links open a download card.",
+    openLinksDefaultNote: 'Maglev is your default browser.',
     openLinksOffNotice: "Maglev כבר לא דפדפן ברירת המחדל שלך.",
     openLinksFailed: "לא ניתן היה לשנות את זה. נסה שוב.",
     addEngine: "הוסף מנוע חיפוש",
@@ -111,10 +111,10 @@ export const browserSettingsCopy = {
     listsSummary: (n: number, when: string | null) => `${n} ${n === 1 ? 'רשימה פועלת' : 'רשימות פועלות'} on${when ? `, עודכנו ${when}` : ''}`,
     offSummary: "כבוי כש\"חסימת פרסומות\" כבויה",
     adSites: "אתרים מורשים",
-    adSitesCaption: "אתרים שבהם \"חסימה באתר הזה\" כבויה. כבה אותה מתפריט ⋮ של הדף, ב\"הגדרות אתר\". הסר אתר כדי לחסום בו שוב.",
+    adSitesCaption: 'Sites with blocking off. Remove one to block it again.',
     sitesCount: (n: number) => (n === 0 ? "אין" : n === 1 ? "אתר אחד" : `${n} אתרים`),
     hint: "כבה חסימה לאתר אחד מתפריט ⋮ של הדף.",
-    offHint: "דפים נטענים עם פרסומות ומעקבים. הרשימות עדיין מתעדכנות, ולכן הן מוכנות כשתפעיל שוב.",
+    offHint: 'Pages load with ads and trackers.',
     siteRules: "אתרים עם הגדרה משלהם",
   },
   siteRules: {
@@ -133,7 +133,7 @@ export const browserSettingsCopy = {
     redirectScope: (from: string, to: string) => `מ-${from} אל ${to}`,
     destinations: "יעדי הפניה מורשים",
     addDestination: "הוסף יעד",
-    addDestinationHint: (host: string) => `התר הפניות מ-${host} לכתובת הזו, כולל דפים ששולחים אותך לשם בעצמם. שמות באלפבתים אחרים מומרים עבורך.`,
+    addDestinationHint: (host: string) => `Let ${host} send you to this address.`,
     addSubmit: "הוסף",
     remove: "הסר",
     destinationPlaceholder: 'example.com',
@@ -147,7 +147,11 @@ export const browserSettingsCopy = {
   },
   media: {
     hideSmall: "הסתר קבצים קטנים ב״מצא סרטונים״",
-    hideSmallSubtitle: "מסתיר וידאו ושמע מתחת ל-1 MB ותמונות מתחת ל-50 KB ברשימת הקבצים שנמצאו.",
+    hideSmallSubtitle: 'Video and audio under 1 MB, images under 50 KB.',
+    namePage: "קרא לקבצים שנמצאו על שם הדף",
+    namePageSubtitle: "When a file's own name means nothing.",
+    filesButton: "הצג כפתור קבצים",
+    filesButtonSubtitle: "Floats over web pages. Hold and drag to move it. Files is always in the page's ⋮ menu too.",
   },
   sites: {
     search: "חפש אתרים",
@@ -196,12 +200,12 @@ export const browserSettingsCopy = {
 
 /** The live one-line summaries the hub shows under each section. */
 export function hubSummaries(p: BrowserPrefs): Record<HubSection, string> {
-  const start = [p.showFrequentSites && 'Often visited sites', p.showBookmarksOnStart && "סימניות"].filter(Boolean);
+  const start = [p.showFrequentSites && "אתרים שביקרת בהם הרבה", p.showBookmarksOnStart && "סימניות"].filter(Boolean);
   return {
     general: `${engineName(p.searchEngine, p.customEngines)} · טקסט ${p.browserTextZoom}% · ${p.darkPages ? 'דפים כהים פועלים' : 'דפים כהים כבויים'}`,
     startPage: start.length ? start.join(' · ') : "שום דבר לא מוצג",
-    privacy: `${p.privateBrowsing ? 'גלישה פרטית פועלת' : 'גלישה פרטית כבויה'} · ${p.saveHistory ? 'ההיסטוריה נשמרת' : 'ההיסטוריה לא נשמרת'}`,
+    privacy: `${p.privateBrowsing ? 'Private browsing on' : 'Private browsing off'} · ${p.privateBrowsing || !p.saveHistory ? 'History not saved' : 'History saved'}`,
     blocking: `${p.adBlock ? 'פרסומות נחסמות' : 'פרסומות מותרות'} · חלונות קופצים: ${popupShort[p.popupPolicy]}`,
-    more: `${p.hideSmallFiles ? 'הסתר קבצים קטנים' : 'הצג קבצים קטנים'} · ${p.httpsFirst ? 'HTTPS קודם' : 'HTTPS קודם כבוי'}`,
+    more: `${p.hideSmallFiles ? 'Hide small files' : 'Show small files'} · ${p.httpsFirst ? 'Https when possible' : 'Addresses as typed'}`,
   };
 }

@@ -39,7 +39,7 @@ export function DensitySheet({ visible, onClose, value, onChange }: DensitySheet
       visible={visible}
       onClose={onClose}
       title="מראה דף ההורדה"
-      subtitle="כמה אתה רואה כשאתה מקיש על הורדה בהעברות. הכפתורים והקבצים זהים בשניהם."
+      subtitle="How much a download's page shows."
       testID="density-sheet"
       scroll={false}
     >

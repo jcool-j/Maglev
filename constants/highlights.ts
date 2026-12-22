@@ -38,7 +38,6 @@ export const HIGHLIGHTS: Record<string, Highlight> = {
     icon: 'link',
     tryRoute: '/add-torrent',
     tryLabel: 'נסה קישור',
-    experimental: true,
     note: 'קישורי וידאו הם תכונה חדשה, וייתכן שחלק מהאתרים לא יעבדו. אפשר לדווח על באג דרך הגדרות ← אודות.',
   },
   '1.3': {
@@ -47,7 +46,6 @@ export const HIGHLIGHTS: Record<string, Highlight> = {
     icon: 'play',
     tryRoute: '/add-torrent',
     tryLabel: 'נסה קישור',
-    experimental: true,
     points: [
       'שתף והורד סרטון בלי לצאת מהאפליקציה',
       'שמור שמע באיכות המקור או בפורמט Opus, M4A או MP3',

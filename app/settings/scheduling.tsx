@@ -5,8 +5,9 @@ import { maglevEngine } from 'maglev-engine';
 import type { ScheduleRule, ScheduleStatus } from 'maglev-engine';
 import { useTheme } from '../../context/ThemeContext';
 import { ThemeColors, spacing, type } from '../../constants/theme';
-import { Button, ListRow, SectionHeader, Toggle } from '../../components/ui';
-import { Caption, Card, SettingsPage } from '../../components/settings/SettingsParts';
+import { empty } from '../../constants/copy';
+import { Button, EmptyBlock, ListRow, SectionHeader, Toggle } from '../../components/ui';
+import { Card, SettingsPage } from '../../components/settings/SettingsParts';
 import { RuleSheet } from '../../components/schedule/RuleSheet';
 import { useForegroundPoll } from '../../utils/useForegroundPoll';
 import {
@@ -140,7 +141,7 @@ export default function SchedulingSettings() {
       <View style={styles.section}>
         <SectionHeader title="כללים" />
         {schedule.rules.length === 0 ? (
-          <Caption>עדיין אין כללים. הוסף אחד כדי להשהות או להגביל מהירות בשעות מסוימות.</Caption>
+          <EmptyBlock icon="schedule" title={empty.settingsScheduleRules.title} body={empty.settingsScheduleRules.body} />
         ) : (
           <Card>
             {schedule.rules.map((r) => (
