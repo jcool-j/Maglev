@@ -427,6 +427,14 @@ export async function rerunProvider(
   });
 }
 
+export interface ProviderTestResult {
+  ok: boolean;
+  state: SourceStatus['state'] | 'unknown';
+  ms: number;
+  count: number;
+  message: string;
+}
+
 export interface TestOptions {
   extraProviders?: SearchProvider[];
   mirrorOverride?: Record<string, string>;
@@ -438,9 +446,9 @@ export interface TestOptions {
 export async function testProvider(
   id: string,
   opts: TestOptions = {},
-): Promise<{ ok: boolean; ms: number; count: number; message: string }> {
+): Promise<ProviderTestResult> {
   const p = lookup(id, opts.extraProviders);
-  if (!p) return { ok: false, ms: 0, count: 0, message: 'מקור לא ידוע' };
+  if (!p) return { ok: false, state: 'unknown', ms: 0, count: 0, message: 'מקור לא ידוע' };
   const category: Category = p.categories.every((c) => c === 'adult') ? 'adult' : 'all';
   const out = await runProvider({
     provider: p,
@@ -455,7 +463,7 @@ export async function testProvider(
     cancel: opts.signal,
   });
   const { state, count, ms, message } = out.status;
-  if (state === 'done') return { ok: true, ms, count, message: `Working. ${count} result${count === 1 ? '' : 's'}.` };
-  if (state === 'empty') return { ok: true, ms, count: 0, message: 'המקור זמין. לא נמצאו תוצאות בחיפוש הבדיקה.' };
-  return { ok: false, ms, count: 0, message: message ?? "נכשלו" };
+  if (state === 'done') return { ok: true, state, ms, count, message: `Working. ${count} result${count === 1 ? '' : 's'}.` };
+  if (state === 'empty') return { ok: true, state, ms, count: 0, message: 'המקור זמין. לא נמצאו תוצאות בחיפוש הבדיקה.' };
+  return { ok: false, state, ms, count: 0, message: message ?? "נכשלו" };
 }

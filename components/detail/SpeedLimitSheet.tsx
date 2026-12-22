@@ -134,7 +134,7 @@ export function SpeedLimitSheet({ visible, onClose, limits, onChange, mode = 'bo
         unit="MB/s"
         numeric
         decimal
-        validate={(raw) => (parseMb(raw) === null ? 'Enter a number from 0.1 to 1000.' : null)}
+        validate={(raw) => (parseMb(raw) === null ? 'הזן מספר בין 0.1 ל-1000.' : null)}
         onClose={() => setCustom(null)}
         onSubmit={(raw) => {
           const mb = parseMb(raw);

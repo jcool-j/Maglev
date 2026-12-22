@@ -308,6 +308,12 @@ async function main() {
   installFetch({ 'api.knaben.org': () => jsonRes('<html></html>', 403, 'text/html') });
   const tp2 = await agg.testProvider('knaben');
   check('testProvider reports a plain 403 as refused', !tp2.ok && tp2.message === 'This source refused the search', tp2.message);
+  const testCopy = await import('../utils/search/answered.ts');
+  const safetyCopy = await import('../utils/search/safety.ts');
+  check('testProvider renders Hebrew result counts', testCopy.providerTestText(tp) === 'המקור זמין. נמצאו 2 תוצאות.');
+  check('testProvider renders refusal without changing canonical diagnostic', testCopy.providerTestText(tp2) === 'המקור דחה את החיפוש' && tp2.message === 'This source refused the search');
+  check('testProvider gives Hebrew fallback without showing raw provider diagnostic', testCopy.providerTestText({ ok: false, state: 'error', ms: 1, count: 0, message: 'ProviderInternalDetail' }) === 'לא ענה');
+  check('unsafe warning maps existing copy and falls back for unknown messages', safetyCopy.providerWarningText('Many fake or malware uploads. Check comments before downloading.').includes('תגובות') && safetyCopy.providerWarningText('toString').includes('קבצים'));
   health.resetHealth();
 
   // Torznab factory.
@@ -561,10 +567,10 @@ async function main() {
   check('answered: searching sources are not answered', ans.tallySources([stt('searching'), stt('done')]).answered === 1);
   const tf = ans.tallySources(['timeout', 'error', 'blocked', 'done'].map(stt));
   check('answered: timeout, error and blocked are failures, not answers', tf.answered === 1 && tf.failed === 3);
-  check('answered: note for one check', ans.unansweredNote(t7) === '1 needs a quick check');
+  check('answered: note for one check', ans.unansweredNote(t7) === 'מקור אחד דורש בדיקה');
   check(
     'answered: note for checks and failures',
-    ans.unansweredNote({ total: 5, answered: 1, needsCheck: 2, failed: 1 }) === "2 need a quick check · 1 didn't respond",
+    ans.unansweredNote({ total: 5, answered: 1, needsCheck: 2, failed: 1 }) === "2 מקורות דורשים בדיקה · מקור אחד לא ענה",
   );
   check('answered: no note when all answered', ans.unansweredNote(ans.tallySources([stt('done'), stt('empty')])) === '');
 

@@ -182,7 +182,7 @@ check('https: failure and loop', h.isUpgradeFailure('example.com', 'https://exam
 // ---- 3. found-files hint ----
 check('hint: due once, with files, tray closed', h.foundHintDue(2, 'idle', false) && !h.foundHintDue(0, 'idle', false) && !h.foundHintDue(2, 'shown', false) && !h.foundHintDue(2, 'done', false) && !h.foundHintDue(2, 'idle', true));
 check('hint: waits until the page has loaded, so it never counts only the first file or two', !h.foundHintDue(1, 'idle', false, true) && h.foundHintDue(46, 'idle', false, false));
-check('hint: copy is plain', h.foundHintText(1) === 'Maglev found 1 file on this page' && h.foundHintText(4) === 'Maglev found 4 files on this page' && h.FOUND_HINT_MS <= 8000);
+check('hint: copy is plain', h.foundHintText(1) === 'Maglev מצא קובץ אחד בדף הזה' && h.foundHintText(4) === 'Maglev מצא 4 קבצים בדף הזה' && h.FOUND_HINT_MS <= 8000);
 
 // ---- Kotlin and screen wiring (source checks) ----
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');

@@ -62,11 +62,11 @@ export function DeleteSheet({ visible, count, bytes, onClose, onConfirm, note = 
   }
 
   return (
-    <Sheet visible={visible} onClose={onClose} title={`להסיר את ${noun}?`} subtitle={note ? `Downloaded files can stay on your device or be deleted too. ${note}` : 'Downloaded files can stay on your device or be deleted too.'}>
+    <Sheet visible={visible} onClose={onClose} title={`להסיר את ${noun}?`} subtitle={note ? `אפשר להשאיר במכשיר את הקבצים שכבר הורדו, או למחוק גם אותם. ${note}` : 'אפשר להשאיר במכשיר את הקבצים שכבר הורדו, או למחוק גם אותם.'}>
       <View style={styles.stack}>
         <ButtonPair>
           <Button
-            label="Delete files"
+            label="מחק קבצים"
             variant="danger"
             icon="trash"
             fullWidth

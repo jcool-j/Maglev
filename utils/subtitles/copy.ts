@@ -82,7 +82,7 @@ export function alreadyHasCopy(language: string): string {
 
 /** One-time notice before the first lookup. `names` are the sources that are on. */
 export function privacyNotice(names: readonly string[]): string {
-  return `Finding subtitles sends this video's file name and a short code that identifies the exact file to the sources you have on (${names.join(', ')}). They can see what you're watching.`;
+  return `חיפוש כתוביות שולח את שם הסרטון וקוד קצר שמזהה את הקובץ למקורות שהפעלת (${names.join(', ')}). הם יכולים לראות במה אתה צופה.`;
 }
 
 const AMBIGUOUS_PACK = "בקובץ הזה יש כתוביות לכמה פרקים ו-Maglev לא יכול לדעת איזה מהם שלך.";

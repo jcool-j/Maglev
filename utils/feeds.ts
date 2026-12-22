@@ -154,7 +154,7 @@ export function relativeTime(ts: number | null, now: number = Date.now()): strin
   if (d < 30) return `לפני ${d} ימים`;
   const mo = Math.floor(d / 30);
   if (mo < 12) return `לפני ${mo} חודשים`;
-  return `${Math.floor(mo / 12)} y ago`;
+  return `לפני ${Math.floor(mo / 12)} שנים`;
 }
 
 function decode(s: string): string {
@@ -263,7 +263,7 @@ export async function fetchFeed(url: string, opts: { allowOwnStart?: boolean } =
     const res = await guardedFetch(url, { signal: controller.signal, credentials: 'omit', allowOwnStart: opts.allowOwnStart === true });
     if (!res.ok) throw new Error(`שרת הפיד החזיר ${res.status}.`);
     const bytes = await readCapped(res, MAX_FEED_BYTES);
-    if (!bytes) throw new Error('The feed is too large to read.');
+    if (!bytes) throw new Error('הפיד גדול מדי לקריאה.');
     return parseFeed(new TextDecoder().decode(bytes));
   } catch (e) {
     if (controller.signal.aborted) throw new Error('הפיד לא ענה בזמן.');

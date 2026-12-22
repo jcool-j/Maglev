@@ -145,4 +145,4 @@ export type FoundHintState = 'idle' | 'shown' | 'done';
 export const foundHintDue = (count: number, state: FoundHintState, trayOpen: boolean, loading = false): boolean =>
   count > 0 && state === 'idle' && !trayOpen && !loading;
 
-export const foundHintText = (count: number): string => `Maglev found ${count} ${count === 1 ? 'file' : 'files'} on this page`;
+export const foundHintText = (count: number): string => count === 1 ? 'Maglev מצא קובץ אחד בדף הזה' : `Maglev מצא ${count} קבצים בדף הזה`;

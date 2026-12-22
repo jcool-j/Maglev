@@ -101,7 +101,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   check('x: size is an estimate only (no exact size to range on), from the playlist average bitrate', x.options[0].video.size === null && x.options[0].estBytes === 4843570);
   check('x: HLS formats are skipped', !x.options.some((o) => o.id.startsWith('hls')));
   const xAud = x.options[x.options.length - 1];
-  check('x: Audio only extracts from the smallest video into .m4a and clarifies download size', xAud.audioOnly && xAud.extractAudio === true && xAud.ext === 'm4a' && xAud.video.url === x.options[1].video.url && xAud.estBytes === x.options[1].estBytes && xAud.label === 'Audio only · downloads ~1.7 MB' && xAud.sizeExact === false, xAud.label);
+  check('x: Audio only extracts from the smallest video into .m4a and clarifies download size', xAud.audioOnly && xAud.extractAudio === true && xAud.ext === 'm4a' && xAud.video.url === x.options[1].video.url && xAud.estBytes === x.options[1].estBytes && xAud.label === 'שמע בלבד · הורדה של ~1.7 MB' && xAud.sizeExact === false, xAud.label);
   check('x: label', x.options[0].label === '360p · ~4.6 MB' && x.options[0].sizeExact === false, x.options[0].label);
 
   // ---- WebM / non-M4A single sources are never picked for .m4a extraction
@@ -179,12 +179,12 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
     formats: [{ format_id: 's1', url: 'https://a.test/s1.mp4', ext: 'mp4', vcodec: 'avc1.4D401F', acodec: 'mp4a.40.2', height: 360, width: 640, tbr: 500, filesize: 5000000, protocol: 'https' }],
   });
   check('exact single: the picture row is plain and exact', exactSingle.options[0].label === '360p · 4.8 MB' && exactSingle.options[0].sizeExact === true, exactSingle.options[0].label);
-  check('exact single: Audio only taken out of it says "downloads ~" and is never exact', exactSingle.options[1].extractAudio === true && exactSingle.options[1].sizeExact === false && exactSingle.options[1].label === 'Audio only · downloads ~4.8 MB', exactSingle.options[1].label);
+  check('exact single: Audio only taken out of it says "downloads ~" and is never exact', exactSingle.options[1].extractAudio === true && exactSingle.options[1].sizeExact === false && exactSingle.options[1].label === 'שמע בלבד · הורדה של ~4.8 MB', exactSingle.options[1].label);
   const unknownExtract = V.buildVideoSiteInfo({
     title: 'Clip', id: 'c', extractor_key: 'Youtube',
     formats: [{ format_id: 's1', url: 'https://a.test/s1.mp4', ext: 'mp4', vcodec: 'avc1.4D401F', acodec: 'mp4a.40.2', height: 360, width: 640, protocol: 'https' }],
   });
-  check('exact single: Audio only with no size is a dash', unknownExtract.options[1].label === 'Audio only · —', unknownExtract.options[1].label);
+  check('exact single: Audio only with no size is a dash', unknownExtract.options[1].label === 'שמע בלבד · —', unknownExtract.options[1].label);
 
   // ---- a size from a page off the list (the generic reader) is a guess: every label gets "~", nothing is ranged on it
   const generic = V.buildVideoSiteInfo({ ...fixture('youtube'), extractor_key: 'Generic', webpage_url: 'https://blog.example.net/post' });
@@ -199,12 +199,12 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   const DO = await import('../utils/downloadOptions.ts');
   const CP = await import('../constants/copy.ts');
   const pickOf = (o) => ({ height: o.height, estBytes: o.estBytes, sizeExact: o.sizeExact, extractAudio: o.extractAudio });
-  check('youllGet: exact single video is plain', DO.youllGet({ mode: 'video', picked: pickOf(exactSingle.options[0]), soundLanguage: null, soundQuality: null, subtitleCount: 0 }) === '360p video · 4.8 MB');
+  check('youllGet: exact single video is plain', DO.youllGet({ mode: 'video', picked: pickOf(exactSingle.options[0]), soundLanguage: null, soundQuality: null, subtitleCount: 0 }) === 'וידאו 360p · 4.8 MB');
   check('youllGet: a joined video of two exact parts is plain', DO.youllGet({ mode: 'video', picked: pickOf(top), soundLanguage: null, soundQuality: null, subtitleCount: 0 }).endsWith('· 255 MB'));
   check('youllGet: M4A taken out of a video says downloads ~', DO.youllGet({ mode: 'audio', picked: pickOf(exactSingle.options[1]), soundLanguage: null, soundQuality: null, subtitleCount: 0 }) === 'שמע בפורמט M4A · הורדה של ~4.8 MB');
-  check('youllGet: the m4a stream itself is plain', DO.youllGet({ mode: 'audio', picked: pickOf(aud), soundLanguage: null, soundQuality: 'normal', subtitleCount: 0 }) === 'שמע בפורמט M4A, Normal quality · 9.8 MB');
+  check('youllGet: the m4a stream itself is plain', DO.youllGet({ mode: 'audio', picked: pickOf(aud), soundLanguage: null, soundQuality: 'normal', subtitleCount: 0 }) === 'שמע בפורמט M4A, איכות רגילה · 9.8 MB');
   const mp3Est = DO.mp3EstBytes('small', 600);
-  check('youllGet: MP3 is an estimate with "~", and a dash row when the length is unknown', DO.youllGet({ mode: 'audio', picked: { height: null, estBytes: mp3Est, sizeExact: false }, soundLanguage: null, soundQuality: null, subtitleCount: 0, mp3: 'small' }) === 'MP3 audio, Small quality · ~9.3 MB' && DO.mp3RowLabel(mp3Est) === 'שמע בלבד · ~9.3 MB' && DO.mp3RowLabel(null) === 'שמע בלבד · —');
+  check('youllGet: MP3 is an estimate with "~", and a dash row when the length is unknown', DO.youllGet({ mode: 'audio', picked: { height: null, estBytes: mp3Est, sizeExact: false }, soundLanguage: null, soundQuality: null, subtitleCount: 0, mp3: 'small' }) === 'שמע בפורמט MP3, איכות נמוכה · ~9.3 MB' && DO.mp3RowLabel(mp3Est) === 'שמע בלבד · ~9.3 MB' && DO.mp3RowLabel(null) === 'שמע בלבד · —');
   check('mobileDataLine: an estimate has "~", an exact size does not', CP.mobileDataLine(true, false, 5000000, false) === "אתה בנתונים ניידים. הגודל הוא ~4.8 MB." && CP.mobileDataLine(true, false, 5000000) === "אתה בנתונים ניידים. הגודל הוא 4.8 MB.");
   check('download options: MP3 mode shows the MP3 estimate on the card, and Audio has no Small/Normal sound chips', /mp3Mode \? mp3RowLabel\(mp3Est\)/.test(read('app/download-options.tsx')) && /const showSoundQuality = !audioMode && /.test(read('app/download-options.tsx')));
   check('combined-site audioOptions is empty', x.audioOptions.length === 0 && ig.audioOptions.length === 0);
@@ -277,7 +277,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   check('HDR: rows say "2160p HDR" and carry the flag; SDR rows do not', hdrRows.map((o) => `${o.label.split(' · ')[0]}:${o.hdr === true}`).join() === '2160p:false,2160p HDR:true,1080p HDR:true,720p:false', hdrRows.map((o) => o.label));
   check('HDR: an HDR row is a joined mp4 with the SDR sound', hdrRows[1].ext === 'mp4' && hdrRows[1].audio !== null && hdrRows[1].height === 2160);
   check('HDR: the Video quality setting never starts on an HDR row', ['2160', '1080', '720', 'ask'].every((q) => !defaultVideoOption(hdrInfo.options, q).hdr));
-  check('HDR: the HDR row has its own key, name and "You\'ll get" line', DO.optionKey(hdrRows[0]) !== DO.optionKey(hdrRows[1]) && V.suggestedBaseName(hdrInfo, hdrRows[1]) === 'Sky 2160p HDR' && V.suggestedBaseName(hdrInfo, hdrRows[0]) === 'Sky 2160p' && DO.youllGet({ mode: 'video', picked: hdrRows[1], soundLanguage: null, soundQuality: null, subtitleCount: 0 }).startsWith('2160p HDR video'));
+  check('HDR: the HDR row has its own key, name and "You\'ll get" line', DO.optionKey(hdrRows[0]) !== DO.optionKey(hdrRows[1]) && V.suggestedBaseName(hdrInfo, hdrRows[1]) === 'Sky 2160p HDR' && V.suggestedBaseName(hdrInfo, hdrRows[0]) === 'Sky 2160p' && DO.youllGet({ mode: 'video', picked: hdrRows[1], soundLanguage: null, soundQuality: null, subtitleCount: 0 }).startsWith('וידאו 2160p HDR'));
   check('HDR: a sound quality change keeps the HDR label', V.applySoundQuality(hdrInfo, 'normal').filter((o) => o.hdr).every((o) => o.label.startsWith(`${o.height}p HDR`)));
   const hdrHlg = V.buildVideoSiteInfo({ formats: [m4a, ytf('s', 'avc1.640028', 1080, 3000), ytf('g', 'vp09.02.40.10.01.09.18.09.00', 1080, 4000, { dynamic_range: 'HLG' }), ytf('x', 'vp09.02.40.10', 1080, 5000, { dynamic_range: 'HDR10+' }), ytf('v', 'dvh1.08.06', 1080, 6000, { dynamic_range: 'DV' }), ytf('e', 'hvc1.2.4.L120', 1080, 7000, { dynamic_range: 'HDR10' })] });
   check('HDR: HLG is offered; HDR10+, Dolby Vision and HEVC HDR are not', hdrHlg.options.filter((o) => !o.audioOnly).map((o) => o.id).join() === 's+140,g+140', hdrHlg.options.map((o) => o.id));

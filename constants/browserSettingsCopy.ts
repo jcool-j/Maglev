@@ -204,8 +204,8 @@ export function hubSummaries(p: BrowserPrefs): Record<HubSection, string> {
   return {
     general: `${engineName(p.searchEngine, p.customEngines)} · טקסט ${p.browserTextZoom}% · ${p.darkPages ? 'דפים כהים פועלים' : 'דפים כהים כבויים'}`,
     startPage: start.length ? start.join(' · ') : "שום דבר לא מוצג",
-    privacy: `${p.privateBrowsing ? 'Private browsing on' : 'Private browsing off'} · ${p.privateBrowsing || !p.saveHistory ? 'History not saved' : 'History saved'}`,
+    privacy: `${p.privateBrowsing ? 'גלישה פרטית פועלת' : 'גלישה פרטית כבויה'} · ${p.privateBrowsing || !p.saveHistory ? 'ההיסטוריה לא נשמרת' : 'ההיסטוריה נשמרת'}`,
     blocking: `${p.adBlock ? 'פרסומות נחסמות' : 'פרסומות מותרות'} · חלונות קופצים: ${popupShort[p.popupPolicy]}`,
-    more: `${p.hideSmallFiles ? 'Hide small files' : 'Show small files'} · ${p.httpsFirst ? 'Https when possible' : 'Addresses as typed'}`,
+    more: `${p.hideSmallFiles ? 'הסתרת קבצים קטנים' : 'הצגת קבצים קטנים'} · ${p.httpsFirst ? 'HTTPS כשאפשר' : 'הכתובות כפי שהוקלדו'}`,
   };
 }

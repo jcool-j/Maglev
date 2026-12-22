@@ -70,7 +70,7 @@ const PAGE_READ_KEEPS: ReadonlySet<string> = new Set(['SITE_NEEDS_LOGIN', 'SITE_
 /** Matches the compact font-scale threshold in components/transfers/speedHold.ts (Android reports 1.3 as 1.2999999). */
 const STACK_EXT_FONT_SCALE = 1.295;
 
-const INVALID_TEXT = "That isn't a link. Use a link that starts with http or https.";
+const INVALID_TEXT = "זה לא קישור. השתמש בקישור שמתחיל ב-http או ב-https.";
 
 export default function AddDownloadScreen() {
   const { colors } = useTheme();
@@ -870,7 +870,7 @@ export default function AddDownloadScreen() {
             error={nameError ?? undefined}
             accessibilityLabel="שם הקובץ"
           />
-          {stackExt && siteExt ? <Text style={styles.extBelow}>{`File extension: ${siteExt}`}</Text> : null}
+          {stackExt && siteExt ? <Text style={styles.extBelow}>{`סיומת הקובץ: ${siteExt}`}</Text> : null}
         </View>
         {fullPlaylistUrl ? (
           <View style={styles.actions}>
@@ -972,7 +972,7 @@ export default function AddDownloadScreen() {
             error={nameError ?? undefined}
             accessibilityLabel="שם הקובץ"
           />
-          {stackExt && probeExt ? <Text style={styles.extBelow}>{`File extension: ${probeExt}`}</Text> : null}
+          {stackExt && probeExt ? <Text style={styles.extBelow}>{`סיומת הקובץ: ${probeExt}`}</Text> : null}
         </View>
         <Text style={styles.meta}>{size != null ? formatBytes(size) : "גודל לא ידוע"}</Text>
         <Text style={styles.meta} numberOfLines={2}>{probe.urlDisplay}</Text>

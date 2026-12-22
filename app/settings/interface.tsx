@@ -147,7 +147,7 @@ export default function InterfaceSettings() {
         />
         <ChipGroup
           label="שורות שם ההעברה"
-          caption="For long names in Transfers."
+          caption="לשמות ארוכים במסך ההעברות."
           options={TRANSFER_LINE_CHOICES}
           value={transferNameLines}
           onChange={setTransferNameLines}
@@ -155,7 +155,7 @@ export default function InterfaceSettings() {
         />
         <ChipGroup
           label="שורות לשם קובץ"
-          caption="For long names in a torrent's file list."
+          caption="לשמות ארוכים ברשימת הקבצים של torrent."
           options={TRANSFER_LINE_CHOICES}
           value={fileNameLines}
           onChange={setFileNameLines}

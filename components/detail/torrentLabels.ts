@@ -16,7 +16,7 @@ export function stateLabel(
 ): string {
   switch (state) {
     case 'MOVING':
-      return extra?.moveProgress != null ? `Moving files… ${Math.round(extra.moveProgress * 100)}%` : 'Moving files…';
+      return extra?.moveProgress != null ? `מעביר קבצים… ${Math.round(extra.moveProgress * 100)}%` : 'מעביר קבצים…';
     case 'INITIALIZING':
       return extra?.resolving ? resolvingLine(extra.resolving.peersSeen, extra.resolving.secs) : 'מקבל פרטים';
     case 'QUEUED':

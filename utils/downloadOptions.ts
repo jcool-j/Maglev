@@ -115,17 +115,17 @@ export function youllGet(p: {
   const parts: string[] = [];
   if (p.mode === 'audio' && p.audio) {
     const { format, rate, container } = p.audio;
-    parts.push(format === 'original' ? `Original audio${container ? ` (${container})` : ''}` : `${AUDIO_FORMAT_NAME[format]} audio`);
+    parts.push(format === 'original' ? `שמע מקורי${container ? ` (${container})` : ''}` : `שמע בפורמט ${AUDIO_FORMAT_NAME[format]}`);
     if (rate) parts.push(rate);
   } else if (p.mode === 'audio' && p.mp3) {
-    parts.push('MP3 audio', `${p.mp3 === 'small' ? 'Small' : 'Normal'} quality`);
+    parts.push('שמע בפורמט MP3', p.mp3 === 'small' ? 'איכות נמוכה' : 'איכות רגילה');
   } else if (p.mode === 'audio') {
     parts.push('שמע בפורמט M4A');
-    if (p.soundQuality) parts.push(`${p.soundQuality === 'small' ? 'Small' : 'Normal'} quality`);
+    if (p.soundQuality) parts.push(p.soundQuality === 'small' ? 'איכות נמוכה' : 'איכות רגילה');
   } else {
-    parts.push(p.picked.height ? `${p.picked.height}p${p.picked.hdr ? ' HDR' : ''} video` : 'Video');
+    parts.push(p.picked.height ? `וידאו ${p.picked.height}p${p.picked.hdr ? ' HDR' : ''}` : 'וידאו');
     if (p.soundLanguage) parts.push(`שמע: ${p.soundLanguage}`);
-    if (p.subtitleCount > 0) parts.push(`${p.subtitleCount} ${p.subtitleCount === 1 ? 'subtitle' : 'subtitles'}`);
+    if (p.subtitleCount > 0) parts.push(`${p.subtitleCount} ${p.subtitleCount === 1 ? 'כתובית' : 'כתוביות'}`);
   }
   const est = p.picked.estBytes;
   // M4A taken out of a video: the number is what is downloaded, the m4a that comes out is smaller.
@@ -171,27 +171,27 @@ export const OPTIONS_COPY = {
   readThisFrom: (host: string) => `קרא את הסרטון הזה מ-${host}`,
   pickLanguage: "בחר שפת כתוביות, או כבה את \"שמור כתוביות\".",
   updated: "עודכן. הקש \"הורד\" שוב.",
-  video: 'Video',
-  audio: 'Audio',
+  video: 'וידאו',
+  audio: 'שמע',
   /** Under a quality row whose picture this phone has no decoder for. */
   wontPlay: "הנגן במכשיר הזה לא תומך בפורמט הזה.",
   youllGet: "מה יישמר",
   saves: "שמור בתור",
-  sound: 'Sound',
+  sound: 'צליל',
   soundLanguage: "שפת צליל",
   soundQuality: "איכות צליל",
-  audioFormat: 'Format',
-  subtitles: 'Subtitles',
+  audioFormat: 'פורמט',
+  subtitles: 'כתוביות',
   saveSubtitles: "שמור כתוביות",
   saveSubtitlesBody: "נשמר כקובץ נפרד לצד הסרטון.",
-  languages: 'Languages',
+  languages: 'שפות',
   subtitleLanguages: "שפות כתוביות",
   subtitleLanguagesBody: "כל אחת נשמרת כקובץ משלה.",
   madeAutomatically: "נוצר אוטומטית",
   madeAutomaticallyBody: "נוצר על ידי האתר, ייתכנו טעויות",
-  done: 'Done',
+  done: 'סיום',
   saveTo: "שמור ב",
-  download: 'Download',
+  download: 'הורד',
   tryAgain: "נסה שוב",
-  close: 'Close',
+  close: 'סגור',
 } as const;

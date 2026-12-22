@@ -224,7 +224,7 @@ export function MultiSubtitleSheet({ visible, asks, mode, onConfirm, onClose, no
             const typed = pack ? undefined : names[a.key] ?? a.searchName;
             const word = phase ? (phase === 'needs-pick' && getRequests()[a.key]?.otherLang ? foundInOtherOnly(getRequests()[a.key].otherLang!) : PHASE_WORDS[phase]) : '';
             if (mode === 'choose' && !editingRow) {
-              const detailText = typed ? `Searching for ${typed}` : a.detail;
+              const detailText = typed ? `מחפש כתוביות עבור ${typed}` : a.detail;
               return (
                 <SelectionRow
                   key={a.key}

@@ -1,4 +1,5 @@
 // How many search sources actually answered. Pure: no React, no IO.
+import type { ProviderTestResult } from './aggregate.ts';
 import type { SourceStatus } from './types';
 import { API_KEY_REFUSED_MESSAGE, REFUSED_MESSAGE } from './http.ts';
 
@@ -34,8 +35,8 @@ export function tallySources(sources: SourceStatus[]): SourceTally {
 /** "1 needs a quick check", "2 need a quick check · 1 didn't respond", or "" when everything answered. */
 export function unansweredNote(t: SourceTally): string {
   const parts: string[] = [];
-  if (t.needsCheck > 0) parts.push(t.needsCheck === 1 ? '1 needs a quick check' : `${t.needsCheck} need a quick check`);
-  if (t.failed > 0) parts.push(t.failed === 1 ? "1 didn't respond" : `${t.failed} didn't respond`);
+  if (t.needsCheck > 0) parts.push(t.needsCheck === 1 ? 'מקור אחד דורש בדיקה' : `${t.needsCheck} מקורות דורשים בדיקה`);
+  if (t.failed > 0) parts.push(t.failed === 1 ? 'מקור אחד לא ענה' : `${t.failed} מקורות לא ענו`);
   return parts.join(' · ');
 }
 
@@ -56,7 +57,7 @@ export function allFailed(t: SourceTally): boolean {
 
 /** "84 results · 1 didn't respond"; "Stopped · " leads when the user stopped the search. */
 export function resultsSummary(count: number, t: SourceTally, stopped: boolean): string {
-  const base = `${stopped ? 'Stopped · ' : ''}${count} ${count === 1 ? 'result' : 'results'}`;
+  const base = `${stopped ? 'נעצר · ' : ''}${count === 1 ? 'תוצאה אחת' : `${count} תוצאות`}`;
   const note = unansweredNote(t);
   return note ? `${base} · ${note}` : base;
 }
@@ -65,7 +66,9 @@ export function resultsSummary(count: number, t: SourceTally, stopped: boolean):
 export function unansweredReason(s: SourceStatus): string {
   if (s.state === 'timeout') return "לא ענה בזמן";
   if (s.state === 'blocked') {
-    return s.message === REFUSED_MESSAGE || s.message === API_KEY_REFUSED_MESSAGE ? s.message : 'נחסם בבדיקת רובוטים';
+    if (s.message === REFUSED_MESSAGE) return 'המקור דחה את החיפוש';
+    if (s.message === API_KEY_REFUSED_MESSAGE) return 'המקור דחה את החיפוש. בדוק את מפתח ה-API.';
+    return 'נחסם בבדיקת רובוטים';
   }
   if (s.state === 'challenge') return 'נדרשת בדיקה';
   const m = s.message ?? '';
@@ -74,6 +77,18 @@ export function unansweredReason(s: SourceStatus): string {
   if (/^HTTP 5\d\d$/.test(m)) return 'לא עונה כרגע';
   if (/network|failed to fetch|offline|connection|dns|resolve|timed? ?out/i.test(m)) return 'אין חיבור';
   return "לא ענה";
+}
+
+/** Provider settings show a localized result without altering the underlying probe diagnostic. */
+export function providerTestText(result: ProviderTestResult): string {
+  if (result.ok) {
+    if (result.count === 0) return 'המקור זמין. לא נמצאו תוצאות בחיפוש הבדיקה.';
+    return result.count === 1 ? 'המקור זמין. נמצאה תוצאה אחת.' : `המקור זמין. נמצאו ${result.count} תוצאות.`;
+  }
+  if (result.state === 'unknown') return 'מקור לא ידוע';
+  if (result.message === 'Canceled') return 'הבדיקה בוטלה';
+  if (result.message.startsWith('Paused')) return 'המקור הושהה זמנית לאחר כמה ניסיונות כושלים';
+  return unansweredReason({ ...result, state: result.state, providerId: '' });
 }
 
 export interface UnansweredSource {

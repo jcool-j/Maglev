@@ -331,7 +331,7 @@ export function FoundDownloadSheet({
           editable={phase === 'ready'}
           accessibilityLabel="שם הקובץ"
         />
-        <Text style={styles.meta}>{phase === 'probing' ? 'Checking the file' : size != null ? formatBytes(size) : 'Size unknown'}</Text>
+        <Text style={styles.meta}>{phase === 'probing' ? 'בודק את הקובץ' : size != null ? formatBytes(size) : 'גודל לא ידוע'}</Text>
         <SaveToCard save={save} disabled={adding} />
         {mobileNote ? <NoteRow text={mobileNote} /> : null}
         {t.installer ? <Banner tone="warning" title={banners.browser.installer.title} body={banners.browser.installer.body} /> : null}

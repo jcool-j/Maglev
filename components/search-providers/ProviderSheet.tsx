@@ -1,3 +1,4 @@
+import { providerWarningText } from '../../utils/search/safety';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
@@ -99,7 +100,7 @@ export function ProviderSheet({
   return (
     <Sheet visible onClose={done} title={provider.name} subtitle={methodLine(provider.method)} scroll={false}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
-        {provider.unsafeReason ? <Banner tone="warning" title={banners.sources.unsafe.title} body={provider.unsafeReason} /> : null}
+        {provider.unsafeReason ? <Banner tone="warning" title={banners.sources.unsafe.title} body={providerWarningText(provider.unsafeReason)} /> : null}
 
         <View style={styles.headRow}>
           <Monogram abbr={provider.abbr} tint={enabled} />

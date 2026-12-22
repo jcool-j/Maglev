@@ -23,6 +23,9 @@ function find(tree, predicate) {
 
 async function main() {
   const { fontStyleCopy, pageMenuCopy, folderViewCopy, transferStatusCopy } = await import('../constants/copy.ts');
+  const { hebrewLanguageName } = await import('../utils/subtitles/languageDisplay.ts');
+  const { languageName, normalizeLanguage } = await import('../utils/subtitles/languages.ts');
+  const { videoSitesCopy } = await import('../constants/selfUpdateCopy.ts');
   const { formatEta, etaLabelSecs } = await import('../utils/rates.ts');
   const { fontFamilies, FONT_SLOTS } = await import('../constants/fontStyles.ts');
   const { bulkSummary } = await import('../utils/bulkSummary.ts');
@@ -92,6 +95,12 @@ async function main() {
   const target = settingFocusTarget(shown);
   assert.equal(pickAnchor(target, [sectionKey('מראה'), rowKey('רטט'), rowKey('Vibration')]), rowKey('רטט'));
   assert.equal(pickAnchor(target, [rowKey('Vibration')]), rowKey('Vibration'));
+  assert.equal(languageName('es-419'), 'Spanish (Latin America)');
+  assert.equal(hebrewLanguageName('es-419'), 'ספרדית (אמריקה הלטינית)');
+  assert.equal(normalizeLanguage('Español (Latinoamérica)'), 'es-419');
+  assert.notEqual(hebrewLanguageName('zh-CN'), hebrewLanguageName('zh-TW'));
+  assert.match(videoSitesCopy.results.failed("Couldn't save the new copy."), /לשמור/u);
+  assert.doesNotMatch(videoSitesCopy.results.failed('Unknown diagnostic detail'), /Unknown/u);
   assert.ok(app.plugins.includes('./plugins/withHebrewRtl.js'));
   assert.equal(app.android.package, 'com.maglev');
   console.log('Hebrew display and internal-value checks passed.');

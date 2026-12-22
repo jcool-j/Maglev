@@ -15,6 +15,8 @@ import { SearchPrefs, clearSiteChecks, deleteTorznabApiKey, setTorznabApiKey, us
 import { empty, listsCopy } from '../../constants/copy';
 import { useListsVersion } from '../../utils/lists/hooks';
 import { CloudflareSolverSheet } from '../../components/search/CloudflareSolverSheet';
+import { providerTestText } from '../../utils/search/answered';
+import { providerWarningText } from '../../utils/search/safety';
 import { testProvider } from '../../utils/search/aggregate';
 import { CATEGORY_ORDER, type Category } from '../../utils/search/types';
 import { providerCovers } from '../../utils/search/providerFilter';
@@ -122,7 +124,7 @@ export default function SearchProvidersSettings() {
       try {
         const extraProviders = await loadExtraProviders(prefs.torznab);
         const r = await testProvider(id, { extraProviders, mirrorOverride: prefs.mirrorOverride, waitSeconds: prefs.waitSeconds });
-        setTests((t) => ({ ...t, [id]: { ok: r.ok, ms: r.ms, message: r.message } }));
+        setTests((t) => ({ ...t, [id]: { ok: r.ok, ms: r.ms, message: providerTestText(r) } }));
       } catch {
         setTests((t) => ({ ...t, [id]: { ok: false, ms: 0, message: "לא התקבלה תשובה" } }));
       } finally {
@@ -196,7 +198,7 @@ export default function SearchProvidersSettings() {
     if (p.turnedOff) return { text: p.turnedOff.note ? listsCopy.providers.turnedOffWithNote(p.turnedOff.note) : listsCopy.providers.turnedOff, tone: 'warning' };
     const t = tests[p.id];
     if (t && !t.ok) return { text: `${coverage(p)} · לא עונה`, tone: 'danger' };
-    if (p.unsafeReason) return { text: p.unsafeReason, tone: 'warning' };
+    if (p.unsafeReason) return { text: providerWarningText(p.unsafeReason), tone: 'warning' };
     return { text: t?.ok ? `${coverage(p)} · ${formatSeconds(t.ms)}` : coverage(p), tone: 'normal' };
   };
 

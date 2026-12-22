@@ -61,7 +61,7 @@ function check(name, cond, extra) {
   const why = ans.unansweredReason;
   check('reason: timeout', why(st('timeout', 'No answer in 8s')) === "לא ענה בזמן");
   check('reason: blocked', why(st('blocked', 'Blocked by a bot check')) === 'נחסם בבדיקת רובוטים');
-  check('reason: refused', why(st('blocked', 'This source refused the search')) === 'This source refused the search');
+  check('reason: refused', why(st('blocked', 'This source refused the search')) === 'המקור דחה את החיפוש');
   check('reason: challenge', why(st('challenge', 'Needs a quick check')) === 'נדרשת בדיקה');
   check('reason: maintenance', why(st('error', 'Down for maintenance')) === 'לא זמין עקב עבודות תחזוקה');
   check('reason: 502/504', why(st('error', 'Not answering right now')) === 'לא עונה כרגע');
@@ -70,11 +70,11 @@ function check(name, cond, extra) {
 
   // 3. Summary line.
   const tally = (...states) => ans.tallySources(states.map((s, i) => ({ ...st(s), providerId: `p${i}` })));
-  check('summary: all answered, nothing extra', ans.resultsSummary(84, tally('done', 'empty'), false) === '84 results');
-  check('summary: one result', ans.resultsSummary(1, tally('done'), false) === '1 result');
-  check('summary: one unanswered', ans.resultsSummary(84, tally('done', 'error'), false) === "84 results · 1 didn't respond");
-  check('summary: several unanswered', ans.resultsSummary(5, tally('done', 'error', 'timeout', 'blocked'), false) === "5 results · 3 didn't respond");
-  check('summary: stopped prefix', ans.resultsSummary(2, tally('done'), true) === 'Stopped · 2 results');
+  check('summary: all answered, nothing extra', ans.resultsSummary(84, tally('done', 'empty'), false) === '84 תוצאות');
+  check('summary: one result', ans.resultsSummary(1, tally('done'), false) === 'תוצאה אחת');
+  check('summary: one unanswered', ans.resultsSummary(84, tally('done', 'error'), false) === '84 תוצאות · מקור אחד לא ענה');
+  check('summary: several unanswered', ans.resultsSummary(5, tally('done', 'error', 'timeout', 'blocked'), false) === '5 תוצאות · 3 מקורות לא ענו');
+  check('summary: stopped prefix', ans.resultsSummary(2, tally('done'), true) === 'נעצר · 2 תוצאות');
   // The line under the count: how many sources answered, or "No source answered".
   // Nothing when all answered; a quick check counts as not answered (its own hint offers the check).
   const line = (...states) => ans.sourcesLine(tally(...states));

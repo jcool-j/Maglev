@@ -6,12 +6,12 @@ const DAY = 86_400_000;
 export function formatAgeLong(publishedAt: number | undefined, now = Date.now()): string {
   if (!publishedAt || publishedAt > now + DAY) return '';
   const diff = now - publishedAt;
-  const unit = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'} ago`;
-  if (diff < 2 * MIN) return 'just now';
-  if (diff < 60 * MIN) return unit(Math.round(diff / MIN), 'minute');
-  if (diff < DAY) return unit(Math.round(diff / (60 * MIN)), 'hour');
+  const unit = (n: number, one: string, many: string) => `לפני ${n === 1 ? one : `${n} ${many}`}`;
+  if (diff < 2 * MIN) return 'עכשיו';
+  if (diff < 60 * MIN) return unit(Math.round(diff / MIN), 'דקה', 'דקות');
+  if (diff < DAY) return unit(Math.round(diff / (60 * MIN)), 'שעה', 'שעות');
   const days = Math.round(diff / DAY);
-  if (days < 30) return unit(days, 'day');
-  if (days < 365) return unit(Math.round(days / 30), 'month');
-  return unit(Math.round(days / 365), 'year');
+  if (days < 30) return unit(days, 'יום', 'ימים');
+  if (days < 365) return unit(Math.round(days / 30), 'חודש', 'חודשים');
+  return unit(Math.round(days / 365), 'שנה', 'שנים');
 }

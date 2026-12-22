@@ -77,7 +77,7 @@ export function TorznabSheet({
     <Sheet visible={visible} onClose={onClose} title="חבר אינדקסר" subtitle="Jackett או Prowlarr, ברשת שלך או באירוח.">
       {field('Name', name, setName, { returnKeyType: 'next' }, 'ה-Jackett שלי')}
       {field('Address', url, setUrl, { keyboardType: 'url', returnKeyType: 'next', error: url.length > 0 && !validUrl(cleanUrl) ? 'הכתובת חייבת להתחיל ב-http:// או ב-https://' : undefined }, 'http://192.168.1.20:9117/api/v2.0/indexers/all/results/torznab')}
-      {field('API key', apiKey, setApiKey, { secureTextEntry: true, returnKeyType: 'done', onSubmitEditing: submit }, 'Paste from your server')}
+      {field('API key', apiKey, setApiKey, { secureTextEntry: true, returnKeyType: 'done', onSubmitEditing: submit }, 'הדבק מהשרת שלך')}
       {error ? (
         <Text style={styles.error} accessibilityLiveRegion="polite">
           {error}

@@ -25,7 +25,7 @@ import { followRuleFromResult, type FollowTarget } from '../../utils/follow';
 import { NoticeBanner, addErrorNotice, useNotice } from '../../components/search/Notice';
 import { buildExtraProviders, loadExtraProviders } from '../../components/search/extra';
 import { CATEGORY_LABEL, formatAge, providerMap } from '../../components/search/meta';
-import { riskySources } from '../../utils/search/safety';
+import { providerWarningText, riskySources } from '../../utils/search/safety';
 import { addRecentSearch, clearRecentSearches, getSearchPrefs, removeRecentSearch, useSearchPrefs } from '../../utils/prefs/search';
 import { PROVIDERS, availableCategories, directAddRoute, eligibleProviders, mergeInto, rerunProvider, resolveResult, searchAll, sortResults } from '../../utils/search/aggregate';
 import { CloudflareSolverSheet } from '../../components/search/CloudflareSolverSheet';
@@ -364,7 +364,7 @@ export default function SearchScreen() {
         return;
       }
       const reason = r.sources.map((id) => providers.get(id)?.unsafeReason).find((x): x is string => !!x) ?? '';
-      setConfirm({ result: r, reason });
+      setConfirm({ result: r, reason: providerWarningText(reason) });
     },
     [handleAdd, providers, prefs.warnUnsafe],
   );

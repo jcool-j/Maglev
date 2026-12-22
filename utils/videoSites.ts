@@ -767,7 +767,7 @@ function labelFor(prefix: string, est: number | null, exact: boolean): string {
 
 /** Audio only taken out of a video: the number is what is downloaded, the m4a that comes out is smaller. Always an estimate. */
 function extractLabel(est: number | null): string {
-  return est ? `Audio only · downloads ${sizeLabel(est, false)}` : 'Audio only · —';
+  return est ? `שמע בלבד · הורדה של ${sizeLabel(est, false)}` : 'שמע בלבד · —';
 }
 
 /**
@@ -1286,7 +1286,7 @@ export function buildVideoSiteInfo(raw: unknown, pick: SoundPick = {}, support: 
       const est = sizeOf(c.fmt) ?? streamSizeOf(c.fmt, duration);
       options.push({
         id: `audio-${c.fmt.format_id ?? c.index}`,
-        label: labelFor('Audio only', est, est !== null && isExactSize(c.fmt)),
+        label: labelFor('שמע בלבד', est, est !== null && isExactSize(c.fmt)),
         height: null,
         audioOnly: true,
         ext: c.fmt.ext || SOURCE_EXT[audioCodecOf(c.fmt) as AudioCodec],

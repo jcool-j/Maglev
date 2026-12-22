@@ -868,12 +868,12 @@ object VideoSiteInfo {
         val prefix = when {
             o.audioOnly -> "שמע בלבד"
             o.height != null -> "${o.height}p"
-            else -> "Video"
+            else -> "סרטון"
         }
         return when {
             o.estBytes == null -> "$prefix · —"
             // Taken out of a video: the number is what is downloaded, the m4a that comes out is smaller.
-            o.extractAudio -> "$prefix · downloads ${sizeLabel(o.estBytes, false)}"
+            o.extractAudio -> "$prefix · הורדה של ${sizeLabel(o.estBytes, false)}"
             else -> "$prefix · ${sizeLabel(o.estBytes, o.sizeExact)}"
         }
     }

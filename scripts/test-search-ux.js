@@ -62,12 +62,12 @@ function check(name, cond, extra) {
   const meta = await import('../utils/search/age.ts');
   const NOW = Date.UTC(2026, 10, 13);
   const DAY = 86400000;
-  check('age long: just now', meta.formatAgeLong(NOW - 30000, NOW) === 'just now');
-  check('age long: 2 days ago', meta.formatAgeLong(NOW - 2 * DAY, NOW) === '2 days ago');
-  check('age long: 1 day ago (singular)', meta.formatAgeLong(NOW - DAY, NOW) === '1 day ago');
-  check('age long: 3 months ago', meta.formatAgeLong(NOW - 95 * DAY, NOW) === '3 months ago');
-  check('age long: 1 year ago', meta.formatAgeLong(NOW - 365 * DAY, NOW) === '1 year ago');
-  check('age long: 3 hours ago', meta.formatAgeLong(NOW - 3 * 3600000, NOW) === '3 hours ago');
+  check('age long: just now', meta.formatAgeLong(NOW - 30000, NOW) === 'עכשיו');
+  check('age long: 2 days ago', meta.formatAgeLong(NOW - 2 * DAY, NOW) === 'לפני 2 ימים');
+  check('age long: 1 day ago (singular)', meta.formatAgeLong(NOW - DAY, NOW) === 'לפני יום');
+  check('age long: 3 months ago', meta.formatAgeLong(NOW - 95 * DAY, NOW) === 'לפני 3 חודשים');
+  check('age long: 1 year ago', meta.formatAgeLong(NOW - 365 * DAY, NOW) === 'לפני שנה');
+  check('age long: 3 hours ago', meta.formatAgeLong(NOW - 3 * 3600000, NOW) === 'לפני 3 שעות');
   check('age long: unknown is empty', meta.formatAgeLong(undefined, NOW) === '');
 
   console.log('\n[fix line]');

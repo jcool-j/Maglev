@@ -116,7 +116,7 @@ export default function VideoSitesSettings() {
       <Card>
         <ChipGroup
           label="שמור כ"
-          caption="Music sites always start on Audio."
+          caption="קישורים מאתרי מוזיקה נפתחים תמיד במצב שמע."
           options={TYPES}
           value={prefs.videoType}
           onChange={(videoType) => setPrefs({ videoType })}
@@ -134,7 +134,7 @@ export default function VideoSitesSettings() {
       <Card>
         <ChipGroup
           label="שפת הצליל"
-          caption="For videos with more than one. Falls back to the original."
+          caption="לסרטונים שיש בהם יותר משפת שמע אחת. אם השפה חסרה, נבחר השמע המקורי."
           options={LANGUAGES}
           value={prefs.soundLanguage}
           onChange={(soundLanguage) => setPrefs({ soundLanguage })}
