@@ -24,6 +24,7 @@ function find(tree, predicate) {
 async function main() {
   const { fontStyleCopy, pageMenuCopy, folderViewCopy, transferStatusCopy } = await import('../constants/copy.ts');
   const { hebrewLanguageName } = await import('../utils/subtitles/languageDisplay.ts');
+  const { CATEGORY_ORDER } = await import('../utils/search/types.ts');
   const { languageName, normalizeLanguage } = await import('../utils/subtitles/languages.ts');
   const { videoSitesCopy } = await import('../constants/selfUpdateCopy.ts');
   const { formatEta, etaLabelSecs } = await import('../utils/rates.ts');
@@ -45,6 +46,19 @@ async function main() {
   for (const [mode, verb] of [['Ask', 'שאל'], ['Allow', 'אפשר'], ['Block', 'חסום']]) {
     assert.equal(pageMenuCopy.popupsSummary(mode), `חלונות קופצים: ${verb}`);
   }
+  // Every Search and provider-settings chip uses the complete Hebrew display map, not the provider IDs.
+  const categoryMeta = parsed('components/search/meta.ts');
+  const categoryMaps = find(categoryMeta, (n) => ts.isVariableDeclaration(n) && n.name.getText(categoryMeta) === 'CATEGORY_LABEL');
+  assert.equal(categoryMaps.length, 1);
+  const props = categoryMaps[0].initializer.properties;
+  assert.deepEqual(props.map((p) => p.name.getText(categoryMeta)), CATEGORY_ORDER);
+  assert.deepEqual(props.map((p) => p.initializer.text), [
+    'הכול', 'סרטים', 'סדרות', 'אנימה', 'מוזיקה', 'אפליקציות', 'משחקים', 'ספרים', 'אחר', 'למבוגרים',
+  ]);
+  for (const view of ['app/(tabs)/search.tsx', 'app/settings/search-providers.tsx', 'components/search-providers/ProviderSheet.tsx']) {
+    assert.match(parsed(view).getFullText(), /label=\{CATEGORY_LABEL\[c\]\}/, `${view} must use the localized label`);
+  }
+  assert.match(parsed('app/(tabs)/search.tsx').getFullText(), /updatePrefs\(\{ lastCategory: c \}\)/);
   const browser = parsed('app/browser.tsx');
   const popup = find(browser, (n) => ts.isCallExpression(n) && n.expression.getText(browser) === 'pageMenuCopy.popupsSummary');
   assert.equal(popup.length, 1);
